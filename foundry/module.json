@@ -1,7 +1,7 @@
 {
   "id": "pf2e-table-goblin-tools",
   "title": "PF2e Table Goblin Tools",
-  "description": "Table Goblin's free GM tools inside Foundry VTT for Pathfinder Second Edition and Starfinder Second Edition worlds. Tools: a GM Screen with the rules a GM reaches for mid-session, and critical hit / fumble cards drawn on a natural 20 or a critical attack. The rules data comes from tablegoblin.com (public files; nothing is sent, no login) and is saved in the browser, with a bundled copy for offline play.",
+  "description": "Table Goblin's free GM tools inside Foundry VTT. Tools: a GM Screen with the rules a GM reaches for mid-session, and critical hit / fumble cards drawn on a natural 20 or a critical attack. The rules data comes from tablegoblin.com (public files; nothing is sent, no login) and is saved in the browser, with a bundled copy for offline play.",
   "version": "0.2.0",
   "compatibility": {
     "minimum": "13",

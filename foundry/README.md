@@ -1,7 +1,6 @@
 # PF2e Table Goblin Tools
 
-Table Goblin's free GM tools inside Foundry VTT, for **Pathfinder Second Edition** (`pf2e`) and **Starfinder Second Edition**
-(`sf2e`) worlds. Table Goblin is a Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
+Table Goblin's free GM tools inside Foundry VTT. Table Goblin is a tabletop RPG Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
 brings the web tools to your table.
 
 ## Tools
@@ -9,7 +8,7 @@ brings the web tools to your table.
 - **GM Screen** -- the rules a GM reaches for mid-session: conditions, DCs by level, DC adjustments, simple DCs and 50+ more
   sections in three groups. Tick the sections you want, untick parts of a section you don't need, fold, search the whole screen,
   post any part to chat, or save the shown sections as a journal entry. Ticks are remembered per user. The world's game system
-  picks the screen (Pathfinder or Starfinder).
+  picks the screen.
 
 - **Crit cards** -- critical hit and fumble cards in chat. On a Strike or spell attack roll that qualifies (a natural 20, a natural-1
   fumble, or every critical, chosen separately for player characters and for NPCs), a card is drawn for the attack's damage type,
@@ -27,7 +26,8 @@ In Foundry's setup screen: **Add-on Modules -> Install Module**, paste this mani
 https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json
 ```
 
-Foundry VTT v14 (v13 also works). Enable the module in a Pathfinder Second Edition or Starfinder Second Edition world.
+Foundry VTT v14 (v13 also works). Enable the module in a world whose game system is `pf2e` or `sf2e` (the module stays idle in any
+other world).
 
 ## Use
 
@@ -47,8 +47,9 @@ players, needs no login and runs no code from the network (the tools' code ships
 
 ## Credits
 
-Rules text from Paizo's Pathfinder Second Edition and Starfinder Second Edition, used under the ORC License (see
-[ORC-NOTICE.md](ORC-NOTICE.md)). Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
+Rules text © Paizo Inc., used under the ORC License and the Open Game License 1.0a (see [ORC-NOTICE.md](ORC-NOTICE.md) and
+[tablegoblin.com/legal.html](https://tablegoblin.com/legal.html)). Table Goblin is an independent product. It is not published,
+endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc.
 
 ## Development
 
