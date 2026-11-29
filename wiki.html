@@ -445,12 +445,65 @@
           <p class="sec-sub">Build a character without leaving Discord, or bring one in from Pathbuilder.</p>
         </div>
 
+        <h3>Creating a character</h3>
+        <p>
+          One button starts every way of making a character: <b>➕ Create a character</b>. It is on the <b>player entry post</b> pinned in
+          the campaign's Character Sheets channel (campaign setup posts it; a GM can post it again from the dashboard's
+          <b>📥 Import file</b> panel), on the <code>/tgchar list</code> reply, and in that same dashboard panel. The panel it opens is
+          private and offers the ways this campaign can use: <b>📥 Pathbuilder</b> (always free), <b>🛠️ Character builder</b>,
+          <b>📄 Table Goblin file</b> and <b>🧾 Recipe file</b> (with the campaign's subscription once subscriptions start). A campaign
+          with only Pathbuilder goes straight to its form.
+        </p>
+        <div class="dmock" role="img" aria-label="Mockup of the Create a character panel">
+          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
+          <div class="dmock-text">➕ <b>Create a character</b> — how do you want to make it?<br>
+            📥 <b>Pathbuilder</b> — an export ID or its JSON file (free)<br>
+            🛠️ <b>Character builder</b> — build it step by step here<br>
+            📄 <b>Table Goblin file</b> — a file from /tgchar export<br>
+            🧾 <b>Recipe file</b> — a recipe from the site's character builder</div>
+          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b p">📥 Pathbuilder</span><span class="dmock-b p">🛠️ Character builder</span><span class="dmock-b p">📄 Table Goblin file</span><span class="dmock-b p">🧾 Recipe file</span></div>
+            <div class="dmock-row"><span class="dmock-b">⏯️ Resume a build you started ▾</span></div>
+            <div class="dmock-row"><span class="dmock-b">GM: create for a player (they own it) ▾</span></div>
+            <div class="dmock-row"><span class="dmock-b">🧰 Still to set up</span></div></div>
+        </div>
+        <p class="dmock-cap">Mockup. Only whoever opened it sees it; the player pick shows for a GM only.</p>
+        <p>
+          Each way is one form: the alias and the Pathbuilder export ID or file; or the name, alias and level to build to (blank = the
+          campaign's starting level); or the file. Every form takes a <b>token image</b> too (the <a href="token-creator.html">Token
+          creator</a>'s PNG works as it is). A build keeps the image until it finishes; a bad image never stops anything, it just stays on
+          the list below. At a society table the Organized Play numbers come first, then <b>Continue</b>.
+        </p>
+        <p>
+          <b>A GM can create for a player:</b> pick the player in the panel, then any way. The player owns the character and either of you
+          can finish it; a build is shown to the table so the player can follow along. It doesn't replace the player's active character
+          if they already have one.
+        </p>
+        <p>
+          <b>After an import</b> you get <b>How this character fits the campaign</b>: its game system, level against the party level and
+          the starting level, books and rarity the campaign doesn't allow, picks only in the older printings, an Organized Play table's
+          locked house rules, the variant rules the file can't show it was built with, and picks still owed. The GM gets the full copy in
+          the GM channel. A new Pathbuilder import above the party level is refused, as a Table Goblin file is; a re-sync is never
+          blocked. <code>/tgchar recheck</code> shows the same summary above its changes.
+        </p>
+        <p>
+          <b>Still to set up:</b> every way ends on a private list of what is left — 🖼️ the token, 🐾 a granted familiar, animal
+          companion, construct or eidolon, 🧩 owed picks, 🎒 starting gear, ⬆️ the levels still to take, 🏛️ society numbers. Each item is a
+          button; the optional ones have Skip. It comes back from the sheet's 🧰 button and the entry post.
+        </p>
+        <div class="dmock" role="img" aria-label="Mockup of the Still to set up list">
+          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
+          <div class="dmock-text">🧰 <b>Still to set up for Mira Vale</b> (3)<br>🖼️ <b>Token</b><br>🐾 <b>Familiar</b> — granted by Witch<br>⬆️ <b>Levels 2 to 3</b></div>
+          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b p">🖼️ Token</span><span class="dmock-b p">🐾 Familiar</span><span class="dmock-b p">⬆️ Levels 2 to 3</span></div>
+            <div class="dmock-row"><span class="dmock-b">Skip Token</span><span class="dmock-b">Skip Levels 2 to 3</span><span class="dmock-b">🔄 Refresh</span></div></div>
+        </div>
+        <p class="dmock-cap">Mockup (invented character).</p>
+
         <h3>Building a character</h3>
         <div class="note">
-          <p><strong>Premium coming.</strong> When subscriptions start, <code>/tgchar build</code>, <code>/tgchar levelup</code>, starting gear and recipe files from the site's character builder will need a campaign subscription (a player or the GM can subscribe the campaign). Still free: importing and resyncing from Pathbuilder (Pathfinder and Starfinder), Table Goblin export files and <code>/tgretrain</code>. A character you built stays fully playable and an unfinished build is kept. Free while we test.</p>
+          <p><strong>Premium coming.</strong> When subscriptions start, <code>/tgchar create build</code>, <code>/tgchar levelup</code>, starting gear and recipe files from the site's character builder will need a campaign subscription (a player or the GM can subscribe the campaign). Importing a Table Goblin export file needs one too; exporting stays free. Still free: importing and resyncing from Pathbuilder (Pathfinder and Starfinder) and <code>/tgretrain</code>. A character you built stays fully playable and an unfinished build is kept. Free while we test.</p>
         </div>
         <p>
-          <code>/tgchar build</code> walks you through ancestry, heritage, background, class, boosts,
+          <code>/tgchar create build</code> walks you through ancestry, heritage, background, class, boosts,
           skills and feats, one dropdown at a time, saving as it goes. A companion or familiar a class or feat grants gets
           its own name-and-species step right there in the wizard, not a separate command afterward. A background that asks you
           something &mdash; which skill (Hermit), which feat (Professional Letter Writer), a skill that decides the feat (Martial Disciple:
@@ -466,7 +519,7 @@
           Ammunition is sold, priced, and tracked in packs of 10 (real Core Rulebook pricing) &mdash; each click is one pack, and the cart spells out the real round count.
         </p>
         <div class="cmds">
-          <div class="cmd-row"><div class="cmd">/tgchar build <b>name</b> <b>alias</b> <span class="opt">[assist_me] [level] [tg_file]</span></div><span class="badge b-self">self / gm</span>
+          <div class="cmd-row"><div class="cmd">/tgchar create build <b>name</b> <b>alias</b> <span class="opt">[assist_me] [level] [tg_file]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Starts a build, or resumes one already in progress under the same <b>name</b>/<b>alias</b>. Attach a recipe from the <a href="builder.html">Character builder</a> page as <b>tg_file</b> to start with its choices already in (the page plans every level up to your party level); the bot checks them against your campaign's rules and asks you for anything missing. <code>assist_me</code> makes the wizard visible to the whole table instead of just you, for a GM walking a new player through their first build. <code>level</code> (1&ndash;20) builds a higher-level character: after the 1st-level build, the bot walks you through levels 2 to that level, one level-up at a time, within the party level your GM has set. <strong>What you are offered follows the campaign's rules</strong> (<code>/tgm campaign_rules edit</code>) — common always, uncommon and rare where your GM allows them, and whichever optional rules your table runs add their own steps. If your GM limited the campaign to chosen books, only their content is offered.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar sheet <span class="opt">[alias] [player] [show_all] [print] [all_fields]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Opens the character sheet. <code>print:True</code> instead lists what was chosen at each level, in plain messages only you can see: ancestry, heritage, background and class, the attribute boosts, the skills picked, every feat and skill increase, and a caster's first spells. <code>all_fields:True</code> attaches the file of every stored field.</div></div>
@@ -479,9 +532,9 @@
         </div>
         <div class="eg">
           <span class="eg-label">Example</span>
-          <code>/tgchar build name:Manyjurr alias:manyjurr</code>
+          <code>/tgchar create build name:Manyjurr alias:manyjurr</code>
           <p>A brand-new character, visible only to you.</p>
-          <code>/tgchar build name:Manyjurr alias:manyjurr assist_me:true</code>
+          <code>/tgchar create build name:Manyjurr alias:manyjurr assist_me:true</code>
           <p>The same build, shown to the whole table &mdash; for a GM walking a new player through it.</p>
           <code>/tgchar update alias:kyra expression:slot3+=1</code>
           <p>Gives Tamsin back one used rank 3 spell slot &mdash; for a GM undoing a cast the table took back. A prepared caster is asked which spell returns; <code>slot3=2</code> sets the count outright.</p>
@@ -495,8 +548,8 @@
         </div>
         <div class="note">
           <p><strong>Society games:</strong> in a Pathfinder Society or Starfinder Society campaign, building (or importing) a new character first asks for your Organized Play number and character number. The character is also saved in the society home campaign, with its familiar, animal companion or eidolon, so you never have to join that server. If those numbers already belong to one of your characters, you are offered a check-out to this game instead of a second build.</p>
-          <p><strong>Society XP:</strong> a Society character earns XP when the GM wraps up an adventure (a Scenario 4 XP, a Quest or Bounty 1 or 2) and gains a level for every <b>12 XP</b>. The sheet's Overview shows it (<i>🗂️ Society XP: 16 (4/12 to level 3)</i>, and <i>⬆️ Ready for level 3</i> when you have earned one), as do the home sheet post and the GM dashboard. Take the level with the <b>⬆️ Level up</b> button on the wrap-up post or with <code>/tgchar levelup</code>; neither goes past the level your XP has earned, and nor does a Pathbuilder re-import (<code>/tgchar import</code> with <code>sync:Update existing</code>). Leveling with the bot's own builder needs the campaign's subscription; leveling the character in Pathbuilder and re-importing it is free, up to the level your XP has earned. Checking a character out tells you when it has a level waiting, with the same button. A Society table has no party level: the 12 XP rule alone decides a character's level. Instead the GM sets the level range of the event being run (<b>🎲 Table rules → Characters</b>, e.g. levels 1-4), and a character outside it &mdash; or one whose XP has earned a level above it &mdash; can't check out to that table. <b>📜 Chronicles</b> on the Overview lists every adventure the character has finished, newest first, 10 a page with Previous / More: only you (and the GM) see it. Its <b>✏️ Set XP</b> button lets you correct your own character's XP total (self-reported); the change is posted for the table with who made it and an <b>↩️ Undo</b> button. Characters that were already registered start at 0 XP at their current level.</p>
-          <p><strong>A build resumes exactly where you left off.</strong> Run <code>/tgchar build</code> again with the same <b>name</b> and <b>alias</b> and it picks the draft back up — nothing is lost to a closed laptop or a bot restart.</p>
+          <p><strong>Society XP:</strong> a Society character earns XP when the GM wraps up an adventure (a Scenario 4 XP, a Quest or Bounty 1 or 2) and gains a level for every <b>12 XP</b>. The sheet's Overview shows it (<i>🗂️ Society XP: 16 (4/12 to level 3)</i>, and <i>⬆️ Ready for level 3</i> when you have earned one), as do the home sheet post and the GM dashboard. Take the level with the <b>⬆️ Level up</b> button on the wrap-up post or with <code>/tgchar levelup</code>; neither goes past the level your XP has earned, and nor does a Pathbuilder re-import (<code>/tgchar create import</code> with <code>sync:Update existing</code>). Leveling with the bot's own builder needs the campaign's subscription; leveling the character in Pathbuilder and re-importing it is free, up to the level your XP has earned. Checking a character out tells you when it has a level waiting, with the same button. A Society table has no party level: the 12 XP rule alone decides a character's level. Instead the GM sets the level range of the event being run (<b>🎲 Table rules → Characters</b>, e.g. levels 1-4), and a character outside it &mdash; or one whose XP has earned a level above it &mdash; can't check out to that table. <b>📜 Chronicles</b> on the Overview lists every adventure the character has finished, newest first, 10 a page with Previous / More: only you (and the GM) see it. Its <b>✏️ Set XP</b> button lets you correct your own character's XP total (self-reported); the change is posted for the table with who made it and an <b>↩️ Undo</b> button. Characters that were already registered start at 0 XP at their current level.</p>
+          <p><strong>A build resumes exactly where you left off.</strong> Run <code>/tgchar create build</code> again with the same <b>name</b> and <b>alias</b> and it picks the draft back up — nothing is lost to a closed laptop or a bot restart.</p>
         </div>
         <div class="note">
           <p><strong>A feat that grants an innate cantrip asks for it on the spot.</strong> Roughly 60 ancestry feats and heritages work this way — Open Mind lets a Kashrishi cast any occult cantrip, Arcane Tattoos lets a Human pick from seven named schools, Oracular Samsaran asks a tradition first and then a cantrip from it. Picking one immediately asks its own follow-up right there in the same step, the same way Assurance already asks for a skill.</p>
@@ -515,16 +568,20 @@
         </div>
 
         <h3>Importing and exporting</h3>
-        <p>Already have a sheet? Bring a Pathbuilder character in, or move one between tables with Table Goblin's own export.</p>
+        <p>Already have a sheet? Bring a Pathbuilder character in, or move one between tables with Table Goblin's own export (importing that file needs the campaign's subscription). Every way of making a character is under <code>/tgchar create</code>: <code>build</code>, <code>import</code>, <code>new</code> and <code>society</code>; <code>/tgchar list</code> also has a <b>➕ Create a character</b> button, and a new character's <b>🧰 Still to set up</b> list (also on its sheet's Overview) opens its token, companions, owed picks, starting gear and remaining levels.</p>
         <div class="cmds">
-          <div class="cmd-row"><div class="cmd">/tgchar import <b>source</b> <span class="opt">[alias] [file] [pathbuilder_id] [sync]</span></div><span class="badge b-self">self / gm</span>
+          <div class="cmd-row"><div class="cmd">/tgchar create import <b>source</b> <span class="opt">[alias] [file] [pathbuilder_id] [sync]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Brings a character in and makes it your active character. <b>Pathbuilder</b>: attach Pathbuilder's own <em>Export JSON</em> file (safest — no mix-ups with whatever is in your account's one export slot) or give its <code>pathbuilder_id</code>. <b>Table Goblin export</b>: attach a file from <code>/tgchar export</code> to bring that whole character, companions and all, into this campaign.</div></div>
-          <div class="cmd-row"><div class="cmd">/tgchar import source:Pathbuilder <span class="opt">sync:Update existing…</span></div><span class="badge b-self">self / gm</span>
+          <div class="cmd-row"><div class="cmd">/tgchar create new <b>name</b> <b>alias</b> <span class="opt">[player]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Makes a named, empty character to fill in later: import into it with <code>/tgchar create import</code> (the same alias, <em>sync: Update existing</em>).</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchar create society</div><span class="badge b-self">self</span>
+            <div class="desc">At a society table only: lists your registered characters that aren't checked out anywhere; pick one to check it out to this table.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchar create import source:Pathbuilder <span class="opt">sync:Update existing…</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Re-imports after a level-up. <em>Keep my edits</em> deliberately preserves live play data: your coin, items you found, spells learned in play, your current HP, and any manual GM corrections. <em>Discard my edits</em> is the escape hatch — it throws all of that out and takes Pathbuilder's word for everything.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar recheck <span class="opt">[alias] [player] [everyone]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Checks a character built or leveled before a bot update against today's rules: class features of every level reached, feats and spells your feats and class grant, proficiencies, Strikes, spellcasting, AC, resistances and senses. It first shows what would change and why, with <b>Apply</b> and <b>Cancel</b>; nothing changes until you apply. Your own choices (feats, skills, gear) are never touched. A GM can recheck another player's character, or <code>everyone</code> in the campaign at once.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar export <span class="opt">[alias] [format]</span></div><span class="badge b-self">self / gm</span>
-            <div class="desc">Sends you a file holding the whole character and its companions. Import it into any campaign with <code>/tgchar import source:Table Goblin export</code> — handy for moving a character between tables. A file edited after export can only be imported by the GM. Choose <b>format: Recipe</b> instead for a file of every choice the character was built and leveled with, plus its coins and gear, for the <a href="builder.html">character builder</a> on this site and for new campaigns. A character built before recipes were recorded, or imported from Pathbuilder, gets one worked out from its sheet: open it in the builder to check the boosts, skills and feats. A worked-out recipe can't level that character up with <code>tg_file</code>.</div></div>
+            <div class="desc">Sends you a file holding the whole character and its companions. Import it into any campaign with <code>/tgchar create import source:Table Goblin export</code> — handy for moving a character between tables. A file edited after export can only be imported by the GM. Choose <b>format: Recipe</b> instead for a file of every choice the character was built and leveled with, plus its coins and gear, for the <a href="builder.html">character builder</a> on this site and for new campaigns. A character built before recipes were recorded, or imported from Pathbuilder, gets one worked out from its sheet: open it in the builder to check the boosts, skills and feats. A worked-out recipe can't level that character up with <code>tg_file</code>.</div></div>
         </div>
         <div class="note">
           <p><strong>Companions come along.</strong> Pass <code>companion_name</code>/<code>companion_alias</code> or <code>eidolon_name</code>/<code>eidolon_alias</code> at creation and they're linked to the character. An eidolon always displays its summoner's HP, because that's whose hit points it actually spends.</p>
@@ -532,7 +589,7 @@
 
         <h3>Companions, eidolons, familiars, constructs, and followers</h3>
         <p>
-          A companion or familiar a class or feat grants during <code>/tgchar build</code> gets its own
+          A companion or familiar a class or feat grants during <code>/tgchar create build</code> gets its own
           step right in the wizard — nothing further to run. Adding one to a character built another
           way, or one imported from Pathbuilder without <code>companion_name</code>/<code>eidolon_name</code>
           at creation, uses <code>/tgcompanion</code> instead.
@@ -827,8 +884,8 @@
             <div class="desc">Sets which character <code>pc::</code> and bare commands mean.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar deity <span class="opt">[alias]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">A panel for a character's deity: the spells it adds to a cleric's list (search any tradition), the favored weapon and the sanctification. Use it after importing a Cleric from Pathbuilder, which has no field for deity spells.</div></div>
-          <div class="cmd-row"><div class="cmd">/tgchar set_avatar <span class="opt">[image] [image_url] [form]</span></div><span class="badge b-self">self / gm</span>
-            <div class="desc">The portrait on webhook posts and the token on the battle map. Upload a file or paste a link — both work. Add a <b>form</b> name (spider, rage, black bear&hellip;) to keep a separate image for a shape; it shows whenever your character is in that form, and the main one otherwise. Repeat the command with the same form to replace it, or <code>image_url:""</code> with the form to remove just that one. To frame a picture in a round token with a ring first, use the <a href="token-creator.html">Token creator</a> page and upload the PNG it gives you.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchar set_avatar <span class="opt">[image] [image_url] [form] [kind]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">The image on webhook posts and the token on the battle map. Upload a file or paste a link — both work. <b>kind</b>: Token (the default), Portrait, or Token and portrait; separate portraits for roleplay posts are coming later, so for now Portrait stores nothing and Token and portrait sets the token. The sheet's <b>🖼️ Images</b> button (Overview) does the same by menu, and lists the forms your own abilities give (Rage, Furnace Form, a polymorph spell&hellip;) so a form's image is one pick away. Add a <b>form</b> name (spider, rage, black bear&hellip;) to keep a separate image for a shape; it shows whenever your character is in that form, and the main one otherwise. Repeat the command with the same form to replace it, or <code>image_url:""</code> with the form to remove just that one. To frame a picture in a round token with a ring first, use the <a href="token-creator.html">Token creator</a> page and upload the PNG it gives you.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar learn spell <b>rank</b> <b>name</b> <b>spell_list</b> <span class="opt">[replace_spell]</span> · formula <b>name</b> · language <b>name</b></div><span class="badge b-self">self / gm</span>
             <div class="desc">Adds a spell to a caster (<code>replace_spell</code> swaps one out of a full repertoire rank), an alchemical formula, or a language, outside the builder or an import.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar armor set <b>category</b> <b>armor_name</b></div><span class="badge b-self">self / gm</span>
@@ -1193,7 +1250,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <div class="desc">Inspect and adjust. <code>sheet</code> replies privately — the whole point of hiding creature HP from players would be lost otherwise. When the creature has a bonus that counts only in a situation the bot can't tell (Catch Rock, "while in darkness", "against the caster"), the sheet — and the creature's Combat menu from the turn post's <b>Action</b> button — carries a situational toggles menu for the GM: tick what's true now. A creature with heads, limbs or other parts its text counts (a hydra, a chimera, a jah-tohl's brain blisters) also gets a <b>🐍 Parts</b> menu once it has joined a fight: pick a part to sever or lose it, restore it, cauterize its stump or damage it; a chimera loses a head at random; and <b>Players see the parts</b> turns off the part choice on the players' Strike target step for a creature they haven't identified.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc tags <b>alias</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">What a creature <i>is</i> for the few feats that care beyond its traits: <b>bat</b>, <b>rat</b>, <b>wolf</b>, <b>reptile</b>, <b>non-sapient dragon</b>, <b>politician</b>, <b>alghollthu</b> (and their servants). Speak with Bats, Voice of the Night, Reptile Rider, Friend of the Family and Striking Retribution then apply against it. Works on any character in the campaign, not just creatures. When you add a creature whose name sounds like one (a Giant Bat, a Dire Wolf), <code>/tgnpc add</code> offers the tag with one click &mdash; it's never applied without you.</div></div>
-          <div class="cmd-row"><div class="cmd">/tgnpc set_avatar <b>alias</b> <span class="opt">[image] [image_url] [form]</span></div><span class="badge b-gm">gm only</span>
+          <div class="cmd-row"><div class="cmd">/tgnpc set_avatar <b>alias</b> <span class="opt">[image] [image_url] [form] [kind]</span></div><span class="badge b-gm">gm only</span>
             <div class="desc">Sets an NPC's token image (the picture on the map and beside its speech). Kept in the <b>GM channel</b>, not the Character Sheets channel, so players never see it there; with no GM channel set up it stores nothing. <code>image_url:""</code> clears it. Add a <b>form</b> (giant, raging&hellip;) for a separate token that shows when the creature is in that form (switch it with <code>/tgnpc edit form:</code>); repeat the command to replace it, or clear just that form.</div></div>
         </div>
       </section>
@@ -1814,6 +1871,8 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <div class="desc">Reopens the dropdowns when the original message has scrolled away.</div></div>
           <div class="cmd-row"><div class="cmd">/tgloot add · reveal · identify_free · remove</div><span class="badge b-gm">gm only</span>
             <div class="desc">Drop something in by hand, see what the unidentified items really are, reveal one without a roll, or take it out entirely.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgloot plan_import <b>file</b> · plan_export · plan_view · plan_given <b>number</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc"><b>Treasure plans</b> (free): a level's treasure from the site's <a href="treasure.html">Treasure planner</a> (Download for Table Goblin), one plan per level, also under 💎 Loot &amp; Treasure &rarr; 📋 Treasure plans. Importing over a level's plan asks first, then which lists the party already has. <code>plan_view</code> numbers the lists: give one now, mark it given or not, or use it for a running fight. <code>plan_given</code> marks list <i>number</i> given (again to undo; it pays nothing). <code>plan_export</code> sends the plan back as a file for <b>Load a plan</b>. A fight started with a list (Start a fight&rsquo;s <b>Treasure when it ends</b>, or the private question after <code>/tge start</code>) pays that list instead of the roll by level when it ends. At <code>/tgm levelup</code> the GM is asked whether treasure the finished level still owed carries over.</div></div>
         </div>
 
         <h3 id="trinkets">Pocket trinkets</h3>
@@ -1913,17 +1972,17 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <p>
           <code>/tgtown generate level:4</code> gives you a whole town: a name, a region, shops
           appropriate to its size, somebody behind each counter with a personality and a hook you can
-          hang a scene on, and stocked shelves. Google's Gemini model writes original flavor by default, drawing
-          only on your campaign's own name and notes for tone — never on any published setting.
+          hang a scene on, and stocked shelves. Every name comes from the bot's own generator tables, the same ones the
+          Town builder uses — never from any published setting. Each shop has a specialty, and its shelf is stocked to match.
           A Starfinder campaign gets a space station, colony or spaceport instead, with sci-fi names, sectors, shop signs and hooks.
         </p>
         <div class="note">
-          <p><strong>The rules engine keeps the mechanics.</strong> Gemini never sets a settlement's level, its prices, or what its shops may stock. A settlement's level <em>is</em> PF2e's availability rule — it decides what can legally be sold there — so it stays the GM's call. Pass <code>ai:false</code> for the local name tables instead; if the call fails you get those anyway, and the page tells you so.</p>
+          <p><strong>The rules engine keeps the mechanics.</strong> A settlement's level <em>is</em> PF2e's availability rule — it decides what can legally be sold there — so it stays the GM's call. Every town gets a seed, shown on its card: the same seed and level roll the same town again.</p>
         </div>
 
         <div class="cmds">
-          <div class="cmd-row"><div class="cmd">/tgtown generate <b>level</b> <span class="opt">[name] [size] [region] [seed] [ai]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Rolls the whole settlement. <code>seed</code> repeats an earlier roll exactly, so a town you liked can be reproduced.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgtown generate <b>level</b> <span class="opt">[name] [size] [region] [seed] [theme] [biome]</span></div><span class="badge b-gm">gm only</span>
+            <div class="desc">Rolls the whole settlement. <code>seed</code> repeats an earlier roll (the seed is on the town card), so a town you liked can be reproduced. <code>theme</code> and <code>biome</code> list your campaign's own choices; a blank theme uses the campaign's Town theme (<code>/tgm campaign_rules edit</code> → Towns and shops).</div></div>
           <div class="cmd-row"><div class="cmd">/tgtown list · view <b>town</b></div><span class="badge b-player">player</span>
             <div class="desc">Browse every settlement, or one town's own shop list. <code>list</code> marks whichever one is currently active with 🏠.</div></div>
           <div class="cmd-row"><div class="cmd">/tgtown set_active <b>town</b></div><span class="badge b-gm">gm only</span>
@@ -1940,7 +1999,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <p>Everything you do at a counter. The player commands only reach shops in the campaign's <strong>active town</strong>.</p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgshop list · view <b>shop</b></div><span class="badge b-player">player</span>
-            <div class="desc"><code>list</code> names the shops in the active town. <code>view</code> shows one shop's shelves: level, price and a one-line description for each item, linked to Archives of Nethys. Nobody knows every item by name, and nobody can browse a shop three towns away.</div></div>
+            <div class="desc"><code>list</code> names the shops in the active town. <code>view</code> shows one shop's shelves: level, price and a one-line description for each item, linked to Archives of Nethys. Nobody knows every item by name, and nobody can browse a shop three towns away. An inn, stable or yard lists its <b>Services</b> instead, with <b>🛎️ Pay for a service</b>: pick one, say how many, and the price leaves your purse.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgshop pay service <b>shop</b> <b>service</b> <span class="opt">[quantity]</span></div><span class="badge b-player">player</span>
+            <div class="desc">The slash form of <b>🛎️ Pay for a service</b>: a room, a meal, stabling or a ride at a place in the active town. The price leaves your active character's purse with one public line; the vendor house rules apply as they do to a purchase.</div></div>
           <div class="cmd-row"><div class="cmd">/tgshop buy <b>shop</b> <b>item</b> <span class="opt">[alias] [from_fund] [quantity]</span></div><span class="badge b-player">player</span>
             <div class="desc">Buys off the shelf, from your own purse or the party fund. The coin is taken first, so if it can't be afforded nothing moves. Ammunition is one pack of 10 rounds per purchase, matching its per-pack shelf price. If your GM turned on a vendor house rule (🏘️ Towns and shops in the campaign rules), the vendor's attitude toward the character getting the item changes the price of this purchase -- a helpful or friendly vendor takes a little off, an unfriendly one adds a markup, a hostile one may refuse to deal with you -- and a shop with several vendors first asks you privately who you deal with. Shelf prices never change.</div></div>
           <div class="cmd-row"><div class="cmd">/tgshop sell <b>shop</b> <b>item</b> <span class="opt">[qty] [alias] [to_fund]</span></div><span class="badge b-player">player</span>

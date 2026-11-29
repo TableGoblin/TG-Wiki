@@ -90,6 +90,7 @@
         <a href="encounter-builder.html"><span>Encounter builder</span></a>
         <a href="map-prep.html"><span>Map prep</span></a>
         <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
         <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
         <a href="monster-parts.html"><span>Monster Parts</span></a>
       </div>
@@ -100,12 +101,33 @@
     <div class="wrap">
       <header class="hero">
         <h1>Change Log</h1>
-        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html" aria-current="page">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html" aria-current="page">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
         <p class="lede">Everything that has changed in Table Goblin, newest first. Each update's version number is the running count of changes built so far, and the note beside it says how many went into that update. Jump to a month: <a href="#m-november-2026">November 2026</a> · <a href="#m-october-2026">October 2026</a></p>
       </header>
 
             <section id="m-november-2026" style="padding-top:34px">
         <h2 class="new-head">November 2026</h2>
+        <h3 class="new-date"><span class="new-ver">v0.3104</span> Nov 29, 2026 · 6:25 AM ET <span class="new-count">· 48 changes since v0.3056</span></h3>
+        <ul class="new-list">
+          <li><strong>➕ One place to make a character.</strong>
+            <p>Character creation now lives under <code>/tgchar create</code>: <code>build</code>, <code>import</code>, <code>new</code> (an empty character to fill from Pathbuilder later) and <code>society</code> (check out one of your registered society characters). <strong><code>/tgchar build</code> and <code>/tgchar import</code> moved there.</strong> A ➕ Create a character button (on <code>/tgchar list</code> and a pinned player post in Character Sheets) starts every path in one short form that also takes your token image, and every path ends on a 🧰 <strong>Still to set up</strong> list: token, companions, owed picks, gear, remaining levels. GMs can create a character for a player. Importing a Table Goblin file now needs a subscription; Pathbuilder import and every export stay free.</p>
+          </li>
+          <li><strong>🧾 How an import fits the campaign.</strong>
+            <p>After an import you see its level against the party, books, rarity, older printings and variant rules to double-check; the GM gets a copy. Owed familiars, animal companions, constructs and eidolons can be made by menu, and a new 🖼️ <strong>Images</strong> button on the sheet sets the token and per-form images (Rage, Furnace Form, polymorph). <code>set_avatar</code> gains a Token / Portrait choice; portraits are coming later.</p>
+          </li>
+          <li><strong>🏘️ Towns from Table Goblin's own tables.</strong>
+            <p>Towns, shops and shopkeepers now come from the bot's own name tables, and every town shows its seed. The AI names option is gone, and seeds from before this update give a different town once. Pick a town theme for the campaign, or theme, biome, people and acceptance per town (🎨 Theme button; <code>/tgtown generate</code> gains <code>theme</code> and <code>biome</code>). Shops have specialties and stock to match, and inns, stables and yards sell priced services through 🛎️ <strong>Pay for a service</strong> or <code>/tgshop pay service</code>. Vendor house rules (discounts, markups, regular customers, coworkers who notice) are in the campaign rules, off by default.</p>
+          </li>
+          <li><strong>💎 Treasure plans and town files (free).</strong>
+            <p>Import a level's plan from the Treasure planner: 💎 Loot &amp; Treasure → 📋 Treasure plans shows each list, and Start a fight lets you pick which list it pays at the end. <code>/tgm levelup</code> asks whether to carry unspent treasure forward, and <code>/tgloot plan_import</code>, <code>plan_export</code>, <code>plan_view</code> and <code>plan_given</code> do it by command. Towns move between the Town builder and the bot with 📥 Import a town and 📤 Export town.</p>
+          </li>
+          <li><strong>🪄 Magic that bends the rules.</strong>
+            <p>Miraculous Possibility and Spell Combination cast spells that aren't on the sheet; creatures counteract magic around them on their own; teleports respect anchors, angles and seals; Quickened checks what its extra action is for; and Immunity to Magic and fate effects work (Mythic Immunity only with the Mythic rule).</p>
+          </li>
+          <li><strong>⚔️ Level 6 finished, level 7 underway.</strong>
+            <p>Every level 6 entry now works in both games (except one that waits on psychic duels). New: etched runes with activations show under their weapon, a shifting weapon reshapes from a list, Comet Charge, Lifewood Cage, Love's Sacrifice, Recall Legacy, diving suits, Devil's Trap, solarian cycles and many more monster abilities.</p>
+          </li>
+        </ul>
         <h3 class="new-date"><span class="new-ver">v0.3056</span> Nov 28, 2026 · 11:56 PM ET <span class="new-count">· 48 changes since v0.3007.1</span></h3>
         <ul class="new-list">
           <li><strong>🏘️ Towns &amp; Shops on the GM dashboard.</strong>
@@ -892,7 +914,7 @@
           </li>
           <li><strong>🧸 Pocket trinkets: enemies that feel like people.</strong>
             <p>A new campaign rule, off by default, turn it on from the GM dashboard's <strong>Rules</strong> button. When a defeated creature with an ancestry is looted, the bot rolls a d4, and on a 4 it was carrying a little worthless keepsake from its pockets. It might be a list of grudges including "stairs," a dead beetle named Sir Crunchington, or a letter home it never sent. Half the time the trinket comes from the creature's own ancestry list (over 50 ancestries), otherwise from a general list.</p>
-            <p>Trinkets show up as <strong>🧸 Trinket · …</strong>, have no value and no Bulk, and can't be sold, so nobody mistakes one for treasure. GMs can leave out the <strong>silly</strong> entries or the ones that hint at a <strong>story hook</strong>. The new <a href="pocket-trinkets.html">Pocket trinkets</a> page has every table and a roller for tables that want them without the rule.</p>
+            <p>Trinkets show up as <strong>🧸 Trinket · …</strong>, have no value and no Bulk, and can't be sold, so nobody mistakes one for treasure. GMs can leave out the <strong>silly</strong> entries or the ones that hint at a <strong>story hook</strong>. The new <a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a> page has every table and a roller for tables that want them without the rule.</p>
           </li>
           <li><strong>💬 Companions speak and act through Say &amp; act.</strong>
             <p>If your character has an eidolon, familiar or animal companion, pressing <strong>💬 Say &amp; act</strong> now offers a button for each one, like <strong>💬 Fang</strong>. That button opens the form already set to the companion, and its own Strike, spell and action list follows. The table sees the line in the companion's name, then what it does. Characters without companions go straight to the form as before.</p>
