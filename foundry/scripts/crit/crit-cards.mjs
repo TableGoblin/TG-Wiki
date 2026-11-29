@@ -14,6 +14,7 @@ import {
   PICK_SECONDS, TOOL_ID, deckFor, drawFor, effectiveRule, normalizeCritConfig, randomIndex, readAttack, ruleFor, shouldDraw,
 } from "./crit-rules.mjs";
 import {cardHTML, drawButtonHTML, pickerHTML} from "./crit-views.mjs";
+import {afterCard, onApplyNowSocket, onApplySocket, wireApplyButtons} from "./crit-apply.mjs";
 
 export const SOCKET = `module.${MODULE_ID}`;
 export const timing = {pickMs: PICK_SECONDS * 1000, rng: Math.random};   // the harness shortens the wait / seeds the rng
@@ -118,15 +119,17 @@ function postWhisper(mode, pickers, rollerId, rollWhisper = null) {
   return [...ids];
 }
 
-async function postChosen({card, rule, how, who, attack, source, offered, combat, speaker, pickers, rollerId, rollWhisper}) {
+async function postChosen({card, rule, how, who, attack, source, offered, combat, speaker, pickers, rollerId, rollWhisper, actors = {}}) {
   const data = {
-    content: cardHTML({card, rule, how, who, attack}),
+    content: cardHTML({card, rule, how, who, attack, gmNote: cfg().apply === "off" ? "Crit.GmNoteAll" : "Crit.GmNote"}),
     speaker,
-    flags: {[MODULE_ID]: {kind: "crit-card", source, card: card[0], offered, combat, how}},
+    flags: {[MODULE_ID]: {kind: "crit-card", source, card: card[0], title: card[4], deck: card[1], rule, offered, combat, how, ...actors}},
   };
   const whisper = postWhisper(cfg().post, pickers, rollerId, rollWhisper);
   if (whisper) data.whisper = whisper;
-  return ChatMessage.create(data);
+  const msg = await ChatMessage.create(data);
+  try { await afterCard(msg); } catch (err) { console.error(MODULE_ID, err); }   // the card's conditions (crit-apply.mjs)
+  return msg;
 }
 
 /**
@@ -165,9 +168,12 @@ export async function drawForMessage(message, {manual = false} = {}) {
     const speaker = message.speaker ?? ChatMessage.getSpeaker({user: me()});
     const rollerId = authorOf(message)?.id ?? null;
     const rollWhisper = message.blind ? [] : message.whisper?.length ? [...message.whisper] : null;
+    // Who the card's effects act on: the roller and the attack's target (uuids), the weapon, the attack's damage type.
+    const actors = {attackerUuid: actor?.uuid ?? info.originUuid ?? null, targetUuid: info.targetUuid ?? null, weaponUuid: info.itemUuid,
+      damageType: info.types[0] ?? null, level: actor?.level ?? 1};
     if (result.cards.length === 1) {
       return postChosen({card: result.cards[0], rule: rules[0], how: "auto", who, attack, source: message.id, offered, combat, speaker,
-        pickers, rollerId, rollWhisper});
+        pickers, rollerId, rollWhisper, actors});
     }
     const deadline = Date.now() + timing.pickMs;
     const pick = await ChatMessage.create({
@@ -175,7 +181,7 @@ export async function drawForMessage(message, {manual = false} = {}) {
       speaker,
       whisper: [...new Set([...pickers, ...gmIds()])],
       flags: {[MODULE_ID]: {kind: "crit-pick", status: "pending", source: message.id, offered, rules, degree: info.degree, combat, who,
-        attack, pickers, rollerId, rollWhisper, deadline}},
+        attack, pickers, rollerId, rollWhisper, deadline, actors}},
     });
     schedule(pick, timing.pickMs);
     return pick;
@@ -229,7 +235,7 @@ export async function resolvePick(pickId, index, userId) {
     });
     return postChosen({card: rows[chosen], rule: f.rules?.[chosen] ?? "normal_crit", how, who, attack: f.attack, source: f.source,
       offered: f.offered, combat: f.combat, speaker: pick.speaker, pickers: f.pickers ?? [], rollerId: f.rollerId,
-      rollWhisper: f.rollWhisper ?? null});
+      rollWhisper: f.rollWhisper ?? null, actors: f.actors ?? {}});
   } finally {
     resolving.delete(pickId);
   }
@@ -245,6 +251,8 @@ export async function clickPick(pickMsg, index) {
 }
 
 export function onSocket(payload, senderId) {
+  if (payload?.type === "crit-apply") return onApplySocket(payload);
+  if (payload?.type === "crit-apply-now") return onApplyNowSocket(payload, senderId);
   if (payload?.type !== "crit-pick") return;
   // The server appends the sender's user id to every module-socket message (v14 handleCustomSocket); only that id is trusted when
   // present -- a payload can't pick in another user's name. The picker's allowed list is checked in resolvePick.
@@ -266,6 +274,7 @@ export function onRenderMessage(message, html) {
   const root = html instanceof HTMLElement ? html : html?.[0];
   if (!root || !services.system) return;
   const f = message.flags?.[MODULE_ID];
+  if (f?.kind === "crit-applied" || f?.kind === "crit-apply") return wireApplyButtons(message, root);
   if (f?.kind === "crit-pick") {
     for (const b of root.querySelectorAll("[data-tgt-pick]")) {
       if (f.status !== "pending" || !mayPick(message, me())) { b.disabled = true; continue; }

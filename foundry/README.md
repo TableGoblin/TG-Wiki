@@ -14,7 +14,9 @@ brings the web tools to your table.
   fumble, or every critical, chosen separately for player characters and for NPCs), a card is drawn for the attack's damage type,
   mode and traits and posted for everyone. Offer 2 or 3 cards and the player who rolled picks privately (the GM can pick for them,
   and picks for NPCs); no pick in 30 seconds and one is chosen at random. Off by default; a "Draw a card" button on critical and
-  fumbled attack rolls works either way. Cards say what happens to the damage; the GM applies it (the module never changes a roll).
+  fumbled attack rolls works either way. The card's conditions apply to the target (critical cards) or the roller (fumble cards)
+  through the GM's client, with an Undo button for GMs (or after a GM confirms, or never: a setting). Cards say what happens to the
+  damage; the GM applies it (the module never changes a roll).
 
 More tools follow (pocket trinkets, monster parts, towns and shops, a treasure planner, NPC import).
 

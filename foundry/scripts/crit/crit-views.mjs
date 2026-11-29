@@ -20,7 +20,7 @@ function head(title) {
  * The chosen card. card = a dataset row; rule = effectiveRule(card, degree); who = the roller's name; attack = "Mara: Longsword".
  * The damage sentence tells the GM what to do with the damage: this version never changes a damage roll itself.
  */
-export function cardHTML({card, rule, how, who, attack = ""}) {
+export function cardHTML({card, rule, how, who, attack = "", gmNote = "Crit.GmNote"}) {
   const deckLabel = t(card[1] === "fumble" ? "Crit.FumbleCard" : "Crit.CritCard");
   return `<div class="tgt-card tgt-crit-card tgt-crit-${esc(card[1])}" data-tgt-kind="crit-card" data-card="${esc(card[0])}">`
     + head(`${deckLabel}: ${card[4]}`)
@@ -29,7 +29,7 @@ export function cardHTML({card, rule, how, who, attack = ""}) {
     + `<p class="tgt-crit-flavor"><em>${esc(card[5])}</em></p>`
     + `<p class="tgt-crit-damage"><strong>${esc(t(damageKey(rule)))}</strong></p>`
     + `<p class="tgt-crit-text">${esc(bodyText(card, rule))}</p>`
-    + `<p class="tgt-crit-gm">${esc(t("Crit.GmNote"))}</p>`
+    + `<p class="tgt-crit-gm">${esc(t(gmNote))}</p>`
     + `</div></div>`;
 }
 

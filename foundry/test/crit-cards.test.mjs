@@ -3,6 +3,8 @@
 // private picker, a player's pick over the socket, the GM's pick, the 30-second timeout, visibility, no-repeat in a combat.
 
 import {CRIT_CARDS_TOOL} from "../scripts/apps/crit-cards-tab.mjs";
+import * as A from "../scripts/crit/crit-apply.mjs";
+import * as P from "../scripts/crit/crit-apply-plan.mjs";
 import * as C from "../scripts/crit/crit-cards.mjs";
 import * as R from "../scripts/crit/crit-rules.mjs";
 import {cardHTML} from "../scripts/crit/crit-views.mjs";
@@ -16,7 +18,8 @@ import {W} from "./main.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
 const ID = "pf2e-table-goblin-tools";
-const DATA = (await (await fetch(new URL("../data/snapshot/crit-cards.json", import.meta.url))).json()).data;
+const FULL = await (await fetch(new URL("../data/snapshot/crit-cards.json", import.meta.url))).json();
+const DATA = FULL.data;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function until(fn, ms = 3000) {
   const end = Date.now() + ms;
@@ -34,12 +37,13 @@ function seeded(seed = 7) {
 
 /** A chat message shaped as PF2e's CheckPF2e.roll writes it for a Strike / spell attack. */
 function attackMsg({outcome = "criticalSuccess", natural = 20, type = "attack-roll", options, ns = "pf2e", author = "p1", actor = PC,
-  postRoll = true} = {}) {
+  postRoll = true, target = "Actor.n1"} = {}) {
   const opts = options ?? ["item:damage:type:slashing", "item:melee", "item:trait:versatile-p", "item:category:martial"];
   return {
     author, actor, speaker: {alias: actor?.name, actor: actor?.id ?? null},
     flags: {[ns]: {
       context: {type, outcome, unadjustedOutcome: outcome, options: opts, isReroll: false,
+        origin: {actor: actor?.uuid ?? null, token: null}, target: target ? {actor: target, token: null} : null,
         contextualOptions: {postRoll: postRoll ? [`check:total:${natural + 12}`, `check:total:natural:${natural}`] : []}},
       origin: {uuid: "Actor.a1.Item.w1", type: "weapon", actor: "Actor.a1"},
     }},
@@ -49,11 +53,55 @@ function attackMsg({outcome = "criticalSuccess", natural = 20, type = "attack-ro
 
 const P1 = {id: "p1", name: "Pat", role: 1, isGM: false, active: true, can: () => false};
 const P2 = {id: "p2", name: "Sam", role: 1, isGM: false, active: true, can: () => false};
-const PC = {id: "a1", name: "Mara", level: 5, hasPlayerOwner: true, testUserPermission: u => u.id === "p1"};
-const NPC = {id: "n1", name: "Goblin Boss", level: 3, hasPlayerOwner: false, testUserPermission: () => false};
+/** Just enough of a PF2e actor for the applier: items, conditions, effects, the carry type, saves. Not PF2e. */
+let itemN = 0;
+class FakeActor {
+  constructor({id, name, level, hasPlayerOwner, owner = null}) {
+    Object.assign(this, {id, name, level, hasPlayerOwner, uuid: `Actor.${id}`, signature: `sig-${id}`, documentName: "Actor"});
+    this.owner = owner;
+    this.items = Object.assign(new Map(), {});
+    this.saveDegree = 1;
+    this.saveRolls = [];
+    this.saves = Object.fromEntries(["fortitude", "reflex", "will"].map(k => [k, {roll: async o => {
+      this.saveRolls.push({type: k, dc: o.dc.value});
+      return {degreeOfSuccess: this.saveDegree};
+    }}]));
+  }
+  testUserPermission(u) { return u.id === this.owner; }
+  get itemTypes() { return {condition: [...this.items.values()].filter(i => i.type === "condition")}; }
+  addItem(src) {
+    const item = {...structuredClone(src), id: `i${++itemN}`, actor: this};
+    item.slug = item.system?.slug ?? null;
+    item._source = {system: structuredClone(item.system ?? {})};
+    item.delete = async () => { this.items.delete(item.id); };
+    this.items.set(item.id, item);
+    return item;
+  }
+  async createEmbeddedDocuments(type, list) { return list.map(x => this.addItem(x)); }
+  async increaseCondition(slug, {value} = {}) {
+    return this.addItem({type: "condition", name: slug, system: {slug, value: {value: value ?? null}}});
+  }
+  async changeCarryType(item, {carryType, handsHeld}) { item.system.equipped = {carryType, handsHeld}; }
+  effects() { return [...this.items.values()].filter(i => i.type === "effect"); }
+  conditions() { return [...this.items.values()].filter(i => i.type === "condition").map(i => [i.slug, i.system.value?.value ?? null]); }
+}
+globalThis.game.pf2e = {ConditionManager: {
+  getCondition: slug => ({_stats: {compendiumSource: `Compendium.pf2e.conditionitems.Item.${slug}`},
+    toObject: () => ({type: "condition", name: slug, system: {slug, value: {value: null}}})}),
+  async updateConditionValue(id, actor, value) {
+    const item = actor.items.get(id);
+    if (!value) return actor.items.delete(id);
+    item.system.value.value = value;
+    item._source.system.value.value = value;
+  },
+}};
+const PC = new FakeActor({id: "a1", name: "Mara", level: 5, hasPlayerOwner: true, owner: "p1"});
+const NPC = new FakeActor({id: "n1", name: "Goblin Boss", level: 3, hasPlayerOwner: false});
+const SWORD = PC.addItem({type: "weapon", name: "Longsword", system: {equipped: {carryType: "held", handsHeld: 1}}});
 const GM = W.user;
 W.game.users.push(P1, P2);
-globalThis.fromUuidSync = () => ({name: "Longsword"});
+const UUIDS = {"Actor.a1": PC, "Actor.n1": NPC, "Actor.a1.Item.w1": SWORD};
+globalThis.fromUuidSync = uuid => UUIDS[uuid] ?? null;
 
 async function setCrit(values) {
   game.user = GM;
@@ -66,7 +114,7 @@ const ours = kind => W.messages.filter(m => m.flags?.[ID]?.kind === kind);
 test("crit: readAttack reads the Strike's degree, natural d20, damage type, traits and mode from flags.pf2e.context", () => {
   const info = R.readAttack(attackMsg(), "pf2e");
   eq(info, {kind: "strike", degree: "critical success", natural: 20, types: ["slashing"], traits: ["versatile-p"], mode: "melee",
-    itemUuid: "Actor.a1.Item.w1", isReroll: false});
+    itemUuid: "Actor.a1.Item.w1", originUuid: "Actor.a1", targetUuid: "Actor.n1", isReroll: false});
   eq(R.readAttack(attackMsg({options: ["item:damage:type:piercing", "item:ranged"]})).mode, "ranged");
   const spell = R.readAttack(attackMsg({type: "spell-attack-roll", outcome: "criticalFailure", natural: 1,
     options: ["item:damage:type:fire", "item:damage:type:spirit", "item:trait:attack"]}));
@@ -157,9 +205,17 @@ test("crit: settings defaults (off), clean-up of bad values, and the tab reads b
   form.querySelector('[name="crit-cards.draws"]').value = "3";
   form.querySelector('[name="crit-cards.creatures"]').value = "all";
   form.querySelector('[name="crit-cards.post"]').value = "gm";
+  form.querySelector('[name="crit-cards.apply"]').value = "confirm";
   const cfg = defaultConfig();
   CRIT_CARDS_TOOL.readTab(readForm(form), cfg);
-  eq(cfg["crit-cards"], {...R.DEFAULTS, enabled: true, draws: 3, creatures: "all", post: "gm"});
+  eq(cfg["crit-cards"], {...R.DEFAULTS, enabled: true, draws: 3, creatures: "all", post: "gm", apply: "confirm"});
+  eq(R.DEFAULTS.apply, "auto", "owner: conditions apply by default");
+  // Owner layout: three 50/50 pairs -- the two checkboxes at the top, the two rules, then cards offered beside card style.
+  const pairs = [...form.querySelectorAll(".tgt-pair")].map(p => [...p.querySelectorAll(".tgt-pair-cell")]
+    .map(c => c.querySelector("[name]").name));
+  eq(pairs, [["crit-cards.enabled", "crit-cards.manual"], ["crit-cards.players", "crit-cards.creatures"],
+    ["crit-cards.draws", "crit-cards.genre"]]);
+  eq(form.querySelector("[name]").name, "crit-cards.enabled", "the checkboxes come first");
   const ro = document.createElement("form");
   ro.innerHTML = CRIT_CARDS_TOOL.renderTab(defaultConfig(), {canSave: false});
   assert([...ro.elements].every(el => el.disabled), "read-only without the permission");
@@ -315,5 +371,216 @@ test("crit: only one draw per message even if the hook fires twice; services wir
   await wait(60);
   eq(ours("crit-card").filter(x => x.flags[ID].source === m.id).length, 1);
   assert(services.system === "pf2e");
+  await setCrit({});
+});
+
+// ---- applying the card's conditions (owner 2026-11-29) -------------------------------------------------------------------------
+
+const ACTX = {card: {id: "x", title: "Test"}, deck: "crit", attacker: {uuid: "Actor.a1", name: "Mara", level: 5, signature: "sig-a1"},
+  target: {uuid: "Actor.n1", name: "Goblin Boss", signature: "sig-n1"}, damageType: "slashing", position: () => null,
+  conditionUuid: slug => `Compendium.pf2e.conditionitems.Item.${slug}`};
+
+test("apply plan: every op kind maps to a PF2e action, or is stated for the GM", () => {
+  const {actions, stated} = P.planOps([
+    {op: "condition", who: "target", name: "frightened", value: 2},
+    {op: "condition", who: "target", name: "stupefied", value: 1, until: "target_next_turn_end"},
+    {op: "prone", who: "target"},
+    {op: "persistent", who: "target", dice: "2d6", type: "bleed"},
+    {op: "modifier", who: "target", applies_to: "saving-throw:reflex", value: -1, bonus_type: "status", until: "next_turn_end"},
+    {op: "speed_penalty", who: "target", feet: 10, rounds: 1},
+    {op: "no_reactions", who: "target", until: "next_turn_start"},
+    {op: "off_guard_to", who: "target", rounds: 2},
+    {op: "map_penalty", who: "self", value: 1},
+    {op: "drop_held", who: "self", what: "weapon"},
+    {op: "save", who: "self", type: "reflex", dc: "level", on: {}},
+    {op: "damage", who: "self", dice: "1d4", type: "same"},
+    {op: "gm", who: "target", text: "Describe it."},
+  ], ACTX);
+  eq(actions.map(a => [a.role, a.type]), [["target", "condition"], ["target", "effect"], ["target", "condition"], ["target", "persistent"],
+    ["target", "effect"], ["target", "effect"], ["target", "effect"], ["attacker", "effect"], ["attacker", "effect"], ["attacker", "drop"],
+    ["attacker", "save"]]);
+  eq(actions[0].line, "Frightened 2 on Goblin Boss");
+  const grant = actions[1].source.system.rules[0];
+  eq(grant, {key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.stupefied",
+    alterations: [{itemType: "condition", mode: "override", property: "badge-value", value: 1}]});
+  eq(actions[1].source.system.context.origin.actor, "Actor.n1", "the target's own turn measures 'its next turn'");
+  eq(actions[4].source.system.rules, [{key: "FlatModifier", selector: "reflex", type: "status", value: -1}]);
+  eq(actions[5].source.system.rules[0].selector, "all-speeds");
+  eq(actions[6].source.system.rules, [], "no reactions: a reminder effect");
+  const eph = actions[7].source.system.rules[0];
+  eq([eph.key, eph.affects, eph.predicate, eph.uuid], ["EphemeralEffect", "target", ["target:signature:sig-n1"],
+    "Compendium.pf2e.conditionitems.Item.off-guard"]);
+  eq(actions[7].source.system.duration, {value: 2, unit: "rounds", expiry: "turn-start", sustained: false});
+  eq(actions[8].source.system.duration, {value: 0, unit: "rounds", expiry: "turn-end", sustained: false});
+  eq(stated, ["Mara takes 1d4 slashing damage (GM: roll and apply)", "GM: Describe it."]);
+});
+
+test("apply plan: durations follow the clock creature's turn; no target -> stated", () => {
+  const pos = {current: "current", later: "later", earlier: "earlier", none: null};
+  const d = (until, p) => {
+    const x = P.durationFor({until}, "target", () => pos[p]);
+    return [x.value, x.expiry];
+  };
+  eq(d("next_turn_end", "current"), [1, "turn-end"]);
+  eq(d("next_turn_end", "later"), [0, "turn-end"]);
+  eq(d("next_turn_end", "earlier"), [1, "turn-end"]);
+  eq(d("next_turn_start", "later"), [0, "turn-start"]);
+  eq(d("turn_end", "current"), [0, "turn-end"]);
+  eq(P.durationFor({minutes: 1}, "target"), {value: 1, unit: "minutes", expiry: "turn-start", clock: "attacker"});
+  eq(P.durationFor({until: "attacker_turn_end"}, "target", () => "current").clock, "attacker");
+  eq(P.durationFor({}, "target"), null);
+  const none = P.planOps([{op: "prone", who: "target"}], {...ACTX, target: null});
+  eq(none.actions, []);
+  assert(/no target was set/.test(none.stated[0]), none.stated[0]);
+  eq(P.saveDC("level", {level: 5}), 20);
+  eq(P.saveDC("attacker", {level: 5, classDCs: [21, 23]}), 23);
+  eq(P.saveDC("attacker", {level: 5, classDCs: []}), 20);
+});
+
+test("apply plan: every card's ops in the dataset plan without errors (crits on the target, fumbles on the roller)", () => {
+  eq(Object.keys(FULL.effects).length, DATA.cards.length, "every card carries its effects");
+  for (const card of DATA.cards) {
+    const ops = FULL.effects[card[0]];
+    const {actions} = P.planOps(ops, {...ACTX, deck: card[1], card: {id: card[0], title: card[4]}});
+    for (const a of actions) {
+      if (card[1] === "fumble") assert(a.role === "attacker", `${card[0]} acts on the roller`);
+      if (a.type === "effect") assert(a.source.type === "effect" && a.source.system.rules, card[0]);
+    }
+  }
+});
+
+async function cardMessage(id, {author = "user1", target = "Actor.n1", whisper} = {}) {
+  const row = DATA.cards.find(c => c[0] === id);
+  const prev = game.user;
+  game.user = W.game.users.get(author);
+  const m = await ChatMessage.create({content: "card", whisper, flags: {[ID]: {kind: "crit-card", card: id, title: row[4], deck: row[1],
+    attackerUuid: "Actor.a1", targetUuid: target, weaponUuid: "Actor.a1.Item.w1", damageType: "slashing", level: 5}}});
+  game.user = prev;
+  return m;
+}
+const applied = card => ours("crit-applied").find(x => x.flags[ID].cardMessage === card.id);
+/** Clear what the earlier flow tests' cards applied (conditions apply by default). */
+function resetActors() {
+  for (const a of [PC, NPC]) for (const [id, item] of a.items) if (item !== SWORD) a.items.delete(id);
+}
+
+test("apply: a crit card's persistent bleed goes on the target, its off-guard-to-you on the attacker; Undo takes both back", async () => {
+  await setCrit({});
+  resetActors();
+  const before = [NPC.items.size, PC.effects().length];
+  const card = await cardMessage("crit-slas-mod-001");
+  const msg = await A.applyCard(card);
+  eq(NPC.items.size, before[0] + 1, "the persistent damage condition");
+  const pd = [...NPC.items.values()].at(-1);
+  eq([pd.type, pd.system.persistent], ["condition", {formula: "2d6", damageType: "bleed", dc: 15}]);
+  const eff = PC.effects().at(-1);
+  eq(eff.system.rules[0].predicate, ["target:signature:sig-n1"]);
+  assert(msg.content.includes("2d6 persistent bleed damage on Goblin Boss"), msg.content);
+  eq(msg.flags[ID].receipt.length, 2);
+  const root = document.createElement("div");
+  root.innerHTML = msg.content;
+  W.hooksFor("renderChatMessageHTML").forEach(h => h(msg, root));
+  root.querySelector("[data-tgt-undo]").click();
+  await until(() => msg.flags[ID].undone);
+  eq([NPC.items.size, PC.effects().length], before, "undone");
+  assert(msg.content.includes("Undone"), msg.content);
+  game.user = P1;
+  const pr = document.createElement("div");
+  pr.innerHTML = A.appliedHTML({title: "x", lines: ["a"], stated: []});
+  W.hooksFor("renderChatMessageHTML").forEach(h => h({flags: {[ID]: {kind: "crit-applied", undone: false}}}, pr));
+  eq(pr.querySelectorAll("[data-tgt-undo]").length, 0, "no Undo for players");
+  game.user = GM;
+});
+
+test("apply: a timed condition is an effect granting it; an untimed one raises the value (the higher wins); Undo restores it", async () => {
+  resetActors();
+  const card = await cardMessage("crit-blud-min-001");
+  const msg = await A.applyCard(card);
+  const eff = NPC.effects().at(-1);
+  eq(eff.system.rules[0].uuid, "Compendium.pf2e.conditionitems.Item.stupefied");
+  eq(eff.system.context.origin.actor, "Actor.n1");
+  await A.undo(msg.flags[ID].receipt);
+  const run = value => A.execute(P.planOps([{op: "condition", who: "target", name: "frightened", value}], ACTX), ACTX, {target: NPC, attacker: PC});
+  const fr = await run(1);
+  const fr2 = await run(2);
+  eq(NPC.conditions().filter(c => c[0] === "frightened"), [["frightened", 2]]);
+  const fr3 = await run(1);
+  assert(fr3.lines[0].endsWith("(already)"), fr3.lines[0]);
+  await A.undo(fr2.receipt);
+  eq(NPC.conditions().filter(c => c[0] === "frightened"), [["frightened", 1]]);
+  await A.undo(fr.receipt);
+  eq(NPC.conditions().filter(c => c[0] === "frightened"), []);
+});
+
+test("apply: a fumble's save is rolled by the roller vs the level DC, then that degree's ops (failure drops the weapon; Undo picks it up)", async () => {
+  resetActors();
+  PC.saveDegree = 1;
+  const msg = await A.applyCard(await cardMessage("fumb-any-min-001"));
+  eq(PC.saveRolls.at(-1), {type: "reflex", dc: 20});
+  eq(SWORD.system.equipped.carryType, "dropped");
+  assert(msg.content.includes("against DC 20: failure") && msg.content.includes("drops the weapon"), msg.content);
+  await A.undo(msg.flags[ID].receipt);
+  eq(SWORD.system.equipped, {carryType: "held", handsHeld: 1});
+  PC.saveDegree = 2;
+  const ok = await A.applyCard(await cardMessage("fumb-any-min-001"));
+  assert(ok.content.includes("success") && PC.effects().some(e => /Off-Guard/.test(e.name)), ok.content);
+  await A.undo(ok.flags[ID].receipt);
+  eq(PC.effects().length, 0);
+});
+
+test("apply: fumble self-damage and other GM-run parts are stated, never applied", async () => {
+  const msg = await A.applyCard(await cardMessage("fumb-any-min-401"));
+  assert(msg.content.includes("Mara takes 1d4 slashing damage (GM: roll and apply)"), msg.content);
+  eq(msg.flags[ID].receipt, []);
+});
+
+test("apply flow: auto on the GM's client after a drawn card; confirm mode waits for the GM's Apply; off states only", async () => {
+  await setCrit({enabled: true});
+  const m = await W.receive(attackMsg());
+  const card = await until(() => ours("crit-card").find(x => x.flags[ID].source === m.id));
+  const line = await until(() => applied(card));
+  assert(line, "applied automatically");
+  eq(card.flags[ID].targetUuid, "Actor.n1");
+  await A.undo(line.flags[ID].receipt);
+
+  await setCrit({enabled: true, apply: "confirm"});
+  const m2 = await W.receive(attackMsg());
+  const card2 = await until(() => ours("crit-card").find(x => x.flags[ID].source === m2.id));
+  const ask = await until(() => ours("crit-apply").find(x => x.flags[ID].cardMessage === card2.id));
+  eq(ask.whisper, ["gm1"]);
+  assert(!applied(card2), "nothing yet");
+  const root = document.createElement("div");
+  root.innerHTML = ask.content;
+  W.hooksFor("renderChatMessageHTML").forEach(h => h(ask, root));
+  root.querySelector('[data-tgt-apply="yes"]').click();
+  const line2 = await until(() => applied(card2));
+  assert(line2, "applied after the GM's yes");
+  eq(ask.flags[ID].status, "done");
+  await A.undo(line2.flags[ID].receipt);
+
+  await setCrit({enabled: true, apply: "off"});
+  const m3 = await W.receive(attackMsg());
+  const card3 = await until(() => ours("crit-card").find(x => x.flags[ID].source === m3.id));
+  await wait(60);
+  assert(!applied(card3) && !ours("crit-apply").some(x => x.flags[ID].cardMessage === card3.id));
+  assert(card3.content.includes(esc(t("Crit.GmNoteAll"))), "the card tells the GM to apply the effects");
+  await setCrit({});
+});
+
+test("apply flow: a card posted on a player's client goes to the GM over the socket and waits for a GM's yes", async () => {
+  await setCrit({enabled: true});
+  const card = await cardMessage("crit-any-min-002", {author: "p1"});
+  game.user = P1;
+  await A.afterCard(card);
+  const sent = W.socketLog.at(-1);
+  eq([sent.payload.type, sent.options.recipients], ["crit-apply", ["user1"]]);
+  game.user = GM;
+  await C.onSocket(sent.payload, "p1");
+  const ask = await until(() => ours("crit-apply").find(x => x.flags[ID].cardMessage === card.id));
+  assert(ask && !applied(card), "a player's card never applies without a GM's yes");
+  await A.confirm(ask, true);
+  const line = await until(() => applied(card));
+  assert(line.content.includes("penalty to attack on Goblin Boss"), line.content);
+  await A.undo(line.flags[ID].receipt);
   await setCrit({});
 });

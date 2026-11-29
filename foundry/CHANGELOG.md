@@ -10,6 +10,14 @@
   everyone (or the roller and GMs, or GMs only; a whispered or blind roll keeps its card private). No card repeats within a combat
   while others fit. Off by default; a "Draw a card" button on critical and fumbled attack rolls for the roles the Permissions tab
   allows. Damage changes are stated on the card for the GM, not applied.
+- Crit cards apply their conditions (on by default; or after a GM confirms; or never): critical cards act on the attack's target,
+  fumble cards on the roller, through the active GM's client only. Conditions with a duration become an effect that grants the
+  condition and expires on the right creature's turn; penalties (AC, attacks, saves, Perception, damage, Speed, further attacks this
+  turn) become effects with modifiers; persistent damage, prone, "off-guard to you" (only against that attacker), a dropped weapon
+  and the card's save (rolled by the creature against the DC, then that result's effects) apply too; "can't use reactions" is a
+  reminder effect. A line in chat says what was applied and what the GM still handles (damage), with an Undo button for GMs. A card
+  drawn on a player's client always waits for a GM's yes.
+- The Crit cards tab: settings side by side in pairs (the two checkboxes, the two rules, cards offered and card style).
 
 ## 0.1.0 (2026-11-29)
 

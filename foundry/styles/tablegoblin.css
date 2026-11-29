@@ -87,3 +87,13 @@
 .tgt-crit-picker .tgt-crit-words { font-size: 0.85em; opacity: 0.8; font-weight: normal; }
 .tgt-crit-draw { margin-top: 4px; }
 .tgt-crit-draw button { width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+/* Settings: two settings side by side, half the width each; one column only in a very narrow window */
+.tgt-app .tgt-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 14px; margin: 8px 0 2px; }
+.tgt-app .tgt-pair-cell { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.tgt-app .tgt-pair-cell select { width: 100%; }
+.tgt-app .tgt-pair-cell .hint { margin: 2px 0 0; }
+.tgt-app .tgt-stack-label { font-weight: bold; }
+.tgt-app .tgt-pair-hint { margin-top: 2px; }
+.tgt-crit-applied ul, .tgt-crit-confirm ul { margin: 2px 0 4px; padding-left: 18px; }
+.tgt-crit-applied .tgt-crit-undone { font-style: italic; opacity: 0.8; }

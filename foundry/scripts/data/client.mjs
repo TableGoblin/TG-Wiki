@@ -63,6 +63,7 @@ export function createDataClient(o) {
   let apiBase = withSlash(o.apiBase);
   let indexPromise = null;
   let snapshotIndexPromise = null;
+  const bundledCache = new Map();          // name -> Promise of the bundled copy's data
 
   function notify(kind, info) {
     if (notified.has(kind)) return;
@@ -175,6 +176,11 @@ export function createDataClient(o) {
       return [...memory.entries()].map(([name, r]) => ({name, revision: r.revision, source: r.source, date: r.date}));
     },
     getIndex,
+    /** The copy bundled with the module (for a block an older site copy may lack, e.g. crit-cards' effects). Cached. */
+    async bundled(name) {
+      if (!bundledCache.has(name)) bundledCache.set(name, fromSnapshot(name).then(r => r.data));
+      return bundledCache.get(name);
+    },
     /** Forget this session's copies and the index; the next get() asks the site again. */
     refresh() {
       memory.clear();

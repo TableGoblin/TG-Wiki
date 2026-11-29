@@ -132,7 +132,7 @@
       "PostHint": "Who sees the posted card. The picker itself is always private to the roller and the GMs.",
       "Manual": "Show a \"Draw a card\" button on critical and fumbled attack rolls",
       "ManualHint": "For the roles allowed to use Crit cards on the Permissions tab (GM only by default); it works whether automatic drawing is on or off.",
-      "DamageHint": "This version never changes a damage roll: each card says what happens to the damage (for example normal damage instead of double), and the GM applies it.",
+      "DamageHint": "Damage rolls are never changed: each card says what happens to the damage (for example normal damage instead of double), and the GM applies it.",
       "CritCard": "Critical card",
       "FumbleCard": "Fumble card",
       "PickTitle": "Pick a critical card",
@@ -143,7 +143,7 @@
       "DrawCrit": "Draw a critical card",
       "DrawFumble": "Draw a fumble card",
       "NoCards": "No Table Goblin card fits this attack.",
-      "GmNote": "GM: Table Goblin doesn't change the damage roll; apply the damage rule above and the card's effects yourself.",
+      "GmNote": "GM: Table Goblin doesn't change the damage roll; apply the damage rule above yourself.",
       "How": {
         "Picked": "(picked by {name})",
         "Gm": "(picked by the GM)",
@@ -158,7 +158,25 @@
         "NoDamage": "No damage (the attack still misses); the card's other effects apply.",
         "Unknown": "No target was set, so the GM judges the hit: on a critical hit, the card's damage rule applies.",
         "Fumble": "A miss as usual."
-      }
+      },
+      "Apply": "Apply the card's conditions",
+      "ApplyAuto": "Automatically",
+      "ApplyConfirm": "After a GM confirms",
+      "ApplyOff": "Never (the card only states them)",
+      "ApplyHint": "Conditions, penalties, persistent damage, a dropped weapon and the card's save go on the attack's target (critical cards) or the roller (fumble cards), through the GM's client, with an Undo button for GMs. A card drawn on a player's client always waits for a GM's yes. Damage changes are stated, never applied.",
+      "GmNoteAll": "GM: Table Goblin doesn't change the damage roll; apply the damage rule above and the card's effects yourself."
+    },
+    "CritApply": {
+      "Applied": "{title}: applied",
+      "Nothing": "Nothing to apply.",
+      "Stated": "For the GM to handle:",
+      "Undo": "Undo (GM)",
+      "Undone": "Undone by a GM.",
+      "Confirm": "{title}: apply these?",
+      "Yes": "Apply",
+      "No": "Skip",
+      "Done": "Applied.",
+      "Skipped": "Skipped."
     }
   }
 }

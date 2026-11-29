@@ -17,6 +17,7 @@ export const PICK_SECONDS = 30;
 export const RULES = Object.freeze(["off", "nat", "all"]);
 export const GENRES = Object.freeze(["auto", "fantasy", "scifi"]);
 export const POST_MODES = Object.freeze(["public", "roller", "gm"]);
+export const APPLY_MODES = Object.freeze(["auto", "confirm", "off"]);
 
 export const DEFAULTS = Object.freeze({
   enabled: false,          // owner 2026-11-29: optional automations are off by default, toggled on this tab
@@ -25,6 +26,7 @@ export const DEFAULTS = Object.freeze({
   draws: 1,                // cards offered (1-3); with 2-3 the roller picks, 30 s, then random
   genre: "auto",           // auto = the world's system (pf2e fantasy, sf2e sci-fi); universal cards always count
   post: "public",          // the chosen card: public (owner) | roller (roller + GMs) | gm (GMs only)
+  apply: "auto",           // owner 2026-11-29: apply the card's conditions (auto | confirm = after the GM's yes | off = stated only)
   manual: true,            // a "Draw a card" button on qualifying attack messages for roles the Permissions tab allows
 });
 
@@ -40,6 +42,7 @@ export function normalizeCritConfig(c) {
     draws: draws >= 1 && draws <= 3 ? draws : DEFAULTS.draws,
     genre: pick(src.genre, GENRES, DEFAULTS.genre),
     post: pick(src.post, POST_MODES, DEFAULTS.post),
+    apply: pick(src.apply, APPLY_MODES, DEFAULTS.apply),
     manual: typeof src.manual === "boolean" ? src.manual : DEFAULTS.manual,
   };
 }
@@ -90,6 +93,8 @@ export function readAttack(message, systemId = "pf2e") {
     traits,
     mode: spell ? "spell" : ranged ? "ranged" : "melee",
     itemUuid: flags?.origin?.uuid ?? null,
+    originUuid: ctx.origin?.actor ?? null,       // the roller (context.origin {actor, token} uuids)
+    targetUuid: ctx.target?.actor ?? null,       // the attack's target (context.target {actor, token} uuids)
     isReroll: !!ctx.isReroll,
   };
 }
