@@ -44,7 +44,7 @@
     <div class="rail-brand">
         <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
         <b>Table Goblin</b>
-        <span>Pathfinder 2e for Discord</span>
+        <span>Tabletop RPG tools for Discord</span>
         <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
           Join r/TableGoblin
@@ -108,10 +108,31 @@
 
             <section id="m-november-2026" style="padding-top:34px">
         <h2 class="new-head">November 2026</h2>
+        <h3 class="new-date"><span class="new-ver">v0.3186</span> Nov 29, 2026 · 6:59 PM ET <span class="new-count">· 29 changes since v0.3157</span></h3>
+        <ul class="new-list">
+          <li><strong>🧱 Walls on the edges of squares.</strong>
+            <p>Walls, doors and windows are now thin lines on a square's side, or angled between its corners, side middles and center. Every existing map was converted automatically. Players only see the walls their characters can see; low walls give cover and cost 5 extra feet, bars give cover but stop movement. The GM's Doors panel opens, closes, locks and reveals doors and sets a secret door's Perception DC, and a Seek or Search that meets it finds the door. Draw walls between any two points from Discord (type <code>C3 tl to F7 c</code>) or with the new click-to-draw tool on Map prep, and list, move or remove any piece.</p>
+          </li>
+          <li><strong>🗺️ Universal VTT maps.</strong>
+            <p>New <code>/tgmap import_uvtt</code> (and a dashboard entry) brings in a Universal VTT map with its image, grid, walls and doors in one go. Map prep opens them too, with a crop window for big maps, and exports them.</p>
+          </li>
+          <li><strong>⚔️ Duels.</strong>
+            <p>⚔️ Make it a duel turns a two-creature fight into a duel: each round waits for both duelists' secret initiative picks (with a timer), then starts in the new order. Bullying Press, Sense Weakness and Deceptive Sidestep, plus spellcasting duels with a tradition focus and Dueling Counter.</p>
+          </li>
+          <li><strong>🎖️ Society characters.</strong>
+            <p>Pathfinder Society characters are trained in Guild Society Lore automatically, and every Society character gets one free regional language they type on the Choices panel. There is no longer a starting-level limit for Society characters.</p>
+          </li>
+          <li><strong>🍖 Starvation and thirst.</strong>
+            <p>On the Environment panel's Supplies &amp; march, hungry or thirsty characters can be made fatigued, and past their Constitution modifier + 1 days the GM applies thirst (1d4 per hour) and starvation (1 per day) damage that can't be healed until they eat or drink.</p>
+          </li>
+          <li><strong>⚖️ Legal page and legacy books.</strong>
+            <p>A new Legal page carries the ORC notice and the full Open Game License with its credits, and every page states that Table Goblin isn't affiliated with Paizo. GMs can now turn on legacy (OGL) books under 📏 Rules → 📚 Content; they're off by default. Level 8 class feats, creature commanders, shared squares and extra limbs also landed.</p>
+          </li>
+        </ul>
         <h3 class="new-date"><span class="new-ver">v0.3157</span> Nov 29, 2026 · 1:10 PM ET <span class="new-count">· 53 changes since v0.3104</span></h3>
         <ul class="new-list">
           <li><strong>🏆 Challenges: Victory Points, Influence, Research, Chase, Infiltration and Reputation.</strong>
-            <p>A new 🏆 Challenges button on the GM dashboard and <code>/tgchallenge new</code>, <code>panel</code>, <code>points</code>, <code>act</code> and <code>show</code> run a heist, a debate, a race or a long investigation. The table post updates in place; players press 🎲 Act to pick an obstacle and an approach, and the roll goes through <code>/tgcheck</code> with all the usual bonuses. Influence tracks points per NPC (a critically failed Discover looks like a success but tells you something false), Research has its limits and events, Chase its head start, and Infiltration rising Awareness, preparation activities and Edge Points. A Reputation tab follows the party's standing with each group, from Hunted to Revered, and players see it on their sheet. The new Challenge builder page makes challenge files that subscribers import from the dashboard. Starfinder campaigns are fully supported.</p>
+            <p>A new 🏆 Challenges button on the GM dashboard and <code>/tgchallenge new</code>, <code>panel</code>, <code>points</code>, <code>act</code> and <code>show</code> run a heist, a debate, a race or a long investigation. The table post updates in place; players press 🎲 Act to pick an obstacle and an approach, and the roll goes through <code>/tgcheck</code> with all the usual bonuses. Influence tracks points per NPC (a critically failed Discover looks like a success but tells you something false), Research has its limits and events, Chase its head start, and Infiltration rising Awareness, preparation activities and Edge Points. A Reputation tab follows the party's standing with each group, from Hunted to Revered, and players see it on their sheet. The new Challenge builder page makes challenge files that subscribers import from the dashboard. Challenges work in campaigns of either game system.</p>
           </li>
           <li><strong>📚 Rules data updated.</strong>
             <p>Updated to the latest Pathfinder 2e and Starfinder 2e rules data. About twenty magic staves, Coward's Shield and several Starfinder weapons now apply their bonuses automatically. The Starfinder armor Myrmidon Siegebreaker is now Myrmidon Siegebreaker Plate (characters, shops and loot move to the new name by themselves), four adventure books show under their issue titles, and Starfinder campaigns gain the new Pet feat.</p>
@@ -1626,7 +1647,7 @@
           <li><strong>Ammunition in stacks of 10, magical rounds one at a time:</strong> town shops, the starting-gear shop and the site's character and town builders sell ordinary ammunition (arrows, bolts, sling bullets, firearm rounds) as a stack of 10 rounds, marked "stack of 10", at the stack's price and Bulk; firearm rounds priced per 5 cost twice that per stack. Magical and alchemical rounds, which are priced each, are sold as single rounds at that price, marked "single round". Shelves stocked earlier are repriced automatically.</li>
           <li><strong>NPC builder resistances:</strong> the resistance and weakness type list now offers splash damage, area damage, critical hits, persistent damage, energy and the special materials, so a swarm's "weakness splash damage" is one pick away. Strikes keep the plain damage types.</li>
           <li><strong>Town builder on the site:</strong> the <a href="town-builder.html">Town builder</a> page rolls a settlement the way <code>/tgtown generate</code> does: set the level and size, a level bonus for specialist shops, and whether uncommon or rare items may be stocked. Every town name, shop name, merchant, ancestry, personality and note has a 🎲 to roll just that again, and each shop can be restocked. Copy it as text or print it.</li>
-          <li><strong>Treasure planner on the site:</strong> the <a href="treasure.html">Treasure planner</a> page rolls a whole level's treasure (GM Core's Party Treasure by Level, on the official tables) for your party's level and size, with uncommon and rare items if you allow them, and splits it into as many encounters as you choose, each worth about the same. Any item can be rolled again.</li>
+          <li><strong>Treasure planner on the site:</strong> the <a href="treasure.html">Treasure planner</a> page rolls a whole level's treasure (GM Core's Party Treasure by Level, on the per-level tables) for your party's level and size, with uncommon and rare items if you allow them, and splits it into as many encounters as you choose, each worth about the same. Any item can be rolled again.</li>
           <li><strong>NPC builder power bars:</strong> the NPC builder's side panel shows how each number compares with GM Core's scale for the creature's level, offense and defense, whether it is weaker or stronger than its level, and which level it plays like.</li>
           <li><strong>Mortal Weakness or Personal Antithesis:</strong> after a successful Exploit Vulnerability, the post has a button to switch to the other exploit, so the thaumaturge chooses knowing the creature's weakness. Once per Exploit.</li>
           <li><strong>Diverse Lore:</strong> a successful Exploit Vulnerability also counts against the creature's Recall Knowledge DC, and if it would succeed you pick what you recall from a menu (delivered like Recall Knowledge). <code>/tgcheck</code> has a new Esoteric Lore action, <strong>Recall Knowledge (any topic)</strong>, at the feat's &minus;2.</li>
@@ -1818,8 +1839,8 @@
 
       <footer class="site-footer">
         A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
-        Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
-        <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a; see <a href="legal.html">Legal</a>.</span>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
       </footer>
     </div>
   </main>

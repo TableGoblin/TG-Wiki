@@ -39,7 +39,7 @@
     <div class="rail-brand">
         <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
         <b>Table Goblin</b>
-        <span>Pathfinder 2e for Discord</span>
+        <span>Tabletop RPG tools for Discord</span>
         <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
           Join r/TableGoblin
@@ -122,55 +122,39 @@
 
       <footer class="site-footer">
         A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
-        Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
-        <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a; see <a href="legal.html">Legal</a>.</span>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
       </footer>
     </div>
   </main>
 </div>
 
 <script src="crit-cards-data.js"></script>
+<script src="crit-draw.js"></script>
 <script>
 (function () {
   "use strict";
-  // Master step 220 -- the bot's own deck and a port of crit_cards.draw (several ticked types = any of them; the page has no single attack).
-  var D = window.TG_CRIT_CARDS, STORE = "tg-crit-cards-v1", shown = {};
+  // Master step 220 -- the bot's own deck; the draw (crit-draw.js, window.TGCritDraw) is a port of the bot's, shared with the data API.
+  var D = window.TG_CRIT_CARDS, CD = window.TGCritDraw, STORE = "tg-crit-cards-v1", shown = {};
   var GROUPS = {typesPhysical: ["bludgeoning", "piercing", "slashing", "bleed"], typesEnergy: ["acid", "cold", "electricity", "fire", "sonic", "force", "vitality", "void"],
                 typesOther: ["spirit", "mental", "poison", "untyped"]};
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-  function tierOf(level) { var l = Math.max(1, Math.min(20, parseInt(level, 10) || 1)); for (var i = 0; i < D.tierEdges.length; i++) if (D.tierEdges[i][0] === l) return D.tierEdges[i][1]; return "minor"; }
+  function tierOf(level) { return CD.tierOf(D, level); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function ticked() { var out = []; Array.prototype.forEach.call(document.querySelectorAll(".types-box:checked"), function (b) { out.push(b.value); }); return out; }
-  function eligible(deck, tier, mode, genre, traits) {
-    return D.cards.filter(function (c) {
-      return c[1] === deck && c[2] === tier && (c[3] === genre || c[3] === "universal") && c[8].indexOf(mode) >= 0 &&
-        c[9].every(function (t) { return traits.indexOf(t) >= 0; }) && !c[11];
-    });
-  }
-  function pools(deck, tier, types, mode, genre, traits) {
-    var all = eligible(deck, tier, mode, genre, traits);
-    var primary = all.filter(function (c) { return types.some(function (t) { return c[7].indexOf(t) >= 0; }); });
-    var fallback = all.filter(function (c) { return c[3] === "universal" && c[7].length === 1 && c[7][0] === "any"; });
-    return {primary: primary, fallback: fallback};
-  }
-  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function draw(again) {
     var deck = $("deck").value, mode = $("mode").value, genre = $("game").value, tier = tierOf($("level").value);
-    if (deck === "crit" && mode === "save") mode = "melee";
     var traits = genre === "scifi" && $("tech").checked ? ["tech"] : [];
-    var p = pools(deck, tier, ticked(), mode, genre, traits), chosen = [], seen = again ? shown : {}, repeats = false;
-    function take(pool, skip) { shuffle(pool.filter(function (c) { return !skip[c[0]] && chosen.indexOf(c) < 0; })).forEach(function (c) { if (chosen.length < 3) chosen.push(c); }); }
-    take(p.primary, seen);
-    if (chosen.length < 3) take(p.fallback, seen);
-    if (chosen.length < 3) { repeats = true; take(p.primary, {}); if (chosen.length < 3) take(p.fallback, {}); }
+    var got = CD.draw(D, {deck: deck, mode: mode, genre: genre, tier: tier, types: ticked(), traits: traits}, again ? shown : {});
+    var chosen = got.cards, repeats = got.repeats;
     if (!again || repeats) shown = {};
     chosen.forEach(function (c) { shown[c[0]] = true; });
     $("cards").innerHTML = chosen.length ? chosen.map(function (c) {
       return '<div class="ccard"><b>' + esc(c[4]) + '</b><div class="flavor">' + esc(c[5]) + '</div><div class="text">' + esc(c[6]) + "</div>" +
         '<div class="dmg">' + esc(c[10]) + "</div>" + (c[12] ? '<span class="chip">GM-run</span>' : "") + (c[11] ? '<span class="chip">Needs a map</span>' : "") + "</div>";
     }).join("") : '<div class="ccard"><div class="text">No card fits these choices.</div></div>';
-    $("poolNote").textContent = (repeats ? "That pool ran out, so cards repeat. " : "") + (p.primary.length + p.fallback.length) + " cards fit (" + cap(tier) + " tier).";
+    $("poolNote").textContent = (repeats ? "That pool ran out, so cards repeat. " : "") + got.fits + " cards fit (" + cap(tier) + " tier).";
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify({deck: $("deck").value, mode: $("mode").value, game: $("game").value, level: $("level").value, types: ticked(), tech: $("tech").checked})); } catch (e) {} }
   function load() { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; } }
@@ -196,11 +180,7 @@
   $("againBtn").addEventListener("click", function () { draw(true); });
   sync();
   // The self-check: the Python draw's fixtures must match this port's pools (logged to the console, never shown).
-  var bad = D.selfTest.filter(function (f) {
-    var p = pools(f[0], f[1], f[2] ? [f[2]] : [], f[3], f[4], f[5]);
-    var ids = p.primary.concat(p.fallback).map(function (c) { return c[0]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
-    return JSON.stringify(ids) !== JSON.stringify(f[7]) || f[6].some(function (id) { return ids.indexOf(id) < 0; });
-  });
+  var bad = CD.selfCheck(D);
   if (bad.length && window.console) console.warn("crit cards self-check: " + bad.length + " fixture(s) differ", bad);
 })();
 </script>

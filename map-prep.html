@@ -20,7 +20,7 @@
     <div class="rail-brand">
         <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
         <b>Table Goblin</b>
-        <span>Pathfinder 2e for Discord</span>
+        <span>Tabletop RPG tools for Discord</span>
         <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
           Join r/TableGoblin
@@ -126,7 +126,13 @@
           <div class="seg" role="group" aria-label="Brush shape">
             <button type="button" id="toolBrush" aria-pressed="true">Brush</button>
             <button type="button" id="toolRect" aria-pressed="false">Rectangle</button>
+            <button type="button" id="toolLine" aria-pressed="false" title="Click snap point after snap point to draw walls at any angle">Draw</button>
           </div>
+          <h3 style="margin-top:10px">Walls, doors and windows</h3>
+          <div class="palette" id="wallPalette"></div>
+          <p class="hint" id="wallHint">Walls are lines between the dots of a square (its corners, the middle of each side and its center). Brush: click near a side of a square to draw that side, click it again to take it off. Rectangle: drag a room and its outline gets walls. Draw: every snap point on the grid is shown (center, top-left, top-center, top-right, left, right, lower-left, lower-center, lower-right of each square); click a start point, then each next point to chain an angled or curved wall, and press &#10003; Finish or Enter to draw it (&#8630; Undo point or Backspace takes back the last point, &#10005; Cancel or Escape drops the chain). With a lever brush a click puts a lever on the point. Clicking a door with a door, window or secret door brush cycles door, window, secret door.</p>
+          <label class="hint">Secret door's Perception DC (a Seek or Search that meets it finds the door; blank: only the GM reveals it) <input type="number" id="wallDc" min="0" max="99" style="width:5em"></label>
+          <h3 style="margin-top:10px">Squares</h3>
           <div class="palette" id="palette"></div>
           <p class="hint" id="terrainHint"></p>
           <div class="btns" style="margin-top:10px">
@@ -139,6 +145,12 @@
 
       <div class="mapcol" style="grid-area:map">
       <div class="mapbox">
+        <div class="btns" id="drawBar" hidden style="align-items:center;margin:0 2px 8px">
+          <span class="hint" id="drawStatus" style="margin:0;flex:1 1 220px">Click a snap point to start.</span>
+          <button class="tbtn" id="drawUndo" type="button" title="Take back the last point (Backspace)" disabled>&#8630; Undo point</button>
+          <button class="tbtn primary" id="drawDone" type="button" title="Draw the chain (Enter)" disabled>&#10003; Finish</button>
+          <button class="tbtn" id="drawCancel" type="button" title="Drop the chain (Escape)" disabled>&#10005; Cancel</button>
+        </div>
         <div class="stage" id="stage">
           <div class="empty" id="empty">Load a map image to start, or open a terrain file and paint on a blank grid.<br><button class="tbtn" id="blank" type="button" style="margin-top:12px">Use a blank grid</button></div>
           <canvas id="map" hidden></canvas>
@@ -154,7 +166,23 @@
             <button class="tbtn primary" id="download" type="button">Download terrain file</button>
             <label class="tbtn" style="margin:0;cursor:pointer">Open a file<input type="file" id="openFile" accept=".json,application/json" hidden></label>
           </div>
-          <p class="hint">Open a file you saved earlier to keep editing it. Use the same grid size in the upload command.</p>
+          <h3 style="margin-top:14px">Universal VTT</h3>
+          <p class="hint">A <code>.dd2vtt</code>, <code>.uvtt</code> or <code>.df2vtt</code> file (Dungeondraft, Dungeon Alchemist, DungeonFog and other map makers export them) brings its image, grid, walls and doors. Nothing is uploaded: the file is read here. Every portal arrives as a door: click the window ones with the Window brush. Bringing it to the bot (as a terrain file, or <code>/tgmap import_uvtt</code>) is a premium import.</p>
+          <label class="hint"><input type="checkbox" id="uvttOutlines" checked> Object outlines become walls (pillars, furniture)</label>
+          <label class="hint"><input type="checkbox" id="uvttLights"> Lights become torch and lamp squares</label>
+          <div class="btns">
+            <label class="tbtn" style="margin:0;cursor:pointer">Open a Universal VTT file<input type="file" id="uvttFile" accept=".dd2vtt,.uvtt,.df2vtt,.json" hidden></label>
+            <button class="tbtn" id="uvttDownload" type="button">Download as Universal VTT</button>
+          </div>
+          <div id="cropRow" hidden style="margin-top:8px">
+            <p class="hint" id="cropHint"></p>
+            <label>First column <input type="number" id="cropCol" min="1" value="1" style="width:5em"></label>
+            <label>First row <input type="number" id="cropRow1" min="1" value="1" style="width:5em"></label>
+            <button class="tbtn primary" id="cropUse" type="button">Use this part</button>
+          </div>
+          <p class="hint" id="uvttNote"></p>
+          <div class="error" id="fileError" role="alert"></div>
+          <p class="hint">Open a file you saved earlier to keep editing it (an older file's square walls, doors and windows become wall lines). Use the same grid size in the upload command.</p>
           <h3 style="margin-top:14px">The map as a picture</h3>
           <div class="btns">
             <button class="tbtn" id="pngLegend" type="button">Download PNG with grid labels</button>
@@ -182,14 +210,15 @@
 
       <footer class="site-footer">
         A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
-        Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
-        <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a; see <a href="legal.html">Legal</a>.</span>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
       </footer>
     </div>
   </main>
 </div>
 
 <script src="terrain-data.js"></script>
+<script src="map-walls.js"></script>
 <script>
 (function () {
   "use strict";
@@ -200,8 +229,13 @@
 
   var state = {
     img: null, mode: "gridless", cols: 20, rows: 15, cell: 70, offx: 0, offy: 0,
-    cells: {}, ambient: DATA.defaultAmbient, key: "wall", tool: "brush", zoom: 1, undo: [], redo: [], blank: false
+    cells: {}, segs: {}, ambient: DATA.defaultAmbient, key: "edge:wall", tool: "brush", zoom: 1, undo: [], redo: [], blank: false
   };
+  /* map edges plan step 14: wall pieces {"x1,y1,x2,y2": {kind, dc, link}} in half-square units (docs/map-walls.js, map_edges.py) */
+  var EDGE = {}; (DATA.edgeTypes || []).forEach(function (e) { EDGE[e.key] = e; });
+  var W = window.TGWalls, chain = W.drawChain(), hover = null, hoverPt = null;    /* chain: the Draw tool's points so far (D3188) */
+  function isEdge(key) { return String(key || "").indexOf("edge:") === 0; }
+  function edgeKind(key) { return String(key).slice(5); }
   var MARGIN = 26;
 
   function colLetter(n) { var s = ""; while (n > 0) { var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; }
@@ -353,6 +387,12 @@
     for (var c = 0; c <= state.cols; c++) { var gx = Math.round(ox + c * cs) + .5; g.moveTo(gx, oy); g.lineTo(gx, oy + state.rows * cs); }
     for (var r = 0; r <= state.rows; r++) { var gy = Math.round(oy + r * cs) + .5; g.moveTo(ox, gy); g.lineTo(ox + state.cols * cs, gy); }
     g.stroke();
+    drawSegs(g, ox, oy, cs, false);
+    if (drawing()) drawSnapPoints(g, ox, oy, cs);
+    else if (hover && isEdge(state.key)) {              /* the nine snap points of the square under the pointer */
+      g.fillStyle = "#ffd24a";
+      for (var hx = 0; hx <= 2; hx++) for (var hy = 0; hy <= 2; hy++) { g.beginPath(); g.arc(ox + (hover.c - 1 + hx / 2) * cs, oy + (hover.r - 1 + hy / 2) * cs, Math.max(2, cs / 14), 0, 7); g.fill(); }
+    }
     drawTokens(g, ox, oy, cs);
     if (drag && drag.rect) {
       var a = drag.rect; var rx = ox + (Math.min(a.c0, a.c1) - 1) * cs, ry = oy + (Math.min(a.r0, a.r1) - 1) * cs;
@@ -363,6 +403,25 @@
     var every = cs < 18 ? 2 : 1;
     for (var cc = 1; cc <= state.cols; cc += every) g.fillText(colLetter(cc), MARGIN + ox + (cc - .5) * cs, MARGIN / 2);
     for (var rr = 1; rr <= state.rows; rr += every) g.fillText(String(rr), MARGIN / 2, MARGIN + oy + (rr - .5) * cs);
+  }
+
+  /* map edges plan 2.8 (the bot's map_render.draw_walls, simplified): a piece as a stroke between its snap points */
+  function drawSegs(g, ox, oy, cs, players) {
+    Object.keys(state.segs).forEach(function (id) {
+      var k = id.split(",").map(Number), seg = state.segs[id], kind = players && seg.kind === "door-secret" ? "wall" : seg.kind;
+      var e = EDGE[kind] || EDGE.wall, x1 = ox + k[0] / 2 * cs, y1 = oy + k[1] / 2 * cs, x2 = ox + k[2] / 2 * cs, y2 = oy + k[3] / 2 * cs;
+      var w = Math.max(3, cs * 0.12);
+      g.save(); g.lineCap = "round";
+      if (e.point) { g.fillStyle = rgba(e.color); g.beginPath(); g.arc(x1, y1, Math.max(3, cs * 0.14), 0, 7); g.fill(); g.restore(); return; }
+      if (e.style === "dashed") g.setLineDash([w * 1.5, w]); else if (e.style === "dotted") g.setLineDash([w / 2, w]);
+      if (e.style === "solid") { g.strokeStyle = "rgba(235,235,225,.8)"; g.lineWidth = w + 4; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+      g.strokeStyle = rgba(e.color); g.lineWidth = e.style === "thin" || e.style === "window" ? Math.max(2, w / 2) : w;
+      if (e.state === "open") g.setLineDash([w / 2, w]);
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      if (e.state === "locked") { g.fillStyle = "#fad23c"; g.beginPath(); g.arc((x1 + x2) / 2, (y1 + y2) / 2, w * 0.6, 0, 7); g.fill(); }
+      if (seg.kind === "door-secret" && !players && seg.dc != null) { g.fillStyle = "#ff96c8"; g.font = Math.max(9, cs / 4) + "px sans-serif"; g.fillText("DC " + seg.dc, (x1 + x2) / 2 + w, (y1 + y2) / 2 + w); }
+      g.restore();
+    });
   }
 
   /* ---- creatures (owner 2026-11-11): an Encounter builder file, each creature placed on a square; the file goes back with `positions` ---- */
@@ -469,23 +528,124 @@
     else list = addLayer(list, key) || list;
     if (list.length) state.cells[id] = list; else delete state.cells[id];
   }
-  function snapshot() { state.undo.push(JSON.stringify(state.cells)); if (state.undo.length > 100) state.undo.shift(); state.redo = []; syncButtons(); }
+  function stateJson() { return JSON.stringify({ c: state.cells, s: state.segs }); }
+  function snapshot() { state.undo.push(stateJson()); if (state.undo.length > 100) state.undo.shift(); state.redo = []; syncButtons(); }
   function line(c0, r0, c1, r1, fn) {
     var dc = Math.abs(c1 - c0), dr = -Math.abs(r1 - r0), sc = c0 < c1 ? 1 : -1, sr = r0 < r1 ? 1 : -1, err = dc + dr;
     for (;;) { fn(c0, r0); if (c0 === c1 && r0 === r1) break; var e2 = 2 * err; if (e2 >= dr) { err += dr; c0 += sc; } if (e2 <= dc) { err += dc; r0 += sr; } }
   }
+  function halfAt(ev) {                            /* the pointer in half-square units (not snapped) */
+    var cv = $("map"), rect = cv.getBoundingClientRect(), l = layout(), sc = k();
+    var x = (ev.clientX - rect.left) * (cv.width / rect.width) - MARGIN, y = (ev.clientY - rect.top) * (cv.height / rect.height) - MARGIN;
+    return [2 * (x / sc - l.ox) / l.cs, 2 * (y / sc - l.oy) / l.cs];
+  }
+  function snapAt(ev) { var h = halfAt(ev); return [Math.max(0, Math.min(2 * state.cols, Math.floor(h[0] + 0.5))), Math.max(0, Math.min(2 * state.rows, Math.floor(h[1] + 0.5)))]; }
+  var CYCLE = ["door", "window", "door-secret"];
+  function putSeg(k, kind, toggle) {                 /* a run is cut into whole sides, as map_edges.split_sides */
+    var pieces = W.splitSides(k), all = pieces.every(function (p) { var h = state.segs[p.join(",")]; return h && h.kind === kind; });
+    pieces.forEach(function (p) {
+      var id = p.join(",");
+      if (toggle && all) { delete state.segs[id]; return; }
+      var dc = $("wallDc").value === "" ? null : Math.max(0, Math.min(99, parseInt($("wallDc").value, 10) || 0));
+      state.segs[id] = { kind: kind, dc: kind === "door-secret" ? dc : null, link: 0 };
+    });
+  }
+  function wallClick(ev, cell) {
+    var kind = edgeKind(state.key), e = EDGE[kind] || {};
+    if (e.point) { var sp = snapAt(ev); putSeg([sp[0], sp[1], sp[0], sp[1]], kind, true); return; }
+    var h = halfAt(ev), fx = h[0] / 2 - (cell.c - 1), fy = h[1] / 2 - (cell.r - 1);
+    var d = { n: fy, s: 1 - fy, w: fx, e: 1 - fx }, side = Object.keys(d).sort(function (a, b) { return d[a] - d[b]; })[0];
+    var k2 = W.sideSegment(cell.c, cell.r, side), have = state.segs[k2.join(",")];
+    if (have && CYCLE.indexOf(kind) >= 0 && (EDGE[have.kind] || {}).family && ["door", "window"].indexOf(EDGE[have.kind].family) >= 0) {
+      var base = have.kind.split("-")[0] === "window" ? "window" : (have.kind === "door-secret" ? "door-secret" : "door");
+      var next = CYCLE[(CYCLE.indexOf(base) + 1) % CYCLE.length];
+      putSeg(k2, next, false); return;
+    }
+    putSeg(k2, kind, true);
+  }
+  function wallRoom(a, kind) {
+    var c0 = Math.min(a.c0, a.c1), c1 = Math.max(a.c0, a.c1), r0 = Math.min(a.r0, a.r1), r1 = Math.max(a.r0, a.r1);
+    putSeg([2 * (c0 - 1), 2 * (r0 - 1), 2 * c1, 2 * (r0 - 1)], kind, false); putSeg([2 * (c0 - 1), 2 * r1, 2 * c1, 2 * r1], kind, false);
+    putSeg([2 * (c0 - 1), 2 * (r0 - 1), 2 * (c0 - 1), 2 * r1], kind, false); putSeg([2 * c1, 2 * (r0 - 1), 2 * c1, 2 * r1], kind, false);
+  }
+  /* ---- the Draw tool (D3188, owner 2026-11-29): every snap point shown, click point after point, Finish / Enter draws the chain ---- */
+  function drawing() { return state.tool === "line" && isEdge(state.key); }
+  function lineDrawing() { return drawing() && !(EDGE[edgeKind(state.key)] || {}).point; }
+  function nearMap(ev) { var h = halfAt(ev); return h[0] > -0.5 && h[1] > -0.5 && h[0] < 2 * state.cols + 0.5 && h[1] < 2 * state.rows + 0.5; }
+  function drawSnapPoints(g, ox, oy, cs) {
+    var rad = Math.max(1.5, Math.min(4, cs / 16)), x, y, pts = chain.points();
+    function at(p) { return [ox + p[0] / 2 * cs, oy + p[1] / 2 * cs]; }
+    g.save(); g.setLineDash([]); g.fillStyle = "rgba(255,210,74,.9)"; g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 1; g.beginPath();
+    for (x = 0; x <= 2 * state.cols; x++) for (y = 0; y <= 2 * state.rows; y++) { g.moveTo(ox + x / 2 * cs + rad, oy + y / 2 * cs); g.arc(ox + x / 2 * cs, oy + y / 2 * cs, rad, 0, 7); }
+    g.fill(); g.stroke();
+    if (pts.length) {
+      g.strokeStyle = "#ffd24a"; g.lineWidth = Math.max(2, cs / 12); g.lineCap = "round"; g.beginPath();
+      pts.forEach(function (p, i) { var q = at(p); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.stroke();
+      if (hoverPt) {                                      /* the next leg, from the last point to the one under the pointer */
+        var a = at(pts[pts.length - 1]), b = at(hoverPt);
+        g.setLineDash([6, 5]); g.lineWidth = Math.max(1.5, cs / 18); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]);
+      }
+      g.strokeStyle = "rgba(0,0,0,.7)"; g.lineWidth = 1;
+      pts.forEach(function (p, i) { var q = at(p); g.beginPath(); g.arc(q[0], q[1], rad * 1.8, 0, 7); g.fillStyle = i ? "#ffd24a" : "#3fa34d"; g.fill(); g.stroke(); });
+    }
+    if (hoverPt) { var h = at(hoverPt); g.beginPath(); g.arc(h[0], h[1], rad * 2.4, 0, 7); g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke(); }
+    g.restore();
+  }
+  function syncDraw() {
+    var on = drawing(), n = chain.size();
+    $("drawBar").hidden = !on;
+    $("drawUndo").disabled = !n; $("drawCancel").disabled = !n; $("drawDone").disabled = n < 2;
+    $("drawStatus").textContent = on && !lineDrawing() ? "Click a snap point to put a lever there (click it again to take it off)."
+      : !n ? "Click a snap point to start." : n === 1 ? "From " + chain.text() + " — click the next point."
+      : chain.text() + " (" + (n - 1) + (n === 2 ? " piece" : " pieces") + ") — click the next point, or Finish.";
+  }
+  function finishChain() {
+    if (chain.size() >= 2) { snapshot(); var kind = edgeKind(state.key); chain.pieces().forEach(function (k2) { putSeg(k2, kind, false); }); }
+    chain.clear(); syncDraw(); draw(); counts();
+  }
+  function cancelChain() { chain.clear(); syncDraw(); draw(); }
+  function undoPoint() { chain.undo(); syncDraw(); draw(); }
+  $("drawDone").addEventListener("click", finishChain);
+  $("drawCancel").addEventListener("click", cancelChain);
+  $("drawUndo").addEventListener("click", undoPoint);
+  document.addEventListener("keydown", function (e) {
+    if (!chain.size() || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "Escape") { e.preventDefault(); cancelChain(); }
+    else if (e.key === "Enter") { e.preventDefault(); finishChain(); }
+    else if (e.key === "Backspace" || ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z")) { e.preventDefault(); e.stopImmediatePropagation(); undoPoint(); }
+  });
   var mapEl = $("map");
+  mapEl.addEventListener("dblclick", function () { if (lineDrawing() && chain.size() >= 2) finishChain(); });
   mapEl.addEventListener("pointerdown", function (ev) {
-    var cell = cellAt(ev); if (!cell) return;
+    var cell = cellAt(ev);
+    if (lineDrawing() && !(ev.button === 2 || ev.altKey) && !(enc && (enc.pick || (cell && tokenAt(cell.c, cell.r)))) && (cell || nearMap(ev))) {
+      chain.add(snapAt(ev)); hoverPt = snapAt(ev); syncDraw(); draw(); return;   /* nothing stored until Finish */
+    }
+    if (!cell) return;
+    if (!(enc && (enc.pick || tokenAt(cell.c, cell.r))) && isEdge(state.key) && state.tool !== "rect") {
+      snapshot();
+      if (ev.button === 2 || ev.altKey) {               /* right-click: take off every piece on the nearest side, or the nearest point */
+        var sp = snapAt(ev);
+        Object.keys(state.segs).forEach(function (id) { var q = id.split(",").map(Number); if ((q[0] === sp[0] && q[1] === sp[1]) || (q[2] === sp[0] && q[3] === sp[1])) delete state.segs[id]; });
+      } else wallClick(ev, cell);
+      draw(); counts(); return;
+    }
     if (enc && (enc.pick || tokenAt(cell.c, cell.r))) { placeAt(cell.c, cell.r); return; }
     mapEl.setPointerCapture(ev.pointerId); snapshot();
     var erase = ev.button === 2 || ev.altKey, key = erase ? DATA.floor : state.key;
-    if (state.tool === "rect") drag = { rect: { c0: cell.c, r0: cell.r, c1: cell.c, r1: cell.r }, key: key };
+    if (state.tool === "rect" || (isEdge(key) && state.tool === "line")) drag = { rect: { c0: cell.c, r0: cell.r, c1: cell.c, r1: cell.r }, key: key };
     else { drag = { last: cell, key: key, remove: hasLayer(cell.c, cell.r, key) }; setCell(cell.c, cell.r, key, drag.remove); }
     draw(); counts();
   });
   mapEl.addEventListener("pointermove", function (ev) {
     var cell = cellAt(ev);
+    if (drawing() && !drag) {
+      var sp = cell || nearMap(ev) ? snapAt(ev) : null, lbl = sp ? "Point " + W.pointLabel(sp[0], sp[1]) + " (" + W.pointCode(sp[0], sp[1]) + ")" : "";
+      if (String(sp) !== String(hoverPt)) { hoverPt = sp; draw(); }
+      $("where").textContent = lbl || " "; mapEl.title = lbl; return;
+    }
+    if (mapEl.title) mapEl.title = "";
+    if ((cell ? cell.c + "," + cell.r : "") !== (hover ? hover.c + "," + hover.r : "")) { hover = cell; if (isEdge(state.key) && !drag) draw(); }
     $("where").textContent = cell ? "Cell " + cellLabel(cell.c, cell.r) + (state.cells[cell.c + "," + cell.r] ? " — " + labelOf(state.cells[cell.c + "," + cell.r]) : "") : " ";
     if (!drag || !cell) return;
     if (drag.rect) { drag.rect.c1 = cell.c; drag.rect.r1 = cell.r; }
@@ -493,6 +653,7 @@
     draw();
   });
   function finish() {
+    if (drag && drag.rect && isEdge(drag.key)) { wallRoom(drag.rect, edgeKind(drag.key)); drag = null; draw(); counts(); return; }
     if (drag && drag.rect) {
       var a = drag.rect, all = true, c, r;              /* W4B: off only when every cell in it already has it */
       for (c = Math.min(a.c0, a.c1); c <= Math.max(a.c0, a.c1); c++) for (r = Math.min(a.r0, a.r1); r <= Math.max(a.r0, a.r1); r++) all = all && hasLayer(c, r, drag.key);
@@ -504,10 +665,10 @@
   mapEl.addEventListener("pointercancel", finish);
   mapEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
-  function restore(json) { state.cells = JSON.parse(json); draw(); counts(); syncButtons(); }
-  $("undo").addEventListener("click", function () { if (!state.undo.length) return; state.redo.push(JSON.stringify(state.cells)); restore(state.undo.pop()); });
-  $("redo").addEventListener("click", function () { if (!state.redo.length) return; state.undo.push(JSON.stringify(state.cells)); restore(state.redo.pop()); });
-  $("clear").addEventListener("click", function () { if (!Object.keys(state.cells).length) return; snapshot(); state.cells = {}; draw(); counts(); });
+  function restore(json) { var d = JSON.parse(json); state.cells = d.c || {}; state.segs = d.s || {}; draw(); counts(); syncButtons(); }
+  $("undo").addEventListener("click", function () { if (!state.undo.length) return; state.redo.push(stateJson()); restore(state.undo.pop()); });
+  $("redo").addEventListener("click", function () { if (!state.redo.length) return; state.undo.push(stateJson()); restore(state.redo.pop()); });
+  $("clear").addEventListener("click", function () { if (!Object.keys(state.cells).length && !Object.keys(state.segs).length) return; snapshot(); state.cells = {}; state.segs = {}; draw(); counts(); });
   function syncButtons() { $("undo").disabled = !state.undo.length; $("redo").disabled = !state.redo.length; }
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); $(e.shiftKey ? "redo" : "undo").click(); }
@@ -516,7 +677,9 @@
   function counts() {
     var n = {}, total = 0;
     Object.keys(state.cells).forEach(function (id) { state.cells[id].forEach(function (key) { n[key] = (n[key] || 0) + 1; }); total++; });
-    $("counts").textContent = total ? total + " cells: " + Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (key) { return n[key] + " " + BY_KEY[key].label.toLowerCase(); }).join(", ") : "No terrain yet.";
+    var walls = Object.keys(state.segs).length;
+    $("counts").textContent = (total ? total + " cells: " + Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (key) { return n[key] + " " + (BY_KEY[key] ? BY_KEY[key].label.toLowerCase() : key); }).join(", ") : "No terrain yet.")
+      + (walls ? " " + walls + " wall pieces." : "");
   }
 
   /* ---- palette, light ---- */
@@ -536,7 +699,17 @@
   function isCurrent(key) { return String(key || "").indexOf(CURRENT) === 0; }
   function isEnv(key) { return String(key || "").indexOf("env-") === 0; }
   function currentKey() { return CURRENT + $("curDir").value + "-" + $("curFt").value; }
+  function buildWallPalette() {
+    var pal = $("wallPalette");
+    (DATA.edgeTypes || []).filter(function (e) { return e.paintable; }).forEach(function (e) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "pal"; b.dataset.key = "edge:" + e.key;
+      b.innerHTML = '<span class="sw" style="background:' + rgba(e.color) + '"></span><span></span>'; b.lastChild.textContent = e.emoji + " " + e.label;
+      b.addEventListener("click", function () { state.key = "edge:" + e.key; markPalette(); draw(); });
+      pal.appendChild(b);
+    });
+  }
   function buildPalette() {
+    buildWallPalette();
     var pal = $("palette"), currents = [], envs = [];
     DATA.types.forEach(function (t) {
       if (isCurrent(t.key)) { currents.push(t); return; }
@@ -580,6 +753,7 @@
     return b;
   }
   function markPalette() {
+    if (!lineDrawing()) chain.clear(); hoverPt = null; syncDraw();      /* the Draw tool's chain survives a change between line kinds */
     Array.prototype.forEach.call($("palette").children, function (b) {
       if (b.dataset.key === "current-row") { b.hidden = !isCurrent(state.key); return; }
       if (b.dataset.key === "env-row") { b.hidden = !isEnv(state.key); return; }
@@ -588,6 +762,8 @@
     });
     if (isEnv(state.key) && $("envKind")) $("envKind").value = state.key;
     if (isCurrent(state.key) && $("curDir")) { var p = state.key.slice(CURRENT.length).split("-"); $("curDir").value = p[0]; $("curFt").value = p[1]; }
+    Array.prototype.forEach.call($("wallPalette").children, function (b) { b.setAttribute("aria-pressed", b.dataset.key === state.key ? "true" : "false"); });
+    if (isEdge(state.key)) { var e = EDGE[edgeKind(state.key)] || {}; $("terrainHint").textContent = (e.label || "") + (e.point ? ": click a dot to place it, again to take it off." : ". Right-click or hold Alt on a dot to take off the pieces ending there."); return; }
     $("terrainHint").textContent = describe(BY_KEY[state.key]) + ". A cell holds up to " + MAX_LAYERS + " terrains: painting one it already has takes just that one off. Right-click or hold Alt to erase the cell.";
   }
   function buildAmbients() {
@@ -623,7 +799,8 @@
   }
   $("modeGridless").addEventListener("click", function () { setMode("gridless"); });
   $("modeGridded").addEventListener("click", function () { setMode("gridded"); });
-  function setTool(t) { state.tool = t; $("toolBrush").setAttribute("aria-pressed", t === "brush"); $("toolRect").setAttribute("aria-pressed", t === "rect"); }
+  function setTool(t) { state.tool = t; chain.clear(); hoverPt = null; syncDraw(); $("toolBrush").setAttribute("aria-pressed", t === "brush"); $("toolRect").setAttribute("aria-pressed", t === "rect"); $("toolLine").setAttribute("aria-pressed", t === "line"); draw(); }
+  $("toolLine").addEventListener("click", function () { setTool("line"); });
   $("toolBrush").addEventListener("click", function () { setTool("brush"); });
   $("toolRect").addEventListener("click", function () { setTool("rect"); });
   $("zoom").addEventListener("input", function () { state.zoom = $("zoom").value / 100; $("zoomText").textContent = $("zoom").value + "%"; draw(); });
@@ -667,6 +844,7 @@
     for (var c = 0; c <= state.cols; c++) { var x = M + l.ox + c * cs; g.moveTo(x, M + l.oy); g.lineTo(x, M + l.oy + state.rows * cs); }
     for (var r = 0; r <= state.rows; r++) { var y = M + l.oy + r * cs; g.moveTo(M + l.ox, y); g.lineTo(M + l.ox + state.cols * cs, y); }
     g.stroke();
+    drawSegs(g, M + l.ox, M + l.oy, cs, true);           /* a secret door is a plain wall in the shareable picture */
     if (withLegends) {
       g.fillStyle = "#1b1f16"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "600 " + Math.round(Math.min(28, Math.max(12, cs * 0.34))) + "px 'IBM Plex Sans', sans-serif";
       for (var cc = 1; cc <= state.cols; cc++) { var lx = M + l.ox + (cc - .5) * cs; g.fillText(colLetter(cc), lx, M / 2); g.fillText(colLetter(cc), lx, cv.height - M / 2); }
@@ -692,6 +870,13 @@
       .forEach(function (id) { var p = id.split(","); if (state.cells[id].length > 1) stacks[cellLabel(+p[0], +p[1])] = state.cells[id].slice(); });
     var body = { format: DATA.format, version: DATA.version, columns: state.cols, rows: state.rows, ambient: state.ambient, sunlight: $("sunlight").checked, cells: groups };
     if (Object.keys(stacks).length) body.layers = stacks;           /* W4B: a stacked cell's order, as map_terrain_file.build */
+    body.segments = {}; var links = {};                               /* map edges plan step 11: version 2, as map_terrain_file.build */
+    Object.keys(state.segs).sort().forEach(function (id) {
+      var k2 = id.split(",").map(Number), seg = state.segs[id];
+      (body.segments[seg.kind] = body.segments[seg.kind] || []).push(seg.kind === "door-secret" && seg.dc != null ? { at: k2, dc: seg.dc } : k2);
+      if (seg.link) (links[seg.link] = links[seg.link] || []).push(k2);
+    });
+    if (Object.keys(links).length) body.links = Object.keys(links).map(function (lk) { return links[lk]; });
     var text = JSON.stringify(body, null, 1);
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
     a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
@@ -703,15 +888,15 @@
     f.text().then(function (text) {
       var d; try { d = JSON.parse(text); } catch (e) { throw new Error("That isn't a valid JSON file."); }
       if (!d || d.format !== DATA.format) throw new Error("That isn't a Table Goblin terrain file.");
-      if (d.version !== DATA.version) throw new Error("That file is version " + d.version + "; this page writes version " + DATA.version + ".");
-      var cells = {};
+      if (d.version !== 1 && d.version !== DATA.version) throw new Error("That file is version " + d.version + "; this page reads versions 1 and " + DATA.version + ".");
+      var cells = {}, legacy = DATA.legacyKeys || [];
       Object.keys(d.cells || {}).forEach(function (key) {
-        if (!BY_KEY[key]) throw new Error("The file uses `" + key + "`, which the editor doesn't have.");
+        if (!BY_KEY[key] && !(d.version === 1 && legacy.indexOf(key) >= 0)) throw new Error("The file uses `" + key + "`, which the editor doesn't have.");
         (d.cells[key] || []).forEach(function (label) {
           var m = /^([A-Za-z]+)(\d+)$/.exec(String(label)); if (!m) throw new Error(label + " isn't a cell like D7.");
           var id = colIndex(m[1].toUpperCase()) + "," + parseInt(m[2], 10);
           if (key === DATA.floor) return;
-          var list = addLayer(cells[id], key);               /* W4B: a cell under several terrains holds them all */
+          var list = BY_KEY[key] ? addLayer(cells[id], key) : (cells[id] || []).concat([key]);   /* W4B; a version 1 wall converts below */
           if (!list) throw new Error(label + " has more than " + MAX_LAYERS + " terrains.");
           cells[id] = list;
         });
@@ -723,13 +908,95 @@
         cells[id] = want.slice();
       });
       if (!(d.columns >= 1 && d.rows >= 1 && d.columns <= DATA.maxColumns && d.rows <= DATA.maxRows)) throw new Error("The file's grid size isn't valid.");
+      var segs = {}, note = "";
+      if (d.version === 1) {                              /* map edges plan step 11: square walls, doors, windows, levers -> lines */
+        var flat = {}; Object.keys(cells).forEach(function (id) { flat[id] = cells[id].join("+"); });
+        var conv = W.convertSquares(flat, d.columns, d.rows);
+        cells = {}; Object.keys(conv.cells).forEach(function (id) { cells[id] = conv.cells[id].split("+"); });
+        conv.segments.forEach(function (sg) { segs[sg.slice(0, 4).join(",")] = { kind: sg[4], dc: null, link: sg[5] || 0 }; });
+        var moved = conv.report.walls + conv.report.doors + conv.report.windows + conv.report.levers;
+        if (moved) note = "An older file: its " + moved + " wall, door, window and lever squares became wall lines.";
+      } else {
+        Object.keys(d.segments || {}).forEach(function (kind) {
+          if (!EDGE[kind]) throw new Error("The file has wall pieces of kind `" + kind + "`.");
+          (d.segments[kind] || []).forEach(function (it) {
+            var at = Array.isArray(it) ? it : (it && it.at), dc = Array.isArray(it) ? null : (it && it.dc != null ? it.dc : null);
+            if (!Array.isArray(at) || at.length !== 4) throw new Error("A `" + kind + "` piece isn't four numbers.");
+            W.splitSides(W.key(at.slice(0, 2), at.slice(2))).forEach(function (p) { segs[p.join(",")] = { kind: kind, dc: dc, link: 0 }; });
+          });
+        });
+        (d.links || []).forEach(function (grp, n) { (grp || []).forEach(function (at) { W.splitSides(W.key(at.slice(0, 2), at.slice(2))).forEach(function (p) { if (segs[p.join(",")]) segs[p.join(",")].link = n + 1; }); }); });
+      }
       snapshot();
       $("cols").value = d.columns; $("rows").value = d.rows; state.cols = d.columns; state.rows = d.rows;
+      state.segs = segs; $("uvttNote").textContent = note;
       state.cells = cells; if (DATA.ambients.some(function (a) { return a.level === d.ambient; })) state.ambient = d.ambient;
       $("sunlight").checked = d.sunlight === true;
       if (!state.img) state.blank = true;
       markAmbient(); readGrid(); $("fileError").textContent = "";
     }).catch(function (e) { $("fileError").textContent = e.message; }).then(function () { input.value = ""; });
+  });
+
+  /* ---- Universal VTT (map edges plan steps 15, 16, 18; docs/map-walls.js mirrors map_uvtt.py) ---- */
+  var uvtt = null;                                   /* {data, result, ppg} while a big file waits for its crop */
+  function applyUvtt(result, imgUrl, note) {
+    snapshot();
+    state.cols = result.columns; state.rows = result.rows; $("cols").value = result.columns; $("rows").value = result.rows;
+    state.cells = {}; Object.keys(result.cells).forEach(function (id) { state.cells[id] = String(result.cells[id]).split("+"); });
+    state.segs = {}; result.segments.forEach(function (sg) { state.segs[sg.slice(0, 4).join(",")] = { kind: sg[4], dc: sg[5] != null ? sg[5] : null, link: 0 }; });
+    if (result.ambient) { state.ambient = result.ambient; markAmbient(); }
+    var img = new Image();
+    img.onload = function () { state.img = img; state.blank = false; setMode("gridless"); readGrid(); draw(); counts(); };
+    img.src = imgUrl;
+    var r = result.report || {};
+    $("uvttNote").textContent = (note ? note + " " : "") + result.segments.length + " wall pieces, " + result.segments.filter(function (sg) { return String(sg[4]).indexOf("door") === 0; }).length +
+      " door pieces (click the windows with the Window brush)" +
+      (r.moved_max ? "; the furthest a wall end moved was " + r.moved_max + " of a square" : "") + ".";
+    $("cropRow").hidden = true;
+  }
+  function imageUrl(d) { var b64 = String(d.image || ""); return b64.indexOf("data:") === 0 ? b64 : "data:image/png;base64," + b64; }
+  $("uvttFile").addEventListener("change", function () {
+    var f = this.files[0]; if (!f) return; var input = this;
+    f.text().then(function (text) {
+      var d; try { d = JSON.parse(text); } catch (e) { throw new Error("That isn't a Universal VTT file: it isn't JSON."); }
+      if (!d || !d.resolution || !d.resolution.map_size) throw new Error("That isn't a Universal VTT file: it has no grid size.");
+      var result = W.uvttSnap(d, { outlines: $("uvttOutlines").checked, lights: $("uvttLights").checked });
+      if (!$("mapName").value) { $("mapName").value = f.name.replace(/\.[^.]*$/, "").replace(/[_-]+/g, " ").slice(0, 60); showFileName(); }
+      if (result.columns > DATA.maxColumns || result.rows > DATA.maxRows) {          /* DECIDED 7: the crop window */
+        uvtt = { data: d, result: result, ppg: +(d.resolution.pixels_per_grid || 70) };
+        $("cropHint").textContent = "This map is " + result.columns + " x " + result.rows + " squares; the bot takes at most " + DATA.maxColumns + " x " + DATA.maxRows +
+          ". Pick the top-left square of the part to use (you can come back and take another part as a second map).";
+        $("cropCol").max = Math.max(1, result.columns - DATA.maxColumns + 1); $("cropRow1").max = Math.max(1, result.rows - DATA.maxRows + 1);
+        $("cropRow").hidden = false; return;
+      }
+      applyUvtt(result, imageUrl(d), "");
+      tgEvent("uvtt-opened");
+    }).catch(function (e) { $("uvttNote").textContent = e.message; }).then(function () { input.value = ""; });
+  });
+  $("cropUse").addEventListener("click", function () {
+    if (!uvtt) return;
+    var cols = Math.min(DATA.maxColumns, uvtt.result.columns), rows = Math.min(DATA.maxRows, uvtt.result.rows);
+    var c0 = Math.max(1, Math.min(+$("cropCol").value || 1, uvtt.result.columns - cols + 1)), r0 = Math.max(1, Math.min(+$("cropRow1").value || 1, uvtt.result.rows - rows + 1));
+    var part = W.cropTo(uvtt.result, c0, r0, cols, rows), src = new Image(), ppg = uvtt.ppg;
+    src.onload = function () {
+      var cv = document.createElement("canvas"); cv.width = Math.round(cols * ppg); cv.height = Math.round(rows * ppg);
+      cv.getContext("2d").drawImage(src, (c0 - 1) * ppg, (r0 - 1) * ppg, cols * ppg, rows * ppg, 0, 0, cv.width, cv.height);
+      applyUvtt(part, cv.toDataURL("image/png"), "Columns " + colLetter(c0) + " to " + colLetter(c0 + cols - 1) + ", rows " + r0 + " to " + (r0 + rows - 1) + " of the big map.");
+    };
+    src.src = imageUrl(uvtt.data);
+  });
+  $("uvttDownload").addEventListener("click", function () {
+    if (!state.img) { $("uvttNote").textContent = "Load a map image first; the file carries it."; return; }
+    var l = layout(), cv = document.createElement("canvas"), ppg = Math.round(l.cs);
+    cv.width = state.cols * ppg; cv.height = state.rows * ppg;
+    cv.getContext("2d").drawImage(state.img, -l.ox, -l.oy, l.w, l.h);
+    var segs = Object.keys(state.segs).map(function (id) { return id.split(",").map(Number).concat([state.segs[id].kind]); });
+    var flat = {}; Object.keys(state.cells).forEach(function (id) { flat[id] = state.cells[id].join("+"); });
+    var body = W.uvttWrite(state.cols, state.rows, segs, flat, EDGE, { ambient: state.ambient, pixelsPerGrid: ppg, image: cv.toDataURL("image/png").split(",")[1] });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(body)], { type: "application/json" }));
+    a.download = fileName().replace(/\.json$/, "") + ".dd2vtt"; document.body.appendChild(a); a.click(); a.remove();
+    $("uvttNote").textContent = "Windows are written as doors (the format has no windows); a secret door as a wall.";
+    tgEvent("uvtt-downloaded");
   });
 
   buildPalette(); buildAmbients(); setMode("gridless"); counts(); draw();

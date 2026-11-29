@@ -18,6 +18,323 @@ window.TG_TERRAIN = {
   }
  ],
  "defaultAmbient": "bright",
+ "edgeTypes": [
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": true,
+   "color": [
+    25,
+    25,
+    25,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\u2b1b",
+   "family": null,
+   "key": "wall",
+   "label": "Wall",
+   "paintable": true,
+   "point": false,
+   "state": null,
+   "style": "solid"
+  },
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": true,
+   "color": [
+    80,
+    68,
+    55,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83e\udea8",
+   "family": null,
+   "key": "wall-stone",
+   "label": "Wall (stone)",
+   "paintable": true,
+   "point": false,
+   "state": null,
+   "style": "solid"
+  },
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": false,
+   "color": [
+    140,
+    200,
+    240,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83e\uddca",
+   "family": null,
+   "key": "wall-clear",
+   "label": "Wall (clear: glass, force)",
+   "paintable": true,
+   "point": false,
+   "state": null,
+   "style": "solid"
+  },
+  {
+   "blocksEffect": false,
+   "blocksMove": true,
+   "blocksSight": false,
+   "color": [
+    40,
+    40,
+    40,
+    255
+   ],
+   "cover": true,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udea7",
+   "family": null,
+   "key": "bars",
+   "label": "Bars (portcullis, arrow slit)",
+   "paintable": true,
+   "point": false,
+   "state": null,
+   "style": "dashed"
+  },
+  {
+   "blocksEffect": false,
+   "blocksMove": false,
+   "blocksSight": false,
+   "color": [
+    190,
+    150,
+    90,
+    255
+   ],
+   "cover": true,
+   "crossExtra": 5,
+   "emoji": "\ud83e\uddf1",
+   "family": null,
+   "key": "wall-low",
+   "label": "Low wall (cover, +5 ft to cross)",
+   "paintable": true,
+   "point": false,
+   "state": null,
+   "style": "thin"
+  },
+  {
+   "blocksEffect": false,
+   "blocksMove": false,
+   "blocksSight": true,
+   "color": [
+    150,
+    150,
+    150,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83c\udf90",
+   "family": null,
+   "key": "screen",
+   "label": "Screen (blocks sight only)",
+   "paintable": true,
+   "point": false,
+   "state": null,
+   "style": "dotted"
+  },
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": true,
+   "color": [
+    120,
+    72,
+    30,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udeaa",
+   "family": "door",
+   "key": "door",
+   "label": "Door (closed)",
+   "paintable": true,
+   "point": false,
+   "state": "closed",
+   "style": "door"
+  },
+  {
+   "blocksEffect": false,
+   "blocksMove": false,
+   "blocksSight": false,
+   "color": [
+    120,
+    72,
+    30,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udeaa",
+   "family": "door",
+   "key": "door-open",
+   "label": "Door (open)",
+   "paintable": false,
+   "point": false,
+   "state": "open",
+   "style": "door"
+  },
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": true,
+   "color": [
+    120,
+    72,
+    30,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udd12",
+   "family": "door",
+   "key": "door-locked",
+   "label": "Door (locked)",
+   "paintable": false,
+   "point": false,
+   "state": "locked",
+   "style": "door"
+  },
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": true,
+   "color": [
+    255,
+    105,
+    180,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udd75\ufe0f",
+   "family": "door",
+   "key": "door-secret",
+   "label": "Secret door",
+   "paintable": true,
+   "point": false,
+   "state": "secret",
+   "style": "door"
+  },
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": false,
+   "color": [
+    120,
+    190,
+    235,
+    255
+   ],
+   "cover": true,
+   "crossExtra": 0,
+   "emoji": "\ud83e\ude9f",
+   "family": "window",
+   "key": "window",
+   "label": "Window (closed)",
+   "paintable": true,
+   "point": false,
+   "state": "closed",
+   "style": "window"
+  },
+  {
+   "blocksEffect": false,
+   "blocksMove": false,
+   "blocksSight": false,
+   "color": [
+    120,
+    190,
+    235,
+    255
+   ],
+   "cover": true,
+   "crossExtra": 0,
+   "emoji": "\ud83e\ude9f",
+   "family": "window",
+   "key": "window-open",
+   "label": "Window (open)",
+   "paintable": false,
+   "point": false,
+   "state": "open",
+   "style": "window"
+  },
+  {
+   "blocksEffect": true,
+   "blocksMove": true,
+   "blocksSight": false,
+   "color": [
+    120,
+    190,
+    235,
+    255
+   ],
+   "cover": true,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udd12",
+   "family": "window",
+   "key": "window-locked",
+   "label": "Window (locked)",
+   "paintable": false,
+   "point": false,
+   "state": "locked",
+   "style": "window"
+  },
+  {
+   "blocksEffect": false,
+   "blocksMove": false,
+   "blocksSight": false,
+   "color": [
+    220,
+    180,
+    40,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udd79\ufe0f",
+   "family": "lever",
+   "key": "lever",
+   "label": "Lever (up)",
+   "paintable": true,
+   "point": true,
+   "state": "up",
+   "style": "solid"
+  },
+  {
+   "blocksEffect": false,
+   "blocksMove": false,
+   "blocksSight": false,
+   "color": [
+    220,
+    180,
+    40,
+    255
+   ],
+   "cover": false,
+   "crossExtra": 0,
+   "emoji": "\ud83d\udd79\ufe0f",
+   "family": "lever",
+   "key": "lever-down",
+   "label": "Lever (down)",
+   "paintable": false,
+   "point": true,
+   "state": "down",
+   "style": "solid"
+  }
+ ],
  "exclusiveGroups": [
   [
    "door",
@@ -92,6 +409,56 @@ window.TG_TERRAIN = {
  ],
  "floor": "floor",
  "format": "tablegoblin-terrain",
+ "lattice": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   2
+  ]
+ ],
+ "legacyKeys": [
+  "door",
+  "door-locked",
+  "door-open",
+  "lever",
+  "lever-down",
+  "wall",
+  "wall-stone",
+  "window",
+  "window-locked",
+  "window-open"
+ ],
  "maxColumns": 60,
  "maxLayers": 4,
  "maxRows": 60,
@@ -204,46 +571,6 @@ window.TG_TERRAIN = {
     55,
     185,
     150
-   ],
-   "waves": null
-  },
-  {
-   "badge": null,
-   "blocksMove": true,
-   "blocksSight": true,
-   "costExtra": 0,
-   "crosses": null,
-   "emoji": "\u2b1b",
-   "forcesSwim": false,
-   "hidden": false,
-   "key": "wall",
-   "label": "Wall",
-   "shapes": null,
-   "tint": [
-    200,
-    45,
-    45,
-    120
-   ],
-   "waves": null
-  },
-  {
-   "badge": null,
-   "blocksMove": true,
-   "blocksSight": true,
-   "costExtra": 0,
-   "crosses": null,
-   "emoji": "\ud83e\udea8",
-   "forcesSwim": false,
-   "hidden": false,
-   "key": "wall-stone",
-   "label": "Wall (stone)",
-   "shapes": null,
-   "tint": [
-    120,
-    110,
-    100,
-    170
    ],
    "waves": null
   },
@@ -390,55 +717,15 @@ window.TG_TERRAIN = {
   {
    "badge": null,
    "blocksMove": true,
-   "blocksSight": true,
+   "blocksSight": false,
    "costExtra": 0,
    "crosses": null,
-   "emoji": "\ud83d\udeaa",
+   "emoji": "\u25fc\ufe0f",
    "forcesSwim": false,
    "hidden": false,
-   "key": "door",
-   "label": "Door (closed)",
-   "shapes": [
-    [
-     "rect",
-     [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-     ],
-     null,
-     [
-      95,
-      45,
-      20,
-      255
-     ],
-     0.1
-    ],
-    [
-     "rect",
-     [
-      0.3,
-      0.14,
-      0.7,
-      0.86
-     ],
-     [
-      196,
-      150,
-      90,
-      245
-     ],
-     [
-      0,
-      0,
-      0,
-      255
-     ],
-     0.05
-    ]
-   ],
+   "key": "solid",
+   "label": "Solid (inside a wall)",
+   "shapes": null,
    "tint": null,
    "waves": null
   },
@@ -448,150 +735,12 @@ window.TG_TERRAIN = {
    "blocksSight": false,
    "costExtra": 0,
    "crosses": null,
-   "emoji": "\ud83e\ude9f",
+   "emoji": "\ud83e\udea8",
    "forcesSwim": false,
    "hidden": false,
-   "key": "window",
-   "label": "Window (closed)",
-   "shapes": [
-    [
-     "rect",
-     [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-     ],
-     [
-      150,
-      210,
-      255,
-      110
-     ],
-     null,
-     0.0
-    ],
-    [
-     "line",
-     [
-      [
-       0.12,
-       0.52
-      ],
-      [
-       0.52,
-       0.12
-      ]
-     ],
-     [
-      0,
-      0,
-      0,
-      70
-     ],
-     0.085
-    ],
-    [
-     "line",
-     [
-      [
-       0.12,
-       0.82
-      ],
-      [
-       0.82,
-       0.12
-      ]
-     ],
-     [
-      0,
-      0,
-      0,
-      70
-     ],
-     0.085
-    ],
-    [
-     "line",
-     [
-      [
-       0.48,
-       0.88
-      ],
-      [
-       0.88,
-       0.48
-      ]
-     ],
-     [
-      0,
-      0,
-      0,
-      70
-     ],
-     0.085
-    ],
-    [
-     "line",
-     [
-      [
-       0.12,
-       0.52
-      ],
-      [
-       0.52,
-       0.12
-      ]
-     ],
-     [
-      255,
-      255,
-      255,
-      240
-     ],
-     0.05
-    ],
-    [
-     "line",
-     [
-      [
-       0.12,
-       0.82
-      ],
-      [
-       0.82,
-       0.12
-      ]
-     ],
-     [
-      255,
-      255,
-      255,
-      240
-     ],
-     0.05
-    ],
-    [
-     "line",
-     [
-      [
-       0.48,
-       0.88
-      ],
-      [
-       0.88,
-       0.48
-      ]
-     ],
-     [
-      255,
-      255,
-      255,
-      240
-     ],
-     0.05
-    ]
-   ],
+   "key": "solid-stone",
+   "label": "Solid stone (inside a wall)",
+   "shapes": null,
    "tint": null,
    "waves": null
   },
@@ -645,95 +794,6 @@ window.TG_TERRAIN = {
       255
      ],
      0.05
-    ]
-   ],
-   "tint": null,
-   "waves": null
-  },
-  {
-   "badge": null,
-   "blocksMove": false,
-   "blocksSight": false,
-   "costExtra": 0,
-   "crosses": null,
-   "emoji": "\ud83d\udd79\ufe0f",
-   "forcesSwim": false,
-   "hidden": false,
-   "key": "lever",
-   "label": "Lever (up)",
-   "shapes": [
-    [
-     "rect",
-     [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-     ],
-     [
-      190,
-      190,
-      205,
-      160
-     ],
-     null,
-     0.0
-    ],
-    [
-     "rect",
-     [
-      0.05,
-      0.38,
-      0.17,
-      0.62
-     ],
-     [
-      50,
-      50,
-      60,
-      255
-     ],
-     [
-      0,
-      0,
-      0,
-      255
-     ],
-     0.02
-    ],
-    [
-     "poly",
-     [
-      [
-       0.17856725658119238,
-       0.5459626665871387
-      ],
-      [
-       0.6535148113149587,
-       0.14743434858148433
-      ],
-      [
-       0.5763802981525741,
-       0.055509015407206964
-      ],
-      [
-       0.10143274341880766,
-       0.45403733341286134
-      ]
-     ],
-     [
-      40,
-      40,
-      48,
-      255
-     ],
-     [
-      0,
-      0,
-      0,
-      255
-     ],
-     0.025
     ]
    ],
    "tint": null,
@@ -5327,5 +5387,5 @@ window.TG_TERRAIN = {
    "waves": null
   }
  ],
- "version": 1
+ "version": 2
 };
