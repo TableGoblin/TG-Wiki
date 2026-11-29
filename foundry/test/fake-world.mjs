@@ -13,6 +13,7 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
     if (!hooks.has(name)) hooks.set(name, []);
     hooks.get(name).push({fn, once});
   };
+  const hooksFor = name => (hooks.get(name) ?? []).map(h => h.fn);
   globalThis.Hooks = {
     on: (n, f) => on(n, f),
     once: (n, f) => on(n, f, true),
@@ -33,13 +34,48 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
   const keybindings = new Map();
   const moduleData = {id: "pf2e-table-goblin-tools", version: "0.1.0", api: null};
   const permissions = {SETTINGS_MODIFY: role >= 3};
-  const user = {id: userId, name: role >= 4 ? "Gamemaster" : "Player", role, isGM: role >= 3, can: p => !!permissions[p]};
+  const user = {id: userId, name: role >= 4 ? "Gamemaster" : "Player", role, isGM: role >= 3, active: true, can: p => !!permissions[p]};
+  // The world's users (a Collection in Foundry: iterable, get, activeGM). Tests add players and switch game.user.
+  const users = Object.assign([user], {get(id) { return this.find(u => u.id === id) ?? null; }});
+  Object.defineProperty(users, "activeGM", {
+    get() { return this.filter(u => u.isGM && u.active).sort((a, b) => (a.id > b.id ? 1 : -1))[0] ?? null; },
+  });
+  // Chat messages as documents: id, author, flags, update (dotted keys), stored in game.messages (Collection-like).
+  let mid = 0;
+  const messages = Object.assign([], {get(id) { return this.find(m => m.id === id) ?? null; }});
+  class FakeMessage {
+    constructor(data) {
+      const {author, actor, ...rest} = data;
+      Object.assign(this, {id: `m${++mid}`, flags: {}, rolls: [], ...structuredClone(rest)});
+      this.author = globalThis.game.users.get(author ?? globalThis.game.user.id) ?? globalThis.game.user;
+      this.actor = actor ?? null;
+    }
+    getFlag(ns, key) { return this.flags?.[ns]?.[key]; }
+    async update(data) {
+      if (this.author.id !== globalThis.game.user.id && !globalThis.game.user.isGM) throw new Error("no permission to update the message");
+      for (const [k, v] of Object.entries(data)) {
+        const path = k.split(".");
+        let o = this;
+        for (const part of path.slice(0, -1)) o = (o[part] ??= {});
+        o[path.at(-1)] = structuredClone(v);
+      }
+      return this;
+    }
+  }
+  const socketLog = [];
+  const socketHandlers = new Map();
   globalThis.game = {
     ...globalThis.game,
     system: {id: system, title: system === "sf2e" ? "Starfinder Second Edition" : system === "pf2e" ? "Pathfinder Second Edition" : system},
     user,
     userId,
-    users: [user],
+    users,
+    messages,
+    combat: null,
+    socket: {
+      emit(name, payload, options = {}) { socketLog.push({name, payload, options, from: globalThis.game.user.id}); },
+      on(name, fn) { socketHandlers.set(name, fn); },
+    },
     modules: new Map([[moduleData.id, moduleData]]),
     settings: {
       register(ns, key, cfg) { settings.set(`${ns}.${key}`, cfg); },
@@ -72,7 +108,22 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
   globalThis.ChatMessage = {
     getSpeaker: ({user: u}) => ({alias: u.name}),
     getWhisperRecipients: name => (name === "GM" ? [{id: "gm1"}] : []),
-    async create(data) { chat.push(data); return data; },
+    getSpeakerActor: () => null,
+    async create(data) {
+      const m = new FakeMessage(data);
+      chat.push(m);
+      messages.push(m);
+      return m;
+    },
+  };
+  /** A message as another client created it (an attack roll): stored, then createChatMessage fires on this client. */
+  const receive = async data => {
+    const m = new FakeMessage(data);
+    messages.push(m);
+    const out = [];
+    for (const h of hooksFor("createChatMessage")) out.push(h(m, {}, m.author.id));
+    await Promise.all(out);
+    return m;
   };
   let n = 0;
   globalThis.Folder = {async create(data) { const f = {id: `f${++n}`, folder: null, ...data}; folders.push(f); return f; }};
@@ -118,5 +169,5 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
     Hooks.callAll("getSceneControlButtons", c);
     return c;
   };
-  return {game: globalThis.game, api: moduleData.api, settings, values, menus, keybindings, notes, chat, journals, folders, controls, user, permissions};
+  return {game: globalThis.game, api: moduleData.api, receive, messages, socketLog, socketHandlers, FakeMessage, hooksFor, settings, values, menus, keybindings, notes, chat, journals, folders, controls, user, permissions};
 }

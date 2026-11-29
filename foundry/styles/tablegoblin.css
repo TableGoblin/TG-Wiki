@@ -74,3 +74,16 @@
 .tgt-card .tgt-card-head img { border: 0; }
 .tgt-card .tgt-card-src { font-size: 0.85em; opacity: 0.8; margin: 2px 0; }
 .tgt-card .tgt-card-credit { font-size: 0.75em; opacity: 0.7; margin-top: 4px; }
+
+/* Crit / fumble cards in chat */
+.tgt-crit-card .tgt-crit-how, .tgt-crit-picker .tgt-crit-how { font-size: 0.9em; margin: 2px 0; }
+.tgt-crit-card .tgt-crit-flavor { margin: 4px 0; }
+.tgt-crit-card .tgt-crit-gm { font-size: 0.85em; opacity: 0.8; margin: 4px 0 0; }
+.tgt-crit-fumble h3 { color: #8a3324; }
+.tgt-crit-picker .tgt-crit-options { margin: 4px 0; padding-left: 18px; }
+.tgt-crit-picker .tgt-crit-option { margin: 0 0 6px; }
+.tgt-crit-picker .tgt-crit-option p { margin: 2px 0; }
+.tgt-crit-picker .tgt-crit-option.tgt-picked { font-weight: bold; }
+.tgt-crit-picker .tgt-crit-words { font-size: 0.85em; opacity: 0.8; font-weight: normal; }
+.tgt-crit-draw { margin-top: 4px; }
+.tgt-crit-draw button { width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; }

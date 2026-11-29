@@ -103,6 +103,62 @@
     "Keys": {
       "OpenGmScreen": "Open the Table Goblin GM Screen",
       "OpenGmScreenHint": "Opens the GM Screen (if your role has access)."
+    },
+    "Crit": {
+      "Title": "Crit cards",
+      "TabIntro": "Critical hit and fumble cards from Table Goblin, drawn in chat on a Strike or spell attack roll. The card posts for everyone to see; with more than one card offered, the player who rolled picks in a private message (the GM can pick for them, and picks for NPCs). No pick in 30 seconds: one is chosen at random.",
+      "Enabled": "Draw a card automatically on qualifying attack rolls",
+      "EnabledHint": "Off by default. The rules below say which rolls qualify.",
+      "Players": "Player characters' attacks",
+      "Creatures": "NPCs' and other creatures' attacks",
+      "RuleOff": "Off",
+      "RuleNat": "Natural 20 and natural 1 only",
+      "RuleAll": "Every critical hit and critical failure",
+      "RulesHint": "A natural 20 always draws a critical card, even when it only turns a miss into a hit; a natural 20 that still misses draws one whose other effects apply and that deals no damage. Natural 20 and natural 1 only: a fumble card needs a critical failure on a natural 1. Every critical: any critical hit or critical failure draws.",
+      "Draws": "Cards offered",
+      "Draws1": "1 (posted at once)",
+      "Draws2": "2 (the roller picks)",
+      "Draws3": "3 (the roller picks)",
+      "DrawsHint": "With 2 or 3, the player who rolled picks privately; the GM can pick for them and picks for NPCs.",
+      "Genre": "Card style",
+      "GenreAuto": "By the world's system (Pathfinder: fantasy, Starfinder: sci-fi)",
+      "GenreFantasy": "Fantasy",
+      "GenreScifi": "Sci-fi",
+      "GenreHint": "Universal cards are always in the deck; sci-fi cards join in a sci-fi game, and cards for tech weapons need the tech trait.",
+      "Post": "The chosen card is seen by",
+      "PostPublic": "Everyone",
+      "PostRoller": "The roller and the GMs",
+      "PostGm": "The GMs only",
+      "PostHint": "Who sees the posted card. The picker itself is always private to the roller and the GMs.",
+      "Manual": "Show a \"Draw a card\" button on critical and fumbled attack rolls",
+      "ManualHint": "For the roles allowed to use Crit cards on the Permissions tab (GM only by default); it works whether automatic drawing is on or off.",
+      "DamageHint": "This version never changes a damage roll: each card says what happens to the damage (for example normal damage instead of double), and the GM applies it.",
+      "CritCard": "Critical card",
+      "FumbleCard": "Fumble card",
+      "PickTitle": "Pick a critical card",
+      "PickFumbleTitle": "Pick a fumble card",
+      "Pick": "Pick this card",
+      "PickPrompt": "For {name}: pick one within {seconds} seconds, or one is chosen at random.",
+      "PickDone": "{title} {how}",
+      "DrawCrit": "Draw a critical card",
+      "DrawFumble": "Draw a fumble card",
+      "NoCards": "No Table Goblin card fits this attack.",
+      "GmNote": "GM: Table Goblin doesn't change the damage roll; apply the damage rule above and the card's effects yourself.",
+      "How": {
+        "Picked": "(picked by {name})",
+        "Gm": "(picked by the GM)",
+        "Random": "(chosen at random: no pick in {seconds} s)",
+        "Auto": "(drawn for {name})"
+      },
+      "Damage": {
+        "Crit": "Critical damage as rolled.",
+        "NormalHit": "Normal damage instead of double.",
+        "BonusDie": "One more damage die of the attack's type on top of the damage.",
+        "AsRolled": "A natural 20 that only hits: damage as rolled, not doubled.",
+        "NoDamage": "No damage (the attack still misses); the card's other effects apply.",
+        "Unknown": "No target was set, so the GM judges the hit: on a critical hit, the card's damage rule applies.",
+        "Fumble": "A miss as usual."
+      }
     }
   }
 }

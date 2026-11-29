@@ -11,7 +11,13 @@ brings the web tools to your table.
   post any part to chat, or save the shown sections as a journal entry. Ticks are remembered per user. The world's game system
   picks the screen (Pathfinder or Starfinder).
 
-More tools follow (critical hit and fumble cards, pocket trinkets, monster parts, towns and shops, a treasure planner, NPC import).
+- **Crit cards** -- critical hit and fumble cards in chat. On a Strike or spell attack roll that qualifies (a natural 20, a natural-1
+  fumble, or every critical, chosen separately for player characters and for NPCs), a card is drawn for the attack's damage type,
+  mode and traits and posted for everyone. Offer 2 or 3 cards and the player who rolled picks privately (the GM can pick for them,
+  and picks for NPCs); no pick in 30 seconds and one is chosen at random. Off by default; a "Draw a card" button on critical and
+  fumbled attack rolls works either way. Cards say what happens to the damage; the GM applies it (the module never changes a roll).
+
+More tools follow (pocket trinkets, monster parts, towns and shops, a treasure planner, NPC import).
 
 ## Install
 
@@ -30,6 +36,8 @@ Foundry VTT v14 (v13 also works). Enable the module in a Pathfinder Second Editi
 - **Game Settings -> Configure Settings -> PF2e Table Goblin Tools -> Open Table Goblin settings**: one window with a tab per tool.
   The **Permissions** tab chooses which roles (Player, Trusted Player, Assistant GM, Game Master) may open the settings window
   and each tool. Everything is Game Master only until you allow more roles.
+- Crit cards: turn them on, and choose the rules, the number of cards, the card style and who sees the card, on the **Crit cards**
+  tab. Macros: `api.critCards.draw(messageId)` draws for an attack-roll chat message.
 
 ## Data and privacy
 

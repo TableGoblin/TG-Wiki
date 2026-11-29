@@ -3,9 +3,11 @@
 // Targets Foundry v14 (works on v13: only APIs common to both are used -- ApplicationV2, the record-shaped scene controls, "user"
 // scoped settings).
 
+import {CRIT_CARDS_TOOL} from "./apps/crit-cards-tab.mjs";
 import {GM_SCREEN_TOOL} from "./apps/gm-screen-tab.mjs";
 import {openGmScreen} from "./apps/gm-screen.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
+import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
 import {canAccess, effectiveApiBase, migrateConfig} from "./settings/config.mjs";
@@ -107,7 +109,11 @@ Hooks.once("init", () => {
     },
     notify,
   });
-  if (system) registerTool({...GM_SCREEN_TOOL, open: openGmScreen});
+  if (system) {
+    registerTool({...GM_SCREEN_TOOL, open: openGmScreen});
+    registerTool(CRIT_CARDS_TOOL);              // works in chat; no window of its own
+    installCritCards();
+  }
 });
 
 Hooks.once("setup", () => {
@@ -126,6 +132,8 @@ Hooks.once("setup", () => {
     get data() { return services.data; },
     /** The tools this world offers, in tab order. */
     tools: () => orderedTools(services.system).map(x => x.id),
+    /** Crit / fumble cards: draw for an attack-roll chat message by id (as the "Draw a card" button does). For macros. */
+    critCards: {draw: messageId => drawForMessage(game.messages?.get(messageId), {manual: true})},
     /** "pf2e" | "sf2e" | null */
     get system() { return services.system; },
     version: services.moduleVersion,

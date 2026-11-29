@@ -19,8 +19,12 @@ const TOOL_DEFAULTS = {
   "gm-screen": {postMode: "whisper"},
 };
 
-export function registerToolDefaults(toolId, defaults) {
+const TOOL_NORMALIZERS = {};
+
+/** A tool's option defaults; `normalize` (optional) cleans a merged value (enums, ranges) during migration. */
+export function registerToolDefaults(toolId, defaults, normalize = null) {
   TOOL_DEFAULTS[toolId] = {...defaults};
+  if (normalize) TOOL_NORMALIZERS[toolId] = normalize;
 }
 
 export function toolDefaults(toolId) {
@@ -74,7 +78,7 @@ export function migrateConfig(raw) {
     const have = src[id] && typeof src[id] === "object" ? src[id] : {};
     const merged = {...base[id]};
     for (const k of Object.keys(merged)) if (have[k] !== undefined && typeof have[k] === typeof merged[k]) merged[k] = have[k];
-    out[id] = merged;
+    out[id] = TOOL_NORMALIZERS[id] ? TOOL_NORMALIZERS[id](merged) : merged;
   }
   const gs = out["gm-screen"];
   if (!["whisper", "public"].includes(gs.postMode)) gs.postMode = "whisper";

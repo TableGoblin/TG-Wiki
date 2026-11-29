@@ -7,7 +7,7 @@ import {assert, eq, test} from "./runner.mjs";
 const stage = document.createElement("div");
 stage.hidden = true;
 document.body.append(stage);
-const W = await createFakeWorld({system: "pf2e", role: 4, stage});
+export const W = await createFakeWorld({system: "pf2e", role: 4, stage});
 const ID = "pf2e-table-goblin-tools";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
@@ -21,7 +21,7 @@ test("init registers one hidden world config, one per-user view state, ONE setti
 });
 
 test("the api: tools, system, data, open", async () => {
-  eq(W.api.tools(), ["gm-screen"]);
+  eq(W.api.tools(), ["gm-screen", "crit-cards"]);
   eq(W.api.system, "pf2e");
   eq((await W.api.data.get("gm-screen-pf2e")).system, "pf2e");
 });

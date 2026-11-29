@@ -1,8 +1,8 @@
 {
   "id": "pf2e-table-goblin-tools",
   "title": "PF2e Table Goblin Tools",
-  "description": "Table Goblin's free GM tools inside Foundry VTT for Pathfinder Second Edition and Starfinder Second Edition worlds. First tool: a GM Screen with the rules a GM reaches for mid-session. The rules data comes from tablegoblin.com (public files; nothing is sent, no login) and is saved in the browser, with a bundled copy for offline play.",
-  "version": "0.1.0",
+  "description": "Table Goblin's free GM tools inside Foundry VTT for Pathfinder Second Edition and Starfinder Second Edition worlds. Tools: a GM Screen with the rules a GM reaches for mid-session, and critical hit / fumble cards drawn on a natural 20 or a critical attack. The rules data comes from tablegoblin.com (public files; nothing is sent, no login) and is saved in the browser, with a bundled copy for offline play.",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -13,6 +13,7 @@
       "url": "https://tablegoblin.com"
     }
   ],
+  "socket": true,
   "esmodules": [
     "scripts/main.mjs"
   ],
@@ -42,7 +43,7 @@
   },
   "url": "https://tablegoblin.com",
   "manifest": "https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json",
-  "download": "https://github.com/TableGoblin/TG-Wiki/releases/download/module-v0.1.0/module.zip",
+  "download": "https://github.com/TableGoblin/TG-Wiki/releases/download/module-v0.2.0/module.zip",
   "readme": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/README.md",
   "changelog": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/CHANGELOG.md",
   "bugs": "https://github.com/TableGoblin/TG-Wiki/issues",
