@@ -1,0 +1,50 @@
+# PF2e Table Goblin Tools
+
+Table Goblin's free GM tools inside Foundry VTT, for **Pathfinder Second Edition** (`pf2e`) and **Starfinder Second Edition**
+(`sf2e`) worlds. Table Goblin is a Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
+brings the web tools to your table.
+
+## Tools
+
+- **GM Screen** -- the rules a GM reaches for mid-session: conditions, DCs by level, DC adjustments, simple DCs and 50+ more
+  sections in three groups. Tick the sections you want, untick parts of a section you don't need, fold, search the whole screen,
+  post any part to chat, or save the shown sections as a journal entry. Ticks are remembered per user. The world's game system
+  picks the screen (Pathfinder or Starfinder).
+
+More tools follow (critical hit and fumble cards, pocket trinkets, monster parts, towns and shops, a treasure planner, NPC import).
+
+## Install
+
+In Foundry's setup screen: **Add-on Modules -> Install Module**, paste this manifest URL and click Install:
+
+```
+https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json
+```
+
+Foundry VTT v14 (v13 also works). Enable the module in a Pathfinder Second Edition or Starfinder Second Edition world.
+
+## Use
+
+- The GM Screen button sits at the bottom of the **Token controls** (left toolbar). A keybinding can be set under
+  **Configure Controls**. Macros: `game.modules.get("pf2e-table-goblin-tools").api.open("gm-screen")`.
+- **Game Settings -> Configure Settings -> PF2e Table Goblin Tools -> Open Table Goblin settings**: one window with a tab per tool.
+  The **Permissions** tab chooses which roles (Player, Trusted Player, Assistant GM, Game Master) may open the settings window
+  and each tool. Everything is Game Master only until you allow more roles.
+
+## Data and privacy
+
+The module downloads public data files from `https://tablegoblin.com/api/v1/` and saves them in your browser (IndexedDB) so the
+tools work offline; a copy bundled with each release is the last fallback. It sends nothing about you, your world or your
+players, needs no login and runs no code from the network (the tools' code ships inside the module).
+
+## Credits
+
+Rules text from Paizo's Pathfinder Second Edition and Starfinder Second Edition, used under the ORC License (see
+[ORC-NOTICE.md](ORC-NOTICE.md)). Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
+
+## Development
+
+No build step: plain ES modules, loaded by Foundry as they are. Tests run in a browser: serve this folder over http (the bot
+repo's `tools/site_api_serve.py --directory <this folder> --port 8994` sends the right types and CORS) and open `test/index.html`;
+`test/preview.html` renders the windows with the bundled data outside Foundry. Releases: push a tag `module-vX.Y.Z`; the workflow
+runs `tools/build_release.py` and publishes `module.json` + `module.zip` on a GitHub Release.

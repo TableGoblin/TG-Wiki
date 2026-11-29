@@ -1,0 +1,36 @@
+# Release PF2e Table Goblin Tools (the Foundry VTT module in foundry/) when a tag module-vX.Y.Z is pushed. The "module-" prefix
+# keeps it apart from the site's own version labels (v0.NNNN, v0.NNNN.1).
+# Builds with foundry/tools/build_release.py (fresh data snapshot + vendored libraries from tablegoblin.com/api/v1, stamped
+# module.json, module.zip) and publishes module.json + module.zip as the GitHub Release's assets, so the stable manifest URL
+#   https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json
+# always points at the newest release. Nothing else in the repo (the site) is touched.
+name: Foundry module release
+
+on:
+  push:
+    tags:
+      - "module-v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the module
+        run: |
+          python3 foundry/tools/build_release.py \
+            --version "${GITHUB_REF_NAME#module-v}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --out dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/module.json dist/module.zip \
+            --title "PF2e Table Goblin Tools ${GITHUB_REF_NAME}" \
+            --notes "PF2e Table Goblin Tools ${GITHUB_REF_NAME}. Install in Foundry with the manifest URL https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/module.json -- changes: foundry/CHANGELOG.md."

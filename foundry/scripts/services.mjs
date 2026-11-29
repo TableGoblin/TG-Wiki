@@ -1,0 +1,32 @@
+// The module's runtime services, set once by main.mjs (or by the browser harness). The apps read them here instead of importing
+// main.mjs (no import cycle, and the harness can stand in its own).
+//
+//   data            the data client (scripts/data/client.mjs)
+//   system          "pf2e" | "sf2e" | null (an unsupported world)
+//   moduleVersion   module.json version
+//   getConfig()     the migrated world config
+//   saveConfig(c)   Promise -- writes the world setting (needs Foundry's "Modify configuration settings" permission)
+//   canSaveConfig() boolean
+//   userRole()      the current user's role number
+//   getViewState(kind)       per-user view state object (e.g. "gm-screen:pf2e")
+//   setViewState(kind, s)    Promise
+//   notify(level, key, data) a ui notification (level: info | warn | error)
+
+export const services = {
+  data: null,
+  system: null,
+  moduleVersion: "0.0.0",
+  getConfig: () => ({}),
+  saveConfig: async () => {},
+  canSaveConfig: () => false,
+  userRole: () => 0,
+  isGM: () => false,
+  getViewState: () => ({}),
+  setViewState: async () => {},
+  notify: () => {},
+};
+
+export function setServices(values) {
+  Object.assign(services, values);
+  return services;
+}

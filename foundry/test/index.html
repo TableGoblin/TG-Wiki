@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Goblin module tests</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  li { font-family: ui-monospace, monospace; white-space: pre-wrap; }
+  .pass { color: #2f6b3a; } .fail { color: #b00020; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>PF2e Table Goblin Tools: browser tests</h1>
+<p id="summary">running...</p>
+<ol id="results"></ol>
+<script type="module">
+  import {installI18n} from "./foundry-stub.mjs";
+  import {run} from "./runner.mjs";
+  await installI18n();
+  await import("./client.test.mjs");
+  await import("./config.test.mjs");
+  await import("./gm-screen.test.mjs");
+  await import("./panel.test.mjs");
+  await import("./main.test.mjs");
+  window.TG_TEST_RESULT = await run();
+</script>
+</body>
+</html>

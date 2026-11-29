@@ -1,0 +1,108 @@
+{
+  "TGT": {
+    "Settings": {
+      "Title": "Table Goblin",
+      "MenuName": "Table Goblin",
+      "MenuLabel": "Open Table Goblin settings",
+      "MenuHint": "Data, permissions and each tool's options, in one window with a tab per tool.",
+      "Tabs": {
+        "General": "General",
+        "Access": "Permissions"
+      },
+      "General": {
+        "Intro": "Table Goblin's free tools, inside Foundry. The rules data comes from tablegoblin.com and is saved in this browser, so the tools keep working offline.",
+        "System": "This world runs {system}; every tool follows it.",
+        "NoSystem": "This world's game system isn't supported. Table Goblin Tools work in Pathfinder Second Edition and Starfinder Second Edition worlds."
+      },
+      "Data": {
+        "Legend": "Table Goblin data",
+        "SiteOk": "{host} is reachable (data of {date}, {count} datasets).",
+        "SiteDown": "{host} can't be reached right now; the tools use the saved or bundled data.",
+        "Privacy": "The module only downloads public files. It sends nothing about you, your world or your players, and needs no login.",
+        "Dataset": "Dataset",
+        "Revision": "Revision",
+        "Source": "Loaded from",
+        "Date": "Data date",
+        "FromSite": "tablegoblin.com",
+        "FromSaved": "Saved copy",
+        "FromBundled": "Bundled with the module",
+        "NotLoaded": "Not loaded yet",
+        "None": "No data loaded yet.",
+        "Storage": "Saved copies live in this browser ({kind}).",
+        "Check": "Check for new data now",
+        "Clear": "Clear saved data",
+        "Checked": "Checked tablegoblin.com for new data.",
+        "Cleared": "Saved Table Goblin data cleared from this browser."
+      },
+      "Developer": {
+        "Legend": "Developer",
+        "Enable": "Developer mode: load data from another address",
+        "ApiBase": "Site data address",
+        "ApiBaseHint": "For testing unpublished data, e.g. http://127.0.0.1:8765/api/v1/ from the site's dev server. Turn developer mode off to go back to tablegoblin.com."
+      },
+      "Access": {
+        "Intro": "Choose which Foundry roles may open this settings window and each tool. The Game Master always may.",
+        "Config": "This settings window",
+        "GmAlways": "Game Masters always have access, so no one can be locked out.",
+        "SaveNeeds": "Saving changes here needs Foundry's \"Modify Configuration Settings\" permission (Assistant GMs have it by default); other roles see the settings read-only."
+      },
+      "Roles": {
+        "PLAYER": "Player",
+        "TRUSTED": "Trusted Player",
+        "ASSISTANT": "Assistant GM",
+        "GAMEMASTER": "Game Master"
+      },
+      "Save": "Save changes",
+      "Saved": "Table Goblin settings saved.",
+      "ReadOnly": "You can view these settings, but saving them needs the \"Modify Configuration Settings\" permission.",
+      "NoAccess": "The GM hasn't given your role access to the Table Goblin settings."
+    },
+    "GmScreen": {
+      "Title": "GM Screen",
+      "Open": "Open the GM Screen",
+      "Count": "{shown} of {total} shown",
+      "Matches": "{count} matching parts",
+      "Filter": "Search the whole screen",
+      "ClearFilter": "Clear the search",
+      "ShowAll": "Show all",
+      "Defaults": "Defaults",
+      "HideAll": "Hide all",
+      "ExpandAll": "Expand all sections",
+      "CollapseAll": "Collapse all sections",
+      "Journal": "Save as journal",
+      "JournalHint": "Create or update the journal entry \"Table Goblin GM Screen\" with one page per shown section (share it with players if you like).",
+      "JournalName": "Table Goblin GM Screen",
+      "JournalSaved": "Saved the journal entry \"{name}\".",
+      "JournalEmpty": "Tick at least one section first.",
+      "Choose": "Choose sections",
+      "Empty": "Nothing to show. Tick a section above, or change the search.",
+      "Post": "Post",
+      "PostHint": "Post this part to chat",
+      "TabIntro": "The rules a GM reaches for mid-session, from the Table Goblin GM screen. The world's game system picks the screen. Each user's ticks and folds are remembered for them.",
+      "PostMode": "Post to chat as",
+      "PostWhisper": "A whisper to the GMs",
+      "PostPublic": "A public message",
+      "PostModeHint": "Who sees the parts posted from the GM Screen.",
+      "TabAccessHint": "Players may open the GM Screen too if you allow their role on the Permissions tab. It shows rules only."
+    },
+    "Errors": {
+      "UnsupportedSystem": "Table Goblin Tools work in Pathfinder Second Edition and Starfinder Second Edition worlds only.",
+      "UnsupportedSystemReady": "PF2e Table Goblin Tools works with Pathfinder Second Edition and Starfinder Second Edition only; it stays idle in this {system} world.",
+      "NoToolAccess": "The GM hasn't given your role access to the {tool}.",
+      "UnknownTool": "There is no Table Goblin tool called \"{tool}\" in this version."
+    },
+    "Data": {
+      "UpdateModule": "tablegoblin.com has newer data than this version of PF2e Table Goblin Tools understands. The tools keep using the data this version knows; update the module when you can.",
+      "Offline": "Using saved Table Goblin data from {date}; tablegoblin.com could not be reached.",
+      "Bundled": "Using the Table Goblin data bundled with the module ({date})."
+    },
+    "Footer": {
+      "Site": "Table Goblin: tablegoblin.com",
+      "Bot": "Add the Table Goblin bot to Discord"
+    },
+    "Keys": {
+      "OpenGmScreen": "Open the Table Goblin GM Screen",
+      "OpenGmScreenHint": "Opens the GM Screen (if your role has access)."
+    }
+  }
+}

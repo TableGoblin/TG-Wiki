@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Goblin module preview</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../styles/tablegoblin.css">
+<style>
+  /* A rough stand-in for Foundry's dark window chrome; the module's own CSS is the real file above. */
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 14px/1.45 "Signika", system-ui, sans-serif; background: #1b1d22; color: #e8e4da; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px; background: #0f1013; position: sticky; top: 0; z-index: 9; }
+  .bar a, .bar button { color: #e8e4da; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  #stage { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .application { background: #26282e; border: 1px solid #4b4a44; border-radius: 6px; box-shadow: 0 0 12px #000a; display: flex; flex-direction: column;
+    max-width: 100%; max-height: 80vh; resize: both; overflow: hidden; }
+  .application .window-header { display: flex; gap: 8px; align-items: center; padding: 4px 8px; background: #111; border-bottom: 1px solid #4b4a44; }
+  .application .window-header h1 { font-size: 15px; margin: 0; flex: 1; }
+  .application .window-content { padding: 8px; flex: 1 1 auto; min-height: 0; }
+  button, input, select { font: inherit; background: #3a3c42; color: #e8e4da; border: 1px solid #5b5a54; border-radius: 3px; }
+  a { color: #e1b65b; }
+  aside { background: #26282e; border: 1px solid #4b4a44; border-radius: 6px; padding: 8px; max-height: 80vh; overflow: auto; }
+  aside .msg { border-bottom: 1px solid #4b4a44; padding: 6px 0; font-size: 13px; }
+  aside h2 { font-size: 15px; margin: 4px 0; }
+  .note { font-size: 12px; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>Preview (not Foundry)</strong>
+  <label>System <select id="system"><option>pf2e</option><option>sf2e</option><option>dnd5e</option></select></label>
+  <label>Role <select id="role"><option value="4">Game Master</option><option value="3">Assistant GM</option><option value="2">Trusted Player</option><option value="1">Player</option></select></label>
+  <label>Data <select id="api"><option value="">bundled (site unreachable)</option><option value="https://tablegoblin.com/api/v1/">tablegoblin.com</option><option value="http://localhost:8765/api/v1/">dev server :8765</option></select></label>
+  <button id="go">Reload</button>
+  <button id="openScreen"><i class="fa-solid fa-book-open"></i> GM Screen button</button>
+  <button id="openSettings"><i class="fa-solid fa-dice-d20"></i> Settings button</button>
+  <span class="note" id="controls"></span>
+</div>
+<main>
+  <div id="stage"></div>
+  <aside><h2>Notifications</h2><div id="notes"></div><h2>Chat</h2><div id="chat"></div><h2>Journals</h2><div id="journals"></div></aside>
+</main>
+<script type="module">
+  import {createFakeWorld} from "./fake-world.mjs";
+  const step = s => { document.body.dataset.step = s; };
+  window.addEventListener("unhandledrejection", e => { document.body.dataset.error = String(e.reason?.stack ?? e.reason); });
+  step("start");
+  const q = new URLSearchParams(location.search);
+  const system = q.get("system") || "pf2e", role = Number(q.get("role") || 4), api = q.get("api") || "";
+  for (const [id, v] of [["system", system], ["role", String(role)], ["api", api]]) document.getElementById(id).value = v;
+  document.getElementById("go").onclick = () => {
+    const p = new URLSearchParams({system: document.getElementById("system").value, role: document.getElementById("role").value, api: document.getElementById("api").value});
+    location.search = p.toString();
+  };
+  const W = await createFakeWorld({system, role, stage: document.getElementById("stage"), apiBase: api || null});
+  window.TG_WORLD = W;
+  step("world");
+  const tools = W.controls().tokens.tools;
+  document.getElementById("controls").textContent = "Token controls: " + Object.values(tools).map(t => `${t.name}${t.visible === false ? " (hidden)" : ""}`).join(", ");
+  document.getElementById("openScreen").onclick = () => W.api.open("gm-screen");
+  const {TGSettingsPanel} = await import("../scripts/settings/panel.mjs");
+  document.getElementById("openSettings").onclick = () => new TGSettingsPanel().render({force: true});
+  const show = () => {
+    document.getElementById("notes").innerHTML = W.notes.map(n => `<div class="msg">${n.join(" | ")}</div>`).join("");
+    document.getElementById("chat").innerHTML = W.chat.map(m => `<div class="msg">${m.whisper ? "<em>whisper</em>" : "<em>public</em>"}${m.content}</div>`).join("");
+    document.getElementById("journals").innerHTML = W.journals.map(j => `<div class="msg"><b>${j.name}</b>: ${j.pages.map(p => p.name).join(", ")}</div>`).join("");
+  };
+  setInterval(show, 500);
+  step("opening");
+  if (q.get("open") !== "none") {
+    await W.api.open("gm-screen");
+    if (q.get("open") === "both") await new TGSettingsPanel().render({force: true});
+  }
+  step("done");
+</script>
+</body>
+</html>
