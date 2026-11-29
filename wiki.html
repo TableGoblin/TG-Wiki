@@ -59,6 +59,7 @@
       <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Install Table Goblin</a>
       <a class="top" href="index.html"><span>Home</span></a>
       <a class="top" href="changelog.html"><span>Change Log</span></a>
+      <a class="top" href="commands.html"><span>Commands</span></a>
       <a class="top" href="wiki.html" aria-current="page"><span>Wiki</span></a>
       <div class="rail-sub">
         <a href="wiki.html#start"><span>Getting Started</span></a>
@@ -84,8 +85,10 @@
         <a href="npc-builder.html"><span>NPC builder</span></a>
         <a href="item-builder.html"><span>Item builder</span></a>
         <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="challenge-builder.html"><span>Challenge builder</span></a>
         <a href="map-prep.html"><span>Map prep</span></a>
         <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
         <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
         <a href="monster-parts.html"><span>Monster Parts</span></a>
       </div>
@@ -96,7 +99,7 @@
     <div class="wrap">
       <header class="hero">
         <h1>Your table has a goblin in it now.</h1>
-        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html" aria-current="page">Wiki</a><a href="changelog.html">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html" aria-current="page">Wiki</a><a href="changelog.html">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
         <p class="lede">Every command, what it does, and how the pieces fit together.</p>
       </header>
 
@@ -276,7 +279,7 @@
           <div class="cmd-row"><div class="cmd">/tgm auto_saves <b>enabled</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Chooses who rolls a player's saving throw. <b>Off (default):</b> the player gets a button and rolls their own — most of the fun of failing a save is failing it yourself. <b>On:</b> the bot rolls for them, to keep things moving. A creature's save is always rolled by the bot either way.</div></div>
           <div class="cmd-row"><div class="cmd">/tgm environment</div><span class="badge b-gm">gm only</span>
-            <div class="desc">Where the party is &mdash; forest, jungle, aquatic, settlement, underground, snow, stone&hellip; (pick every tag that fits). Feats that only work in certain surroundings read it: Woodcraft in a forest, Rock Runner on stone, Pelagic Aptitude underwater, Terrain Expertise's +1 Survival in its chosen terrain. Urban, rubble, underbrush, rocky ground, sand, ice and the ocean are tags too. A fight can override it with <code>/tge environment</code>, and on a battle map the square a token stands on adds its own (<code>/tgmap terrain</code>, Environment). The same panel (also the GM dashboard's 🌲 Environment button) sets the <b>temperature</b>, from incredible cold to incredible heat: <b>Apply exposure</b> deals its cold or fire damage for the game time since it was last counted (minor 1d6 or moderate 4d6 each interval, resistances counted), one step milder with Environmental Guide, nothing to a character protected by a Cooling or Witchwarg Elixir, Environmental Endurance, Wandering Oasis or Vernai Shell. It is never automatic, and fatigue from a long stay is a reminder for the GM.</div></div>
+            <div class="desc">Where the party is &mdash; forest, jungle, aquatic, settlement, underground, snow, stone&hellip; (pick every tag that fits). Feats that only work in certain surroundings read it: Woodcraft in a forest, Rock Runner on stone, Pelagic Aptitude underwater, Terrain Expertise's +1 Survival in its chosen terrain. Urban, rubble, underbrush, rocky ground, sand, ice and the ocean are tags too. A fight can override it with <code>/tge environment</code>, and on a battle map the square a token stands on adds its own (<code>/tgmap terrain</code>, Environment). The same panel (also the GM dashboard's 🌲 Environment button) sets the <b>temperature</b>, from incredible cold to incredible heat: <b>Apply exposure</b> deals its cold or fire damage for the game time since it was last counted (minor 1d6 or moderate 4d6 each interval, resistances counted), one step milder with Environmental Guide, nothing to a character protected by a Cooling or Witchwarg Elixir, Environmental Endurance, Wandering Oasis or Vernai Shell. It is never automatic, and fatigue from a long stay is a reminder for the GM. <b>Supplies &amp; march</b> keeps the travel reminders: a <b>Forced march day</b> (refused while anyone is fatigued) counts each character's days against their Constitution modifier (minimum 1) and names who is past it and now fatigued until a <b>Rest day</b>; <b>Day without food</b> / <b>Day without water</b> count the days per character until <b>Ate</b> / <b>Drank</b>. Nothing is applied on its own: the GM applies the fatigue and the starvation or thirst damage.</div></div>
           <div class="cmd-row"><div class="cmd">/tgm list_campaigns</div><span class="badge b-gm">gm only</span>
             <div class="desc">Every campaign in this server where you hold GM or admin rights.</div></div>
           <div class="cmd-row"><div class="cmd">/tgm delete_campaign <b>confirm_campaign_name</b></div><span class="badge b-gm">gm only</span>
@@ -1568,7 +1571,13 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           hit: the same roll is compared with the ally's AC, and the two trade squares on the map when the reaction says they swap places.
           A champion with Champion's Sacrifice and a Focus Point is asked when an ally within 30 feet is hit by a Strike or fails a save
           against something that does not also affect the champion: pressing it spends the point and the champion takes the damage (after
-          the ally's resistances, past their own) and the conditions instead. Strikes against creatures without one never wait. The rest (teleports, rerolls after the fact, an ally's
+          the ally's resistances, past their own) and the conditions instead. Items ask the same way: the raised
+          <b>Martyr's Shield</b> variant with a reaction offers <b>Self Sacrifice</b> when an ally within 20 feet takes physical damage (the shield
+          blocks with its Hardness and you take the rest), a <b>Red Thread Knot</b> offers <b>Untie Fate</b> on your own critically failed
+          save (six knots in all), a <b>Rebound Actuator</b> offers a Leap after your Reflex save, a <b>Survival Subroutine</b> a Stride when
+          you drop to 0 HP, and a <b>Quantum Multitool Appendage</b> turns a critically failed Crafting or Thievery check into a failure once
+          a day. Creatures do too: Dual Mind, Twin Riposte, a frost drake's tail, Thaw the Heart, Guidance Through Tales and Defy Devils! go
+          to the GM. Strikes against creatures without one never wait. The rest (teleports, rerolls after the fact, an ally's
           degree changed) still just post their text.
         </p>
         <p><b>Rerolling one roll of several.</b> A failed check or attack roll offers a <b>Reroll</b> button (a Hero Point, or a reroll feat
@@ -1874,6 +1883,21 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgloot plan_import <b>file</b> · plan_export · plan_view · plan_given <b>number</b></div><span class="badge b-gm">gm only</span>
             <div class="desc"><b>Treasure plans</b> (free): a level's treasure from the site's <a href="treasure.html">Treasure planner</a> (Download for Table Goblin), one plan per level, also under 💎 Loot &amp; Treasure &rarr; 📋 Treasure plans. Importing over a level's plan asks first, then which lists the party already has. <code>plan_view</code> numbers the lists: give one now, mark it given or not, or use it for a running fight. <code>plan_given</code> marks list <i>number</i> given (again to undo; it pays nothing). <code>plan_export</code> sends the plan back as a file for <b>Load a plan</b>. A fight started with a list (Start a fight&rsquo;s <b>Treasure when it ends</b>, or the private question after <code>/tge start</code>) pays that list instead of the roll by level when it ends. At <code>/tgm levelup</code> the GM is asked whether treasure the finished level still owed carries over.</div></div>
         </div>
+        <h4>Bring a Treasure planner level into Discord</h4>
+        <p>On the <a href="treasure.html">Treasure planner</a>, press <b>Download for Table Goblin</b>; in Discord, open 💎 Loot &amp; Treasure → <b>📋 Treasure plans</b> → <b>📥 Import a treasure plan</b> (or <code>/tgloot plan_import</code>), free. A campaign keeps one plan per level; importing over one asks first, then which of its lists the party already has. When you start a fight (⚔️ Start a fight's <b>Treasure when it ends</b>, the encounter file form, or the private question after <code>/tge start</code>) pick the list it pays; when the fight ends that list is paid instead of the roll by level. At <code>/tgm levelup</code> you're asked whether anything the finished level still owed carries over.</p>
+        <div class="dmock" role="img" aria-label="Mockup of the Treasure plans screen">
+          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
+          <div class="dmock-embed"><div class="dmock-title">📋 Treasure plans -- The Lantern Road</div>
+            <b>Level 3 plan</b> (level 3, 4 players) · 2 of 5 lists given · this level so far: 2 permanent, 3 consumables, 210 gp of 500 gp<br>
+            1. ✅ Goblin warrens: +1 Striking Shortsword, 40 gp<br>
+            2. ✅ Bridge toll: Healing Potion (Lesser) x2<br>
+            3. ⚔️ Mill ambush: Minor Elixir of Life, 60 gp · for the fight running now<br>
+            4. Old shrine: Wand of Mage Armor (rank 1)<br>
+            5. Bandit chief: 120 gp</div>
+          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b">Pick a list ▾</span></div>
+            <div class="dmock-row"><span class="dmock-b">📥 Import a treasure plan</span><span class="dmock-b">📤 Export plan</span><span class="dmock-b">🗑️ Remove this plan</span></div></div>
+        </div>
+        <p class="dmock-cap">Mockup (invented campaign and lists). A list's own screen has 🎁 Give it now, ✅ Mark as given and ↩️ Back.</p>
 
         <h3 id="trinkets">Pocket trinkets</h3>
         <p>
@@ -1888,6 +1912,53 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           a story you may not want to follow up). Every list, with the same filters and a <b>Roll a trinket</b> button for tables that don&rsquo;t
           use the rule, is on the <a href="pocket-trinkets.html">Pocket trinkets</a> page.
         </p>
+
+        <h3 id="crit-cards">Critical cards</h3>
+        <p>
+          A campaign rule, <strong>off by default</strong>, free, never in Society play: <code>/tgm campaign_rules edit</code> (or the GM
+          dashboard&rsquo;s Rules button) &rarr; <b>🎲 Table rules</b> &rarr; <b>🃏 Critical cards</b>. Three settings:
+          <b>Critical cards for players</b> and <b>Critical cards for creatures</b> (each <em>Off</em>, <em>Natural 20 and natural 1 only</em> or
+          <em>All critical successes and failures</em>) and <b>Critical cards drawn</b> (1, 2 or 3). With it on, a critical hit draws a card from the
+          <b>crit</b> deck and a critical failure (a fumbled Strike or spell attack, or a critically failed save) one from the
+          <b>fumble</b> deck. Under <em>Natural 20 and natural 1 only</em> the die decides: a natural 20 always draws, even when it only turns a
+          miss into a hit or the attack still misses (then the card&rsquo;s other effects apply and it deals no damage); a natural 1 draws
+          a fumble when it ends as a critical failure.
+        </p>
+        <p>
+          The card fits the roll: the roller&rsquo;s level picks its tier (minor up to level 7, moderate 8-14, major 15 and up), the attack&rsquo;s
+          damage type and whether it was melee, ranged or a spell pick the pool, and a Starfinder game draws its own sci-fi cards (some only
+          with a tech weapon). A card can change the damage &mdash; <em>critical damage</em> as rolled, <em>normal damage, not doubled</em> for a
+          stronger effect, or <em>critical damage + 1 die</em> &mdash; and adds a short effect: a condition for a round or two, persistent damage,
+          a lost reaction, off-guard to you, a save. Nothing lasts longer than a minute and no card kills. The bot applies it; anything it
+          can&rsquo;t apply is marked <b>GM-run</b>. A card that needs the battle map is only drawn when the fight has one, and a card isn&rsquo;t
+          drawn twice in one fight until its pool runs out.
+        </p>
+        <p>
+          <b>Who picks.</b> With one card drawn it simply applies. With 2 or 3, the player gets a <b>🃏 Pick a card</b> button: the choices
+          (a <em>normal damage</em> card shows both totals) are private to the player and the GM, and after <b>30 seconds</b> the bot picks
+          at random. The roll posts once, with the card under the damage line. Creatures always draw one card and never wait. A Hero Point
+          reroll takes the first card back and the new roll draws its own; the GM&rsquo;s Undo takes the card&rsquo;s effect back with the rest of
+          the action. Every card, with a draw-three button for tables that use cards by hand, is on the
+          <a href="crit-cards.html">Critical cards</a> page.
+        </p>
+        <div class="dmock" role="img" aria-label="Mockup of a critical hit with a card under the damage line">
+          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Wren Ashby</span><span class="dmock-tag">APP</span></div>
+          <div class="dmock-text">⚔️ <b>Longsword</b> vs <b>Bog Lurker</b>: <b>31</b> (d20 20 +11) -- <b>Critical Hit!</b><br>
+            💥 Damage: <b>14</b> slashing (doubled: 28)<br>
+            🃏 Critical card -- <b>Gushing Gash</b> (picked by Wren Ashby)<br>
+            <span style="opacity:.75">&gt; There is more blood than either of you expected.</span><br>
+            Normal damage instead of double: <b>14</b> slashing (not 28). The target takes 1d6 persistent bleed damage and is frightened 1.</div>
+        </div>
+        <p class="dmock-cap">Mockup (invented names). The card sits directly under the damage line.</p>
+        <div class="dmock" role="img" aria-label="Mockup of the private card picker">
+          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
+          <div class="dmock-text">🃏 <b>Wren Ashby</b> rolled a critical hit against <b>Bog Lurker</b>: pick a card.<br>
+            <b>Gushing Gash</b> -- Normal damage instead of double. The target takes 1d6 persistent bleed damage and is frightened 1.<br>
+            <span style="opacity:.7">normal hit <b>14</b> instead of critical <b>28</b></span><br>
+            <b>Strap Cut</b> -- The target is clumsy 1 until the end of its next turn.</div>
+          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b">Gushing Gash -- normal damage, not doubled</span><span class="dmock-b">Strap Cut -- critical damage</span></div></div>
+        </div>
+        <p class="dmock-cap">Mockup. Only the player and the GM see the choices; after 30 seconds the bot picks.</p>
 
         <h3 id="salvage">Salvage creature parts</h3>
         <p>
@@ -1962,13 +2033,87 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
       </section>
 
+      <!-- ============ CHALLENGES ============ -->
+      <section id="challenges">
+        <div class="sec-head">
+          <h2>Challenges</h2>
+          <p class="sec-sub">Victory Points: a scene scored in points instead of Hit Points -- a heist, a debate, a race against the flood.</p>
+        </div>
+        <p>
+          The GM dashboard's <b>🏆 Challenges</b> button (or <code>/tgchallenge new</code>) sets one up with a short form: a name,
+          what the points are called, how long it runs (GM Core's Victory Point scales, or your own end point) and the thresholds
+          (<code>5: the guards relax | 10!: the vault opens | ?15: the alarm is cut</code> -- <code>!</code> tells the table at once,
+          a <code>?</code> keeps the text secret until you share it). It is saved as a draft; <b>Start</b> posts it at the table, with
+          a GM copy in the GM channel that shows everything and holds the controls.
+        </p>
+        <p>
+          <b>Obstacles</b> are typed one a line: <code>Climb the wall | 3 | Athletics 20 to climb, Acrobatics 22 secret, Fortitude 18</code>.
+          Any skill of your game, Perception, a save or a Lore; a DC number, or <i>easy / hard / very hard</i> with a level. Players press
+          <b>🎲 Act</b> on the post: pick the character, the obstacle and an approach (their modifier is shown; a secret approach's DC never
+          is), and the bot rolls it with every bonus and reroll <code>/tgcheck</code> has and adds the points to the same result post. One
+          action each per round; <b>Something else</b> lets a player try another skill (at the highest DC listed, or the GM decides).
+          A roll made the ordinary way can still count: the GM presses <b>Count a roll</b>.
+        </p>
+        <p>
+          The GM gives or takes points (+2, +1, -1 or any amount with a reason), undoes the last entry, moves to the next round, pauses,
+          reposts, edits anything, adds an opposition track, and ends it. The bot proposes the end when the points get there -- it never
+          ends a challenge by itself -- then shows each character's contribution and offers 10 / 30 / 80 XP. Ended challenges appear in the
+          session recap. Running challenges by forms and buttons is free.
+        </p>
+        <p>
+          <b>Influence</b>: each NPC gets a stat block (the skills that Influence it with their DCs, Discovery checks, thresholds,
+          biases, resistances, weaknesses). Players <b>Influence</b> with a skill the party has learned, or <b>Discover</b> with a secret
+          roll: a success lets them choose one thing to learn, a critical success two, and a critical failure one that looks just the
+          same -- but is wrong. What the party learns shows on the post.
+        </p>
+        <p>
+          <b>Research</b>: a library of research checks, each with the most Research Points it can give; the party's RP total reaches
+          thresholds you wrote, events come up on their round, and the game clock can move each round if you want it to.
+        </p>
+        <p>
+          <b>Chase</b>: obstacles in order, each needing a few Chase Points (the bot suggests how many for your party size, or add the
+          source's sample obstacles). Extra points don't carry over, and anyone who hasn't acted yet moves on to the next obstacle. The
+          post shows how far ahead the quarry is -- or how close the pursuers are.
+        </p>
+        <p>
+          <b>Infiltration</b>: objectives and their obstacles (some each character must get past alone), Awareness that climbs with every
+          failure and every round, thresholds that raise the DCs and bring complications, opportunities that help. The bot proposes the
+          end when every objective is done -- or when Awareness gives the party away.
+        </p>
+        <p>
+          <b>Preparation and Edge Points</b>: before an infiltration starts, the GM opens <b>Preparation</b> on it. While a downtime
+          break is open, every character's downtime choices then include the preparation activities -- Bribe Contact, Forge Documents
+          (Starfinder: Forge Credentials), Gain Contact, Gossip, Scout Location, Secure Disguises, and in Starfinder Search Infosphere.
+          Some roll in secret, so a character can come away with an Edge Point that isn't what it seems. Awareness earned while preparing
+          is where the infiltration starts. After a failed roll in the infiltration, the bot offers you your Edge Points privately: spend
+          one to turn the failure into a success.
+        </p>
+        <p>
+          <b>Reputation</b>: the Challenges panel's <b>📜 Reputation</b> tab keeps the party's standing with each group, from -50 (Hunted)
+          to 50 (Revered). The GM records favors and disservices (minor, moderate or major) with a reason; at some tiers only the bigger ones
+          count, and the bot says so before the GM applies one anyway. Players see the standings on their sheet's Overview, from the
+          📜 button the GM posts, or with <code>/tgchallenge show</code>. Not offered in Society campaigns.
+        </p>
+        <p>
+          <b>Challenge files</b> (premium): a challenge built on the <a href="challenge-builder.html">Challenge builder</a> page imports from the
+          GM dashboard's <b>📥 Import file → 🏆 Challenge file</b> as a draft, with the level band you pick (only its DCs change). A file
+          with any problem imports nothing and lists them all. Setting a challenge up with the forms is free.
+        </p>
+        <div class="cmds">
+          <div class="cmd-row"><div class="cmd">/tgchallenge new <b>kind</b> · panel · points <b>amount</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc">The setup form, the Challenges panel, and points on the challenge running in this channel.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchallenge act · show</div><span class="badge b-player">player</span>
+            <div class="desc">The Act picker for the challenge running here (<b>alias</b> picks the character), and the post again at the bottom.</div></div>
+        </div>
+      </section>
+
       <!-- ============ 09 TOWNS ============ -->
       <section id="towns">
         <div class="sec-head">
           <h2>Towns &amp; Shops</h2>
           <p class="sec-sub">A settlement, its shopkeepers, and what's on the shelves — in one command.</p>
         </div>
-        <p class="hint">Planning away from Discord? The <a href="town-builder.html">Town builder</a> page rolls a town the same way, with a 🎲 beside every name, merchant, ancestry, personality and note, for Pathfinder, Starfinder or both.</p>
+        <p class="hint">Planning away from Discord? The <a href="town-builder.html">Town builder</a> page runs the same generator on the same tables: type the same <b>seed</b> and pick the same theme, biome, people and acceptance, and it rolls the same town, shops, merchants and hooks as <code>/tgtown generate</code>. A 🎲 sits beside every name, merchant, ancestry, personality and note, for Pathfinder, Starfinder or both. <b>Export town</b> saves a file you import in Discord (free); <b>Load town</b> reads one back. Discord keeps the real town; the page is for preparing one.</p>
         <p>
           <code>/tgtown generate level:4</code> gives you a whole town: a name, a region, shops
           appropriate to its size, somebody behind each counter with a personality and a hook you can
@@ -1993,6 +2138,10 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <div class="desc">Write a settlement by hand, or change one. Raising a town's level doesn't restock its shops — their shelves stay as they were until you say otherwise.</div></div>
           <div class="cmd-row"><div class="cmd">/tgtown restock <span class="opt">[shop] [count]</span></div><span class="badge b-gm">gm only</span>
             <div class="desc">Rolls shelves again, replacing what was there: every shop in the active town, or just the one you name. Scoped to the active town, so a typo'd name can't silently restock the wrong, inactive town.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgtown import <b>file</b> <span class="opt">[name] [active]</span> · export <b>town</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc">The same as <b>📥 Import a town</b> and <b>📤 Export town</b> in the 🏘️ Towns &amp; Shops menu: a Town builder file in (free; checked whole, nothing written if anything is wrong; a name you already have asks <b>♻️ Overwrite</b>, <b>✏️ Use a different name</b> or <b>Cancel</b>), or a town out as a <code>.tgtown.json</code> file, privately.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgtown status <b>town</b> <b>status</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc">What the players know of a town: <b>Known</b> (they've been there: its shops show), <b>Aware</b> (they've heard of it: its name and region only) or <b>Hidden</b> (not listed at all). The active town is always Known. The menu's <b>👁️ Players</b> button does the same.</div></div>
         </div>
 
         <h3>Shops: <code>/tgshop</code></h3>
@@ -2012,6 +2161,12 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <div class="desc">Takes items off a shop's shelf. Pick the shop, then the item from what that shop actually has, and how many to remove (one by default). Removing as many as it has, or more, takes it off the shelf. Works on any town, like <code>stock_add</code>; only you see the reply.</div></div>
           <div class="cmd-row"><div class="cmd">/tgshop restock <b>shop</b> <span class="opt">[count]</span></div><span class="badge b-gm">gm only</span>
             <div class="desc">Rolls one shop's shelves again. The same as <code>/tgtown restock shop:</code>, for when you're already working at the counter.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgshop generate <b>town</b> · edit · delete · stock_set <b>shop</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc">The menu's <b>🎲 Generate a shop</b>, <b>✏️ Edit shop</b>, <b>🗑️ Remove shop</b> (type the shop's name in <code>confirm</code>) and <b>✏️ Quantity &amp; price</b> (sets the quantity, 0 takes it off; a price like <code>12gp</code>, or <code>list</code> for the list price). Pick the shop from the list -- it reads <i>The Quiet Lantern @ Millbrook</i>, so two towns' shops of one name never mix.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgshop vendor_generate · vendor_edit · vendor_remove · vendor_attitude · vendor_relation</div><span class="badge b-gm">gm only</span>
+            <div class="desc">The vendor screen's buttons: roll or change a vendor, remove one, set an attitude toward the party (no <code>character</code>) or one character's lasting attitude (<b>Same as the party</b> clears it), and say what one vendor is to another in town (<code>type</code> Family, Partner, Employer, Friend or Rival; <code>remove</code> drops it).</div></div>
+          <div class="cmd-row"><div class="cmd">/tgshop talk <b>shop</b> <b>action</b> <span class="opt">[vendor] [alias]</span></div><span class="badge b-player">player</span>
+            <div class="desc">The shop card's <b>🤝 Talk to a vendor</b>: Make an Impression (Diplomacy) or Coerce (Intimidation) against the town's DC. With one vendor there is nothing to pick; with several, you're asked privately who. <code>/tgshop buy</code>, <code>sell</code> and <code>upgrade</code> take a <code>vendor</code> too, to say who you deal with.</div></div>
         </div>
         <div class="note">
           <p><strong>You can't buy out in the woods.</strong> <code>/tgshop</code> refuses outright with no active town set — a shop typed by hand from a different town is refused too, not just left off the list. Set one with <code>/tgtown set_active</code> once the party reaches a settlement.</p>
@@ -2070,6 +2225,74 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           that always exists. A village with a jeweller and no provisioner is backwards.
         </p>
 
+
+        <h3>From the GM dashboard: 🏘️ Towns &amp; Shops</h3>
+        <p>The dashboard's <b>🏘️ Towns &amp; Shops</b> button (third row, always there, free) opens a private menu for everything above: towns, shops, shelves and vendors, page by page with <b>Previous</b> / <b>More</b>. Every slash command on this page has its button there, and the menu keeps working after the bot restarts.</p>
+        <div class="dmock" role="img" aria-label="Mockup of a town's screen in the Towns and Shops menu">
+          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
+          <div class="dmock-embed"><div class="dmock-title">🏘️ Millbrook -- level 4 Town, Greywater Vale</div>
+            🎨 Seed <code>k7m2x9pq</code> · Maritime and pirate · Coastal · Balanced<br>
+            Items of level 4 or lower are generally available here.<br>
+            <b>Shops (3)</b><br>
+            • <b>The Salted Keel</b> -- general · 14 items · Odessa Fennick<br>
+            • <b>The Gleaming Anchor</b> -- weaponsmith +1 · 13 items · Bort Kessel<br>
+            • <b>The Weary Badger</b> -- services · Ilmyra Quillmark</div>
+          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b">🎲 Generate a shop</span><span class="dmock-b">➕ Add an empty shop</span><span class="dmock-b">📦 Restock every shop</span></div>
+            <div class="dmock-row"><span class="dmock-b">✏️ Edit town</span><span class="dmock-b">👁️ Players: known</span><span class="dmock-b">🎨 Theme</span><span class="dmock-b">📤 Export town</span></div>
+            <div class="dmock-row"><span class="dmock-b">🗑️ Remove town</span><span class="dmock-b">↩️ Towns</span></div></div>
+        </div>
+        <p class="dmock-cap">Mockup (invented town). Only the GM who opened it sees it.</p>
+        <div class="dmock" role="img" aria-label="Mockup of a vendor's screen">
+          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
+          <div class="dmock-embed"><div class="dmock-title">👤 Bort Kessel (Dwarf) -- The Gleaming Anchor (Millbrook)</div>
+            Gruff but fair; keeps a sea chest nobody is allowed to open.<br>
+            Toward the party: indifferent<br>
+            Tamsin: friendly (regular customer)<br>
+            🔗 father of Ilmyra Quillmark (The Weary Badger)</div>
+          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b">⬆️ Warmer to the party</span><span class="dmock-b">⬇️ Cooler to the party</span><span class="dmock-b">🎭 Attitudes by character</span></div>
+            <div class="dmock-row"><span class="dmock-b">🔗 Relationships</span><span class="dmock-b">✏️ Edit vendor</span><span class="dmock-b">🗑️ Remove vendor</span><span class="dmock-b">↩️ Back to the vendors</span></div></div>
+        </div>
+        <p class="dmock-cap">Mockup (invented vendor). Vendor notes and relationships are for GMs only; players see the name, ancestry and personality on the shop card.</p>
+
+        <h4>What players know of a town</h4>
+        <p>Every town is <b>hidden</b>, <b>aware</b> or <b>known</b> (👁️ Players, or <code>/tgtown status</code>). <code>/tgtown list</code> shows players the towns they know (👣) and the ones they have only heard of (👂, name and region); a hidden town isn't listed at all, and <code>/tgtown view</code> of an aware town shows no shops. A new or imported town starts hidden; making a town active makes it known.</p>
+
+        <h4>Restocking and the GM's own items</h4>
+        <p>A restock replaces only the stock the generator rolled. Anything you put on a shelf yourself (📦 Edit stock → Add an item, <code>/tgshop stock_add</code>, or a row marked as yours in a town file) stays, with its price. <strong>Rare items reach a shelf only when the GM puts them there</strong> -- the generator never stocks one.</p>
+
+        <h4>Themes, biomes, people and the seed</h4>
+        <p>A town is rolled from a <b>seed</b> and four picks: a <b>theme</b> (18, from High fantasy and Undead to Steampunk, Space frontier and Mercantile -- the campaign's default is set in the campaign rules' 🏘️ Towns and shops), a <b>biome</b> (desert, woods, coastal, station and more), its <b>people</b> (one group that leads, Mixed people, or the theme's own), and <b>acceptance</b> (Insular, Balanced, Cosmopolitan or Niche: how strongly that group leads). The town screen shows what it came from: <i>Seed k7m2x9pq · Maritime and pirate · Coastal · Balanced</i>. The same seed and picks give the same names, shops, merchants and hooks every time, here and on the Town builder page. <strong>The shelf is not part of the seed</strong>: shelves follow the campaign's books and rules, so they are rolled fresh.</p>
+        <p>Each shop has a <b>specialty</b> (a sub-category: a weaponsmith may be a blade shop or a gunsmith, a magic shop runes or staves) and stocks to match; its <b>wealth</b> (Destitute, Modest, Prosperous, Opulent) sets how full the shelf is and lets a prosperous or opulent specialist reach one or two levels past the town.</p>
+
+        <h4>Services: inns, stables and yards</h4>
+        <p>A <b>services</b> place sells no goods. Its card lists what it charges for -- a bed, a meal, stabling, a ride, a spell cast for you -- at the Player Core prices, each per night, meal, day or 5 miles. Players pay with <b>🛎️ Pay for a service</b> or <code>/tgshop pay service</code>; the GM changes the list with the shop's <b>🛎️ Services</b> button (25 rows at most; a row with no price is the GM's call).</p>
+
+        <h4>🤝 Talking to a vendor</h4>
+        <p>The shop card's <b>🤝 Talk to a vendor</b> (or <code>/tgshop talk</code>) is about a minute of conversation: <b>Make an Impression</b> (Diplomacy) or <b>Coerce</b> (Intimidation) against the town's level-based DC. A better impression lasts for this visit; a successful Coerce makes the vendor comply for up to a day, then turn unfriendly, and a failed one can sour them for good. One impression per vendor per visit, and after a critically failed Coerce that vendor won't be coerced by you again for a week.</p>
+
+        <h4>Vendor house rules</h4>
+        <p>Four <strong>house rules</strong>, all <strong>off by default</strong> and not available in Society play, in <code>/tgm campaign_rules edit</code> → 🏘️ Towns and shops. No printed rule ties a price to an attitude, so these are the table's choice.</p>
+        <ul>
+          <li><b>Vendor discounts</b> (house rule): a helpful or friendly vendor takes a little off (10% and 5% by default), an unfriendly one adds a markup (none by default). Shelf prices never change; only that purchase does.</li>
+          <li><b>Hostile vendors refuse</b> (house rule): a hostile vendor won't buy, sell or upgrade for that character.</li>
+          <li><b>Regular customers</b> (house rule): steady trade with one vendor warms them from indifferent to friendly toward that character. The bar is a quarter of the Party Treasure by Level currency for the <em>shop's</em> level (the town's level plus the shop's level bonus): 50 gp at a level 4 town's general store, 180 gp at its +3 specialist. Once a visit, never above friendly, never from unfriendly or hostile.</li>
+          <li><b>Vendors notice</b> (house rule): when you work on one vendor, the others in the same shop may notice (a secret Perception check against the higher of your Stealth DC and Society DC). How each one reacts depends on what they are to the vendor you worked on and how they already feel about you:</li>
+        </ul>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>The one who notices is the target's...</th><th>Diplomacy (Make an Impression that worked)</th><th>Intimidation (Coerce, any result)</th></tr></thead>
+            <tbody>
+              <tr><td>Family, partner or employer</td><td>One step cooler</td><td>One step cooler</td></tr>
+              <tr><td>Friend</td><td>One step cooler, unless they're already friendly or helpful toward you</td><td>One step cooler</td></tr>
+              <tr><td>Rival</td><td>No change</td><td>No change</td></tr>
+              <tr><td>No relationship</td><td>No change</td><td>One step cooler, unless they're already friendly or helpful toward you</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Relationships are set on a vendor's <b>🔗 Relationships</b> screen (or <code>/tgshop vendor_relation</code>), only GMs see them, and a noticing vendor's change is one public sentence.</p>
+
+        <h4>Town files</h4>
+        <p>A town made on the <a href="town-builder.html">Town builder</a> (<b>Export town</b>) comes in through <b>📥 Import a town</b> in the menu, the dashboard's <b>📥 Import file</b> → Town builder file, or <code>/tgtown import</code>, free. The whole file is checked first and every problem listed; nothing is written if there is one. <b>📤 Export town</b> sends a town back as a file for the page's <b>Load town</b> or another campaign; what the page can't edit (more vendors, attitudes, relationships, changed prices) rides through untouched. A file never carries your campaign, players or characters.</p>
       </section>
 
       <!-- ============ 10 LOOKUP ============ -->
@@ -2080,7 +2303,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
         <p>
           <code>/tglookup</code> searches Archives of Nethys for a name and links straight to the page —
-          for the full description behind a feat, a spell's exact wording, or an item's flavour text.
+          for the full description behind a feat, a spell's exact wording, or an item's flavor text.
           By default it searches every category at once: classes, class feats, ancestries, ancestry
           feats, backgrounds, general feats, spells, weapons, armor, shields, and alchemical items.
         </p>
@@ -2123,12 +2346,21 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         <h3>Coming</h3>
         <ul class="coming-list">
-          <li><strong>More for Towns &amp; Shops.</strong> The 🏘️ Towns &amp; Shops menu is live; still coming: themed towns (theme, biome and people) from the new generator, shops that sell services such as lodging and meals with a Pay button, and importing towns made on the <a href="town-builder.html">Town builder</a> into the bot and exporting them again. Free for everyone.</li>
-          <li><strong>Treasure planner in the bot.</strong> Import a level's plan from the <a href="treasure.html">Treasure planner</a>, then choose which list a fight pays out when you start it. The bot marks lists as given so a re-import never pays the party twice, and at level-up it asks whether to carry missed treasure into the next level. Free for everyone.</li>
+          <li><strong>Every level, in order:</strong> Feats, spells, items and creatures keep getting their effects built one level at a time: level 8 and 9 next, then 10 through 20 and the levels beyond, each level finished before the next starts.</li>
+          <li><strong>More Challenges:</strong> Influence is in; Research, Chases, Infiltration, Reputation and Duels come next, each on the same Challenges panel and <code>/tgchallenge</code>.</li>
+          <li><strong>Travel and organizations:</strong> Hexploration maps for overland travel (a day's activities, forced marches, encounter checks), organizations you can join and climb, and Starfinder's starship scenes.</li>
+          <li><strong>Dice posts of their own:</strong> A roll posts separately from the roleplay text, naming what it was for, tagging the player and the GM, with the rules button attached.</li>
+          <li><strong>Variant rules:</strong> Proficiency Without Level and Stamina as campaign rules, both off unless the GM turns them on.</li>
+          <li><strong>The rest of the runes:</strong> Activations still left to build: Animated, Spell Reservoir, Extending, Advancing, Impossible and the mythic runes (behind the Mythic rule), among others.</li>
+          <li><strong>Homebrew that does things:</strong> Homebrew items with their own activations, Starfinder grades and homebrew consumables.</li>
+          <li><strong>A GM screen and one action menu:</strong> The rules-reference GM screen in the bot, and every class action reachable from one Combat menu.</li>
+          <li><strong>Real screenshots:</strong> The wiki's mockups replaced with screenshots of the bot in use.</li>
         </ul>
 
         <h3>Known gaps</h3>
         <ul class="coming-list">
+          <li><strong>Starvation and thirst</strong> are counted (days without food or water, on the Environment panel's Supplies &amp; march), but the damage is the GM's to apply from the rulebook.</li>
+          <li><strong>Society play</strong> refuses purchases above a character's level and checks the starting level and the free rebuild; starting wealth and Access for uncommon items are still the GM's to check.</li>
           <li><strong>Elevation</strong> is tracked and counted in distances. Every fall works the same way: ending a move on a ledge, being pushed or pulled over one, a platform vanishing, a flyer knocked prone or unconscious in the air, and a Fly effect running out while aloft. Damage goes to Hit Points with Cat Fall, soft landings and the like counted. Going over a ledge, the faller can use its reaction to <b>Grab an Edge</b> (the better of Acrobatics and Reflex against the party level's DC; caught, the fall counts 20 or 30 feet shorter and they aren't Prone). A flyer knocked out of the air can <b>Arrest a Fall</b> (DC 15). A creature landed on rolls a DC 15 Reflex save: no damage on a critical success, a quarter of the faller's damage on a success, half on a failure, all of it on a critical failure. The faller then ends in the nearest open space. A GM lowering a token's height with <code>/tgmap place</code> just places it, with no fall. At the end of its turn, a creature above the ground that didn't Fly that turn falls. A Fly move or a hover counts (Commit in the planner without moving is Fly 0 feet), and so do a mount, a platform, Smooth Hover or a rider's Guided Hover. A flyer that moved without flying falls right away. When the bot can't tell (a creature the GM placed in the air, or one with no Fly Speed that may be standing on something), the GM privately gets <b>Falls</b> / <b>Stays up</b> buttons. Stays up is remembered at that height. A flyer in the air moves with its fly Speed and a burrowed creature (below 0 feet) with its burrow Speed; climbing up a wall isn't modeled.</li>
         </ul>
       </section>

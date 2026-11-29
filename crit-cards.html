@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Goblin — Critical Cards</title>
+<link rel="icon" href="table-goblin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
+  .controls .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 10px; }
+  .controls .checks label { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 13.5px; color: var(--text); }
+  .controls fieldset { border: 0; padding: 0; margin: 0 0 6px; min-width: 0; }
+  .controls legend { font: 600 13px "IBM Plex Sans", sans-serif; color: var(--text-2); padding: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .ccard { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--ground); min-width: 0; overflow-wrap: anywhere; }
+  .ccard b { font: 600 17px Fraunces, Georgia, serif; display: block; }
+  .ccard .flavor { font-style: italic; color: var(--text-2); margin: 4px 0 8px; font-size: 14px; }
+  .ccard .text { font-size: 14.5px; }
+  .ccard .dmg { font: 500 12px "IBM Plex Mono", monospace; color: var(--text-3); margin-top: 8px; text-transform: uppercase; letter-spacing: .03em; }
+  .chip { display: inline-block; font: 500 11px "IBM Plex Mono", monospace; border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 8px; margin: 6px 4px 0 0; }
+  .note { font-size: 13px; color: var(--text-2); margin-top: 8px; }
+  @media print { .rail, .topnav, .controls .btns, .site-footer { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Pathfinder 2e for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Install Table Goblin</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html" aria-current="page"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+  <main class="tool-page">
+    <div class="wrap">
+      <header class="hero tool-hero">
+        <div class="eyebrow">GM tool</div>
+        <h1>Critical cards</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html" aria-current="page">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Original cards for a critical hit or a fumble: a short scene and a small rules effect, sometimes trading the doubled damage for something stronger. Draw three here for your own table, or turn on the <strong>Critical cards</strong> campaign rule and Table Goblin draws them in Discord, applies the effect, and lets the player pick one of the cards for their own roll.</p>
+        <ol class="steps"><li><strong>Pick what happened</strong>: a critical hit or a fumble, the attack (melee, ranged, a spell, or a failed save for a fumble) and the game.</li><li><strong>Tick the damage types</strong> the attack dealt, or none for the universal cards, and set the <strong>party level</strong> (it picks the tier).</li><li><strong>Press Draw cards</strong> for three. <em>Draw again</em> skips the cards already shown until that pool is spent.</li></ol>
+      </header>
+
+      <div class="tool-body">
+        <div class="panel controls">
+          <div class="grid2">
+            <label>Card<select id="deck"><option value="crit">Critical hit</option><option value="fumble">Fumble</option></select></label>
+            <label>Attack<select id="mode"><option value="melee">Melee</option><option value="ranged">Ranged</option><option value="spell">Spell</option><option value="save">Failed save (fumble only)</option></select></label>
+            <label>Game<select id="game"><option value="fantasy">Pathfinder</option><option value="scifi">Starfinder</option></select></label>
+            <label>Party level<input type="number" id="level" min="1" max="20" value="1"><span class="tiny-label" id="tierText">Tier: Minor</span></label>
+          </div>
+          <div class="checks" id="techRow" hidden><label><input type="checkbox" id="tech"> Tech weapon</label></div>
+          <fieldset><legend>Physical</legend><div class="checks" id="typesPhysical"></div></fieldset>
+          <fieldset><legend>Energy</legend><div class="checks" id="typesEnergy"></div></fieldset>
+          <fieldset><legend>Other</legend><div class="checks" id="typesOther"></div></fieldset>
+          <div class="btns"><button type="button" class="tbtn primary" id="drawBtn">Draw cards</button><button type="button" class="tbtn" id="againBtn">Draw again</button></div>
+          <div class="cards" id="cards" role="status" aria-live="polite"></div>
+          <p class="note" id="poolNote"></p>
+        </div>
+        <p class="hint">In Discord the cards are an optional campaign rule, off until a GM turns it on: <code>/tgm campaign_rules edit</code> (or the GM dashboard's Rules button), <strong>🎲 Table rules</strong>, then <strong>🃏 Critical cards</strong>. Player cards and creature cards each have Off, Natural 20 and natural 1 only, or All critical successes and failures; the GM sets how many cards a player is offered (1 to 3). Every card here was written for Table Goblin; the rules terms are used under the ORC License. Nothing on this page is uploaded anywhere.</p>
+      </div>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
+        <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="crit-cards-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  // Master step 220 -- the bot's own deck and a port of crit_cards.draw (several ticked types = any of them; the page has no single attack).
+  var D = window.TG_CRIT_CARDS, STORE = "tg-crit-cards-v1", shown = {};
+  var GROUPS = {typesPhysical: ["bludgeoning", "piercing", "slashing", "bleed"], typesEnergy: ["acid", "cold", "electricity", "fire", "sonic", "force", "vitality", "void"],
+                typesOther: ["spirit", "mental", "poison", "untyped"]};
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function tierOf(level) { var l = Math.max(1, Math.min(20, parseInt(level, 10) || 1)); for (var i = 0; i < D.tierEdges.length; i++) if (D.tierEdges[i][0] === l) return D.tierEdges[i][1]; return "minor"; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function ticked() { var out = []; Array.prototype.forEach.call(document.querySelectorAll(".types-box:checked"), function (b) { out.push(b.value); }); return out; }
+  function eligible(deck, tier, mode, genre, traits) {
+    return D.cards.filter(function (c) {
+      return c[1] === deck && c[2] === tier && (c[3] === genre || c[3] === "universal") && c[8].indexOf(mode) >= 0 &&
+        c[9].every(function (t) { return traits.indexOf(t) >= 0; }) && !c[11];
+    });
+  }
+  function pools(deck, tier, types, mode, genre, traits) {
+    var all = eligible(deck, tier, mode, genre, traits);
+    var primary = all.filter(function (c) { return types.some(function (t) { return c[7].indexOf(t) >= 0; }); });
+    var fallback = all.filter(function (c) { return c[3] === "universal" && c[7].length === 1 && c[7][0] === "any"; });
+    return {primary: primary, fallback: fallback};
+  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function draw(again) {
+    var deck = $("deck").value, mode = $("mode").value, genre = $("game").value, tier = tierOf($("level").value);
+    if (deck === "crit" && mode === "save") mode = "melee";
+    var traits = genre === "scifi" && $("tech").checked ? ["tech"] : [];
+    var p = pools(deck, tier, ticked(), mode, genre, traits), chosen = [], seen = again ? shown : {}, repeats = false;
+    function take(pool, skip) { shuffle(pool.filter(function (c) { return !skip[c[0]] && chosen.indexOf(c) < 0; })).forEach(function (c) { if (chosen.length < 3) chosen.push(c); }); }
+    take(p.primary, seen);
+    if (chosen.length < 3) take(p.fallback, seen);
+    if (chosen.length < 3) { repeats = true; take(p.primary, {}); if (chosen.length < 3) take(p.fallback, {}); }
+    if (!again || repeats) shown = {};
+    chosen.forEach(function (c) { shown[c[0]] = true; });
+    $("cards").innerHTML = chosen.length ? chosen.map(function (c) {
+      return '<div class="ccard"><b>' + esc(c[4]) + '</b><div class="flavor">' + esc(c[5]) + '</div><div class="text">' + esc(c[6]) + "</div>" +
+        '<div class="dmg">' + esc(c[10]) + "</div>" + (c[12] ? '<span class="chip">GM-run</span>' : "") + (c[11] ? '<span class="chip">Needs a map</span>' : "") + "</div>";
+    }).join("") : '<div class="ccard"><div class="text">No card fits these choices.</div></div>';
+    $("poolNote").textContent = (repeats ? "That pool ran out, so cards repeat. " : "") + (p.primary.length + p.fallback.length) + " cards fit (" + cap(tier) + " tier).";
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({deck: $("deck").value, mode: $("mode").value, game: $("game").value, level: $("level").value, types: ticked(), tech: $("tech").checked})); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; } }
+  function sync() {
+    var tier = tierOf($("level").value);
+    $("techRow").hidden = $("game").value !== "scifi";
+    $("tierText").textContent = "Tier: " + cap(tier) + " (" + {minor: "levels 1-7", moderate: "levels 8-14", major: "levels 15-20"}[tier] + ")";
+    var saveOpt = $("mode").querySelector('option[value="save"]');
+    saveOpt.disabled = $("deck").value !== "fumble";
+    if (saveOpt.disabled && $("mode").value === "save") $("mode").value = "melee";
+  }
+  Object.keys(GROUPS).forEach(function (box) {
+    $(box).innerHTML = GROUPS[box].filter(function (t) { return D.types.indexOf(t) >= 0; }).map(function (t) {
+      return '<label><input type="checkbox" class="types-box" value="' + t + '"> ' + cap(t) + "</label>"; }).join("");
+  });
+  var st = load();
+  ["deck", "mode", "game", "level"].forEach(function (id) { if (st[id]) $(id).value = st[id]; });
+  if (st.tech) $("tech").checked = true;
+  (st.types || []).forEach(function (t) { var b = document.querySelector('.types-box[value="' + t + '"]'); if (b) b.checked = true; });
+  document.querySelector(".controls").addEventListener("change", function () { sync(); save(); shown = {}; });
+  $("level").addEventListener("input", sync);
+  $("drawBtn").addEventListener("click", function () { draw(false); });
+  $("againBtn").addEventListener("click", function () { draw(true); });
+  sync();
+  // The self-check: the Python draw's fixtures must match this port's pools (logged to the console, never shown).
+  var bad = D.selfTest.filter(function (f) {
+    var p = pools(f[0], f[1], f[2] ? [f[2]] : [], f[3], f[4], f[5]);
+    var ids = p.primary.concat(p.fallback).map(function (c) { return c[0]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+    return JSON.stringify(ids) !== JSON.stringify(f[7]) || f[6].some(function (id) { return ids.indexOf(id) < 0; });
+  });
+  if (bad.length && window.console) console.warn("crit cards self-check: " + bad.length + " fixture(s) differ", bad);
+})();
+</script>
+</body>
+</html>

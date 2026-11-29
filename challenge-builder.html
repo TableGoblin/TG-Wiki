@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Goblin — Challenge Builder</title>
+<link rel="icon" href="table-goblin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+  @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
+  .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
+  .controls .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 10px; }
+  .controls .checks label, label.inline { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 13.5px; color: var(--text); }
+  .cb-cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .cb-cols { grid-template-columns: 1fr; } }
+  textarea { width: 100%; font: 13px "IBM Plex Mono", monospace; }
+  .table-scroll { overflow-x: auto; }
+  table.stock { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  table.stock td { text-align: left; padding: 4px 6px; border-top: 1px solid var(--line); }
+  pre.out { white-space: pre-wrap; word-break: break-word; font: 12px "IBM Plex Mono", monospace; background: var(--ground);
+            border: 1px solid var(--line); border-radius: 6px; padding: 8px; max-height: 420px; overflow: auto; }
+  @media print { .rail, .topnav, .controls, .steps, .site-footer, .btns { display: none !important; } .cb-cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Pathfinder 2e for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Install Table Goblin</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="challenge-builder.html" aria-current="page"><span>Challenge builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+  <main class="tool-page">
+    <div class="wrap">
+      <header class="hero tool-hero">
+        <div class="eyebrow">GM tool</div>
+        <h1>Challenge builder</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Build a challenge before the session -- Victory Points, an Influence scene, Research, a Chase or an Infiltration -- and
+          export a <code>tablegoblin-challenge</code> file. In Discord the GM imports it from the dashboard's <b>📥 Import file → 🏆 Challenge
+          file</b> (premium) and gets a draft to start. This page is free, and so is setting a challenge up with the bot's forms.</p>
+        <ol class="steps"><li><strong>Pick the game and the kind</strong>, and name it.</li><li><strong>Fill in its setup</strong> and the things
+          to act on, one a line (the same lines the bot's forms take).</li><li><strong>Add level bands</strong> if you want the DCs to follow the
+          party's level, then <strong>export</strong>.</li></ol>
+      </header>
+
+      <div class="tool-body">
+        <div class="panel controls">
+          <div class="checks" role="radiogroup" aria-label="Game system"><span class="tiny-label">Game system</span>
+            <label><input type="radio" name="sys" value="pf2e" checked> Pathfinder 2e</label><label><input type="radio" name="sys" value="sf2e"> Starfinder 2e</label></div>
+          <div class="grid3">
+            <label>Kind<select id="kind">
+              <option value="victory">Victory Points</option><option value="influence">Influence</option><option value="research">Research</option>
+              <option value="chase">Chase</option><option value="infiltration">Infiltration</option></select></label>
+            <label>Name<input type="text" id="name" maxlength="80" placeholder="The vault heist"></label>
+            <label>Level for DC words<input type="number" id="level" min="-1" max="25" placeholder="optional"></label>
+          </div>
+          <p class="hint" id="skills"></p>
+        </div>
+
+        <div class="cb-cols">
+          <div>
+            <div class="panel">
+              <h2><span class="num">1</span> Setup</h2>
+              <div id="setup"></div>
+            </div>
+            <div class="panel">
+              <h2><span class="num">2</span> <span id="nodesTitle">Obstacles</span></h2>
+              <div id="nodes"></div>
+            </div>
+            <div class="panel">
+              <h2><span class="num">3</span> Level bands (optional)</h2>
+              <label>Bands<textarea id="bands" rows="3" placeholder="1-4: 3&#10;5-8: 7&#10;9-12: 11"></textarea>
+                <span class="hint">One a line: the party levels, then the level the DC words use. At import the GM picks a band (blank: the one
+                  holding the party's level). A band changes the DCs only.</span></label>
+            </div>
+          </div>
+          <div>
+            <div class="panel">
+              <h2>DC helper</h2>
+              <label>Level<input type="number" id="dcLevel" min="-1" max="25" value="3"></label>
+              <div class="table-scroll"><table class="stock"><tbody id="dcTable"></tbody></table></div>
+              <p class="hint">GM Core's DCs by level with the difficulty adjustments. In a line you can write the word instead of the number
+                (<code>Thievery hard</code>); the level above, or the band's, turns it into a DC.</p>
+            </div>
+            <div class="panel">
+              <h2>Export</h2>
+              <p class="hint" id="problems" role="status"></p>
+              <div class="btns"><button type="button" class="tbtn primary" id="exportFile">Export file</button>
+                <button type="button" class="tbtn" id="copyJson">Copy</button>
+                <label class="tbtn">Open a file<input type="file" id="openFile" accept=".json,application/json" hidden></label></div>
+              <pre class="out" id="preview"></pre>
+            </div>
+            <div class="panel">
+              <h2>The file</h2>
+              <pre class="out" id="schema">{"format": "tablegoblin-challenge", "version": 1, "system": "pf2e" | "sf2e",
+ "kind": "victory" | "influence" | "research" | "chase" | "infiltration", "name": "...",
+ "setup": {
+   victory:      "word", "scale", "end", "marks"
+   influence:    "rounds", "length", "level", "negative"
+   research:     "marks", "events", "clock", "level"
+   chase:        "type", "start", "pace", "rounds"
+   infiltration: "objectives", "fail", "scale"},
+ "pools": [{"label", "side", "start", "end", "hidden"}],            (Victory Points only)
+ "nodes": [
+   {"kind": "obstacle" | "check" | "complication", "line": "Name | points | Skill DC, Skill DC"},
+   {"kind": "obstacle", "line", "objective", "individual"},             (Infiltration)
+   {"kind": "npc", "name", "defenses", "discovery", "skills", "marks", "biases", "resistances",
+                   "weaknesses", "penalty", "false"},                      (Influence)
+   {"kind": "opportunity", "name", "effect", "amount", "text"},          (Infiltration)
+   {"kind": "edge", "name", "only_for", "flaw"}],                       (Infiltration)
+ "bands": {"1-4": {"level": 3, "dcs": {"Node name": {"Skill": 20}}}}}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
+        <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  "use strict";
+  var FORMAT = "tablegoblin-challenge";
+  var LEVEL_DC = [14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 30, 31, 32, 34, 35, 36, 38, 39, 40, 42, 44, 46, 48, 50];   // level 0..25
+  var ADJUST = [["incredibly easy", -10], ["very easy", -5], ["easy", -2], ["normal", 0], ["hard", 2], ["very hard", 5], ["incredibly hard", 10]];
+  var SKILLS = ["Acrobatics", "Arcana", "Athletics", "Crafting", "Deception", "Diplomacy", "Intimidation", "Medicine", "Nature", "Occultism",
+                "Performance", "Religion", "Society", "Stealth", "Survival", "Thievery", "Perception", "Fortitude", "Reflex", "Will", "<name> Lore"];
+  var SF_SKILLS = ["Computers", "Piloting"];
+  var SETUP = {
+    victory: [["word", "What the points are called", "text", "Victory Points"], ["end", "End point", "number", "10"],
+              ["marks", "Thresholds", "area", "5: the guards relax | ?8: the alarm is cut | 10!: the vault opens"]],
+    influence: [["rounds", "Rounds limit", "number", "4"], ["length", "One round is", "text", "an hour of the feast"],
+                ["negative", "Influence can go below 0", "check", ""]],
+    research: [["marks", "Thresholds on the RP total", "area", "4: the map | 8: the name"], ["events", "Events", "area", "2: a rival scholar arrives"],
+               ["clock", "Minutes a round on the game clock", "number", ""]],
+    chase: [["type", "What kind of chase", "select", "down:Chase them down|away:Run away|clock:Beat the clock|race:A competitive race"],
+            ["start", "The other side starts (obstacles)", "number", "2"], ["pace", "Their pace (obstacles a round)", "text", "1"],
+            ["rounds", "Rounds limit (beat the clock)", "number", ""]],
+    infiltration: [["objectives", "Objectives (name: obstacles needed)", "area", "Reach the vault: 2\nGet out"],
+                   ["fail", "Awareness that fails it", "number", "20"],
+                   ["scale", "Awareness thresholds (optional)", "area", "5: +1 DC, complication | 10: complication | 15: +2 DC, complication | 20: fail"]]
+  };
+  var NODES = {
+    victory: [["lines", "Obstacles, one a line", "Wall | 3 | Athletics 20 to climb, Stealth 24 secret"],
+              ["pools", "Extra points tracks (optional): Name | party or enemy | start | end | hidden", "Rival's Points | enemy | 0 | 8"]],
+    chase: [["lines", "Obstacles in order, one a line (- for the suggested points)", "Crowded market | - | Acrobatics 18, Diplomacy 16"]],
+    research: [["lines", "Research checks: Name | maximum RP | Skill DC", "The old ledgers | 4 | Society 20, Accounting Lore 16"]],
+    influence: [["npcs", "NPCs: a block each, blank line between (name, defenses, discovery, skills, marks, biases, resistances, weaknesses, penalty, false)",
+                 "name: Mayor Ostra\ndefenses: 22, 20\ndiscovery: Perception 20, Society 22\nskills: Diplomacy 22, Intimidation 24\nmarks: 2: agrees to meet | ?4: shares the plan\nbiases: Loves dogs"]],
+    infiltration: [["lines", "Obstacles: Objective | Name | points | Skill DC (a * before the name: each PC on their own)",
+                    "Reach the vault | Guard post | 2 | Deception 18, Stealth 20\nGet out | *Window | 1 | Acrobatics 15"],
+                   ["complications", "Complications, one a line", "Patrol doubles back | 2 | Stealth 20"],
+                   ["opportunities", "Opportunities: Name | awareness, dc or text | amount | text", "A shift change | awareness | 1 | The guards swap posts."],
+                   ["edges", "Edge Points: Name | paperwork, credential, cover or tech | dud or backfire", "A friendly guard | cover"]]
+  };
+  var TITLE = { victory: "Obstacles", chase: "Obstacles", research: "Research checks", influence: "NPCs", infiltration: "Obstacles and the rest" };
+  var state = { system: "pf2e", kind: "victory", values: {} };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function val(key) { return state.values[state.kind + ":" + key]; }
+  function field(f) {
+    var key = f[0], label = f[1], type = f[2], hint = f[3], v = val(key);
+    if (type === "area") return '<label>' + esc(label) + '<textarea data-k="' + key + '" rows="3" placeholder="' + esc(hint) + '">' + esc(v || "") + '</textarea></label>';
+    if (type === "check") return '<label class="inline"><input type="checkbox" data-k="' + key + '"' + (v ? " checked" : "") + '> ' + esc(label) + '</label>';
+    if (type === "select") return '<label>' + esc(label) + '<select data-k="' + key + '">' + hint.split("|").map(function (o) {
+      var p = o.split(":"); return '<option value="' + p[0] + '"' + (v === p[0] ? " selected" : "") + '>' + esc(p[1]) + '</option>'; }).join("") + '</select></label>';
+    return '<label>' + esc(label) + '<input type="' + type + '" data-k="' + key + '" placeholder="' + esc(hint) + '" value="' + esc(v || "") + '"></label>';
+  }
+  function render() {
+    $("setup").innerHTML = SETUP[state.kind].map(field).join("");
+    $("nodes").innerHTML = NODES[state.kind].map(function (f) { return field([f[0], f[1], "area", f[2]]); }).join("");
+    $("nodesTitle").textContent = TITLE[state.kind];
+    $("skills").textContent = "Approaches: " + SKILLS.concat(state.system === "sf2e" ? SF_SKILLS : []).join(", ") +
+      " -- a number DC or a difficulty word; the word secret hides an approach.";
+    var lvl = Math.max(-1, Math.min(25, +$("dcLevel").value || 0)), base = LEVEL_DC[Math.max(0, lvl)];
+    $("dcTable").innerHTML = ADJUST.map(function (a) { return "<tr><td>" + a[0] + "</td><td>DC " + (base + a[1]) + "</td></tr>"; }).join("");
+    preview();
+  }
+  function lines(key) { return String(val(key) || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean); }
+  function build() {
+    var k = state.kind, setup = {}, nodes = [], pools = [], problems = [];
+    SETUP[k].forEach(function (f) {
+      var v = val(f[0]);
+      if (f[2] === "check") { setup[f[0]] = !!v; return; }
+      if (v === undefined || v === "") { if (f[0] === "type") setup.type = "down"; return; }
+      setup[f[0]] = f[2] === "number" ? +v : v;
+    });
+    var level = $("level").value;
+    if (level !== "" && (k === "influence" || k === "research")) setup.level = +level;
+    if (k === "victory" || k === "chase") lines("lines").forEach(function (l) { nodes.push({ kind: "obstacle", line: l }); });
+    if (k === "research") lines("lines").forEach(function (l) { nodes.push({ kind: "check", line: l }); });
+    if (k === "victory") lines("pools").forEach(function (l) {
+      var p = l.split("|").map(function (s) { return s.trim(); });
+      pools.push({ label: p[0], side: p[1] === "enemy" ? "enemy" : "party", start: +(p[2] || 0), end: p[3] ? +p[3] : null, hidden: p[4] === "hidden" }); });
+    if (k === "influence") String(val("npcs") || "").split(/\n\s*\n/).forEach(function (block) {
+      var npc = { kind: "npc" };
+      block.split("\n").forEach(function (l) { var m = l.match(/^\s*(\w+)\s*:\s*(.*)$/); if (m) npc[m[1].toLowerCase()] = m[2].trim(); });
+      if (npc.name) nodes.push(npc); else if (block.trim()) problems.push("An NPC block has no name: line.");
+    });
+    if (k === "infiltration") {
+      lines("lines").forEach(function (l) {
+        var p = l.split("|");
+        if (p.length < 4) { problems.push("Obstacle line: Objective | Name | points | Skill DC -- " + l); return; }
+        var name = p[1].trim(), individual = name.charAt(0) === "*";
+        nodes.push({ kind: "obstacle", objective: p[0].trim(), individual: individual,
+                     line: [individual ? name.slice(1).trim() : name].concat(p.slice(2).map(function (s) { return s.trim(); })).join(" | ") });
+      });
+      lines("complications").forEach(function (l) { nodes.push({ kind: "complication", line: l }); });
+      lines("opportunities").forEach(function (l) { var p = l.split("|").map(function (s) { return s.trim(); });
+        nodes.push({ kind: "opportunity", name: p[0], effect: p[1] || "text", amount: +(p[2] || 1), text: p[3] || "" }); });
+      lines("edges").forEach(function (l) { var p = l.split("|").map(function (s) { return s.trim(); });
+        nodes.push({ kind: "edge", name: p[0], only_for: p[1] || null, flaw: p[2] || null }); });
+    }
+    var bands = {};
+    String($("bands").value || "").split("\n").forEach(function (l) {
+      var m = l.match(/^\s*(\d{1,2})\s*-\s*(\d{1,2})\s*:\s*(-?\d{1,2})\s*$/);
+      if (m) bands[m[1] + "-" + m[2]] = { level: +m[3] }; else if (l.trim()) problems.push("Band line: 1-4: 3 -- " + l);
+    });
+    if (level !== "" && k !== "influence" && k !== "research" && !Object.keys(bands).length) bands["1-25"] = { level: +level };
+    var name = $("name").value.trim();
+    if (!name) problems.push("Give it a name.");
+    var out = { format: FORMAT, version: 1, system: state.system, kind: k, name: name, setup: setup, nodes: nodes };
+    if (pools.length) out.pools = pools;
+    if (Object.keys(bands).length) out.bands = bands;
+    return { data: out, problems: problems };
+  }
+  function preview() {
+    var b = build();
+    $("problems").textContent = b.problems.join(" ");
+    $("preview").textContent = JSON.stringify(b.data, null, 1);
+  }
+  function download() {
+    var b = build();
+    if (b.problems.length) { $("problems").textContent = b.problems.join(" "); return; }
+    var blob = new Blob([JSON.stringify(b.data, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (b.data.name || "challenge").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() + ".tgchallenge.json";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function open(d) {
+    if (!d || d.format !== FORMAT) { $("problems").textContent = "That isn't a challenge file."; return; }
+    state.system = d.system === "sf2e" ? "sf2e" : "pf2e"; state.kind = d.kind in SETUP ? d.kind : "victory";
+    document.querySelectorAll('input[name="sys"]').forEach(function (r) { r.checked = r.value === state.system; });
+    $("kind").value = state.kind; $("name").value = d.name || "";
+    Object.keys(d.setup || {}).forEach(function (key) { state.values[state.kind + ":" + key] = d.setup[key]; });
+    var n = d.nodes || [], k = state.kind;
+    function put(key, arr) { state.values[k + ":" + key] = arr.join("\n"); }
+    if (k === "influence") state.values[k + ":npcs"] = n.map(function (x) { return Object.keys(x).filter(function (f) { return f !== "kind" && x[f]; })
+      .map(function (f) { return f + ": " + x[f]; }).join("\n"); }).join("\n\n");
+    else if (k === "infiltration") {
+      put("lines", n.filter(function (x) { return x.kind === "obstacle"; }).map(function (x) { var p = x.line.split("|");
+        return x.objective + " | " + (x.individual ? "*" : "") + p[0].trim() + " |" + p.slice(1).join("|"); }));
+      put("complications", n.filter(function (x) { return x.kind === "complication"; }).map(function (x) { return x.line; }));
+      put("opportunities", n.filter(function (x) { return x.kind === "opportunity"; }).map(function (x) { return [x.name, x.effect, x.amount, x.text].join(" | "); }));
+      put("edges", n.filter(function (x) { return x.kind === "edge"; }).map(function (x) { return [x.name, x.only_for || "", x.flaw || ""].join(" | "); }));
+    } else put("lines", n.map(function (x) { return x.line; }));
+    if (d.pools) put("pools", d.pools.map(function (p) { return [p.label, p.side, p.start || 0, p.end || "", p.hidden ? "hidden" : ""].join(" | "); }));
+    $("bands").value = Object.keys(d.bands || {}).map(function (b) { return b + ": " + (d.bands[b].level != null ? d.bands[b].level : ""); }).join("\n");
+    render();
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.dataset && t.dataset.k) { state.values[state.kind + ":" + t.dataset.k] = t.type === "checkbox" ? t.checked : t.value; preview(); }
+    else if (t.id === "dcLevel") render();
+    else preview();
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.id === "kind") { state.kind = t.value; render(); }
+    else if (t.name === "sys") { state.system = t.value; render(); }
+    else if (t.dataset && t.dataset.k) { state.values[state.kind + ":" + t.dataset.k] = t.type === "checkbox" ? t.checked : t.value; preview(); }
+    else if (t.id === "openFile" && t.files && t.files[0]) {
+      var r = new FileReader();
+      r.onload = function () { try { open(JSON.parse(r.result)); } catch (err) { $("problems").textContent = "That isn't a challenge file."; } };
+      r.readAsText(t.files[0]);
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.id === "exportFile") download();
+    else if (e.target.id === "copyJson" && navigator.clipboard) navigator.clipboard.writeText($("preview").textContent);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

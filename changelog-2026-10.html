@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change Log: October 2026 - Table Goblin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>
+  /* Discord-style mockups on the Change Log (Nov 16, 2026). Always dark, like Discord's default theme. */
+  .dmock { margin: 14px 0 6px; max-width: 560px; background: #313338; color: #dbdee1; border-radius: 8px; padding: 12px 14px;
+           font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; overflow: hidden; }
+  .dmock-cap { font-size: 12px; opacity: .75; margin: 2px 0 14px; }
+  .dmock-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .dmock-av { width: 32px; height: 32px; border-radius: 50%; background: #5865f2; color: #fff; object-fit: cover; flex: none; }
+  .dmock-name { color: #f2f3f5; font-weight: 600; }
+  .dmock-tag { background: #5865f2; color: #fff; font-size: 10px; font-weight: 600; border-radius: 3px; padding: 1px 4px; }
+  .dmock-text { margin: 0 0 6px 40px; }
+  .dmock-embed { margin-left: 40px; background: #2b2d31; border-left: 4px solid var(--dm-bar, #3182ce); border-radius: 4px;
+                 padding: 8px 12px 10px; }
+  .dmock-title { color: #f2f3f5; font-weight: 600; margin-bottom: 6px; }
+  .dmock-fields { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .dmock-f { flex: 1 1 100%; min-width: 0; }
+  .dmock-f.in { flex: 0 1 auto; }
+  .dmock-fn { color: #f2f3f5; font-weight: 600; font-size: 13px; }
+  .dmock-foot { font-size: 11px; opacity: .7; margin-top: 8px; }
+  .dmock-rows { margin: 6px 0 0 40px; display: grid; gap: 6px; }
+  .dmock-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dmock-b { border-radius: 4px; padding: 3px 10px; font-size: 13px; font-weight: 500; color: #fff; background: #4e5058; white-space: nowrap; }
+  .dmock-b.p { background: #5865f2; }
+  .dmock-b.s { background: #248046; }
+  .dmock-mention { background: rgba(88,101,242,.3); color: #c9cdfb; border-radius: 3px; padding: 0 2px; }
+  @media (max-width: 480px) { .dmock-text, .dmock-embed, .dmock-rows { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Pathfinder 2e for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Install Table Goblin</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log</span></a>
+      <a class="top" href="commands.html"><span>Commands</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Change Log: October 2026</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Everything that has changed in Table Goblin, newest first. Each update's version number is the running count of changes built so far, and the note beside it says how many went into that update. Jump to a month: <a href="changelog.html#m-november-2026">November 2026</a> · October 2026</p>
+      </header>
+
+            <section id="m-october-2026" style="padding-top:34px">
+        <h2 class="new-head">October 2026</h2>
+        <h3 class="new-date"><span class="new-ver">v0.0691</span> Oct 31, 2026 <span class="new-count">· 3 changes since v0.0688</span></h3>
+        <ul class="new-list">
+          <li><strong>Town shopkeepers:</strong> a vendor's ancestry must be one the campaign's game systems have. <code>/tgtown generate</code> rolls them from the right system, and <code>/tgtown shop add</code> and <code>/tgtown vendor_add</code> refuse an ancestry the campaign doesn't have (a Starfinder 2e campaign won't take a Half-Elf or a Tengu).</li>
+          <li><strong>Invoke the Leviathan:</strong> the form now sets your AC to 22 + your level and gives you its two attacks on the Combat tab until it ends: a tentacle (reach 30 feet, +25, 3d10+15 bludgeoning, backswing and grapple) and a wail (3d10+15 sonic, a basic Reflex save).</li>
+          <li><strong>Shell Shower:</strong> after an Area Fire or Auto-Fire, turns the squares around you (or the ones you name) into difficult terrain on the map; a square that already was difficult becomes greater difficult.</li>
+          <li><strong>Hurl Ally:</strong> throws an adjacent ally up to 20 feet (40 for your bonded partner); the ally's fall counts as that much shorter. You move their token.</li>
+          <li><strong>Aid:</strong> <em>Prepare to Aid</em> (one action) and <em>Aid</em> (a reaction) are in everyone's action list. Aid rolls the skill or attack you prepared and gives the helped roll the bonus the rules set by degree of success and proficiency. Efficient Assistant, Helping Hand, Sudden Assistance, Crew Member and Um, Actually change it the way the feats say.</li>
+          <li><strong>Hide, Sneak and Seek:</strong> three new actions in the Skill Actions list. Hide and Sneak roll Stealth against the Perception DC of the creatures you are hiding from and set the Hidden condition, and Seek rolls Perception to find what is hidden. Scrupulous Stalker, Dazzling Diversion and Void Stalker use them.</li>
+          <li><strong>More Starfinder feats:</strong> the rest of the Starfinder ancestry, archetype and skill action feats now do their job instead of posting their text. Feats that depend on a roll's result (Recall Knowledge, Demoralize, Aid and skill checks) read the degree of success; ones with limits track their uses.</li>
+          <li><strong>Medical and gear feats:</strong> Nanomedical Safeguards and Whisper to the Restoring Waters give the real medpatch or hypopen at the right grade; Efficient Clinician and Pharmaceutical Spell use a medical consumable from your inventory; Swap Upgrades installs a weapon or armor upgrade; Akiton Battery Hack makes a real Electromag Grenade for a turn; Spontaneous Crafting makes a real level 0 item that lasts an hour.</li>
+          <li><strong>Town shopkeepers:</strong> <code>/tgtown generate</code> now picks shopkeepers' ancestries from the campaign's game system, so a Starfinder 2e campaign gets Starfinder ancestries (Human, Android, Ysoki, Vesk, Kasatha&hellip;) and not Pathfinder-only ones such as Half-Elf or Half-Orc.</li>
+          <li><strong>Starting vendor:</strong> it prices in the money of the character's own campaign (credits in a Starfinder-only game) whichever channel it is opened in.</li>
+          <li><strong>Starfinder 2e class actions:</strong> the Soldier's Area Fire and Auto-Fire (with Primary Target and Suppressing Fire), the Operative's Aim, the Envoy's directives, the Mechanic's mines, turret and drone, the Mystic's vitality network, the Solarian's attunement and crystals, the Technomancer's Overclock Gear, Jailbreak Spell and Download Spell, and the Witchwarper's quantum field are all abilities on your sheet and in chat, with their limits tracked. Grenades, batteries, weapon and armor upgrades, and the Glitching, Suppressed and Untethered conditions work too.</li>
+          <li><strong>Mechanic drone:</strong> Build Drone makes a robot companion from five chassis, with its size and customizations by grade, and Drone Customization, Desperate Repair and Killbot work on it.</li>
+          <li><strong>Credits:</strong> a campaign with only Starfinder 2e turned on uses credits only (1 credit = 1 silver, 10 credits = 1 gold) in <code>/tgchar money</code>, the party fund and item prices.</li>
+          <li><strong>Envoy directives:</strong> Get 'Em! gives you and your allies +1 to hit the marked enemy; Coordinated Ambush!, Digital Assessment!, Keep on Keeping On!, Go to Ground!, Get in There! and Search High and Low! apply real conditions and bonuses; Down to the Wire, Extend Directive and You Can Do It use your last directive.</li>
+          <li><strong>Starfinder class feats:</strong> about 110 feats that used to post only their text now do their job: Soldier area-fire feats (Fan the Hammer, Shoving Shot, Spread the Love, Fog of War, Run Hot...), Technomancer spellshapes (Debug Spell, Energy Sink, Split Tunneling, God Mode...), the Mystic's Convert feats and Network Shield, Operative, Mechanic, Solarian and Witchwarper feats.</li>
+          <li><strong>Starfinder ancestry and skill feats:</strong> about 30 reroll feats, survival reactions (Undying, Too Stubborn to Die, Reroot), Quickened feats, timed resistances, Change Shape and the Shifter feats, flight, burrow and size changes as sheet effects, movement feats that work out the exact distance (you still move your token with <code>/tgmap move</code>), fear and Demoralize feats, and the hacking feats that apply Glitching.</li>
+          <li><strong>Quantum field:</strong> casting a new quantum field replaces the old one on the map.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0688</span> Oct 30, 2026 <span class="new-count">· 12 changes since v0.0676</span></h3>
+        <ul class="new-list">
+          <li><strong>Starfinder 2e groundwork:</strong> every class, feat, archetype and piece of gear now knows which game system it belongs to, and the Starfinder 2e data (8 classes, 26 archetypes, about 2,600 feats, spells, gear and creatures) is loaded beside Pathfinder 2e, switched off by default. A GM will be able to run Pathfinder, Starfinder or both together from <code>/tgm campaign_rules</code> (<em>Game systems</em>). Technomancer, Mystic and Witchwarper already cast with the right tradition, slots and connection or paradox spells; the rest of the Starfinder rules are still being wired in.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0676</span> Oct 27, 2026 <span class="new-count">· 4 changes since v0.0672</span></h3>
+        <ul class="new-list">
+          <li><strong>Bulk NPCs:</strong> <code>/tgnpc bulk_add</code> adds many creatures from a CSV: exact bestiary names (with any stat overridden on the row) or custom NPCs. Run it without a file for a template. If any row is wrong nothing is added, and every problem is listed.</li>
+          <li><strong>Edit a map's terrain again:</strong> <code>/tgmap import_terrain</code> applies a terrain file you edited on the Map prep page to a map already in Discord, so the image doesn't have to be uploaded again.</li>
+          <li><strong>Starting level:</strong> <code>/tgm campaign_rules</code> has a new <em>Start lvl</em> setting. New characters are built up to it, start with that level's gold (30 gp at level 2, 270 gp at level 5, 2,300 gp at level 10 &hellip;) and shop in a starting vendor stocked up to one level below theirs, in the rarities your campaign allows.</li>
+          <li><strong>Level-up messages:</strong> <code>/tgm levelup</code> now sends each player a direct message with the new campaign code, their characters' recipe files and how to level up, so the pinned post no longer goes stale. You are told who couldn't be reached.</li>
+          <li><strong>Channel setup, Sandbox or PFS:</strong> <code>/tgm setup_channels</code> now asks for a <strong>layout</strong>. Sandbox is the usual category with channels. PFS has no category: a private IC forum for the GM and Members, and a private OOC forum for the GM with <em>GM</em>, <em>Character sheets</em> and <em>Dice rolls</em> threads (players are added to the sheet and dice threads when you <code>/tgm add_player</code> them). <strong>Manual</strong> mode opens a prompt where each piece can be created new, bound to an existing channel, or skipped.</li>
+          <li><strong>Gear and gold come with your recipe:</strong> a recipe from <code>/tgchar export format:Recipe</code> now brings back <em>all</em> of its coins and gear at any level: weapons, armor, runes, packs and what is stowed in them, talismans, and what you were wielding or wearing. A recipe from the wiki builder brings its starting kit at any level (it used to be dropped above 1st level), and a GM importing a file can vouch for more.</li>
+          <li><strong>Dice roller:</strong> <code>/tgroll</code> rolls any dice expression: <code>2d6+3</code>, <code>4d6kh3</code> (keep the highest three), <code>2d20kl1</code> (keep the lowest), <code>1d20 + 2d4 + 5</code>, or <code>1d20+7 adv</code> / <code>dis</code>. Add a label, or <code>secret</code> to see it only yourself. In chat, <code>{roll: 4d6kh3}</code> rolls as your character.</li>
+          <li><strong>More feats do their job:</strong> Subsist is affected by Like a Roach, Emerald Boughs Accustomation and Three Pecks of Dew; I've Had Many Jobs lets any skill earn income; Axuma's Vigor doubles long-term rest healing; Rapid Retraining makes retraining take 4 days. A feat that says "become an expert (or master, or legendary) in a skill" now raises that skill (Medic and dozens of other Dedications, Brilliant Crafter, Physical Training). Operatic Adventurer gives master Performance, legendary at 15th, and expert (or master) Theater Lore. A feat's own rules notes now show on your sheet and as <code>/tgcheck</code> reminders. <strong>Treat Disease</strong> (a day of downtime, Medicine) gives a patient a bonus to their next save against a disease, and <strong>Follow the Expert</strong> now adds the ally's bonus to your <code>/tgcheck</code> rolls.</li>
+          <li><strong>Packs, speeds and darkness:</strong> when you Drop something, you can now <strong>Set it down</strong> and pick it up again later with the Gear tab's <strong>Pick up</strong> button (a pack keeps everything inside it). Spells that grant a fly, swim, climb or burrow Speed (Fly, Dragon Wings...) now give it. Magical Darkness fades after a minute and gives back what it covered, and a higher-rank magical light keeps its own ground lit. GMs can mark a map as direct sunlight.</li>
+          <li><strong>Merchant upgrades, crafting help and repairs:</strong> <code>/tgshop upgrade</code> has a merchant crafter upgrade an item you hold for the Price difference, with no check or downtime. <code>/tgcraft work</code> takes a <code>helper</code> who Aids your Crafting check (Cooperative Crafting ignores a critical failure's penalty, pools two crafters, and Communal Crafting lets helpers pay down materials). Repair now covers construct companions, familiars and vehicles. Exploration feats such as Incredible Scout, Pick up the Pace, Caravan Leader, Legendary Guide, Practiced Defender, Swift Tracker and Keen Follower now change the numbers.</li>
+          <li><strong>Crafting:</strong> a new <code>/tgcraft</code> command. <code>start</code> an item (half its Price in materials; the bot checks your level, Master from item level 9 and Legendary from 16, the Crafting feat for what it makes, and the formula for anything uncommon, rare or unique), <code>work</code> it with <strong>downtime days from the open downtime break</strong> (setup, then the Crafting check, then days that pay down the rest), <code>finish</code> it in coin. Buy or copy formulas, <code>reverse</code> engineer one from an item you hold, or upgrade an item for the Price difference. Impeccable Crafting, Reverse Engineering and Tattoo Artist change the check.</li>
+          <li><strong>Cost of living, Subsist and travel:</strong> an optional campaign rule charges a standard of living for each downtime day unless you <strong>Subsist</strong>; feats that are exploration or downtime activities are now abilities; the explore panel has a GM <strong>Travel time</strong> button (distance, terrain, hustle) that can advance the clock.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0672</span> Oct 26, 2026 <span class="new-count">· 14 changes since v0.0658</span></h3>
+        <ul class="new-list">
+          <li><strong>Builder: collapsible sections and clickable reminders:</strong> every section of the character builder has a button in its corner to collapse or expand it, so finished sections stop taking up the screen. The attribute filter for backgrounds now sits in a highlighted box with a count of matching backgrounds. In the summary, each missed step ("Choose a background.", "Spend your free boosts.") is a link that jumps to the section that needs it.</li>
+          <li><strong>Builder lists show everything:</strong> the backgrounds, feats and other pick lists on the character builder no longer stop after the first 40 to 80 entries. Every option that fits your filters is listed (equipment still shows the first 80 until you search).</li>
+          <li><strong>Battle forms:</strong> polymorph spells (Aerial, Animal, Dinosaur, Dragon Form and the rest) now change the character for real: AC, Speeds (a bonus or penalty against your own Speed), Strikes (only the form's can be used, like a stance), size, temporary Hit Points and higher skill modifiers follow the spell at its rank, and spellcasting is locked until it ends. A new form replaces the old one; <em>Dismiss Battle Form</em> ends it. Critter Shape and Animal Shape use the same system. Animal Form asks which animal when you cast it.</li>
+          <li><strong>Heritage feats now do their job:</strong> Ambersoul gives an attacker who damages you -1 to its attacks until its turn ends, Cindersoul lowers the recovery DC for persistent acid, bleed and poison, Mist Child raises the flat checks against you (6 and 12), and Daywalker loses void healing in direct sunlight. GMs mark a map as <strong>direct sunlight</strong> in the <code>/tgmap terrain</code> dropdown or on the Map prep page. <code>/tge damage</code> also heals creatures with void healing.</li>
+          <li><strong>Versatile heritages:</strong> pick one (Changeling, Dhampir, Nephilim, Aiuvarin, Dromaar, the genie-blooded and the rest) in the build wizard or the wiki builder and its feats open in every ancestry feat slot beside your ancestry's. A Changeling must take a May feat before its hag feats, a character has one lineage feat, and feats that can only be taken at 1st level are no longer offered later. Their innate spells (Janni Magic, Stone Form, Devilish Wiles and about 45 more), darkvision and the other senses, an Undine's swim Speed and trait-based save bonuses now work on the sheet. Every one of their feats is now accounted for: a Dragonblood chooses a draconic exemplar (its resistance, breath and spells follow); Oni Form, a Beastkin's hybrid and critter shapes work as timed effects; reactions they grant (Smoke Blending, Salt Wound) are listed; spells chosen from a list are answered with <code>/tgchar ancestry_choice</code> or the dropdown after a level-up; Anarchic Arcana rolls each night; undead companions have void healing; and Halo now lights the map at the right size.</li>
+          <li><strong>Choices by level:</strong> <code>/tgchar print</code> now lists what was picked at each level (ancestry, background and class, attribute boosts, skills, every feat and skill increase) as readable messages. The old every-field file is still there with <code>all_fields:True</code>.</li>
+          <li><strong>Remove items from a shop:</strong> GMs can take stock off a shelf with <code>/tgshop remove_stock</code>: pick the shop, the item and how many.</li>
+          <li><strong>Two new campaign rules:</strong> <strong>Automatic Bonus Progression</strong> (potency, striking and resilient bonuses come with your level, so those runes are no longer bought, found or applied) and <strong>Gradual Ability Boosts</strong> (one boost at each level of a tier instead of four every fifth level, never the same attribute twice in a tier). Switch them on in <code>/tgm campaign_rules</code>; the builder page knows both.</li>
+          <li><strong>Character builder, much more complete:</strong> a Bard's muse (and every other subclass choice) now decides which feats are offered, and what the choice grants (a Maestro's Lingering Composition) is no longer offered a second time; casters pick their cantrips and first-rank spells; the summary shows every skill, save, weapon and armor proficiency as a colored circle (U, T, E, M, L) with its modifier, then your choices level by level, with skill increases shown as (T) to (E); backgrounds can be filtered by the attribute they boost; and a selected ancestry, heritage, background, specialisation or feat shows its full rules text (setting flavor is left out). The same muse fix applies to <code>/tgchar build</code> in Discord.</li>
+          <li><strong>The character builder plans every level:</strong> set your party level (a campaign code fills it in) or the level you want, and the builder page adds a section for each level from 2 up to it: that level's class, skill, general and ancestry feat slots (including the Free Archetype and Ancestry Paragon slots your campaign uses, with archetype dedications and the feats that follow them), the skill increase, and the attribute boosts at 5th, 10th, 15th and 20th. Feats that need training in a skill you haven't got are left out of the lists. Download the recipe and give it to <code>/tgchar build tg_file:</code>, which fills in each level for you to confirm.</li>
+          <li><strong>Character builder on the wiki:</strong> a new page where you plan a 1st-level character (ancestry, heritage, background, class, boosts, skills, feats) and its starting gear with a searchable equipment catalog, set to your campaign's rules with its code, and download a recipe file. Give it to <code>/tgchar build tg_file:</code>: the bot checks every choice, drops what your campaign doesn't allow (naming only the rules involved), and asks you in Discord for anything the page doesn't cover. <code>/tgchar levelup tg_file:</code> fills a level-up from a recipe whose earlier levels match the character's own record.</li>
+          <li><strong>Map prep pictures:</strong> the Map prep page can now download the map as a PNG with the terrain painted on and the grid drawn, either with the column letters and row numbers round the edge or without. Hidden hazards are left off so the picture can be shared.</li>
+          <li><strong>Character recipes:</strong> the bot now records every choice a character is built and leveled with. <code>/tgchar export format:Recipe</code> downloads them, with the campaign's rules, coins and gear, as a file for the character builder coming to this site and for moving a character into a new campaign. Characters built or leveled from now on have one; older ones keep using the full snapshot.</li>
+          <li><strong>Campaign code:</strong> saving <code>/tgm campaign_rules</code> (or raising the party level with <code>/tgm levelup</code>) posts and pins a short code in the character channel that carries the campaign's variant rules, rarity settings and party level. The character builder will read it so players are offered only what the campaign allows.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0658</span> Oct 25, 2026 <span class="new-count">· 14 changes since v0.0641</span></h3>
+        <ul class="new-list">
+          <li><strong>Map prep page:</strong> a new page on the wiki where you load a map image, paint walls, water, doors, windows, lights and the like exactly as <code>/tgmap terrain</code> does, pick the map's light level, and download a small terrain file. Add it to <code>/tgmap upload_gridless</code> or <code>upload_gridded</code> as <code>terrain_file</code> and the terrain and lighting arrive with the map. Nothing you paint is uploaded until you send the file to Discord. The page uses the bot's own colors and symbols.</li>
+          <li><strong><code>/tgmap export_terrain</code>:</strong> sends back the terrain and light level of the running map or a library <code>slot</code> as that same file, to edit on the Map prep page or reuse.</li>
+          <li><strong>Animal companions advance on their own:</strong> when you take Mature Animal Companion, Incredible Companion or Specialized Companion (and the Beastmaster and Animal Trainer versions), your companion is rebuilt at the new tier with the same Hit Points, and it keeps up with your level. A wolf that grows from Small to Medium gets a bigger token too. Companions you imported from Pathbuilder are not touched.</li>
+          <li><strong>Class and archetype actions on your sheet and in chat:</strong> the actions that used to be slash-only (<code>/tgbeastmaster</code>, <code>/tgspiritwarrior</code>, <code>/tgsnipingduo</code>, <code>/tgspelltrickster</code>, <code>/tglivingnexus</code> and the other per-class commands) now appear in your <strong>Combat</strong> list under <strong>Class Actions</strong>, and the choices those commands save (implement benefits, instinct picks, Hedge Mage setup and so on) under <strong>Choices</strong>. Use them from the sheet or with <code>{action: name}</code> in chat. The slash commands still work.</li>
+          <li><strong>Search in long lists:</strong> an ability that offers more than 25 options (Practical Magic's catalysts, for one) used to cut the list off at 25. It now has a <strong>Search options</strong> button.</li>
+          <li><strong>Rupture Stomp</strong> is once per day, or once per hour if you took the feat a second time, as the feat says.</li>
+          <li><strong><code>{rk}</code> for Recall Knowledge:</strong> type <code>pc::{rk}</code> instead of <code>{recallknowledge}</code> (the long spelling still works).</li>
+          <li><strong>Recall Knowledge from the GM persona:</strong> a new campaign rule (in <code>/tgm campaign_rules</code>). With it on, the GM's <strong>Send to player</strong> button posts the answer as the campaign's GM persona instead of as Table Goblin.</li>
+          <li><strong>More setup choices on your sheet:</strong> the Hedge Mage and Beast Gunner setup, the Hedge Mage keepsake and status, a Starstone Aspirant's daily and deific choices, and a Battle Harbinger's aura tracking are now under <strong>Choices</strong>.</li>
+          <li><strong>The handbook lists every <code>{}</code> trigger</strong> with examples, and explains both Recall Knowledge rules in the campaign rules table.</li>
+          <li><strong>A fight's short spells end with it:</strong> <code>/tge end</code> now ends every spell and ability that lasts a minute or less (Shield, Guidance, a one-minute Bless, "until your next turn" effects) and the timed conditions left over, and says what ended. Longer effects, persistent damage, Dying and Wounded stay.</li>
+          <li><strong>Enlarge, the whole spell:</strong> the target grows to Large (Huge when heightened to 4th rank), gets Clumsy 1, a melee reach of 10 feet (15 when Huge), and the +2 (+4) status bonus to melee Strike damage, for 5 minutes. It does nothing to a creature that is already that large, and at 6th rank it reaches 10 willing creatures and the caster picks the 2nd- or 4th-rank version. <strong>Spell effects that last minutes or hours now end on their own</strong>: on the campaign clock, and inside an encounter 10 rounds to the minute (the same measure the ability cooldowns use).</li>
+          <li><strong>Size-changing spells resize the token:</strong> Enlarge, Enlarge Companion and Evolution Surge (Large or Huge) now make the target's map token cover more squares while the effect lasts, and put it back when it ends. Evolution Surge and a "choose either" Enlarge ask the caster which effect. Athletics maneuvers (Trip, Shove, Grapple, Disarm, Reposition) warn when the target is two or more sizes larger than you (Titan Wrestler allows two), using the sizes right now.</li>
+          <li><strong>Large companions on the map:</strong> a Large (or bigger) companion or character imported from Pathbuilder with the short size "lg" was drawn one square wide; every spelling now gets the right footprint.</li>
+          <li><strong>Avatar forms:</strong> <code>/tgchar set_avatar</code> takes a <code>form</code> (spider, rage, black bear&hellip;) to keep a separate token for a shape. It shows on the sheet, in chat and on the map whenever your character is in that form (picked with <code>/tgchar update form:</code>, or automatically for a tracked shape, polymorph, toggle or effect such as Rage), and the main avatar shows otherwise. Replace or remove one form without touching the rest. <code>/tgnpc set_avatar</code> takes a <code>form</code> the same way, and <code>/tgnpc edit form:</code> switches a creature's token form.</li>
+          <li><strong>GM alias:</strong> <code>/tgchar update alt_alias:</code> gives a character a shorthand only the GM needs to remember; it works anywhere an alias is typed.</li>
+          <li><strong>Feat triggers are in your action list:</strong> about 90 of the named chat triggers (<code>{deathroll}</code>, <code>{sonicstrafe}</code>, <code>{hush}</code> and so on) now also appear in <code>{action}</code> and the Combat tab under <strong>Class Actions</strong> when your character has the feat, so you can star them as favorites instead of remembering the shortcut.</li>
+          <li><strong>Boosted Reroll:</strong> a Hero Point reroll of 10 or under gets +10, so a 1 counts as 11 and a 10 counts as a natural 20.</li>
+          <li><strong>Sanguimancer and Juggler are tracked:</strong> sanguimancy Hit Points are a real pool on the Combat tab (your level after a rest, up to double your level; 1 per 10 Hit Points from Treat Wounds; Exsanguinate's fade at the end of your next turn), and Blood Shield, Transfusion and Venipuncture spend them. A new <strong>Juggle</strong> action tracks the items in the air (one more than the hands you use, plus Focused and Quick Juggler); Lobbed Attack and Opportune Throw need a thrown weapon among them, and everything drops if you let it lapse.</li>
+          <li><strong>Mythic proficiency:</strong> a rank above Legendary (level + 10). Set it with <code>/tgchar update expression:fortitude=mythic</code>; it shows on the sheet as (Mc).</li>
+          <li><strong>Piston Punch</strong> now rolls one attack and one damage roll shared by both foes, and the multiple attack penalty rises only after both.</li>
+          <li><strong>Renamed archetypes:</strong> Warshard Warrior is now Shardbearer, Splinter of Finality is Soul Splinter and Gray Gardener is Grey Warden (their feats and descriptions follow). Runelord keeps its name.</li>
+          <li><strong>Toggle doors, windows, chests and levers:</strong> <code>/tgmap interact D7</code> with no action now toggles it (closed becomes open, open becomes closed, a lever is pulled down or pushed up). A locked one says it is locked, and a cell with nothing togglable on it answers "No togglable terrain there". The cell now comes first; the action is optional.</li>
+          <li><strong>Resilient runes count:</strong> a resilient rune on your worn armor now adds its item bonus (+1, +2 or +3) to every saving throw. It had been left out.</li>
+          <li><strong>Modifiers stay in step:</strong> a skill the bot grants (a Summoner's eidolon skills) now refreshes your modifiers straight away.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0641</span> Oct 24, 2026 <span class="new-count">· 11 changes since v0.0630</span></h3>
+        <ul class="new-list">
+          <li><strong>Replies and images in character posts:</strong> when you answer a message with <code>pc::</code>, <code>gm::</code> or <code>npc::</code>, the post now shows what you replied to ("Replying to Dana: the start of their message") with a link to jump to it, and it pings them only if your reply did. Images and files you attach come through too. If one is too big for the server to carry, the post says which. Editing a post keeps its reply line.</li>
+          <li><strong>Buttons answer right away:</strong> the buttons on chat actions (Strike, cast, Recall Knowledge and the rest) now respond immediately, so "This interaction failed" should stop appearing when the bot is a little slow.</li>
+          <li><strong>Sheets open faster:</strong> <code>/tgchar sheet</code> loads your character once instead of three times.</li>
+          <li><strong>Sudden Charge</strong> now shows up in your ability list; the bot had been treating it as already handled when it wasn't.</li>
+          <li><strong>Hardness and Broken Threshold:</strong> <code>/tgnpc add_custom</code> and <code>/tgnpc edit</code> take <code>hardness</code> and <code>break_threshold</code> for constructs and animated objects. Hardness reduces every hit's damage (after resistance and weakness), and at or below the Broken Threshold the creature is broken until it is back to full Hit Points. Constructs added from the bestiary get their Hardness and Construct Armor from the stat block: below half their Hit Points, or on a critical hit, their AC drops to the "when broken" value.</li>
+          <li><strong>Faster sheets after a restart:</strong> the first character sheet after the bot restarts used to take up to 20 seconds and stall the bot for everyone while it read the rules data. That data is now prepared ahead of time, so the first sheet takes about a second and nothing else waits.</li>
+          <li><strong>Safer renames:</strong> renaming a character's alias, then creating or importing a character under the old alias, no longer collides with (or overwrites) the renamed one.</li>
+          <li><strong>Creatures load the same everywhere:</strong> a creature's saves, rarity and traits are now the same however a command finds it. A rare creature loaded by some actions was treated as common for Recall Knowledge.</li>
+          <li><strong>Familiar Conduit</strong> now finds your familiar.</li>
+          <li><strong>Restart notices:</strong> the new <strong>#goblin-restarts</strong> channel announces a restart 5 minutes ahead and says when the bot is back.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0630</span> Oct 23, 2026 <span class="new-count">· 6 changes since v0.0624</span></h3>
+        <ul class="new-list">
+          <li><strong>Recall Knowledge fixes:</strong> the button no longer times out, a success now answers saves for creatures ("Goblin Skeleton 1 (Weakest Save) Fortitude +2"), and the GM's message is plain text with no secret-check spoiler.</li>
+          <li><strong>Recall Knowledge skills:</strong> the list shows only your trained skills that have the action (Arcana, Crafting, Nature, Occultism, Religion, Society) plus every Lore you're trained in, narrowed to the skills that suit the creature you picked.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0624</span> Oct 21, 2026 <span class="new-count">· 8 changes since v0.0616</span></h3>
+        <ul class="new-list">
+          <li><strong>Class features on every sheet:</strong> characters built in the wizard now list their class's automatic features with their text (Rage, Reactive Strike, Hunt Prey, Flurry of Blows, Spellstrike...), at the level they unlock. Previously only a few classes did.</li>
+          <li><strong>Heritages:</strong> a heritage's own rules now follow your level (Benthic Azarketi's cold resistance), the Warrior Automaton and Warrior Jotunborn heritages upgrade your Fist, Iron Fists makes it lethal with shove, and a Pathbuilder import keeps its heritage so those rules apply to it.</li>
+          <li><strong>Spellstrike:</strong> Magus characters can now Spellstrike: pick a one- or two-action attack or save spell and a melee Strike, and the spell's damage joins the Strike's (doubled together on a critical hit), counting as two attacks. Spellstrike is spent afterwards until you use Recharge Spellstrike, Rapid Recharge, Running Recharge or Spell Retaliation. Devastating, Overwhelming, Dispelling, Lunging, Meteoric Spellstrike and Unsheathing the Sword-Light work as Spellstrikes with their extra rules.</li>
+          <li><strong>Conflux spells:</strong> a Magus who casts a conflux spell (the hybrid study's focus spell, whether it is listed with the focus spells or the focus cantrips) recharges Spellstrike automatically. The Spellstrike action now offers a list of the spells you can use (slot spells, cantrips and focus spells that take one or two actions and need an attack roll or a save).</li>
+          <li><strong>Strike chains:</strong> Scout's Pounce, Drifter's Juke, Lightspeed Assault and Dance of Bloody Ink roll each Strike in order.</li>
+          <li><strong>Effects on the map:</strong> feats and stances that make an area (Impenetrable Fog, Rock Rampart, Wooden Palisade, Barrier of Boreal Frost, Spell Protection Array, Hallowed Earth, Hampering Stance, Winter Sleet...) now appear on the battle map with their name in the middle, as difficult terrain or a wall where they are one. Aura stances follow you as you move and disappear when the stance ends; Shattershields gives allies in its aura the AC bonus automatically.</li>
+          <li><strong>Recall Knowledge is secret:</strong> you pick what you want to know (creature type, alignment, size, level and rarity, Speed, saves, resistances...) and the roll is never shown to you, so you can't tell whether the answer is true. The GM channel gets the roll and which answer is true or false. A failure gives you a believable wrong answer, and Dubious Knowledge gives two answers in random order. By default the campaign rule <em>Recall Knowledge to the GM</em> is on: the result goes only to the GM channel with a Send to player button. Turn it off on the campaign rules panel to have the bot answer you straight away.</li>
+          <li><strong>Move and Strike feats:</strong> Skirmish Strike, Battlefield Agility, Slip the Grasp, Mobile Finisher, Predator's Pounce, Pounce Mimicry, Feral Lunge, Goring Charge, Coordinated Charge, Juggernaut Charge, Hit and Run, Peafowl Strut, Parting Shot and Pivot Strike run the move and the Strike together; the ones that allow either order ask which comes first. Omnikinesis swaps one impulse feat for another.</li>
+          <li><strong>Extra damage from feats:</strong> Psi Strikes, Apparition's Enhancement, Sanctify Armament and Vow of Mortal Defiance now add their dice to your Strikes automatically. Feats that let you move and Strike in either order ask which comes first.</li>
+          <li><strong>Adaptive Stratagem</strong> swaps a prepared tactic for you; <strong>Defensive Swap</strong> swaps the two tokens on the map.</li>
+          <li><strong>Still more feat actions:</strong> barbarian, cleric, commander, magus, necromancer, druid, runesmith, kineticist, psychic, oracle, sorcerer, animist and swashbuckler feats are in your ability list now, including the stances (Orchard's Endurance and Thermal Nimbus with real resistance), Tangle of Battle, Consume Power, Spike Skin, Blazing Spirit, Roll the Bones of Fate and Toppling Transformation.</li>
+          <li><strong>Even more spellshapes:</strong> Cast Down, Command Undead, Ebb and Flow, Remediate, Infuse Void, Reach of the Dead, Skeletal Extension, Bizarre and Healing Transformation, Form Control, Ley Line Conduit, Mystery Conduit, Unlimited Potential, Split Shot, Spell Shroud, Elaborate Flourish, Apparition's Quickening and Reflection, Sow Spell and Explosive Metamorphosis.</li>
+          <li><strong>Resistances in a fight:</strong> stance and timed resistances (Masquerade of Seasons, Dodging Roll, Energy Ward, Defiant Banner, Harden Flesh, Ironblood Stance) now apply in the damage math during an encounter and end with the stance or the timer.</li>
+          <li><strong>Many more feat actions:</strong> rogue and investigator tricks (Instant Opening, Predictable!, Stay Down!, Surgical Shock, Tamper, Delay Trap, Sanguine Evasion...), monk stances and qi actions (Ironblood Stance, Align Qi, Mixed Maneuver, Wave Spiral, Dragon Roar...), fighter, guardian, gunslinger and ranger stances and reactions, champion, oracle, psychic and witch feats (Brain Drain, Counter Thought, Divine Aegis...), bard, summoner and animist feats (Bestial Snarling, Resounding Finale, Spirit's Sacrifice...), and druid, magus, wizard and sorcerer feats (Deimatic Display, Harden Flesh, Sustaining Steel, Ruby Resurrection...) are in your ability list.</li>
+          <li><strong>More spellshapes:</strong> Surging Might, Interweave Dispel and the bard's Call and Response, Courageous Advance, Defensive Coordination, Harmonize, In Tune and Vigorous Anthem open the spell picker and tell you what they do to the spell.</li>
+          <li><strong>More feat actions:</strong> Divine Grace, Charmed Life, Cheat Death, Defensive Roll, Tough Cookie, Desperate Prayer, Determination, Dodging Roll, Wounded Rage, Terrifying Howl, Get Used to Disappointment, After You, Premonition of Avoidance and Clarity, Spell Parry, Energy Ward, Defiant Banner and Banner's Inspiration are in your ability list and apply their numbers (bonuses, hit points, conditions) where the bot can.</li>
+          <li><strong>Maneuver feats:</strong> Unbalancing Sweep, Scattering Charge, Flying Tackle, Repositioning Block, Dastardly Dash, Shielding Taunt, Switcheroo, Vexing Tumble, Sleeper Hold, Warning Shot and Pistol Twirl roll their checks for you.</li>
+          <li><strong>More spellshapes:</strong> Martyr, Divine Infusion, Elemental Defense, Energy Ablation, Safeguard Spell, Dizzying Spell, Knockback Spell, Nonlethal Spell, Overburdening Spell, Vampiric Spell, Melodious Spell, Cryptic Spell, Thunderclap Spell, Forcible Energy, Through Spell, Echoing Spell and Garland Spell open the spell picker and tell you exactly what they do to the spell you pick.</li>
+          <li><strong>Spellshapes:</strong> using a spellshape (Reach Spell, Widen Spell, Echoing Channel...) now opens the spell picker straight away, and the shape applies to the spell you pick. Echoing Channel adds a second-target menu: a 2-action Heal or Harm echoes to that creature as the 1-action version, no extra slot.</li>
+          <li><strong>Fane's Fourberie:</strong> taking the feat gives you a deck of Playing Cards; the stance wields it as a dagger or a dart, with a thrown Strike that spends a card each time. Ending the stance offers to gather the thrown cards (1 minute, or use Gather Playing Cards later); if most of the deck is still in hand they are all found.</li>
+          <li><strong>Trickster's Ace:</strong> your daily preparations now ask for the trigger and the spell; the reaction casts it on you and spends it until the next preparations.</li>
+          <li><strong>Eerie Proclamation:</strong> marks a 10-foot square on the map that springs when a creature walks in, or you can spring it by hand. <strong>Sepulchral Sublimation:</strong> pick the undead minion to destroy, then cast a necromancy spell up to half its level without spending a slot.</li>
+          <li><strong>Strikes:</strong> putting a weapon away keeps its Strike for when you equip it again, instead of rebuilding it each time.</li>
+          <li><strong>Lightning Swap:</strong> now asks which held item to put away (when you hold two) and which weapon, pair or weapon and shield to draw, then updates your hands, shield and Strikes.</li>
+          <li><strong>Gear fix:</strong> an imported Explorer's Clothing (Pathbuilder's "Clothing (Explorer's)") can now be equipped from the Gear tab.</li>
+          <li><strong>More feat actions:</strong> Creature Comforts, Inspiring Resilience, Devoted Guardian, Shield Wall, Masquerade of Seasons Stance, Helt's Spelldance, Counterspell (Prepared), Corpse-Killer's Defiance, Reactive Interference, Miraculous Intervention, You're Next, Paragon's Guard, Stella's Stab and Snag, and the Barbarian's Inner Strength, Scars of Steel, Embrace the Pain and Bashing Charge are in your ability list and apply their numbers (bonuses to AC and saves, resistances, reduced conditions, the checks they call for).</li>
+          <li><strong>Feats you take when you level up:</strong> a multiclass dedication now trains its skill and its weapon or armor (Wizard Dedication trains Arcana, Fighter Dedication trains martial weapons, Champion Dedication light and medium armor), Skill Training trains the skill you pick, and Additional Lore adds its Lore. Before, only the feat itself was recorded.</li>
+          <li><strong>What your specialisation grants:</strong> an Oracle's mystery curse, an Exemplar ikon's transcendence, a Psychic's amp, an Investigator methodology's actions, a Rogue Avenger's Hunt Prey and the like now appear on the sheet with their text when you build.</li>
+          <li><strong>Spellshape feats:</strong> Reach Spell, Widen Spell, Detonating Spell, Overwhelming Energy, Chaotic Spell, Scintillating Spell, Conceal Spell, Consecrate Spell and Quickened Casting are in your ability list: use one, then Cast a Spell, and the cast shows what the shape does to that spell (new range or area, the splash, the resistance ignored, the Chaotic roll).</li>
+          <li><strong>More feat actions:</strong> Bespell Strikes adds its 1d6 to the Strike you choose, and Tempo Shift quickens you. The Combat tab lists the spells you are sustaining.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0616</span> Oct 20, 2026 <span class="new-count">· 13 changes since v0.0602</span></h3>
+        <ul class="new-list">
+          <li><strong>Sustaining spells:</strong> a sustained spell is tracked as soon as you cast it in an encounter, with its limit taken from the spell. There is a <em>Sustain a Spell</em> action (one action) and a free <em>Dismiss a Spell</em> in your ability list, the Sustain tells you what the spell wants, and Effortless Concentration sustains one for free at the start of your turn.</li>
+          <li><strong>Lore skills:</strong> Lore skills from the build wizard are now trained, an ancestry Lore feat (Goblin Lore...) gives its Lore skill, and a Lore no longer reads "Lore Lore".</li>
+          <li><strong>Dazzling Display:</strong> the Fighter, Ranger, Rogue and Swashbuckler feat is in your ability list: pick the enemies within 30 feet and the bot rolls Intimidation against each, then records a minute of immunity to it.</li>
+          <li><strong>Kineticist gate:</strong> the build now requires the Kinetic Gate to be finished: the element, Single or Dual Gate, a Dual Gate's second element, and the two 1st-level impulse feats. A Single Gate shows its impulse junction on the sheet.</li>
+          <li><strong>Warrior of Legend:</strong> you now choose your cursed weakness (bludgeoning, piercing or slashing) when you build: it appears on the sheet as a weakness of half your level, and taking damage of that type makes you Doomed 2. A Warrior of Legend no longer gets Shield Block from the Fighter class. A dual-class character with two skill choices is asked for both. Its weapon mastery and legend cover spears and polearms automatically, Spear of Doom raises the weakness to your full level, and Only My Doom May Claim Me and Razor's Edge work.</li>
+          <li><strong>Class and origin skills:</strong> the build wizard now trains the skills a class and its specialisation grant (a Ranger's Nature, a Ruffian's Intimidation, a bloodline's skills, a Druid order's skill), the skills a heritage or ancestry feat trains (the Lore feats, Skilled Human), and asks a Fighter or Runesmith which skill their class trains. A skill two sources both train gives you another pick instead. A Warrior of Legend is trained in both Acrobatics and Athletics, has no heavy armor training and starts with Diehard.</li>
+          <li><strong>Bulk of ammunition:</strong> arrows, bolts and other ammunition are weighed by the pack, as the rules do: 10 arrows are 1 light Bulk (0.1), so 50 arrows are 0.5 rather than 5.</li>
+          <li><strong>Handwraps of Mighty Blows:</strong> an imported character's invested handwraps now boost its unarmed Strikes (Fist, Seedpod, Spine...) even though Pathbuilder only gives the item's name, and the duplicate Strength-based copy of a feat's natural weapon is no longer listed beside the real one.</li>
+          <li><strong>Full rebuild:</strong> a GM can approve a character for a complete rebuild with <code>/tgm approve_rebuild</code>, and the player starts it with <code>/tgretrain kind:Full rebuild</code>: the character builder opens with the same name, and gear and coin are kept.</li>
+          <li><strong>Giving items:</strong> <code>/tgm give</code> takes a <code>quantity</code>, so five Healing Potions are one command.</li>
+          <li><strong>Clerics and deities:</strong> an imported Cleric now gets its favored weapon, sanctification and domain from the Pathbuilder export, so the favored weapon is trained (+5 to hit at 1st level, not +2). The build step's deity-spell picker no longer loses its spell dropdown: searching covers every tradition. New <code>/tgchar deity</code> sets the deity's spells, favored weapon and sanctification on any character, since Pathbuilder can't export the spells.</li>
+          <li><strong>It's Not Over:</strong> the Performer archetype reaction is in your ability list. At 0 Hit Points it sets you back to 10 + level + Constitution modifier and clears dying instead, once a day.</li>
+          <li><strong>Feat actions:</strong> Quick Draw and other "then Strike" feats now roll the Strike, and Trick Magic Item rolls its skill check against the DC the GM gives.</li>
+          <li><strong>Pathbuilder import:</strong> an imported character now gets its class and ancestry features (Sneak Attack, Darkvision, Overdrive...) with their text, its senses, its items inside the backpack they were in, and every spell slot per day. Update an older import with <code>/tgchar import</code> (<em>Update existing, keep my edits</em>) to pick these up.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0602</span> Oct 19, 2026 <span class="new-count">· 35 changes since v0.0559</span></h3>
+        <ul class="new-list">
+          <li><strong>Ranged unarmed Strikes:</strong> any Strike a feat or ancestry gives you with a range (a Leshy's Seedpod, a spit, a ranged tail) now rolls with Dexterity, adds no Strength to damage, and carries the feat's name. Propulsive adds half a positive Strength; a thrown weapon adds its full Strength like a melee weapon, unless it has the splash trait. Existing characters are corrected the next time their sheet recalculates.</li>
+          <li><strong>NPC tokens:</strong> <code>/tgnpc set_avatar</code> gives an NPC a token image. It is kept in the GM channel, so players never see it in the Character Sheets channel.</li>
+          <li><strong>Adventurer's Pack:</strong> buying one now gives a backpack with its contents inside: bedroll, chalk, flint and steel, rope, rations, soap, torches and a waterskin.</li>
+          <li><strong>Warpriest and Battle Creed:</strong> a Warpriest now gets light and medium armor, expert Fortitude, martial weapons at 3rd and the rest of its doctrine by level; a Battle Creed cleric gets its own spell table, the battle font (Bless and Bane slots), its weapon and armor training, Reactive Strike at 9th, and Battle Harbinger Dedication at 2nd level. The deity's favored weapon climbs on its doctrine's schedule.</li>
+          <li><strong>Clerics and backgrounds:</strong> a Cleric's favored weapon is now trained, the build wizard asks for the Divine Font (Healing or Harmful), which adds the extra Heal or Harm slots, and a background that trains "a Lore skill" of your choosing now asks which one. Rebuilding a character no longer doubles its focus points.</li>
+          <li><strong>Shopping:</strong> <code>/tgtown shop buy</code> has a quantity option, and what you buy joins the matching stack in your pack (ten more arrows are 20 arrows, not a second entry).</li>
+          <li><strong>What you have equipped:</strong> the Gear tab shows the armor worn, the shield ready and the weapons in hand, marks each one, and has an Equip button to change them (equipping a weapon makes its Strike). Give, Drop and Stow now work for weapons, armor and shields; a backpack you give takes everything inside it.</li>
+          <li><strong>Stowing part of a stack:</strong> when you stow a stack of more than one, you choose how many to move; the rest stays where it was.</li>
+          <li><strong>Building a Rogue:</strong> the build wizard now has a Skill Feat step, since a Rogue gets one at 1st level.</li>
+          <li><strong>Feat actions:</strong> every feat that costs an action, a reaction or a free action is in the ability list with its cost and limits, and many now roll their own Strikes, saves and conditions: pick the Strike and the target and the bot applies the extra damage, the condition and the save result. Movement and positioning stay with the table.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0559</span> Oct 17, 2026 <span class="new-count">· 9 changes since v0.0550</span></h3>
+        <ul class="new-list">
+          <li><strong>Gear tab:</strong> use a consumable on yourself or an ally, invest magic items (only invested items give their bonuses), give gear to another character, affix talismans, and stow things in a pack. Bulk and encumbrance are tracked. <code>{item}</code> and <code>{give}</code> work from chat.</li>
+          <li><strong>Shops:</strong> <code>/tgshop</code> is now its own command, and you can sell loose gear back to a shop. The GM sets the sell rate in the campaign rules.</li>
+          <li><strong>Battle maps:</strong> doors, windows, chests and levers that open, close and lock with <code>/tgmap interact</code>. A window gives the far side cover. Ledges are drops of 10, 20 or 40 feet: end a move on one and you fall (half the distance in damage, taken for you, and Prone; Cat Fall softens it). Club, polearm and shield critical hits knock the target back on the map.</li>
+          <li><strong>Weapon runes and feats:</strong> Shock arcs to nearby enemies on a critical hit, Corrosive rolls the armor damage, Merciful leaves the target Fascinated, and the Invisibility armor rune is an ability. Lastwall Sentries can Shield Block for an ally. Diverse Recognition and Primadonna now keep to their once-per-round and once-per-hour limits. The sheet's skill dropdown has a skill-action picker. A creature you can't see or hear at all is Undetected, not just Hidden, and casting Darkness paints it on the map. Choirmasters can share a save with their student, Deft Cooperation pays off after an Aid, the sheet shows your shield's Hit Points, and feats that raise your Speed (Fleet, Monk Moves, Quick Climb...) now count. Worn armor's check and Speed penalties are finally applied (unless your Strength meets its entry), the Shadow rune helps Stealth, and gear that helps one action (Boots of Free Running, a Belt of Giant Strength, the Slick rune) now counts. Two dozen archetype actions that had nothing behind them are in, among them the Apocalypse Rider's mythic feats and the Infernal Knight's order features. Feats now give the numbers in their own rules: the Resiliency feats add Hit Points, resistances and senses land on the sheet, bonuses against fear or poison apply to those saves, and twenty more feats grant their innate spell. Every feat that costs an action, a reaction or a free action is now in the ability dropdown, with its cost, its once-per-day or per-round limit, any effect it links and the rule text, around a thousand class feats and four hundred ancestry feats that could only be played by hand before.</li>
+          <li><strong>Poison and talismans:</strong> coat a weapon with an injury poison from Use Item, and the next hit exposes the target. The Gear tab's Talismans button activates or removes one. Tools on the belt are capped at 2 Bulk, and a Bag of Holding works as a container.</li>
+          <li><strong>Encounters:</strong> casting Create Thrall, a Summon spell or Manifest Eidolon places the creature on the map. The turn message shows the map, <code>/tge start</code> takes a list of enemies, and <code>/tge end</code> offers to save the map.</li>
+          <li><strong>GM tools:</strong> set the party level (players can't level past it) and raise it with <code>/tgm levelup</code>. <code>/tgnpc add</code> is private and can apply the suggested stats for a level.</li>
+          <li><strong>Identify:</strong> Identify Alchemy for alchemical items, and Crafter's Appraisal lets Crafting identify magic items.</li>
+          <li><strong>Spellcasters:</strong> retrain a repertoire spell with <code>/tgretrain</code>; Bard and Beast Gunner archetypes get signature spells.</li>
+          <li><strong>Party fund:</strong> <code>/tg party</code> is now <code>/tgparty</code>.</li>
+          <li><strong>Characters:</strong> Wounded ends after a rest at full Hit Points. <code>/tgchar build</code> takes a <code>level</code> again: it builds at 1st level, then walks you through each level-up to the level you asked for.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0550</span> Oct 16, 2026 <span class="new-count">· 5 changes since v0.0545</span></h3>
+        <ul class="new-list">
+          <li><strong>Edit post:</strong> right-click something your character said, choose <em>Apps &rarr; Edit post</em>, and fix it within ten minutes.</li>
+          <li><strong>Signature spells:</strong> Bards, Oracles, Psychics, Sorcerers and Summoners pick them while building (3rd level and up), and get one free spell swap each level.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0545</span> Oct 13, 2026 <span class="new-count">· 25 changes since v0.0520</span></h3>
+        <ul class="new-list">
+          <li><strong>Battle map lighting:</strong> the first version of the new lighting system is live on maps. The aim is working torches and carried light sources that can be lit, dropped and picked up again, and senses such as low-light, darkvision, greater darkvision, scent and tremorsense that change what each character can see.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0520</span> Oct 11, 2026 <span class="new-count">· 30 changes since v0.0490</span></h3>
+        <ul class="new-list">
+          <li><strong>Game data:</strong> the PF2e system module was updated, adding the new Bugbear ancestry and the latest spells, backgrounds and items.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0490</span> Oct 9, 2026 <span class="new-count">· 1 change since v0.0489</span></h3>
+        <ul class="new-list">
+          <li><strong>Database move:</strong> the move to a dedicated database host finished without issue. That takes the load off the bot's own host and frees its resources for the bot.</li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.0489</span> Oct 5, 2026 <span class="new-count">· 387 changes to date</span></h3>
+        <ul class="new-list">
+          <li><strong>Reddit launch:</strong> Table Goblin was announced on Reddit, with a 25-person invite code to bring some new players into the Discord server. Welcome to everyone who joined! New features are still coming, and a backend upgrade for better performance is next.</li>
+        </ul>
+      </section>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.
+        <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Live server status under the left rail's "Join the Discord" link, from
+  // Discord's own public widget.json (no auth, CORS-enabled). Stays hidden
+  // until a real response lands, and stays hidden on any failure -- the
+  // "Join the Discord" link is the real call to action either way, this
+  // is only a bonus.
+  (function () {
+    var box = document.getElementById('discordWidget');
+    if (!box) return;
+    fetch('https://discord.com/api/guilds/1541832648870076526/widget.json')
+      .then(function (r) { if (!r.ok) throw new Error('widget disabled'); return r.json(); })
+      .then(function (data) {
+        var avatarsEl = document.getElementById('dwAvatars');
+        var textEl = document.getElementById('dwText');
+        var members = Array.isArray(data.members) ? data.members : [];
+        var shown = members.slice(0, 5);
+        shown.forEach(function (m) {
+          if (!m.avatar_url) return;
+          var img = document.createElement('img');
+          img.src = m.avatar_url;
+          img.alt = '';
+          img.title = m.username || '';
+          img.loading = 'lazy';
+          avatarsEl.appendChild(img);
+        });
+        var extra = members.length - shown.length;
+        if (extra > 0) {
+          var more = document.createElement('span');
+          more.className = 'dw-more';
+          more.textContent = '+' + extra;
+          avatarsEl.appendChild(more);
+        }
+        var count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+        textEl.innerHTML = '<b>' + count + '</b> online' + (data.name ? ' in ' + data.name : '');
+        box.hidden = false;
+      })
+      .catch(function () { /* widget stays hidden -- Join the Discord link still works fine alone */ });
+  })();
+</script>
+
+</body>
+</html>

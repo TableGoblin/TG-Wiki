@@ -423,5 +423,23 @@
             systems: ctx.systems, word_system: ws, seed: seed, revision: parseInt(tables.revision || 0, 10), shops: shops};
   }
 
-  root.TGTownGen = {rollTown: rollTown, rollShop: rollShop, rollVendor: rollVendor, shopKinds: shopKinds, sizeForLevel: sizeForLevel};
+  // Master step 146 (TG 13): the Town builder page's per-field dice -- one piece of a town, shop or vendor from its own fork of a seed
+  // (the page passes a fresh seed, so a re-rolled field is no longer what the town's seed gives). Not part of the seed's promise.
+  function rollPiece(tables, seed, town, what, o) {
+    o = o || {};
+    var ctx = townContext(tables, town), rng = new R(R.canonicalSeed(seed)).fork("piece/" + what);
+    if (what === "townName") return townName(tables, rng, ctx.ws, ctx.theme, ctx.biome, ctx.size, o.taken_names || []);
+    if (what === "region") return region(tables, rng, ctx.ws);
+    if (what === "notes") return notesLines(tables, rng, ctx.ws, ctx.theme, ctx.acceptance);
+    if (what === "shopName") {
+      var style = pickStyle(tables, o.wealth || "modest", rng.fork("style"));
+      return shopName(tables, rng.fork("name"), ctx.ws, o.subkind || "", o.kind || "general", style, o.owner || "", ctx.theme,
+                      o.taken_names || []);
+    }
+    if (what === "services") return servicesFor(tables, o.subkind || "", ctx.ws, o.wealth || "modest");
+    throw new Error("unknown piece " + what);
+  }
+
+  root.TGTownGen = {rollTown: rollTown, rollShop: rollShop, rollVendor: rollVendor, rollPiece: rollPiece, shopKinds: shopKinds,
+                    sizeForLevel: sizeForLevel};
 })(typeof window !== "undefined" ? window : this);
