@@ -14,10 +14,10 @@
    "version": 1
   },
   "gm-screen-pf2e": {
-   "bytes": 176134,
+   "bytes": 176141,
    "file": "gm-screen-pf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "ec2242150c2a",
+   "revision": "110eec52c551",
    "system": "pf2e",
    "systems": [
     "pf2e"
@@ -25,10 +25,10 @@
    "version": 1
   },
   "gm-screen-sf2e": {
-   "bytes": 165862,
+   "bytes": 165869,
    "file": "gm-screen-sf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "5bb351749283",
+   "revision": "8e838ee81644",
    "system": "sf2e",
    "systems": [
     "sf2e"
@@ -114,7 +114,7 @@
   }
  },
  "format": "tablegoblin-api",
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "libs": {
   "crit-draw": {
    "bytes": 3752,
