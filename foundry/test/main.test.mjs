@@ -11,8 +11,8 @@ export const W = await createFakeWorld({system: "pf2e", role: 4, stage});
 const ID = "pf2e-table-goblin-tools";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-test("init registers one hidden world config, one per-user view state, ONE settings button and a keybinding", () => {
-  eq([...W.settings.keys()].sort(), [`${ID}.config`, `${ID}.viewState`]);
+test("init registers the hidden world config, active town and migrations, one per-user view state, ONE settings button and a keybinding", () => {
+  eq([...W.settings.keys()].sort(), [`${ID}.activeTown`, `${ID}.config`, `${ID}.migrations`, `${ID}.viewState`]);
   for (const cfg of W.settings.values()) eq(cfg.config, false, "no loose settings in the list");
   eq(W.settings.get(`${ID}.config`).scope, "world");
   eq(W.settings.get(`${ID}.viewState`).scope, "user");
@@ -68,8 +68,8 @@ test("the GM Screen end to end: ticks remembered per user, Post whispers to the 
   await wait(30);
   eq(W.journals.length, 1);
   eq(W.journals[0].pages.length, 5, "the four defaults + Falling");
-  eq(W.folders.length, 1);
-  eq(W.folders[0].name, "Table Goblin");
+  eq(W.folders.length, 0, "one journal: no folder (owner 2026-11-29)");
+  eq(W.journals[0].folder, null, "the GM Screen journal sits at the top level");
   app.element.querySelector('[data-action="hideAll"]').click();
   app.element.querySelector('input[data-section="treat-wounds"]').click();
   app.element.querySelector('[data-action="saveJournal"]').click();

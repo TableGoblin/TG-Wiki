@@ -4,7 +4,7 @@
 // Shape (schema 1):
 //   {schema: 1,
 //    access: {config: [roles], "gm-screen": [roles], ...},     roles = CONST.USER_ROLES numbers; the Game Master (4) is always in
-//    general: {developer: false, apiBase},
+//    general: {developer: false, apiBase, hotbarMacro: true},     hotbarMacro: put the Table Goblin macro on a GM's hotbar
 //    "gm-screen": {postMode: "whisper"|"public"}}
 // Every tool follows the world's game system (owner 2026-11-29: auto-detect, no system picker).
 
@@ -35,7 +35,7 @@ export function defaultConfig() {
   const config = {
     schema: CONFIG_SCHEMA,
     access: {config: [ROLES.GAMEMASTER]},
-    general: {developer: false, apiBase: DEFAULT_API_BASE},
+    general: {developer: false, apiBase: DEFAULT_API_BASE, hotbarMacro: true},
   };
   for (const [id, d] of Object.entries(TOOL_DEFAULTS)) {
     config.access[id] = [ROLES.GAMEMASTER];                 // owner 2026-11-29: tools are GM-only until the GM allows more roles
@@ -73,6 +73,7 @@ export function migrateConfig(raw) {
   out.general = {
     developer: !!g.developer,
     apiBase: typeof g.apiBase === "string" && /^https?:\/\//i.test(g.apiBase.trim()) ? g.apiBase.trim() : DEFAULT_API_BASE,
+    hotbarMacro: g.hotbarMacro === undefined ? true : !!g.hotbarMacro,
   };
   for (const id of Object.keys(TOOL_DEFAULTS)) {
     const have = src[id] && typeof src[id] === "object" ? src[id] : {};

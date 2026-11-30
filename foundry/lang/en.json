@@ -34,6 +34,12 @@
         "Checked": "Checked tablegoblin.com for new data.",
         "Cleared": "Saved Table Goblin data cleared from this browser."
       },
+      "Quick": {
+        "Legend": "Quick access",
+        "Controls": "GMs get a \"Table Goblin\" group in the scene controls on the left, with a button for each tool and for this window.",
+        "Hotbar": "Put a \"Table Goblin Tools\" macro on each GM's hotbar",
+        "HotbarHint": "Made once per GM, on their next load, in their first empty hotbar slot (never over an occupied slot). Delete it and it stays deleted."
+      },
       "Developer": {
         "Legend": "Developer",
         "Enable": "Developer mode: load data from another address",
@@ -98,7 +104,14 @@
     },
     "Footer": {
       "Site": "Table Goblin: tablegoblin.com",
-      "Bot": "Add the Table Goblin bot to Discord"
+      "Discord": "Join the Table Goblin Discord"
+    },
+    "Quick": {
+      "Group": "Table Goblin",
+      "Title": "Table Goblin Tools",
+      "Settings": "Table Goblin settings",
+      "Nothing": "The GM hasn't given your role access to any Table Goblin tool.",
+      "MacroName": "Table Goblin Tools"
     },
     "Keys": {
       "OpenGmScreen": "Open the Table Goblin GM Screen",
@@ -185,7 +198,7 @@
     "Towns": {
       "Title": "Towns & Shops",
       "Open": "Open Towns & Shops",
-      "Intro": "Roll a town and its shops. The town goes into your Journal (Table Goblin > Towns: an overview page and a page per shop) and each shop becomes a merchant in your Actors (Table Goblin Towns > the town's name), stocked from your system's equipment compendium.",
+      "Intro": "Roll a town and its shops. The town goes into your Journal (Table Goblin Towns: an overview page and a page per shop) and each shop becomes a merchant in your Actors (Table Goblin Towns > the town), stocked from your system's equipment compendium. Players see every town's name; they can shop only in the active town.",
       "Roll": "Roll a town",
       "Rolling": "Rolling...",
       "Options": "Options (all optional)",
@@ -230,7 +243,31 @@
       "DefaultSize": "Default size",
       "DefaultTheme": "Default theme",
       "DefaultsHint": "The size sets the town's level range (village 0-1, town 2-4, city 5-9, metropolis 10-20); the seed picks the level in it, and the level caps what the shops stock.",
-      "TabAccessHint": "Merchants and journals start visible to GMs only. Share a merchant with players through its ownership settings; with Observer access they can open it and buy, as the system's merchant sheet allows.",
+      "TabAccessHint": "Players see each town's journal entry and overview page. The shop pages and merchants open to them only while the town is the active one (Observer: the system's merchant sheet lets them buy). Per-player ownership you set yourself is left alone.",
+      "RegionLabel": "Region",
+      "RegionPlaceholder": "blank = no region folder",
+      "RegionHint": "Your own region name. The town's journal entry and Actors folder go in a folder of this name inside Table Goblin Towns, and the overview page shows it. Remembered for your next roll.",
+      "WorldTowns": "Towns in this world",
+      "NoTowns": "No towns yet. Roll one above.",
+      "ActiveIs": "Active town: {name}. Players can open and buy from its merchants.",
+      "NoActive": "No active town: players see the towns' names but no shops.",
+      "ActiveBadge": "Active",
+      "ShopCount": "{count} merchants",
+      "ActiveHint": "One town is active at a time, like the Table Goblin bot's active settlement. Activating a town closes the shops of the one before. Restock all shops gives every merchant a fresh random draw; items you added by hand stay.",
+      "Activate": "Activate",
+      "Deactivate": "Deactivate",
+      "Restock": "Restock",
+      "RestockAll": "Restock all shops",
+      "Activated": "Table Goblin: {name} is the active town; players can shop there.",
+      "Deactivated": "Table Goblin: {name} is no longer active; its shops are hidden from players.",
+      "Restocked": "Table Goblin: {name} restocked ({count} items).",
+      "RestockedTown": "Table Goblin: {name} restocked ({count} merchants).",
+      "GmOnlyChange": "Only a GM can change towns: it updates journal entries and actors.",
+      "NoSuchTown": "Table Goblin: no such town in this world.",
+      "NotAMerchant": "Table Goblin: that actor isn't one of a town's merchants.",
+      "OtherSystem": "Table Goblin: this merchant was made for another game system; it can't be restocked here.",
+      "Migrated": "Table Goblin: moved {count} journal entries to the 0.3.1 layout (each tool's own folder).",
+      "OldFoldersEmpty": "Table Goblin: the old journal folders ({names}) are empty now. Delete them if you like; the module only deletes folders it marked as its own.",
       "L": {
         "seed": "Seed",
         "level": "level",
@@ -247,7 +284,8 @@
         "stock": "Stock",
         "openMerchant": "Merchant",
         "skipped": "Not in this system's compendium, left off the shelves:",
-        "credit": "Rolled with Table Goblin (tablegoblin.com)."
+        "credit": "Rolled with Table Goblin (tablegoblin.com).",
+        "region": "Region"
       }
     }
   }

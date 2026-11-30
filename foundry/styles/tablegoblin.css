@@ -107,3 +107,13 @@
 .tgt-towns .tgt-town-picks summary { cursor: pointer; font-weight: 600; }
 .tgt-towns .tgt-town-results { margin: 4px 0 8px; padding-left: 18px; }
 .tgt-app button.tgt-link { display: inline; width: auto; border: 0; background: none; padding: 0; color: var(--color-text-hyperlink, #2f6b3a); text-decoration: underline; cursor: pointer; line-height: inherit; }
+.tgt-towns .tgt-town-list { list-style: none; margin: 4px 0 8px; padding: 0; }
+.tgt-towns .tgt-town-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--tgt-line); border-radius: 6px; margin: 3px 0; }
+.tgt-towns .tgt-town-list li.tgt-town-active { border-color: var(--tgt-accent); background: var(--tgt-panel); }
+.tgt-towns .tgt-town-buttons { display: flex; gap: 4px; margin-left: auto; }
+.tgt-towns .tgt-town-buttons button { width: auto; flex: 0 0 auto; padding: 1px 8px; }
+.tgt-badge { display: inline-block; padding: 0 6px; border-radius: 8px; background: var(--tgt-accent); color: #fff; font-size: 0.85em; }
+.tgt-active-line { font-weight: 600; }
+
+/* Launcher (api.open() / the hotbar macro) */
+.tgt-launcher .tgt-launcher-list { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; }

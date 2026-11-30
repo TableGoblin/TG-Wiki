@@ -6,6 +6,7 @@
 
 import TGRandom from "../vendor/tg-random.mjs";
 import TGTownGen from "../vendor/town-gen.mjs";
+import {OWNERSHIP} from "../constants.mjs";
 import {esc} from "../util/html.mjs";
 
 export const TOOL_ID = "towns";
@@ -72,11 +73,80 @@ export function rollTown(tables, loot, system, opts = {}) {
   const {size, level} = resolveSizeLevel(seed, opts.size);
   const town = TGTownGen.rollTown(tables, seed, {systems: [system], level, size, theme, biome, people});
   town.shops.forEach((shop, i) => {
-    const shelf = (tables.vocab?.wealth ?? []).find(w => w.key === shop.wealth)?.shelf_pct ?? 100;
-    shop.stock = stockShop(loot, shop, level, new TGRandom(seed).fork(`foundry/stock/${i}`), shelf);
+    shop.stock = stockShop(loot, shop, level, new TGRandom(seed).fork(`foundry/stock/${i}`), shelfPct(tables, shop));
   });
   town.picks = {size: SIZES.includes(opts.size) ? opts.size : "", theme, biome, people};
+  const region = cleanRegion(opts.region);
+  if (region) town.gmRegion = region;
   return town;
+}
+
+/** The wealth tier's shelf share (percent) for a shop. */
+export function shelfPct(tables, shop) {
+  return (tables.vocab?.wealth ?? []).find(w => w.key === shop.wealth)?.shelf_pct ?? 100;
+}
+
+/** The GM's own region name (the Options fold's Region field): trimmed, one line, at most 60 characters; "" when blank. */
+export function cleanRegion(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim().slice(0, 60);
+}
+
+/** "Elderstead (Lv4)" -- the town's name with its level, as its Actors folder and journal entry are named (owner 2026-11-29). */
+export function levelName(name, level) {
+  return `${name} (Lv${Math.max(0, Number(level) || 0)})`;
+}
+
+/** What a shop's shelves are drawn from, kept on its merchant so a restock never needs the generator again. */
+export function shopSpec(shop) {
+  return {kind: shop.kind, subkind: shop.subkind ?? "", wealth: shop.wealth ?? "", level_bonus: Number(shop.level_bonus) || 0,
+    stocks_uncommon: !!shop.stocks_uncommon};
+}
+
+/**
+ * A restock: a fresh draw of a shop's shelves with the same rules as the roll (town level + wealth bonus, the kind's categories and
+ * rarity, the wealth tier's share) -- from `seed` when given (tests), else a new random seed. The town's own seed still rolls the
+ * town's first shelves; restocks are new draws.
+ */
+export function restockShelves(tables, loot, spec, level, seed = null) {
+  const rng = new TGRandom(TGRandom.canonicalSeed(seed) || TGRandom.freshSeed()).fork("foundry/restock");
+  return stockShop(loot, spec, level, rng, shelfPct(tables, spec));
+}
+
+/**
+ * Who sees what (owner 2026-11-29, mirroring the bot's one active settlement per campaign). Default ownership levels only -- a GM's
+ * per-user grants are left alone. Every town's journal entry is Observer, so players see its name in the Journal (Foundry lists a
+ * journal entry only at Observer); the overview page inherits that; the shop pages and the merchants are hidden until the town is
+ * active, then the pages inherit (Observer) and the merchants are Observer (the system's merchant sheet lets an Observer buy).
+ */
+export function townVisibility(active) {
+  return {
+    entry: OWNERSHIP.OBSERVER,
+    overview: OWNERSHIP.INHERIT,
+    shopPage: active ? OWNERSHIP.INHERIT : OWNERSHIP.NONE,
+    actor: active ? OWNERSHIP.OBSERVER : OWNERSHIP.NONE,
+  };
+}
+
+/** The compendium uuids a shop page's stock list links (@UUID[Compendium...]) -- how a 0.3.0 merchant's stock is recognized. */
+export function stockUuids(html) {
+  const out = new Set();
+  for (const m of String(html ?? "").matchAll(/@UUID\[(Compendium\.[^\]]+)\]/g)) out.add(m[1]);
+  return out;
+}
+
+/**
+ * Is an embedded item the module's stock (a restock replaces it) or the GM's own (kept)? From 0.3.1 the module marks its items
+ * (flags.<module>.stock) and the merchant (flags.<module>.marked). A 0.3.0 merchant has no marks: there an item is stock when its
+ * compendium source is one the shop's journal page lists (`legacy` = those uuids), or -- when that page is gone -- when it came from
+ * the system's compendium at all.
+ */
+export function isModuleStock(item, {moduleId, marked, legacy = null, system = null}) {
+  if (item?.flags?.[moduleId]?.stock) return true;
+  if (marked) return false;
+  const src = item?._stats?.compendiumSource ?? item?.flags?.core?.sourceId ?? "";
+  if (!src) return false;
+  if (legacy) return legacy.has(src);
+  return !!system && src.startsWith(`Compendium.${system}.`);
 }
 
 /**
@@ -220,7 +290,8 @@ export function journalPages(town, tables, system, links, L) {
     const actor = links.actors?.[i] ? ` &middot; @UUID[${links.actors[i]}]{${esc(L.openMerchant)}}` : "";
     return `<li><strong>${esc(s.name)}</strong> -- ${esc(shopKindLine(s, tables, L))}${actor}</li>`;
   }).join("");
-  const overview = `<p><em>${esc(town.region ?? "")}</em></p>`
+  const overview = (town.gmRegion ? `<p><strong>${esc(L.region)}:</strong> ${esc(town.gmRegion)}</p>` : "")
+    + `<p><em>${esc(town.region ?? "")}</em></p>`
     + (town.notes ? `<p>${esc(town.notes)}</p>` : "")
     + `<p class="tgt-seed">${esc(seedLine(town, tables, L))}</p>`
     + `<h2>${esc(L.shops)}</h2><ul>${shopRows}</ul>`
@@ -230,13 +301,7 @@ export function journalPages(town, tables, system, links, L) {
     let html = `<p><em>${esc(shopKindLine(s, tables, L))}</em></p>` + vendorHTML(s, tables, system, L);
     const items = links.items?.[i] ?? [];
     if (links.actors?.[i]) html += `<p>@UUID[${links.actors[i]}]{${esc(L.openMerchant)}}</p>`;
-    if (items.length) {
-      html += `<h2>${esc(L.stock)}</h2><ul>`
-        + items.map(it => `<li>${it.qty > 1 ? `${it.qty} &times; ` : ""}${it.uuid ? `@UUID[${it.uuid}]{${esc(it.name)}}` : esc(it.name)}</li>`).join("")
-        + `</ul>`;
-    }
-    const skipped = links.skipped?.[i] ?? [];
-    if (skipped.length) html += `<p class="tgt-hint">${esc(L.skipped)} ${esc(skipped.join(", "))}</p>`;
+    html += stockSectionHTML(items, links.skipped?.[i] ?? [], L);
     pages.push({name: s.name, html});
   });
   return pages;
@@ -247,4 +312,50 @@ export function actorDescription(town, shop, tables, system, L, skipped = []) {
   return `<p><em>${esc(shopKindLine(shop, tables, L))}</em> -- ${esc(town.name)}</p>`
     + vendorHTML(shop, tables, system, L)
     + (skipped.length ? `<p>${esc(L.skipped)} ${esc(skipped.join(", "))}</p>` : "");
+}
+
+function reEsc(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** A label as the module wrote it (escaped) or as an editor may have saved it back (an apostrophe as ' or &#39; / &#x27;). */
+function either(label) {
+  const forms = new Set([esc(label), String(label), esc(label).replace(/&#39;/g, "&#x27;"), String(label).replace(/'/g, "&#39;")]);
+  return `(?:${[...forms].map(reEsc).join("|")})`;
+}
+
+/** A shop page's stock list and its skipped note (the part a restock rewrites), as journalPages writes them. */
+export function stockSectionHTML(items, skipped, L) {
+  let html = "";
+  if (items.length) {
+    html += `<h2>${esc(L.stock)}</h2><ul>`
+      + items.map(it => `<li>${it.qty > 1 ? `${it.qty} &times; ` : ""}${it.uuid ? `@UUID[${it.uuid}]{${esc(it.name)}}` : esc(it.name)}</li>`).join("")
+      + `</ul>`;
+  }
+  if (skipped.length) html += `<p class="tgt-hint">${esc(L.skipped)} ${esc(skipped.join(", "))}</p>`;
+  return html;
+}
+
+/**
+ * A shop page after a restock: the old stock list and skipped note are cut (wherever the GM's edits left them) and the new ones put
+ * where the old list was -- at the end when it is gone. Everything else on the page (vendor, hook, services, the GM's notes) stays.
+ */
+export function replaceStockSection(html, items, skipped, L) {
+  const src = String(html ?? "");
+  const list = new RegExp(String.raw`<h2[^>]*>\s*${either(L.stock)}\s*</h2>\s*<ul[^>]*>[\s\S]*?</ul>`);
+  const note = new RegExp(String.raw`<p[^>]*class="tgt-hint"[^>]*>\s*${either(L.skipped)}[\s\S]*?</p>`);
+  const fresh = stockSectionHTML(items, skipped, L);
+  const mark = "<!--tgt-stock-->";
+  const at = src.search(list);
+  let out = src.replace(list, mark).replace(note, "");
+  out = at >= 0 ? out.replace(mark, () => fresh) : out + fresh;
+  return out;
+}
+
+/** A merchant's description after a restock: its skipped-items note rewritten (or dropped). */
+export function replaceSkippedNote(html, skipped, L) {
+  const note = new RegExp(String.raw`<p>\s*${either(L.skipped)}[\s\S]*?</p>`);
+  const fresh = skipped.length ? `<p>${esc(L.skipped)} ${esc(skipped.join(", "))}</p>` : "";
+  const src = String(html ?? "");
+  return note.test(src) ? src.replace(note, () => fresh) : src + fresh;
 }

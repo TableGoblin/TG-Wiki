@@ -46,6 +46,11 @@ export function renderGeneral(vm, t) {
     + `<div class="tgt-buttons"><button type="button" data-action="refreshData"><i class="fa-solid fa-rotate" inert></i> ${esc(t("Settings.Data.Check"))}</button>`
     + `<button type="button" data-action="clearData"><i class="fa-solid fa-trash" inert></i> ${esc(t("Settings.Data.Clear"))}</button></div>`
     + `</fieldset>`
+    + `<fieldset><legend>${esc(t("Settings.Quick.Legend"))}</legend>`
+    + `<p class="tgt-hint">${esc(t("Settings.Quick.Controls"))}</p>`
+    + `<label class="tgt-check"><input type="checkbox" name="general.hotbarMacro"${vm.config.general.hotbarMacro !== false ? " checked" : ""}${vm.canSave ? "" : " disabled"}> ${esc(t("Settings.Quick.Hotbar"))}</label>`
+    + `<p class="hint">${esc(t("Settings.Quick.HotbarHint"))}</p>`
+    + `</fieldset>`
     + `<fieldset><legend>${esc(t("Settings.Developer.Legend"))}</legend>`
     + `<label class="tgt-check"><input type="checkbox" name="general.developer"${vm.config.general.developer ? " checked" : ""}${vm.canSave ? "" : " disabled"}> ${esc(t("Settings.Developer.Enable"))}</label>`
     + `<div class="form-group tgt-dev${vm.config.general.developer ? "" : " tgt-hidden"}"><label>${esc(t("Settings.Developer.ApiBase"))}</label>`
@@ -95,6 +100,7 @@ export function renderPanel(vm, t, footer = "") {
 export function applyCoreForm(config, form, tools) {
   const next = structuredClone(config);
   if ("general.developer" in form) next.general.developer = !!form["general.developer"];
+  if ("general.hotbarMacro" in form) next.general.hotbarMacro = !!form["general.hotbarMacro"];
   if ("general.apiBase" in form && String(form["general.apiBase"]).trim()) next.general.apiBase = String(form["general.apiBase"]).trim();
   for (const key of ["config", ...tools.map(x => x.id)]) {
     const roles = ROLE_LIST.filter(r => r.role === ROLES.GAMEMASTER || form[`access.${key}.${r.role}`] === true).map(r => r.role);

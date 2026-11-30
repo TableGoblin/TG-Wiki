@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.1 (unreleased)
+
+- Towns & Shops: **one active town per world**, like the Table Goblin bot's active settlement. Players see every town's name (its
+  journal entry and overview page); only the active town's shop pages and merchants open for them (Observer: the system's merchant
+  sheet lets them buy while a GM is online). Activating a town closes the shops of the one before. Only the default ownership
+  changes; per-player ownership you set yourself stays. Activate / Deactivate in the Towns window (which now lists the world's towns
+  and marks the active one) and in a town journal's header menu; `api.towns.activate(journalOrKey)`, `api.towns.deactivate()`,
+  `api.towns.active()`, `api.towns.list()`.
+- Towns & Shops: **Restock**. A GM-only button on each merchant's sheet and **Restock all shops** for a town (window and journal
+  header) draw fresh random shelves with the roll's rules (town level, shop wealth, the shop's kinds of goods). The module's stock is
+  replaced (sold-out items can return, quantities reset); items you added by hand stay; the shop's journal page lists the new stock.
+  The town's seed still rolls the same town and first shelves. `api.towns.restock(actor)`, `api.towns.restockTown(journalOrKey)`.
+  Merchants from 0.3.0 carry no stock marks: there, the items the shop's journal page lists count as the module's stock.
+- Towns & Shops: town names carry the level (**Elderstead (Lv4)**) on the journal entry and the Actors folder, and an optional
+  **Region** field (remembered for your next roll; `region` in `api.towns.roll`) files the town under a folder of that name and
+  shows it on the overview page.
+- Folders: each tool makes its own top-level folder, **Table Goblin <Tool>**, when first used (Towns: **Table Goblin Towns** in the
+  Journal and in Actors); the GM Screen's one journal sits at the top level. On a GM's first load of 0.3.1, the module's own town
+  journals move out of the old **Table Goblin > Towns** journal folders, 0.3.0 towns get their level in their names and the new
+  visibility (inactive), and the GM Screen journal moves to the top level. Nothing without the module's marks is moved, renamed or
+  deleted; 0.3.0's old folders weren't marked, so if they end up empty the GM is told they can be deleted.
+- Quick access for GMs: a **Table Goblin** group in the scene controls with a button per tool and the settings window; a
+  **Table Goblin Tools** macro in each GM's first empty hotbar slot on their first load (never over a slot in use, never made again
+  once made; off on the General tab); `api.open()` with no tool opens a small launcher.
+- The windows' footer links to the Table Goblin Discord server (join link) instead of the bot install; the website link stays.
+
 ## 0.3.0 (unreleased)
 
 - New tool: **Towns & Shops**. One "Roll a town" button that works with no input; size, theme, biome, people and seed are optional

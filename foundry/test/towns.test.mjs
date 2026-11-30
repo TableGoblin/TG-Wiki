@@ -1,6 +1,6 @@
 // Towns & Shops: the pack hash and key parsing (D3183), the seeded roll (the site's generator unchanged; the shelves seeded too),
 // the settings tab, and the world writes end to end in the fake world through the real main.mjs: the window's quick roll, folders
-// (Journal: Table Goblin > Towns; Actors: Table Goblin Towns > <town>), one journal per town with a page per shop, Merchant loot
+// (Journal: Table Goblin Towns; Actors: Table Goblin Towns > <town (LvN)>), one journal per town with a page per shop, Merchant loot
 // actors stocked from a fake system compendium by the opaque keys, GM-only ownership, no duplicate on the same seed, the GM-only
 // roll, and SF2e's loot with its null (bot-built) keys skipped.
 
@@ -18,12 +18,12 @@ import {assert, eq, test} from "./runner.mjs";
 const ID = "pf2e-table-goblin-tools";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const snap = async name => (await fetch(new URL(`../data/snapshot/${name}.json`, import.meta.url))).json();
-const TABLES = (await snap("town-tables")).data;
-const LOOT = await snap("town-loot-pf2e");
-const LOOT_SF = await snap("town-loot-sf2e");
+export const TABLES = (await snap("town-tables")).data;
+export const LOOT = await snap("town-loot-pf2e");
+export const LOOT_SF = await snap("town-loot-sf2e");
 
 /** A fake system compendium: answers for every _id the dataset's keys name (its documents carry the dataset row's name). */
-function fakePack(system, name, loot) {
+export function fakePack(system, name, loot) {
   const byId = new Map();
   loot.keys.items.forEach((k, i) => {
     const p = M.parseKey(k);
@@ -48,7 +48,7 @@ function fakePack(system, name, loot) {
   };
 }
 
-const PF_PACK = fakePack("pf2e", "equipment-srd", LOOT);
+export const PF_PACK = fakePack("pf2e", "equipment-srd", LOOT);
 W.packs.push(PF_PACK);
 // A module's pack of the same name must not be used for the system's keys.
 W.packs.push({...fakePack("pf2e", "equipment-srd", LOOT), metadata: {name: "equipment-srd", type: "Item", packageType: "module", packageName: "other", system: "pf2e"}});
@@ -144,7 +144,9 @@ test("towns: Roll a town with no input writes a journal and a Merchant per shop 
   eq(W.journals.length, before.j + 1, "one journal entry");
   const journal = W.journals.at(-1);
   const town = app.results[0];
-  eq(journal.name, town.name, "named after the town");
+  eq(journal.name, town.name, "named after the town, with its level");
+  const rolledTown = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: journal.flags[ID].seed, size: "town"});
+  eq(journal.name, `${rolledTown.name} (Lv${rolledTown.level})`, "\"Elderstead (Lv4)\" style (owner 2026-11-29)");
   const shops = W.actors.slice(before.a);
   eq(shops.length, town.shops.length, "an actor per shop");
   eq(journal.pages.length, 1 + shops.length, "an overview page + a page per shop");
@@ -153,17 +155,19 @@ test("towns: Roll a town with no input writes a journal and a Merchant per shop 
 
   const folder = id => W.folders.find(f => f.id === id);
   const jf = folder(journal.folder);
-  eq([jf.name, folder(jf.folder)?.name, folder(jf.folder)?.folder], ["Towns", "Table Goblin", null]);
+  eq([jf.name, jf.folder, jf.type, jf.flags[ID].kind], ["Table Goblin Towns", null, "JournalEntry", "folder"], "the tool's own top-level folder");
   const af = folder(shops[0].folder);
   eq([af.name, folder(af.folder)?.name, folder(af.folder)?.folder], [town.name, "Table Goblin Towns", null]);
 
   const seedNow = journal.flags[ID].seed;
   const rolled = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: seedNow, size: "town"});
-  eq(rolled.name, town.name, "the journal's seed rolls the same town again");
+  eq(M.levelName(rolled.name, rolled.level), town.name, "the journal's seed rolls the same town again");
   for (const [n, a] of shops.entries()) {
     eq(a.type, "loot");
     eq(a.system.lootSheetType, "Merchant");
-    eq(a.ownership, {default: 0}, "GMs only until shared");
+    eq(a.ownership, {default: 0}, "hidden from players until the town is active");
+    eq([a.flags[ID].marked, a.flags[ID].page, a.flags[ID].journal], [true, journal.pages[n + 1].id, journal.id]);
+    assert(a.items.every(it => it.flags[ID].stock === true), "module stock is marked");
     assert(a.system.details.description.includes(rolled.shops[n].vendor.name), "vendor in the description");
     const stock = rolled.shops[n].stock;
     eq(a.items.length, stock.length, `${a.name}: every shelf item resolved`);
@@ -178,7 +182,8 @@ test("towns: Roll a town with no input writes a journal and a Merchant per shop 
     assert(journal.pages[n + 1].text.content.includes(`@UUID[${a.uuid}]`), "the page links its merchant");
   }
   assert(journal.pages[0].text.content.includes(seedNow), "the seed on the overview");
-  eq(journal.ownership, {default: 0});
+  eq(journal.ownership, {default: 2}, "players see the town's name (Foundry lists a journal entry at Observer)");
+  eq(journal.pages.map(p => p.ownership.default), [-1, ...shops.map(() => 0)], "the overview inherits; shop pages hidden");
   assert(journal.sheet.rendered >= 1, "the journal opened");
   await app.close();
 });

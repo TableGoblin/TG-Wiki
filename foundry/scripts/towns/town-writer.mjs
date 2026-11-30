@@ -1,15 +1,14 @@
 // Towns & Shops, the Foundry part: resolve the shop items' opaque keys (D3183) in the installed system's compendium, then write the
-// town into the world -- Journal: "Table Goblin" > "Towns" > one entry per town (an overview page + a page per shop); Actors: "Table
-// Goblin Towns" > <town> > one PF2e/SF2e Loot actor per shop, set to Merchant and stocked (owner 2026-11-29). Runs on a GM client only
-// (the window refuses others). Ownership: nobody but the GMs until a GM shares an actor or the journal (Foundry's ownership dialog).
+// town into the world -- Journal: "Table Goblin Towns" > [the GM's region] > one entry per town, "<Town> (Lv<n>)" (an overview page +
+// a page per shop); Actors: "Table Goblin Towns" > [region] > "<Town> (Lv<n>)" > one PF2e/SF2e Loot actor per shop, set to Merchant
+// and stocked (owner 2026-11-29). Runs on a GM client only (the window refuses others). Who sees what: town-model's townVisibility
+// (a new town is inactive; town-state.mjs activates one per world).
 
-import {MODULE_ID} from "../constants.mjs";
+import {FOLDERS, MODULE_ID} from "../constants.mjs";
 import {findOrCreateFolder, folderParentId} from "../foundry/docs.mjs";
-import {actorDescription, fnv1a8, journalPages, parseKey, townKey} from "./town-model.mjs";
+import {actorDescription, fnv1a8, journalPages, levelName, parseKey, shopSpec, townKey, townVisibility} from "./town-model.mjs";
 
-export const JOURNAL_ROOT = "Table Goblin";
-export const JOURNAL_TOWNS = "Towns";
-export const ACTOR_ROOT = "Table Goblin Towns";
+export const TOWNS_ROOT = FOLDERS.towns;
 
 /** {hash: pack} for the Item compendiums the system itself ships (a key's "<system>:" names the system package). */
 export function systemItemPacks(system) {
@@ -69,6 +68,7 @@ export function itemData(doc, qty) {
     const per = Number(data.system.quantity) || 1;             // ammunition comes in its own batch (arrows: 10)
     data.system.quantity = per * (Number(qty) || 1);
   }
+  data.flags = {...(data.flags ?? {}), [MODULE_ID]: {...(data.flags?.[MODULE_ID] ?? {}), stock: true}};  // module stock: a restock replaces it
   return data;
 }
 
@@ -77,15 +77,35 @@ export function findTownJournal(key) {
   return game.journal?.find(j => j.getFlag?.(MODULE_ID, "key") === key) ?? null;
 }
 
-async function townActorFolder(root, town, key) {
-  const found = game.folders.find(f => f.type === "Actor" && folderParentId(f) === root.id && f.getFlag?.(MODULE_ID, "key") === key);
+/** The town's Actors folder (found by the town's key inside `parent`, so a renamed folder is still found). */
+async function townActorFolder(parent, town, key) {
+  const found = game.folders.find(f => f.type === "Actor" && folderParentId(f) === parent.id && f.getFlag?.(MODULE_ID, "key") === key);
   if (found) return found;
-  return Folder.create({name: town.name, type: "Actor", folder: root.id, color: "#2f6b3a", flags: {[MODULE_ID]: {key}}});
+  return Folder.create({name: levelName(town.name, town.level), type: "Actor", folder: parent.id, color: "#2f6b3a",
+    flags: {[MODULE_ID]: {kind: "folder", key}}});
+}
+
+/** The folder a town's documents go in: "Table Goblin Towns", then the GM's region (when one was typed) inside it. */
+export async function townFolder(type, region) {
+  const root = await findOrCreateFolder(TOWNS_ROOT, type);
+  return region ? findOrCreateFolder(region, type, root, {region: true}) : root;
+}
+
+/** A town's shop pages in shop order (by the merchant's page flag, else the page order: the overview, then a page per shop). */
+export function shopPage(journal, n, actor = null) {
+  const pages = [...(journal?.pages ?? [])];
+  const id = actor?.getFlag?.(MODULE_ID, "page") ?? journal?.getFlag?.(MODULE_ID, "pages")?.[n];
+  if (id) {
+    const found = pages.find(p => p.id === id);
+    if (found) return found;
+  }
+  return pages.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))[n + 1] ?? null;
 }
 
 /**
  * Write a rolled town into the world. Returns {journal, actors, skipped, existing}. With `existing` set the town was already there
- * (same seed and picks): nothing is written, its journal is returned.
+ * (same seed and picks): nothing is written, its journal is returned. A new town starts inactive: its journal entry and overview are
+ * visible to players (the town's name), its shop pages and merchants are not (townVisibility).
  */
 export async function writeTown(town, {tables, loot, system, labels}) {
   const key = townKey(town, system);
@@ -97,54 +117,68 @@ export async function writeTown(town, {tables, loot, system, labels}) {
   const items = data.items ?? [];
   const wanted = town.shops.flatMap(s => (s.stock ?? []).map(([i]) => i));
   const {docs, missing} = await resolveItems(keys, wanted, system);
+  const vis = townVisibility(false);
+  const region = town.gmRegion ?? "";
 
-  const actorRoot = await findOrCreateFolder(ACTOR_ROOT, "Actor");
-  const actorFolder = await townActorFolder(actorRoot, town, key);
+  const actorFolder = await townActorFolder(await townFolder("Actor", region), town, key);
   const shopItems = [];
   const skipped = [];
   const actorData = town.shops.map((shop, n) => {
-    const list = [];
-    const skip = [];
-    const embedded = [];
-    for (const [i, qty] of shop.stock ?? []) {
-      const doc = docs.get(i);
-      if (!doc || missing.has(i)) {
-        skip.push(items[i]?.[0] ?? `#${i}`);
-        continue;
-      }
-      embedded.push(itemData(doc, qty));
-      list.push({name: doc.name, uuid: doc.uuid, qty});
-    }
+    const {list, skip, embedded} = shelfItems(shop.stock, docs, missing, items);
     shopItems.push(list);
     skipped.push(skip);
     return {
       name: shop.name,
       type: "loot",
       folder: actorFolder.id,
-      ownership: {default: 0},
+      ownership: {default: vis.actor},
       system: {
         lootSheetType: "Merchant",
         details: {description: actorDescription(town, shop, tables, system, labels, skip), level: {value: Math.max(0, town.level)}},
       },
       items: embedded,
-      flags: {[MODULE_ID]: {kind: "town-shop", key, shop: n, seed: town.seed}},
+      flags: {[MODULE_ID]: {kind: "town-shop", key, shop: n, seed: town.seed, marked: true, spec: shopSpec(shop), level: town.level,
+        system}},
     };
   });
   const actors = Actor.createDocuments ? await Actor.createDocuments(actorData) : await Promise.all(actorData.map(a => Actor.create(a)));
 
-  const jRoot = await findOrCreateFolder(JOURNAL_ROOT, "JournalEntry");
-  const jTowns = await findOrCreateFolder(JOURNAL_TOWNS, "JournalEntry", jRoot);
+  const jFolder = await townFolder("JournalEntry", region);
   const pages = journalPages(town, tables, system, {actors: actors.map(a => a?.uuid ?? null), items: shopItems, skipped}, labels);
   const journal = await JournalEntry.create({
-    name: town.name,
-    folder: jTowns.id,
-    ownership: {default: 0},
+    name: levelName(town.name, town.level),
+    folder: jFolder.id,
+    ownership: {default: vis.entry},
     pages: pages.map((p, i) => ({
       name: p.name, type: "text", sort: (i + 1) * 100,
+      ownership: {default: i ? vis.shopPage : vis.overview},
       text: {content: p.html, format: CONST.JOURNAL_ENTRY_PAGE_FORMATS.HTML},
     })),
     flags: {[MODULE_ID]: {kind: "town", key, seed: town.seed, system, picks: town.picks, level: town.level, size: town.size,
-      actors: actors.map(a => a?.id ?? null)}},
+      name: town.name, region, vis: 1, actors: actors.map(a => a?.id ?? null)}},
   });
+  const sorted = [...journal.pages].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+  const pageIds = town.shops.map((s, n) => sorted[n + 1]?.id ?? null);
+  await journal.update({[`flags.${MODULE_ID}.pages`]: pageIds});
+  for (const [n, a] of actors.entries()) {
+    if (a) await a.update({[`flags.${MODULE_ID}.journal`]: journal.id, [`flags.${MODULE_ID}.page`]: pageIds[n]});
+  }
   return {journal, actors, skipped: skipped.reduce((n, s) => n + s.length, 0), existing: false};
+}
+
+/** A shelf ([[itemIndex, qty]]) as embedded item data, the page's stock list and the skipped names (no compendium entry). */
+export function shelfItems(stock, docs, missing, items) {
+  const list = [];
+  const skip = [];
+  const embedded = [];
+  for (const [i, qty] of stock ?? []) {
+    const doc = docs.get(i);
+    if (!doc || missing.has(i)) {
+      skip.push(items[i]?.[0] ?? `#${i}`);
+      continue;
+    }
+    embedded.push(itemData(doc, qty));
+    list.push({name: doc.name, uuid: doc.uuid, qty});
+  }
+  return {list, skip, embedded};
 }

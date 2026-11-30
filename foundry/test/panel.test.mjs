@@ -46,6 +46,7 @@ test("reading the form back: roles, developer address, the GM Screen's post mode
   f.querySelector('input[name="access.config.3"]').checked = true;
   f.querySelector('input[name="general.developer"]').checked = true;
   f.querySelector('input[name="general.apiBase"]').value = "http://127.0.0.1:8765/api/v1/";
+  f.querySelector('input[name="general.hotbarMacro"]').checked = false;
   f.querySelector('select[name="gm-screen.postMode"]').value = "public";
   const values = readForm(f);
   const next = applyCoreForm(defaultConfig(), values, [GM_SCREEN_TOOL]);
@@ -53,7 +54,7 @@ test("reading the form back: roles, developer address, the GM Screen's post mode
   const saved = migrateConfig(next);
   eq(saved.access["gm-screen"], [1, 4]);
   eq(saved.access.config, [3, 4]);
-  eq(saved.general, {developer: true, apiBase: "http://127.0.0.1:8765/api/v1/"});
+  eq(saved.general, {developer: true, apiBase: "http://127.0.0.1:8765/api/v1/", hotbarMacro: false}, "the hotbar macro can be turned off");
   eq(saved["gm-screen"].postMode, "public");
 });
 

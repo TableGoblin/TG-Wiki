@@ -131,11 +131,37 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
   };
   let n = 0;
   const getFlag = function (ns, key) { return this.flags?.[ns]?.[key]; };
-  globalThis.Folder = {async create(data) { const f = {id: `f${++n}`, folder: null, ...data, getFlag}; folders.push(f); return f; }};
-  // Actors (Towns & Shops' merchants): plain records with uuid, embedded items as data, a sheet stub.
+  // Foundry-style update data: dotted keys set nested values ("ownership.default", "flags.<ns>.key", "text.content").
+  const applyUpdate = (doc, data) => {
+    for (const [k, v] of Object.entries(data)) {
+      if (k === "_id") continue;
+      const path = k.split(".");
+      let o = doc;
+      for (const part of path.slice(0, -1)) o = (o[part] = o[part] && typeof o[part] === "object" ? {...o[part]} : {});
+      o[path.at(-1)] = v && typeof v === "object" ? structuredClone(v) : v;
+    }
+    return doc;
+  };
+  const updates = [];                                  // every document update, for tests: [kind, id, data]
+  class FakeFolder {
+    constructor(data) { Object.assign(this, {id: `f${++n}`, folder: null, ...structuredClone(data)}); }
+    getFlag(ns, key) { return this.flags?.[ns]?.[key]; }
+    async update(data) { updates.push(["Folder", this.id, data]); return applyUpdate(this, data); }
+    async delete() { folders.splice(folders.indexOf(this), 1); return this; }
+  }
+  globalThis.Folder = {async create(data) { const f = new FakeFolder(data); folders.push(f); return f; }};
+  // Actors (Towns & Shops' merchants): plain records with uuid, embedded items as data (update/create/delete), a sheet stub.
   const makeActor = data => {
     const id = `a${++n}`;
-    const a = {id, uuid: `Actor.${id}`, ...structuredClone(data), getFlag, sheet: {rendered: 0, render() { this.rendered++; }}};
+    const a = {id, uuid: `Actor.${id}`, documentName: "Actor", ...structuredClone(data), getFlag, sheet: {rendered: 0, render() { this.rendered++; }},
+      async update(d) { updates.push(["Actor", this.id, d]); return applyUpdate(this, d); },
+      async createEmbeddedDocuments(type, list) {
+        const made = list.map(i => ({...structuredClone(i), id: `i${++n}`}));
+        this.items.push(...made);
+        return made;
+      },
+      async deleteEmbeddedDocuments(type, ids) { this.items = this.items.filter(i => !ids.includes(i.id)); return ids; },
+    };
     a.items = (data.items ?? []).map(i => ({...structuredClone(i), id: `i${++n}`}));
     actors.push(a);
     return a;
@@ -144,26 +170,35 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
     async create(data) { return makeActor(data); },
     async createDocuments(list) { return list.map(makeActor); },
   };
+  // Macros and the user's hotbar (the quick-access macro).
+  const macros = Object.assign([], {get(id) { return this.find(m => m.id === id) ?? null; }});
+  globalThis.Macro = {async create(data) { const m = {id: `m${++n}`, ...structuredClone(data), getFlag}; macros.push(m); return m; }};
+  globalThis.game.macros = macros;
+  user.hotbar = {};
+  user.flags = {};
+  user.getFlag = getFlag;
+  user.setFlag = async function (ns, key, value) { this.flags[ns] = {...this.flags[ns], [key]: structuredClone(value)}; return this; };
+  user.assignHotbarMacro = async function (macro, slot) { this.hotbar = {...this.hotbar, [slot]: macro?.id ?? null}; return this; };
   // Compendium packs (tests push fake ones): metadata, documentName, getDocuments({_id__in}), getDocument(id).
   globalThis.fromUuid = async uuid => [...journals, ...actors].find(d => d.uuid === uuid) ?? null;
   class FakeJournal {
     constructor(data) {
-      Object.assign(this, {id: `j${++n}`, ...data});
+      Object.assign(this, {id: `j${++n}`, documentName: "JournalEntry", ...structuredClone(data)});
       this.uuid = `JournalEntry.${this.id}`;
-      this.pages = (data.pages ?? []).map(p => ({id: `p${++n}`, ...p}));
+      this.pages = (data.pages ?? []).map(p => ({id: `p${++n}`, ...structuredClone(p)}));
       this.sheet = {rendered: 0, render() { this.rendered++; }};
     }
     getFlag(ns, key) { return this.flags?.[ns]?.[key]; }
     async deleteEmbeddedDocuments(type, ids) { this.pages = this.pages.filter(p => !ids.includes(p.id)); }
     async createEmbeddedDocuments(type, data) { this.pages.push(...data.map(p => ({id: `p${++n}`, ...p}))); }
-    async update(data) {
-      for (const [k, v] of Object.entries(data)) {
-        if (k.startsWith("flags.")) {
-          const ns = k.slice(6);
-          this.flags = {...this.flags, [ns]: v};
-        } else this[k] = v;
+    async updateEmbeddedDocuments(type, list) {
+      updates.push(["JournalEntryPage", this.id, list]);
+      for (const d of list) {
+        const p = this.pages.find(x => x.id === d._id);
+        if (p) applyUpdate(p, d);
       }
     }
+    async update(data) { updates.push(["JournalEntry", this.id, data]); return applyUpdate(this, data); }
   }
   globalThis.JournalEntry = {async create(data) { const j = new FakeJournal(data); journals.push(j); return j; }};
   globalThis.foundry.utils.deepClone = v => structuredClone(v);
@@ -172,6 +207,7 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
   Hooks.callAll("init");
   Hooks.callAll("setup");
   Hooks.callAll("ready");
+  await new Promise(r => setTimeout(r, 50));            // the ready hook's async work (migration, hotbar macro)
   // The module folder is served at the harness's parent path, not at /modules/<id>/: point the snapshot there.
   const {services} = await import("../scripts/services.mjs");
   const {createDataClient} = await import("../scripts/data/client.mjs");
@@ -189,5 +225,5 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
     Hooks.callAll("getSceneControlButtons", c);
     return c;
   };
-  return {actors, packs, game: globalThis.game, api: moduleData.api, receive, messages, socketLog, socketHandlers, FakeMessage, hooksFor, settings, values, menus, keybindings, notes, chat, journals, folders, controls, user, permissions};
+  return {macros, updates, FakeFolder, actors, packs, game: globalThis.game, api: moduleData.api, receive, messages, socketLog, socketHandlers, FakeMessage, hooksFor, settings, values, menus, keybindings, notes, chat, journals, folders, controls, user, permissions};
 }

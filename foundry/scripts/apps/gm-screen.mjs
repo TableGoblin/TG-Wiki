@@ -192,7 +192,7 @@ export class TGGmScreen extends ApplicationV2 {
     const entry = await upsertJournal({
       key: `${TOOL_ID}-${this.system}`,
       name: t("GmScreen.JournalName"),
-      folderName: "Table Goblin",
+      folderName: null,                  // one entry: top level, no folder (owner 2026-11-29; FOLDERS in constants.mjs)
       pages,
       flags: {system: this.system, release: this.dataset.release},
     });

@@ -34,7 +34,23 @@ export const ROLE_LIST = Object.freeze([
 ]);
 
 export const SITE_URL = "https://tablegoblin.com/?ref=foundry";
-export const BOT_INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1550867869066076263";
+/** The Table Goblin Discord server (a join link; 0.3.1 replaced the bot-install link). */
+export const DISCORD_INVITE_URL = "https://discord.gg/cHMex5xFsV";
+
+/**
+ * The module's sidebar folders, one place for every tool (owner 2026-11-29): each tool that writes several documents makes its OWN
+ * top-level folder "Table Goblin <Tool>", only when the tool is first used; a tool that writes one document (the GM Screen's journal)
+ * puts it at the top level with no folder. 0.3.0 used a shared "Table Goblin" journal folder with "Towns" inside (LEGACY_*); the
+ * 0.3.1 migration moves the module's own documents out of it.
+ */
+export const FOLDERS = Object.freeze({
+  towns: "Table Goblin Towns",            // Journal and Actors: [Region] > "<Town> (Lv<n>)"
+  creatures: "Table Goblin Creatures",    // the NPC tool (planned)
+});
+export const LEGACY_FOLDERS = Object.freeze({journalRoot: "Table Goblin", journalTowns: "Towns"});
+
+/** Foundry's document ownership levels (CONST.DOCUMENT_OWNERSHIP_LEVELS), named for the pure code and the tests. */
+export const OWNERSHIP = Object.freeze({INHERIT: -1, NONE: 0, LIMITED: 1, OBSERVER: 2, OWNER: 3});
 
 /** "pf2e" / "sf2e" for a supported world, else null. */
 export function detectSystem(systemId) {

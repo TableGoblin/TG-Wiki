@@ -1,6 +1,6 @@
 // SYS-tg-doc-writers: thin helpers that write Foundry documents (chat cards, journals, folders). Foundry v13+ / v14 document APIs.
 
-import {BOT_INVITE_URL, MODULE_ID, SITE_URL} from "../constants.mjs";
+import {DISCORD_INVITE_URL, MODULE_ID, SITE_URL} from "../constants.mjs";
 import {esc} from "../util/html.mjs";
 import {t} from "../util/i18n.mjs";
 
@@ -21,12 +21,22 @@ export async function postCard({title, html, source = "", credit = "", mode = "w
   return ChatMessage.create(data);
 }
 
-/** The folder of `type` named `name` (top level, or inside `parent`), created when missing (needs a GM / Assistant GM). */
-export async function findOrCreateFolder(name, type, parent = null) {
+/** The folder of `type` named `name` (top level, or inside `parent`), created when missing (needs a GM / Assistant GM); a folder
+ *  the module creates carries flags.<module>.kind = "folder" (so a later migration knows it is ours). */
+export async function findOrCreateFolder(name, type, parent = null, flags = {}) {
   const parentId = parent?.id ?? parent ?? null;
   const found = game.folders.find(f => f.type === type && f.name === name && (folderParentId(f) ?? null) === parentId);
   if (found) return found;
-  return Folder.create({name, type, color: "#2f6b3a", folder: parentId});
+  return Folder.create({name, type, color: "#2f6b3a", folder: parentId, flags: {[MODULE_ID]: {kind: "folder", ...flags}}});
+}
+
+/** Documents (of a world collection) and subfolders directly inside a folder: empty = [] for both. */
+export function folderContents(folder) {
+  const id = folder?.id;
+  const coll = {JournalEntry: game.journal, Actor: game.actors, Item: game.items, Macro: game.macros}[folder?.type] ?? [];
+  const docs = [...(coll ?? [])].filter(d => folderParentId(d) === id);
+  const subs = [...(game.folders ?? [])].filter(f => f.type === folder?.type && folderParentId(f) === id);
+  return {docs, subs};
 }
 
 /** A folder's parent id (Foundry: `folder` is the parent Folder document, or its id in plain data). */
@@ -58,12 +68,12 @@ export async function upsertJournal({key, name, folderName, pages, flags = {}}) 
   return JournalEntry.create({name, folder: folder?.id ?? null, pages: pageData, flags: {[MODULE_ID]: {...flags, key, updated: Date.now()}}});
 }
 
-/** The attention footer every tool window carries (site + bot links; plain links, nothing about the user). */
+/** The attention footer every tool window carries (site + Discord server links; plain links, nothing about the user). */
 export function footerHTML(credit = "") {
   return `<footer class="tgt-footer">`
     + (credit ? `<p class="tgt-credit">${esc(credit)}</p>` : "")
     + `<p class="tgt-links"><img src="modules/${MODULE_ID}/assets/table-goblin.png" alt="" width="16" height="16"> `
     + `<a href="${SITE_URL}" target="_blank" rel="noopener">${esc(t("Footer.Site"))}</a> &middot; `
-    + `<a href="${BOT_INVITE_URL}" target="_blank" rel="noopener">${esc(t("Footer.Bot"))}</a></p>`
+    + `<a href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener">${esc(t("Footer.Discord"))}</a></p>`
     + `</footer>`;
 }

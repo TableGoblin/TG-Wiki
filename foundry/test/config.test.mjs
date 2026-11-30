@@ -11,7 +11,7 @@ test("defaults: schema 1, everything Game Master only, the GM Screen whispers", 
   eq(c.access.config, [ROLES.GAMEMASTER]);
   eq(c.access["gm-screen"], [ROLES.GAMEMASTER]);
   eq(c["gm-screen"].postMode, "whisper");
-  eq(c.general, {developer: false, apiBase: DEFAULT_API_BASE});
+  eq(c.general, {developer: false, apiBase: DEFAULT_API_BASE, hotbarMacro: true});
 });
 
 test("migration from schema 0: a fresh world's empty object becomes the defaults", () => {
@@ -26,7 +26,7 @@ test("migration from schema 0 keeps known values and drops bad ones", () => {
   eq(m.schema, 1);
   eq(m.access["gm-screen"], [1, 2, 3, 4], "the early flat flag maps to every role");
   eq(m.access.config, [2, 3, 4], "unknown roles dropped, duplicates merged, GM added");
-  eq(m.general, {developer: true, apiBase: DEFAULT_API_BASE});
+  eq(m.general, {developer: true, apiBase: DEFAULT_API_BASE, hotbarMacro: true});
   eq(m["gm-screen"], {postMode: "whisper"});
   assert(!("stray" in m));
 });

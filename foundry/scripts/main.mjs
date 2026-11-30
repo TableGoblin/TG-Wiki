@@ -1,12 +1,13 @@
-// PF2e Table Goblin Tools -- entry point. Registers the settings (one world `config`, one per-user `viewState`), the single settings
-// window, the tools, a keybinding and the scene-control buttons, and exposes game.modules.get("pf2e-table-goblin-tools").api.
-// Targets Foundry v14 (works on v13: only APIs common to both are used -- ApplicationV2, the record-shaped scene controls, "user"
-// scoped settings).
+// PF2e Table Goblin Tools -- entry point. Registers the settings (one world `config`, one per-user `viewState`, the world's active
+// town and the one-time migrations), the single settings window, the tools, a keybinding, the scene-control buttons (the "Table
+// Goblin" group for GMs) and the hotbar macro, and exposes game.modules.get("pf2e-table-goblin-tools").api. Targets Foundry v14
+// (works on v13: only APIs common to both are used -- ApplicationV2, the record-shaped scene controls, "user" scoped settings).
 
 import {CRIT_CARDS_TOOL} from "./apps/crit-cards-tab.mjs";
 import {GM_SCREEN_TOOL} from "./apps/gm-screen-tab.mjs";
 import {openGmScreen} from "./apps/gm-screen.mjs";
-import {openTowns, rollAndWriteTown} from "./apps/towns.mjs";
+import {addControlGroup, ensureHotbarMacro, openLauncher, openSettings} from "./apps/quick-access.mjs";
+import {openTowns, rollAndWriteTown, worldTowns} from "./apps/towns.mjs";
 import {TOWNS_TOOL} from "./apps/towns-tab.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
@@ -16,6 +17,8 @@ import {canAccess, effectiveApiBase, migrateConfig} from "./settings/config.mjs"
 import {PANEL_MENU_ID, PANEL_MENU_KEY, TGSettingsPanel} from "./settings/panel.mjs";
 import {getTool, orderedTools, registerTool} from "./settings/registry.mjs";
 import {services, setServices} from "./services.mjs";
+import {ACTIVE_SETTING, MIGRATION_SETTING, activateTown, activeTown, deactivateTown, installTownHooks, migrateWorld, restockMerchant,
+  restockTown} from "./towns/town-state.mjs";
 import {t} from "./util/i18n.mjs";
 
 /** IndexedDB opens lazily, the first time data is asked for. */
@@ -50,10 +53,23 @@ function getConfig() {
 }
 
 function openTool(id) {
-  const tool = getTool(id);
   if (!services.system) return notify("warn", "Errors.UnsupportedSystem");
-  if (!tool?.open) return notify("warn", "Errors.UnknownTool", {tool: id});
+  if (!id) return openLauncher();                       // api.open(): the launcher (the hotbar macro calls this)
+  if (id === "settings") return openSettings();
+  const tool = getTool(id);
+  if (!tool) return notify("warn", "Errors.UnknownTool", {tool: id});
+  if (!tool.open) {                                     // a tool with no window (crit cards): its settings tab
+    if (!canAccess(getConfig(), id, services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t(tool.label)});
+    return openSettings(id);
+  }
   return tool.open();
+}
+
+function townsApi(fn) {
+  return (...args) => {
+    if (!canAccess(getConfig(), "towns", services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t("Towns.Title")});
+    return fn(...args);
+  };
 }
 
 Hooks.once("init", () => {
@@ -70,6 +86,19 @@ Hooks.once("init", () => {
   });
   game.settings.register(MODULE_ID, "viewState", {
     scope: scopes.USER ?? "client",          // per user (v13+): ticks follow the user to any device
+    config: false,
+    type: Object,
+    default: {},
+  });
+  game.settings.register(MODULE_ID, ACTIVE_SETTING, {
+    scope: scopes.WORLD ?? "world",          // Towns & Shops: the key of the world's ONE active town ("" = none)
+    config: false,
+    type: String,
+    default: "",
+    onChange: () => foundry.applications?.instances?.get?.("tgt-towns")?.render?.(),
+  });
+  game.settings.register(MODULE_ID, MIGRATION_SETTING, {
+    scope: scopes.WORLD ?? "world",          // which one-time world migrations have run ({layout031: timestamp})
     config: false,
     type: Object,
     default: {},
@@ -116,6 +145,7 @@ Hooks.once("init", () => {
     registerTool(CRIT_CARDS_TOOL);              // works in chat; no window of its own
     installCritCards();
     registerTool({...TOWNS_TOOL, open: openTowns});
+    installTownHooks();                         // Restock / Activate buttons on merchant and town journal sheets (GMs)
   }
 });
 
@@ -129,7 +159,8 @@ Hooks.once("setup", () => {
   });
   const module = game.modules.get(MODULE_ID);
   module.api = {
-    /** Open a tool by id ("gm-screen", "towns"); respects the Permissions tab. For macros. */
+    /** Open a tool by id ("gm-screen", "towns", "crit-cards" = its settings tab, "settings"); with no id, the Table Goblin launcher.
+     *  Respects the Permissions tab. For macros. */
     open: openTool,
     /** The data client: api.data.get("gm-screen-pf2e") resolves to the dataset. */
     get data() { return services.data; },
@@ -137,13 +168,18 @@ Hooks.once("setup", () => {
     tools: () => orderedTools(services.system).map(x => x.id),
     /** Crit / fumble cards: draw for an attack-roll chat message by id (as the "Draw a card" button does). For macros. */
     critCards: {draw: messageId => drawForMessage(game.messages?.get(messageId), {manual: true})},
-    /** Towns & Shops: roll a town into the world (journal + merchant actors) from a GM client. opts (all optional): {seed, size,
-     *  theme, biome, people}. Resolves to {town, journal, actors, skipped, existing}. For macros; api.open("towns") opens the window. */
+    /** Towns & Shops (GM client for anything that writes). roll(opts): opts all optional {seed, size, theme, biome, people, region};
+     *  resolves to {town, journal, actors, skipped, existing}. activate(journalOrKey) / deactivate(): the world's one active town
+     *  (players can open and buy from its merchants). restock(actor) / restockTown(journalOrKey): fresh shelves. active(): the
+     *  active town's journal or null. list(): the world's towns. */
     towns: {
-      roll: opts => {
-        if (!canAccess(getConfig(), "towns", services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t("Towns.Title")});
-        return rollAndWriteTown(opts ?? {});
-      },
+      roll: townsApi(opts => rollAndWriteTown(opts ?? {})),
+      activate: townsApi(ref => activateTown(ref)),
+      deactivate: townsApi(() => deactivateTown()),
+      restock: townsApi((actor, opts) => restockMerchant(actor, opts ?? {})),
+      restockTown: townsApi((ref, opts) => restockTown(ref, opts ?? {})),
+      active: () => activeTown(),
+      list: () => worldTowns(),
     },
     /** "pf2e" | "sf2e" | null */
     get system() { return services.system; },
@@ -151,10 +187,24 @@ Hooks.once("setup", () => {
   };
 });
 
-Hooks.once("ready", () => {
+Hooks.once("ready", async () => {
   services.data.setApiBase(effectiveApiBase(getConfig()));
   if (!services.system && game.user.isGM) notify("info", "Errors.UnsupportedSystemReady", {system: game.system?.title ?? game.system?.id});
+  if (!services.system || !game.user.isGM) return;
+  try {
+    if (!game.users?.activeGM || game.users.activeGM.id === game.user.id) await migrateWorld();   // one GM migrates the world, once
+  } catch (err) {
+    console.error(`${MODULE_ID} | migration`, err);
+  }
+  try {
+    await ensureHotbarMacro();
+  } catch (err) {
+    console.error(`${MODULE_ID} | hotbar macro`, err);
+  }
 });
+
+// The "Table Goblin" control group (GMs): a button per tool and the settings window.
+Hooks.on("getSceneControlButtons", controls => addControlGroup(controls));
 
 // The tool buttons, at the bottom of the Token controls (v13+/v14 record shape). Shown only to roles the Permissions tab allows.
 Hooks.on("getSceneControlButtons", controls => {
