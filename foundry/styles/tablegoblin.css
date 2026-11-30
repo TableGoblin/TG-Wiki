@@ -97,3 +97,6 @@
 .tgt-app .tgt-pair-hint { margin-top: 2px; }
 .tgt-crit-applied ul, .tgt-crit-confirm ul { margin: 2px 0 4px; padding-left: 18px; }
 .tgt-crit-applied .tgt-crit-undone { font-style: italic; opacity: 0.8; }
+.tgt-crit-card .tgt-crit-drag { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
+.tgt-crit-card .tgt-crit-drag-label { font-size: 0.85em; opacity: 0.8; }
+.tgt-crit-card .tgt-effect-link { cursor: grab; }

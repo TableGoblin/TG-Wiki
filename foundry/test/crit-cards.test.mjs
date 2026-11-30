@@ -7,6 +7,7 @@ import * as A from "../scripts/crit/crit-apply.mjs";
 import * as P from "../scripts/crit/crit-apply-plan.mjs";
 import * as C from "../scripts/crit/crit-cards.mjs";
 import * as R from "../scripts/crit/crit-rules.mjs";
+import * as V from "../scripts/crit/crit-views.mjs";
 import {cardHTML} from "../scripts/crit/crit-views.mjs";
 import {defaultConfig, migrateConfig} from "../scripts/settings/config.mjs";
 import {readForm} from "../scripts/settings/panel-views.mjs";
@@ -582,5 +583,121 @@ test("apply flow: a card posted on a player's client goes to the GM over the soc
   const line = await until(() => applied(card));
   assert(line.content.includes("penalty to attack on Goblin Boss"), line.content);
   await A.undo(line.flags[ID].receipt);
+  await setCrit({});
+});
+
+// ---- 0.2.1: condition links in the card text (owner 2026-11-29) ----------------------------------------------------------------
+
+test("links: conditions named on a card become the system's @UUID condition links (valued ones keep their number)", () => {
+  const uuidOf = slug => `Compendium.pf2e.conditionitems.Item.${slug}`;
+  eq(V.linkConditions("The target is clumsy 1 and off-guard for 2 rounds; it falls prone.", uuidOf),
+    "The target is @UUID[Compendium.pf2e.conditionitems.Item.clumsy]{Clumsy 1} and "
+    + "@UUID[Compendium.pf2e.conditionitems.Item.off-guard]{Off-Guard} for 2 rounds; it falls @UUID[Compendium.pf2e.conditionitems.Item.prone]{Prone}.");
+  eq(V.linkConditions("Frightened 2, then Hidden.", uuidOf), "@UUID[Compendium.pf2e.conditionitems.Item.frightened]{Frightened 2}, then Hidden.");
+  eq(V.linkConditions("prone 2 rounds", uuidOf), "@UUID[Compendium.pf2e.conditionitems.Item.prone]{Prone} 2 rounds", "no number on an unvalued one");
+  eq(V.linkConditions("clumsy 1", () => null), "clumsy 1", "no entry -> plain text");
+  eq(V.linkConditions("clumsy 1", null), "clumsy 1");
+});
+
+test("0.2.1 owner case: the GM's Draw button with a target set -> the card links its conditions and they apply to the target", async () => {
+  await setCrit({});                                   // automatic drawing OFF, Apply on Automatically (the defaults)
+  resetActors();
+  C.timing.rng = () => 0;                              // the same card every time, so the check below is about a known card
+  const m = await W.receive(attackMsg({target: "Actor.n1"}));
+  await wait(40);
+  eq(ours("crit-card").filter(x => x.flags[ID].source === m.id).length, 0, "nothing drawn automatically");
+  const root = document.createElement("div");
+  root.innerHTML = `<div class="message-content"></div>`;
+  W.hooksFor("renderChatMessageHTML").forEach(h => h(m, root));
+  root.querySelector("[data-tgt-crit-draw]").click();
+  const card = await until(() => ours("crit-card").find(x => x.flags[ID].source === m.id));
+  eq([card.flags[ID].targetUuid, card.flags[ID].attackerUuid], ["Actor.n1", "Actor.a1"], "the button path keeps the roll's target");
+  const ops = FULL.effects[card.flags[ID].card];
+  const line = await until(() => applied(card));
+  assert(line, "applied on the GM's client after a button draw");
+  assert(line.flags[ID].receipt.length > 0, "something was written: " + line.content);
+  const onTarget = ops.filter(o => (o.who ?? "target") === "target" && ["condition", "prone", "persistent", "modifier", "speed_penalty",
+    "no_reactions"].includes(o.op)).length;
+  eq(NPC.items.size, onTarget, `the target got the card's ${onTarget} effect(s)`);
+  const body = /tgt-crit-text">([\s\S]*?)<\/p>/.exec(card.content)[1];
+  for (const w of V.LINKED_CONDITIONS) {
+    const plain = new RegExp(String.raw`(^|[^{\w-])${w}(?![\w-])`, "i");
+    assert(!plain.test(body.replace(/@UUID\[[^\]]+\]\{[^}]+\}/g, "")), `"${w}" left unlinked: ${body}`);
+  }
+  assert(/@UUID\[Compendium\.pf2e\.conditionitems\.Item\.[a-z-]+\]\{/.test(body + line.content), "links present: " + body);
+  await A.undo(line.flags[ID].receipt);
+  C.timing.rng = Math.random;
+});
+
+test("0.2.1: the module version and the condition uuid comes from the system's condition (compendium entry)", async () => {
+  eq(A.conditionUuid("clumsy"), "Compendium.pf2e.conditionitems.Item.clumsy");
+  const saved = game.pf2e;
+  game.pf2e = {ConditionManager: {getCondition: () => ({uuid: "Compendium.pf2e.conditionitems.Item.abc", _stats: {}})}};
+  eq(A.conditionUuid("clumsy"), "Compendium.pf2e.conditionitems.Item.abc", "falls back to the condition's own compendium uuid");
+  game.pf2e = {ConditionManager: {getCondition: () => ({uuid: "Actor.x.Item.y", _stats: {}})}};
+  eq(A.conditionUuid("clumsy"), null, "never a world item");
+  game.pf2e = saved;
+  const manifest = await (await fetch(new URL("../module.json", import.meta.url))).json();
+  eq(manifest.version, "0.2.1");
+  assert(manifest.download.endsWith("module-v0.2.1/module.zip"), manifest.download);
+});
+
+test("0.2.1 drag links: the card carries the system's draggable links for every condition and effect it gives, in every Apply mode", async () => {
+  for (const apply of ["auto", "off", "confirm"]) {
+    await setCrit({apply});
+    resetActors();
+    // crit-slas-mod-001: 2d6 persistent bleed + off-guard to you for 2 rounds; crit-any-min-002: -1 status to attacks (timed)
+    const out = await A.dragLinks("crit-slas-mod-001", {attackerUuid: "Actor.a1", targetUuid: "Actor.n1", level: 5});
+    assert(out.html.includes("@Damage[2d6[persistent,bleed]]"), out.html);
+    assert(/<a class="content-link tgt-effect-link" draggable="true" data-tgt-effect="0"/.test(out.html), out.html);
+    eq(out.sources[0].system.rules[0].key, "EphemeralEffect");
+  }
+  const timed = await A.dragLinks("crit-any-min-002", {attackerUuid: "Actor.a1", targetUuid: "Actor.n1", level: 5});
+  eq(timed.sources[0].system.rules, [{key: "FlatModifier", selector: "attack", type: "status", value: -1}]);
+  const cond = await A.dragLinks("crit-blud-min-001", {attackerUuid: "Actor.a1", targetUuid: "Actor.n1", level: 5});
+  eq(cond.sources[0].system.rules[0].alterations[0].value, 1, "the timed Stupefied 1 effect carries its value");
+  assert(cond.html.includes("@UUID[Compendium.pf2e.conditionitems.Item.stupefied]{Stupefied 1}"), "and the plain condition link: " + cond.html);
+  const save = await A.dragLinks("fumb-any-min-001", {attackerUuid: "Actor.a1", targetUuid: "Actor.n1", level: 5});
+  assert(save.html.includes("@Check[reflex|dc:20]"), save.html);
+  assert(save.html.includes("@UUID[Compendium.pf2e.conditionitems.Item.off-guard]{Off-Guard}") || save.sources.length, save.html);
+  // A valued untimed condition is a @UUID link whose text carries the value (PF2e reads the value from the link text on drag).
+  const fr = DATA.cards.find(c => (FULL.effects[c[0]] ?? []).some(o => o.op === "condition" && o.value && !o.until && !o.rounds && !o.minutes));
+  if (fr) {
+    const op = FULL.effects[fr[0]].find(o => o.op === "condition" && o.value && !o.until && !o.rounds && !o.minutes);
+    const html = (await A.dragLinks(fr[0], {attackerUuid: "Actor.a1", targetUuid: "Actor.n1"})).html;
+    const label = op.name.replace(/(^|-)([a-z])/g, (m, a, b) => a + b.toUpperCase()) + ` ${op.value}`;
+    assert(html.includes(`@UUID[Compendium.pf2e.conditionitems.Item.${op.name}]{${label}}`), html);
+  }
+  // No target set: the links are still there (the manual fallback), with no clock creature on the effects.
+  const none = await A.dragLinks("crit-slas-mod-001", {attackerUuid: "Actor.a1", targetUuid: null});
+  assert(none.html.includes("@Damage[2d6[persistent,bleed]]"), none.html);
+  await setCrit({});
+});
+
+test("0.2.1 drag links: a posted card (button draw, apply off) has them, and dragging an effect link hands Foundry the effect item", async () => {
+  await setCrit({apply: "off"});
+  C.timing.rng = () => 0;
+  const m = await W.receive(attackMsg());
+  const root = document.createElement("div");
+  root.innerHTML = `<div class="message-content"></div>`;
+  W.hooksFor("renderChatMessageHTML").forEach(h => h(m, root));
+  root.querySelector("[data-tgt-crit-draw]").click();
+  const card = await until(() => ours("crit-card").find(x => x.flags[ID].source === m.id));
+  C.timing.rng = Math.random;
+  const ops = FULL.effects[card.flags[ID].card];
+  const wants = ops.length ? /tgt-crit-drag/ : /./;
+  assert(wants.test(card.content), card.content);
+  const view = document.createElement("div");
+  view.innerHTML = card.content;
+  W.hooksFor("renderChatMessageHTML").forEach(h => h(card, view));
+  const link = view.querySelector("[data-tgt-effect]");
+  if (link) {
+    eq(link.getAttribute("draggable"), "true");
+    const dt = new DataTransfer();
+    link.dispatchEvent(new DragEvent("dragstart", {bubbles: true, dataTransfer: dt}));
+    const data = JSON.parse(dt.getData("text/plain"));
+    eq([data.type, data.data.type], ["Item", "effect"]);
+    eq(data.data, card.flags[ID].dragEffects[Number(link.dataset.tgtEffect)]);
+  }
   await setCrit({});
 });

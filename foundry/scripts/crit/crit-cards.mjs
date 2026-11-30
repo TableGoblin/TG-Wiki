@@ -14,7 +14,7 @@ import {
   PICK_SECONDS, TOOL_ID, deckFor, drawFor, effectiveRule, normalizeCritConfig, randomIndex, readAttack, ruleFor, shouldDraw,
 } from "./crit-rules.mjs";
 import {cardHTML, drawButtonHTML, pickerHTML} from "./crit-views.mjs";
-import {afterCard, onApplyNowSocket, onApplySocket, wireApplyButtons} from "./crit-apply.mjs";
+import {afterCard, conditionUuid, dragLinks, onApplyNowSocket, onApplySocket, wireApplyButtons, wireEffectLinks} from "./crit-apply.mjs";
 
 export const SOCKET = `module.${MODULE_ID}`;
 export const timing = {pickMs: PICK_SECONDS * 1000, rng: Math.random};   // the harness shortens the wait / seeds the rng
@@ -120,10 +120,14 @@ function postWhisper(mode, pickers, rollerId, rollWhisper = null) {
 }
 
 async function postChosen({card, rule, how, who, attack, source, offered, combat, speaker, pickers, rollerId, rollWhisper, actors = {}}) {
+  let drag = {html: "", sources: []};
+  try { drag = await dragLinks(card[0], actors); } catch (err) { console.error(MODULE_ID, err); }
   const data = {
-    content: cardHTML({card, rule, how, who, attack, gmNote: cfg().apply === "off" ? "Crit.GmNoteAll" : "Crit.GmNote"}),
+    content: cardHTML({card, rule, how, who, attack, gmNote: cfg().apply === "off" ? "Crit.GmNoteAll" : "Crit.GmNote",
+      uuidOf: conditionUuid, dragHTML: drag.html}),
     speaker,
-    flags: {[MODULE_ID]: {kind: "crit-card", source, card: card[0], title: card[4], deck: card[1], rule, offered, combat, how, ...actors}},
+    flags: {[MODULE_ID]: {kind: "crit-card", source, card: card[0], title: card[4], deck: card[1], rule, offered, combat, how, ...actors,
+      dragEffects: drag.sources}},
   };
   const whisper = postWhisper(cfg().post, pickers, rollerId, rollWhisper);
   if (whisper) data.whisper = whisper;
@@ -177,7 +181,7 @@ export async function drawForMessage(message, {manual = false} = {}) {
     }
     const deadline = Date.now() + timing.pickMs;
     const pick = await ChatMessage.create({
-      content: pickerHTML({cards: result.cards, rules, who, attack}),
+      content: pickerHTML({cards: result.cards, rules, who, attack, uuidOf: conditionUuid}),
       speaker,
       whisper: [...new Set([...pickers, ...gmIds()])],
       flags: {[MODULE_ID]: {kind: "crit-pick", status: "pending", source: message.id, offered, rules, degree: info.degree, combat, who,
@@ -229,7 +233,7 @@ export async function resolvePick(pickId, index, userId) {
     }
     const who = how === "picked" ? user.name : f.who;
     await pick.update({
-      content: pickerHTML({cards: rows, rules: f.rules, who, attack: f.attack, status: "done", chosen, how}),
+      content: pickerHTML({cards: rows, rules: f.rules, who, attack: f.attack, status: "done", chosen, how, uuidOf: conditionUuid}),
       [`flags.${MODULE_ID}.status`]: "done",
       [`flags.${MODULE_ID}.chosen`]: rows[chosen][0],
     });
@@ -275,6 +279,7 @@ export function onRenderMessage(message, html) {
   if (!root || !services.system) return;
   const f = message.flags?.[MODULE_ID];
   if (f?.kind === "crit-applied" || f?.kind === "crit-apply") return wireApplyButtons(message, root);
+  if (f?.kind === "crit-card") return wireEffectLinks(message, root);
   if (f?.kind === "crit-pick") {
     for (const b of root.querySelectorAll("[data-tgt-pick]")) {
       if (f.status !== "pending" || !mayPick(message, me())) { b.disabled = true; continue; }

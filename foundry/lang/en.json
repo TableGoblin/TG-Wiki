@@ -164,7 +164,11 @@
       "ApplyConfirm": "After a GM confirms",
       "ApplyOff": "Never (the card only states them)",
       "ApplyHint": "Conditions, penalties, persistent damage, a dropped weapon and the card's save go on the attack's target (critical cards) or the roller (fumble cards), through the GM's client, with an Undo button for GMs. A card drawn on a player's client always waits for a GM's yes. Damage changes are stated, never applied.",
-      "GmNoteAll": "GM: Table Goblin doesn't change the damage roll; apply the damage rule above and the card's effects yourself."
+      "GmNoteAll": "GM: Table Goblin doesn't change the damage roll; apply the damage rule above and the card's effects yourself.",
+      "DragLabel": "Drag onto a token or sheet:",
+      "DragEffect": "Drag onto a token or character sheet to add this effect",
+      "TheTarget": "the target",
+      "TheAttacker": "the attacker"
     },
     "CritApply": {
       "Applied": "{title}: applied",

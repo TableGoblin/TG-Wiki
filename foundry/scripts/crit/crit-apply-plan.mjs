@@ -147,7 +147,7 @@ export function planOps(ops, ctx) {
         if (!uuid) { actions.push({role, type: "condition", slug: name, value, line: `${label} on ${target} (GM: it lasts ${durationWords(op)}; remove it then)`}); break; }
         const rule = {key: "GrantItem", uuid};
         if (value) rule.alterations = [{itemType: "condition", mode: "override", property: "badge-value", value}];
-        actions.push({role, type: "effect", line: `${label} on ${target} ${durationWords(op)}`,
+        actions.push({role, type: "effect", slug: name, value, line: `${label} on ${target} ${durationWords(op)}`,
           source: effectSource({name: effectName(label), rules: [rule], duration: d, clockUuid: clockUuid(d), level: ctx.attacker?.level,
             card: ctx.card?.id, slug: slug(), description: `<p>${label} ${durationWords(op)}.</p>`})});
         break;

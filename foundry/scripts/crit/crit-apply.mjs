@@ -11,6 +11,7 @@ import {esc} from "../util/html.mjs";
 import {t} from "../util/i18n.mjs";
 import {DEGREE_BY_INDEX, planOps, saveDC} from "./crit-apply-plan.mjs";
 import {TOOL_ID, normalizeCritConfig} from "./crit-rules.mjs";
+import {linkConditions} from "./crit-views.mjs";
 
 export const SOCKET = `module.${MODULE_ID}`;
 const applying = new Set();         // card message ids being applied on this client
@@ -53,10 +54,12 @@ export function turnPosition(actor) {
   return idx > combat.turn ? "later" : "earlier";
 }
 
-function conditionUuid(slug) {
+export function conditionUuid(slug) {
   try {
     const c = sysApi()?.ConditionManager?.getCondition(slug);
-    return c?._stats?.compendiumSource ?? c?.sourceId ?? c?.flags?.core?.sourceId ?? null;
+    // The system builds its conditions with pack pf2e.conditionitems, so uuid is the compendium entry too (8.6.0 ConditionManager).
+    const uuid = c?._stats?.compendiumSource ?? c?.sourceId ?? c?.uuid ?? null;
+    return typeof uuid === "string" && uuid.startsWith("Compendium.") ? uuid : null;
   } catch {
     return null;
   }
@@ -174,7 +177,7 @@ export async function undo(receipt) {
 }
 
 function list(items) {
-  return items.length ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  return items.length ? `<ul>${items.map(x => `<li>${linkConditions(esc(x), conditionUuid)}</li>`).join("")}</ul>` : "";
 }
 
 export function appliedHTML({title, lines, stated, undone = false}) {
@@ -338,4 +341,66 @@ export function onApplyNowSocket(payload, senderId) {
   if (!sender?.isGM) return null;
   const card = game.messages?.get(payload.cardMessage);
   return card ? applyCard(card) : null;
+}
+
+// ---- the manual fallback: draggable links on the card (owner 2026-11-29) --------------------------------------------------------
+// Every condition and effect a card gives appears on the card as the system's own kind of link, which a GM drags onto any token or
+// sheet: a condition as @UUID[<its compendium entry>]{Clumsy 1} (PF2e reads the value from the link text when it's dragged),
+// persistent damage as @Damage[2d6[persistent,bleed]] (the system's draggable persistent-damage roll), a save as @Check[reflex|dc:20],
+// and a timed or custom effect (a penalty, "until the end of its next turn", off-guard to one attacker) as a draggable link carrying
+// the effect item's data ({type: "Item", data} -- Foundry's Item.fromDropData accepts data). Shown whatever the Apply setting is.
+
+/** Drag links for a card: {html, sources} (sources = the effect items' data, stored on the card message for the drag handler). */
+export async function dragLinks(cardId, actorFlags = {}) {
+  const ops = await effectsFor(cardId).catch(() => null);
+  if (!ops?.length) return {html: "", sources: []};
+  const attacker = actorAt(actorFlags.attackerUuid);
+  const target = actorAt(actorFlags.targetUuid);
+  const ctx = contextFor({card: cardId, ...actorFlags}, attacker, target);
+  // Links work without a target too: plan against a stand-in so nothing is skipped (the GM drops them where they belong).
+  ctx.target ??= {uuid: "tgt-drag", name: t("Crit.TheTarget")};
+  ctx.attacker ??= {uuid: "tgt-drag", name: t("Crit.TheAttacker"), level: actorFlags.level ?? 1};
+  const sources = [];
+  const links = [];
+  const walk = (list, depth = 0) => {
+    const plan = planOps(list, ctx);
+    for (const a of plan.actions) {
+      if (a.type === "condition") links.push(conditionLink(a.slug, a.value));
+      else if (a.type === "persistent") links.push(`@Damage[${a.formula}[persistent,${a.damageType}]]`);
+      else if (a.type === "effect") {
+        if (a.source.system?.context?.origin?.actor === "tgt-drag") a.source.system.context = null;   // no real clock creature
+        if (a.slug) links.push(conditionLink(a.slug, a.value));        // a timed condition: the plain condition link too
+        sources.push(a.source);
+        links.push(`<a class="content-link tgt-effect-link" draggable="true" data-tgt-effect="${sources.length - 1}" `
+          + `data-tooltip="${esc(t("Crit.DragEffect"))}"><i class="fa-solid fa-person-rays" inert></i>${esc(a.line)}</a>`);
+      } else if (a.type === "save") {
+        const dc = saveDC(a.basis, {level: ctx.attacker?.level, classDCs: classDCs(attacker)});
+        links.push(`@Check[${a.save}|dc:${dc}]`);
+        if (depth < 2) for (const ops2 of Object.values(a.on ?? {})) walk(ops2, depth + 1);
+      }
+    }
+  };
+  walk(ops);
+  const unique = [...new Set(links)];
+  if (!unique.length) return {html: "", sources: []};
+  return {html: `<p class="tgt-crit-drag"><span class="tgt-crit-drag-label">${esc(t("Crit.DragLabel"))}</span> ${unique.join(" ")}</p>`, sources};
+}
+
+function conditionLink(slug, value) {
+  const uuid = conditionUuid(slug);
+  const label = slug.replace(/(^|-)([a-z])/g, (m, a, b) => a + b.toUpperCase()) + (value ? ` ${value}` : "");
+  return uuid ? `@UUID[${uuid}]{${label}}` : esc(label);
+}
+
+/** dragstart on an effect link: the effect item's data, as Foundry's Item drop handlers read it. */
+export function wireEffectLinks(message, root) {
+  const sources = message.flags?.[MODULE_ID]?.dragEffects ?? [];
+  for (const a of root.querySelectorAll("[data-tgt-effect]")) {
+    const source = sources[Number(a.dataset.tgtEffect)];
+    if (!source) continue;
+    a.addEventListener("dragstart", ev => {
+      ev.stopPropagation();
+      ev.dataTransfer?.setData("text/plain", JSON.stringify({type: "Item", data: source}));
+    });
+  }
 }
