@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- New tool: **Towns & Shops**. One "Roll a town" button that works with no input; size, theme, biome, people and seed are optional
+  picks (the site's Town builder's lists, for your world's system). The town, its shops, vendors, personalities, hooks and services
+  come from the same generator as the site and the Discord bot.
+- Each town is one Journal entry in **Table Goblin > Towns**, named after the town: an overview page (region, notes, the seed and
+  picks, the shops with links to their merchants) and a page per shop (vendor, personality, hook, services, stock with item links).
+- Each shop is the system's own loot actor set to **Merchant**, in **Actors > Table Goblin Towns > <town>**, stocked from the
+  installed system's equipment compendium (quantities included; ammunition in its batch), with the vendor details in its description.
+  Starfinder worlds stock from Starfinder equipment; items with no compendium entry are left off and listed on the shop's page.
+- The same seed and picks give the same town and the same shelves; rolling them again opens the town already in the world instead
+  of making a copy. Only GMs can roll (it creates documents); journals and merchants start GM-only until you share them.
+- A **Towns** tab in the settings window (the quick roll's default size and theme), a Towns button in the Token controls,
+  `api.open("towns")` and `api.towns.roll(opts)` for macros.
+- The bundled data snapshot is refreshed (shop items carry the compendium references the module resolves).
+
 ## 0.2.1 (unreleased)
 
 - Fix: the released 0.2.0 was built before the conditions feature below, so crit cards stated their conditions but never applied

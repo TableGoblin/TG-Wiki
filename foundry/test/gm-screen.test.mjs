@@ -101,8 +101,8 @@ test("Starfinder world: the SF2e screen with its own sections", () => {
   const el = dom(renderGmScreen(sf2e, M.emptyState()));
   eq(el.querySelectorAll("input[data-section]").length, 53);
   assert(el.querySelector('input[data-section="hacking"]'), "Hacking is an SF2e section");
-  assert(/Starfinder Second Edition/.test(sf2e.credit));
-  assert(el.querySelector(".tgt-footer .tgt-credit").textContent.includes("Starfinder"));
+  assert(/ORC License/.test(sf2e.credit), "the dataset's own credit (D3189's neutral wording)");
+  eq(el.querySelector(".tgt-footer .tgt-credit").textContent, sf2e.credit);
 });
 
 test("folds: groups and sections remember open/closed; the picker too", () => {

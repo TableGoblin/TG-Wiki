@@ -56,7 +56,10 @@ export class TGSettingsPanel extends ApplicationV2 {
     });
     const ctx = {config, tools, canSave: services.canSaveConfig(), system: services.system};
     const toolPanels = {};
-    for (const tool of tools) toolPanels[tool.id] = tool.renderTab ? tool.renderTab(config, ctx) : "";
+    for (const tool of tools) {
+      try { await tool.prepareTab?.(ctx); } catch (err) { console.warn(`${MODULE_ID} | ${tool.id} tab data`, err); }
+      toolPanels[tool.id] = tool.renderTab ? tool.renderTab(config, ctx) : "";
+    }
     return {
       ...ctx, toolPanels, dataRows, siteIndex,
       tabs: panelTabs(tools, t),

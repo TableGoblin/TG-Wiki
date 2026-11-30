@@ -21,7 +21,7 @@ test("init registers one hidden world config, one per-user view state, ONE setti
 });
 
 test("the api: tools, system, data, open", async () => {
-  eq(W.api.tools(), ["gm-screen", "crit-cards"]);
+  eq(W.api.tools(), ["gm-screen", "crit-cards", "towns"]);
   eq(W.api.system, "pf2e");
   eq((await W.api.data.get("gm-screen-pf2e")).system, "pf2e");
 });

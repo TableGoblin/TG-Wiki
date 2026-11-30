@@ -17,8 +17,13 @@ brings the web tools to your table.
   fumbled attack rolls works either way. The card's conditions apply to the target (critical cards) or the roller (fumble cards)
   through the GM's client, with an Undo button for GMs (or after a GM confirms, or never: a setting). Cards say what happens to the
   damage; the GM applies it (the module never changes a roll).
+- **Towns & Shops** -- one "Roll a town" button (size, theme, biome, people and seed are optional picks). The town goes into the
+  Journal (**Table Goblin > Towns**, one entry per town: an overview page and a page per shop with its vendor, personality, hook and
+  services) and each shop becomes the system's own loot actor set to **Merchant** (**Actors > Table Goblin Towns > the town**),
+  stocked from the system's equipment compendium. GMs only until you share a merchant (Observer lets players open it and buy). The
+  same seed and picks give the same town again.
 
-More tools follow (pocket trinkets, monster parts, towns and shops, a treasure planner, NPC import).
+More tools follow (pocket trinkets, monster parts, a treasure planner, NPC import).
 
 ## Install
 
@@ -40,6 +45,8 @@ other world).
   and each tool. Everything is Game Master only until you allow more roles.
 - Crit cards: turn them on, and choose the rules, the number of cards, the card style and who sees the card, on the **Crit cards**
   tab. Macros: `api.critCards.draw(messageId)` draws for an attack-roll chat message.
+- Towns & Shops: the Towns button in the Token controls, or `api.open("towns")`; the **Towns** tab sets the quick roll's default
+  size and theme. Macros: `api.towns.roll({seed, size, theme, biome, people})` (all optional) rolls straight into the world.
 
 ## Data and privacy
 

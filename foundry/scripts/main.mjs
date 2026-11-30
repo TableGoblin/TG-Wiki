@@ -6,6 +6,8 @@
 import {CRIT_CARDS_TOOL} from "./apps/crit-cards-tab.mjs";
 import {GM_SCREEN_TOOL} from "./apps/gm-screen-tab.mjs";
 import {openGmScreen} from "./apps/gm-screen.mjs";
+import {openTowns, rollAndWriteTown} from "./apps/towns.mjs";
+import {TOWNS_TOOL} from "./apps/towns-tab.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
@@ -113,6 +115,7 @@ Hooks.once("init", () => {
     registerTool({...GM_SCREEN_TOOL, open: openGmScreen});
     registerTool(CRIT_CARDS_TOOL);              // works in chat; no window of its own
     installCritCards();
+    registerTool({...TOWNS_TOOL, open: openTowns});
   }
 });
 
@@ -126,7 +129,7 @@ Hooks.once("setup", () => {
   });
   const module = game.modules.get(MODULE_ID);
   module.api = {
-    /** Open a tool by id ("gm-screen"); respects the Permissions tab. For macros. */
+    /** Open a tool by id ("gm-screen", "towns"); respects the Permissions tab. For macros. */
     open: openTool,
     /** The data client: api.data.get("gm-screen-pf2e") resolves to the dataset. */
     get data() { return services.data; },
@@ -134,6 +137,14 @@ Hooks.once("setup", () => {
     tools: () => orderedTools(services.system).map(x => x.id),
     /** Crit / fumble cards: draw for an attack-roll chat message by id (as the "Draw a card" button does). For macros. */
     critCards: {draw: messageId => drawForMessage(game.messages?.get(messageId), {manual: true})},
+    /** Towns & Shops: roll a town into the world (journal + merchant actors) from a GM client. opts (all optional): {seed, size,
+     *  theme, biome, people}. Resolves to {town, journal, actors, skipped, existing}. For macros; api.open("towns") opens the window. */
+    towns: {
+      roll: opts => {
+        if (!canAccess(getConfig(), "towns", services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t("Towns.Title")});
+        return rollAndWriteTown(opts ?? {});
+      },
+    },
     /** "pf2e" | "sf2e" | null */
     get system() { return services.system; },
     version: services.moduleVersion,

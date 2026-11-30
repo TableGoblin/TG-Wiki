@@ -30,6 +30,8 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
   const notes = [];
   const chat = [];
   const journals = [];
+  const actors = Object.assign([], {get(id) { return this.find(a => a.id === id) ?? null; }});
+  const packs = [];
   const folders = [];
   const keybindings = new Map();
   const moduleData = {id: "pf2e-table-goblin-tools", version: "0.1.0", api: null};
@@ -96,6 +98,8 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
     keybindings: {register(ns, key, cfg) { keybindings.set(`${ns}.${key}`, cfg); }},
     folders: Object.assign(folders, {}),
     journal: journals,
+    actors,
+    packs,
   };
   globalThis.ui = {
     notifications: {
@@ -126,12 +130,28 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
     return m;
   };
   let n = 0;
-  globalThis.Folder = {async create(data) { const f = {id: `f${++n}`, folder: null, ...data}; folders.push(f); return f; }};
+  const getFlag = function (ns, key) { return this.flags?.[ns]?.[key]; };
+  globalThis.Folder = {async create(data) { const f = {id: `f${++n}`, folder: null, ...data, getFlag}; folders.push(f); return f; }};
+  // Actors (Towns & Shops' merchants): plain records with uuid, embedded items as data, a sheet stub.
+  const makeActor = data => {
+    const id = `a${++n}`;
+    const a = {id, uuid: `Actor.${id}`, ...structuredClone(data), getFlag, sheet: {rendered: 0, render() { this.rendered++; }}};
+    a.items = (data.items ?? []).map(i => ({...structuredClone(i), id: `i${++n}`}));
+    actors.push(a);
+    return a;
+  };
+  globalThis.Actor = {
+    async create(data) { return makeActor(data); },
+    async createDocuments(list) { return list.map(makeActor); },
+  };
+  // Compendium packs (tests push fake ones): metadata, documentName, getDocuments({_id__in}), getDocument(id).
+  globalThis.fromUuid = async uuid => [...journals, ...actors].find(d => d.uuid === uuid) ?? null;
   class FakeJournal {
     constructor(data) {
       Object.assign(this, {id: `j${++n}`, ...data});
+      this.uuid = `JournalEntry.${this.id}`;
       this.pages = (data.pages ?? []).map(p => ({id: `p${++n}`, ...p}));
-      this.sheet = {render: () => {}};
+      this.sheet = {rendered: 0, render() { this.rendered++; }};
     }
     getFlag(ns, key) { return this.flags?.[ns]?.[key]; }
     async deleteEmbeddedDocuments(type, ids) { this.pages = this.pages.filter(p => !ids.includes(p.id)); }
@@ -169,5 +189,5 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
     Hooks.callAll("getSceneControlButtons", c);
     return c;
   };
-  return {game: globalThis.game, api: moduleData.api, receive, messages, socketLog, socketHandlers, FakeMessage, hooksFor, settings, values, menus, keybindings, notes, chat, journals, folders, controls, user, permissions};
+  return {actors, packs, game: globalThis.game, api: moduleData.api, receive, messages, socketLog, socketHandlers, FakeMessage, hooksFor, settings, values, menus, keybindings, notes, chat, journals, folders, controls, user, permissions};
 }

@@ -1,6 +1,6 @@
 {
  "api": 1,
- "credit": "Rules text from Paizo's Pathfinder Second Edition and Starfinder Second Edition, used under the ORC License. Table Goblin is an unofficial tool and is not affiliated with Paizo Inc.",
+ "credit": "Rules text © Paizo Inc., used under the ORC License and the Open Game License 1.0a (tablegoblin.com/legal.html). Table Goblin is an independent product, not affiliated with Paizo Inc.",
  "datasets": {
   "crit-cards": {
    "bytes": 113804,
@@ -14,10 +14,10 @@
    "version": 1
   },
   "gm-screen-pf2e": {
-   "bytes": 188439,
+   "bytes": 188443,
    "file": "gm-screen-pf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "c494174745c1",
+   "revision": "aba42c816ad3",
    "system": "pf2e",
    "systems": [
     "pf2e"
@@ -25,10 +25,10 @@
    "version": 1
   },
   "gm-screen-sf2e": {
-   "bytes": 183422,
+   "bytes": 183426,
    "file": "gm-screen-sf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "55dbe011eaff",
+   "revision": "3762474a6427",
    "system": "sf2e",
    "systems": [
     "sf2e"
@@ -36,10 +36,10 @@
    "version": 1
   },
   "npc-pf2e": {
-   "bytes": 207056,
+   "bytes": 228187,
    "file": "npc-pf2e.json",
    "format": "tablegoblin-npc",
-   "revision": "e98111fd7792",
+   "revision": "fe2c45446b56",
    "system": "pf2e",
    "systems": [
     "pf2e"
@@ -47,10 +47,10 @@
    "version": 1
   },
   "npc-sf2e": {
-   "bytes": 68286,
+   "bytes": 73310,
    "file": "npc-sf2e.json",
    "format": "tablegoblin-npc",
-   "revision": "6a451d74d8e4",
+   "revision": "36a2e77b9dfc",
    "system": "sf2e",
    "systems": [
     "sf2e"
@@ -58,10 +58,10 @@
    "version": 1
   },
   "salvage": {
-   "bytes": 381298,
+   "bytes": 362092,
    "file": "salvage.json",
    "format": "tablegoblin-salvage",
-   "revision": "849638f0eb9f",
+   "revision": "64e8f53d765e",
    "system": "pf2e",
    "systems": [
     "pf2e"
@@ -69,10 +69,10 @@
    "version": 1
   },
   "town-loot-pf2e": {
-   "bytes": 410410,
+   "bytes": 413898,
    "file": "town-loot-pf2e.json",
    "format": "tablegoblin-town-loot",
-   "revision": "a6b06a3814ff",
+   "revision": "3d20332f4a5c",
    "system": "pf2e",
    "systems": [
     "pf2e"
@@ -80,10 +80,10 @@
    "version": 1
   },
   "town-loot-sf2e": {
-   "bytes": 116075,
+   "bytes": 111759,
    "file": "town-loot-sf2e.json",
    "format": "tablegoblin-town-loot",
-   "revision": "39116c201d3c",
+   "revision": "f38063913268",
    "system": "sf2e",
    "systems": [
     "sf2e"

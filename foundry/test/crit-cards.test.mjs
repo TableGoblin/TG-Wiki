@@ -629,7 +629,7 @@ test("0.2.1 owner case: the GM's Draw button with a target set -> the card links
   C.timing.rng = Math.random;
 });
 
-test("0.2.1: the module version and the condition uuid comes from the system's condition (compendium entry)", async () => {
+test("the module version (0.3.0) and the condition uuid comes from the system's condition (compendium entry)", async () => {
   eq(A.conditionUuid("clumsy"), "Compendium.pf2e.conditionitems.Item.clumsy");
   const saved = game.pf2e;
   game.pf2e = {ConditionManager: {getCondition: () => ({uuid: "Compendium.pf2e.conditionitems.Item.abc", _stats: {}})}};
@@ -638,8 +638,8 @@ test("0.2.1: the module version and the condition uuid comes from the system's c
   eq(A.conditionUuid("clumsy"), null, "never a world item");
   game.pf2e = saved;
   const manifest = await (await fetch(new URL("../module.json", import.meta.url))).json();
-  eq(manifest.version, "0.2.1");
-  assert(manifest.download.endsWith("module-v0.2.1/module.zip"), manifest.download);
+  eq(manifest.version, "0.3.0");
+  assert(manifest.download.endsWith("module-v0.3.0/module.zip"), manifest.download);
 });
 
 test("0.2.1 drag links: the card carries the system's draggable links for every condition and effect it gives, in every Apply mode", async () => {

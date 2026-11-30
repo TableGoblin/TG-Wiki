@@ -12,6 +12,7 @@ const tools = new Map();
  * @param {string} tool.icon       Font Awesome classes
  * @param {string[]} [tool.systems] systems the tool serves (default: both)
  * @param {Function} [tool.open]   () => void
+ * @param {Function} [tool.prepareTab] async (ctx) => void -- load what renderTab needs (called before it, each render)
  * @param {Function} [tool.renderTab]  (config, ctx) => html string for the tool's settings tab
  * @param {Function} [tool.readTab]    (form, config) => void -- copy the tab's form values into config[tool.id]
  */

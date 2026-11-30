@@ -21,11 +21,18 @@ export async function postCard({title, html, source = "", credit = "", mode = "w
   return ChatMessage.create(data);
 }
 
-/** The top-level folder of `type` named `name`, created when missing (needs a GM / Assistant GM). */
-export async function findOrCreateFolder(name, type) {
-  const found = game.folders.find(f => f.type === type && f.name === name && !f.folder);
+/** The folder of `type` named `name` (top level, or inside `parent`), created when missing (needs a GM / Assistant GM). */
+export async function findOrCreateFolder(name, type, parent = null) {
+  const parentId = parent?.id ?? parent ?? null;
+  const found = game.folders.find(f => f.type === type && f.name === name && (folderParentId(f) ?? null) === parentId);
   if (found) return found;
-  return Folder.create({name, type, color: "#2f6b3a"});
+  return Folder.create({name, type, color: "#2f6b3a", folder: parentId});
+}
+
+/** A folder's parent id (Foundry: `folder` is the parent Folder document, or its id in plain data). */
+export function folderParentId(f) {
+  const p = f?.folder;
+  return p && typeof p === "object" ? p.id ?? null : p ?? null;
 }
 
 /**

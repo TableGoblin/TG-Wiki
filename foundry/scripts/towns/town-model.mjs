@@ -1,0 +1,250 @@
+// Towns & Shops, the pure part (plan F12-F13; owner 2026-11-29): roll a town with the site's own generator (vendored town-gen.mjs on
+// town-tables.json -- the same seed and picks give the same town, shops, vendors and services as the site's Town builder and the bot),
+// stock each shop's shelves from town-loot-<system>.json with a SEEDED draw (the site page shelves with Math.random; here the seed
+// decides everything, so a seed always gives the same town and the same shelves), and build the journal / actor HTML. No Foundry
+// globals: the browser harness runs all of it.
+
+import TGRandom from "../vendor/tg-random.mjs";
+import TGTownGen from "../vendor/town-gen.mjs";
+import {esc} from "../util/html.mjs";
+
+export const TOOL_ID = "towns";
+export const SIZES = Object.freeze(["village", "town", "city", "metropolis"]);
+/** The site's size -> level range (town-gen SIZE_LEVELS). */
+export const SIZE_LEVELS = Object.freeze({village: [0, 1], town: [2, 4], city: [5, 9], metropolis: [10, 20]});
+export const KINDS = Object.freeze(["general", "weaponsmith", "armorer", "alchemist", "jeweller", "magic", "services"]);
+export const DEFAULTS = Object.freeze({size: "town", theme: ""});
+
+/** Settings-tab defaults, cleaned: size one of SIZES or "" (any, from the seed); theme a string (checked against the tables later). */
+export function normalizeTownConfig(c) {
+  const out = {...DEFAULTS, ...(c && typeof c === "object" ? c : {})};
+  if (out.size !== "" && !SIZES.includes(out.size)) out.size = DEFAULTS.size;
+  out.theme = typeof out.theme === "string" ? out.theme : "";
+  return {size: out.size, theme: out.theme};
+}
+
+/** FNV-1a 32-bit over UTF-8, 8 lowercase hex digits: the pack hash of a key (D3183; "" -> 811c9dc5, "a" -> e40c292c). */
+export function fnv1a8(text) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(String(text ?? ""))) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, "0");
+}
+
+/** "<system>:<pack hash>.<_id>" -> {system, hash, id}, or null for anything else (a null key: a bot-built item). */
+export function parseKey(key) {
+  const m = /^(pf2e|sf2e):([0-9a-f]{8})\.([A-Za-z0-9]{16})$/.exec(String(key ?? ""));
+  return m ? {system: m[1], hash: m[2], id: m[3]} : null;
+}
+
+function forSystem(row, system) {
+  return !row?.sys || !row.sys.length || row.sys.includes(system);
+}
+
+/** The pickers' choices for a system, from town-tables (themes, biomes, people buckets) -- the site's lists. */
+export function pickerOptions(tables, system) {
+  const vocab = tables.vocab ?? {};
+  const rows = kind => (vocab[kind] ?? []).filter(r => forSystem(r, system)).map(r => ({key: r.key, label: r.label}));
+  const people = Object.entries(tables.buckets ?? {})
+    .filter(([, row]) => (row[system] ?? []).length)
+    .map(([key, row]) => ({key, label: row.label ?? key}));
+  return {sizes: SIZES.map(key => ({key})), themes: rows("themes"), biomes: rows("biomes"), people};
+}
+
+/** The level and size a roll uses: the picked size (or one from the seed), and a level in that size's range from the seed. */
+export function resolveSizeLevel(seed, size) {
+  const rng = new TGRandom(seed).fork("foundry/level");
+  const s = SIZES.includes(size) ? size : rng.fork("size").pick(SIZES);
+  const [lo, hi] = SIZE_LEVELS[s];
+  return {size: s, level: rng.fork("level").between(lo, hi)};
+}
+
+/**
+ * Roll a town. opts: {seed, size, theme, biome, people} -- all optional ("" = the site's "any"/"from the theme"). The seed is
+ * canonicalized (or a fresh one is made); the town carries it, so the same seed and picks roll the same town again.
+ */
+export function rollTown(tables, loot, system, opts = {}) {
+  const seed = TGRandom.canonicalSeed(opts.seed) || TGRandom.freshSeed();
+  const picks = pickerOptions(tables, system);
+  const valid = (list, v) => (v && list.some(r => r.key === v) ? v : "");
+  const theme = valid(picks.themes, opts.theme);
+  const biome = valid(picks.biomes, opts.biome);
+  const people = opts.people === "mixed" ? "mixed" : valid(picks.people, opts.people);
+  const {size, level} = resolveSizeLevel(seed, opts.size);
+  const town = TGTownGen.rollTown(tables, seed, {systems: [system], level, size, theme, biome, people});
+  town.shops.forEach((shop, i) => {
+    const shelf = (tables.vocab?.wealth ?? []).find(w => w.key === shop.wealth)?.shelf_pct ?? 100;
+    shop.stock = stockShop(loot, shop, level, new TGRandom(seed).fork(`foundry/stock/${i}`), shelf);
+  });
+  town.picks = {size: SIZES.includes(opts.size) ? opts.size : "", theme, biome, people};
+  return town;
+}
+
+/**
+ * A shop's shelves: settlement_repo.restock's rules as the site page applies them (level cap = town level + the shop's wealth bonus,
+ * common items plus uncommon where the shop stocks them, the kind's categories narrowed to the sub-category when that pool is deep
+ * enough, about 60% staples of level 0-1, the wealth tier's shelf share) -- drawn from `rng`. Returns [[itemIndex, quantity]], sorted.
+ */
+export function stockShop(loot, shop, level, rng, shelfPct = 100) {
+  const data = loot.data ?? loot;
+  const items = data.items ?? [];
+  if (shop.kind === "services" || !KINDS.includes(shop.kind)) return [];
+  const town = data.town ?? {};
+  const cats = town.shopStock?.[shop.kind] ?? town.shopStock?.general ?? [];
+  const bit = (data.subcategories ?? []).findIndex(row => row[0] === shop.subkind);
+  const cap = level + (Number(shop.level_bonus) || 0);
+  let wanted = Math.max(4, Math.min(24, 4 + cap * 2));
+  const pct = Number(shelfPct) || 100;
+  if (pct < 100) wanted = Math.max(4, Math.round(wanted * pct / 100));
+  const rarityOk = r => r === "common" || (r === "uncommon" && shop.stocks_uncommon);
+  const hasBit = (mask, i) => Math.floor((+mask || 0) / 2 ** i) % 2 === 1;
+  const kindPool = [];
+  const narrowed = [];
+  items.forEach((it, i) => {
+    if (it[1] > cap || !rarityOk(it[4])) return;
+    if (cats.includes(it[3])) kindPool.push(i);
+    if (bit >= 0 && hasBit(it[7], bit)) narrowed.push(i);
+  });
+  const pool = narrowed.length >= 2 * wanted ? narrowed : kindPool;
+  const staples = pool.filter(j => items[j][1] <= 1);
+  const stapleCount = staples.length ? Math.min(staples.length, Math.round(wanted * 0.6)) : 0;
+  const picked = [];
+  const seen = new Set();
+  const take = (cands, weightOf, quota, r) => {
+    if (!cands.length || quota <= 0) return;
+    const total = cands.reduce((sum, j) => sum + weightOf(j), 0);
+    for (let tries = 0; tries < quota * 6 && quota > 0; tries++) {
+      let x = r.below(total);
+      let k = 0;
+      for (; k < cands.length; k++) {
+        x -= weightOf(cands[k]);
+        if (x < 0) break;
+      }
+      const idx = cands[Math.min(k, cands.length - 1)];
+      if (seen.has(idx)) continue;
+      seen.add(idx);
+      picked.push(idx);
+      quota--;
+    }
+  };
+  take(staples, () => 1, stapleCount, rng.fork("staples"));
+  take(pool, j => 1 + Math.max(0, items[j][1]), wanted - picked.length, rng.fork("pool"));
+  const qty = rng.fork("qty");
+  return picked.map(j => [j, items[j][1] >= 1 ? 1 : qty.between(1, 5)])
+    .sort((a, b) => items[a[0]][1] - items[b[0]][1] || (items[a[0]][0] < items[b[0]][0] ? -1 : items[a[0]][0] > items[b[0]][0] ? 1 : 0));
+}
+
+// ---------- labels and text ----------
+
+function cap1(s) {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+export function vocabLabel(tables, kind, key) {
+  if (!key) return "";
+  if (kind === "people") return key === "mixed" ? "Mixed" : (tables.buckets?.[key]?.label ?? key);
+  return (tables.vocab?.[kind] ?? []).find(r => r.key === key)?.label ?? key;
+}
+
+export function subkindLabel(tables, key) {
+  return (tables.subcategories ?? []).find(r => r.key === key)?.label ?? "";
+}
+
+/** Copper to the system's money: "1.5 gp" / "3 sp" / "7 cp"; Starfinder prices in credits (1 credit = 1 sp, as the site shows). */
+export function money(cp, system) {
+  if (cp === null || cp === undefined || cp === "") return "";
+  const n = Number(cp) || 0;
+  if (system === "sf2e") return `${Math.round(n / 10).toLocaleString("en-US")} credits`;
+  if (n >= 100) return `${(n / 100).toLocaleString("en-US", {maximumFractionDigits: 2})} gp`;
+  if (n >= 10) return `${n / 10} sp`;
+  return `${n} cp`;
+}
+
+/** The manner and the hook of a vendor's personality line ("Manner; hook."), as the site splits them. */
+export function splitPersonality(line) {
+  const text = String(line ?? "").replace(/\s+/g, " ").trim();
+  const at = text.indexOf("; ");
+  if (at < 0) return [text, ""];
+  return [`${cap1(text.slice(0, at))}.`, `${cap1(text.slice(at + 2).replace(/[.\s]*$/, ""))}.`];
+}
+
+/** The town's stable identity: the seed and every pick (rolling them again finds the town already in the world). */
+export function townKey(town, system) {
+  const p = town.picks ?? {};
+  return `town:${system}:${town.seed}:${p.size ?? ""}:${p.theme ?? ""}:${p.biome ?? ""}:${p.people ?? ""}`;
+}
+
+/** "Seed k7m2x9pq · Town (level 3) · Undead · Swamp" -- what the town was rolled from. */
+export function seedLine(town, tables, L) {
+  const parts = [`${L.seed} ${town.seed}`, `${cap1(town.size)} (${L.level} ${town.level})`];
+  if (town.theme) parts.push(vocabLabel(tables, "themes", town.theme));
+  if (town.biome) parts.push(vocabLabel(tables, "biomes", town.biome));
+  if (town.people) parts.push(vocabLabel(tables, "people", town.people));
+  if (town.acceptance) parts.push(vocabLabel(tables, "acceptance", town.acceptance));
+  return parts.join(" · ");
+}
+
+/** A shop's vendor block (name, ancestry, personality, hook) and its services table -- shared by its journal page and its actor. */
+export function vendorHTML(shop, tables, system, L) {
+  const v = shop.vendor ?? {};
+  const [manner, hook] = splitPersonality(v.personality);
+  let html = `<h2>${esc(L.vendor)}</h2><p><strong>${esc(v.name)}</strong>${v.ancestry ? ` (${esc(cap1(v.ancestry))})` : ""}</p>`;
+  if (manner) html += `<p><strong>${esc(L.personality)}:</strong> ${esc(manner)}</p>`;
+  if (hook) html += `<p><strong>${esc(L.hook)}:</strong> ${esc(hook)}</p>`;
+  const services = shop.services ?? [];
+  if (services.length) {
+    html += `<h2>${esc(L.services)}</h2><table><thead><tr><th>${esc(L.service)}</th><th>${esc(L.price)}</th></tr></thead><tbody>`
+      + services.map(s => {
+        const price = s.price_cp === null || s.price_cp === undefined ? L.gmPrice : `${money(s.price_cp, system)}${s.unit ? ` ${L.per} ${s.unit}` : ""}`;
+        return `<tr><td>${esc(s.label)}</td><td>${esc(price)}</td></tr>`;
+      }).join("")
+      + `</tbody></table>`;
+  }
+  return html;
+}
+
+export function shopKindLine(shop, tables, L) {
+  const kind = L.kinds[shop.kind] ?? shop.kind;
+  const sub = subkindLabel(tables, shop.subkind);
+  const wealth = vocabLabel(tables, "wealth", shop.wealth);
+  return [kind, sub, wealth].filter(Boolean).join(" · ");
+}
+
+/**
+ * The journal pages: an overview (the town, its notes, the seed line, a list of shops linking their pages and merchant actors), then a
+ * page per shop. links: {actors: [uuid|null per shop], items: [[{name, uuid}|null ...] per shop], skipped: [[name ...] per shop]}.
+ * Page uuids aren't known before the entry exists, so shop pages are linked by name (Foundry's @UUID needs the id; the overview
+ * lists the names in page order instead).
+ */
+export function journalPages(town, tables, system, links, L) {
+  const shopRows = town.shops.map((s, i) => {
+    const actor = links.actors?.[i] ? ` &middot; @UUID[${links.actors[i]}]{${esc(L.openMerchant)}}` : "";
+    return `<li><strong>${esc(s.name)}</strong> -- ${esc(shopKindLine(s, tables, L))}${actor}</li>`;
+  }).join("");
+  const overview = `<p><em>${esc(town.region ?? "")}</em></p>`
+    + (town.notes ? `<p>${esc(town.notes)}</p>` : "")
+    + `<p class="tgt-seed">${esc(seedLine(town, tables, L))}</p>`
+    + `<h2>${esc(L.shops)}</h2><ul>${shopRows}</ul>`
+    + `<p class="tgt-credit">${esc(L.credit)}</p>`;
+  const pages = [{name: L.overview, html: overview}];
+  town.shops.forEach((s, i) => {
+    let html = `<p><em>${esc(shopKindLine(s, tables, L))}</em></p>` + vendorHTML(s, tables, system, L);
+    const items = links.items?.[i] ?? [];
+    if (links.actors?.[i]) html += `<p>@UUID[${links.actors[i]}]{${esc(L.openMerchant)}}</p>`;
+    if (items.length) {
+      html += `<h2>${esc(L.stock)}</h2><ul>`
+        + items.map(it => `<li>${it.qty > 1 ? `${it.qty} &times; ` : ""}${it.uuid ? `@UUID[${it.uuid}]{${esc(it.name)}}` : esc(it.name)}</li>`).join("")
+        + `</ul>`;
+    }
+    const skipped = links.skipped?.[i] ?? [];
+    if (skipped.length) html += `<p class="tgt-hint">${esc(L.skipped)} ${esc(skipped.join(", "))}</p>`;
+    pages.push({name: s.name, html});
+  });
+  return pages;
+}
+
+/** A merchant actor's description: the shop line, the vendor and services, and the town it belongs to. */
+export function actorDescription(town, shop, tables, system, L, skipped = []) {
+  return `<p><em>${esc(shopKindLine(shop, tables, L))}</em> -- ${esc(town.name)}</p>`
+    + vendorHTML(shop, tables, system, L)
+    + (skipped.length ? `<p>${esc(L.skipped)} ${esc(skipped.join(", "))}</p>` : "");
+}
