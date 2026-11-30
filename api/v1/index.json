@@ -14,10 +14,10 @@
    "version": 1
   },
   "gm-screen-pf2e": {
-   "bytes": 188443,
+   "bytes": 176134,
    "file": "gm-screen-pf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "aba42c816ad3",
+   "revision": "ec2242150c2a",
    "system": "pf2e",
    "systems": [
     "pf2e"
@@ -25,10 +25,10 @@
    "version": 1
   },
   "gm-screen-sf2e": {
-   "bytes": 183426,
+   "bytes": 165862,
    "file": "gm-screen-sf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "3762474a6427",
+   "revision": "5bb351749283",
    "system": "sf2e",
    "systems": [
     "sf2e"
@@ -69,10 +69,10 @@
    "version": 1
   },
   "town-loot-pf2e": {
-   "bytes": 413898,
+   "bytes": 506191,
    "file": "town-loot-pf2e.json",
    "format": "tablegoblin-town-loot",
-   "revision": "3d20332f4a5c",
+   "revision": "aaae7c8a98db",
    "system": "pf2e",
    "systems": [
     "pf2e"
