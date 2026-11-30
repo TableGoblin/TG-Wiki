@@ -163,6 +163,9 @@ export async function createFakeWorld({system = "pf2e", role = 4, stage = docume
       async deleteEmbeddedDocuments(type, ids) { this.items = this.items.filter(i => !ids.includes(i.id)); return ids; },
     };
     a.items = (data.items ?? []).map(i => ({...structuredClone(i), id: `i${++n}`}));
+    // The system's inventory currency API (PF2e: addCurrency / addCoins): coins land in a.coins for the tests.
+    a.coins = {};
+    a.inventory = {async addCurrency(c) { for (const [k, v] of Object.entries(c)) a.coins[k] = (a.coins[k] ?? 0) + v; }};
     actors.push(a);
     return a;
   };

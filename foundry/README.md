@@ -44,7 +44,19 @@ brings the web tools to your table. Questions, ideas, bugs: [join the Table Gobl
     from the site's lists: 25% of the time by default, like the bot (a percent on the tab; 100 = always), half the time from its
     ancestry's own list. The silly and story-hook entries can be left out.
 
-More tools follow (a treasure planner, NPC import).
+- **Treasure Planner** -- a whole level's treasure for the party, like the planner on tablegoblin.com: set the party's level and size
+  (they start from the world's party, or its player characters), how many encounters to split it into, and whether uncommon or rare
+  items may turn up, then **Roll treasure**. GM Core's Party Treasure by Level is rolled on the per-level treasure tables (Pathfinder;
+  Starfinder draws random Starfinder items of each slot's level and kind) and split so each encounter is worth about the same. 🎲
+  rolls one item again; click a name to rename the plan or a list; changing the players or encounters splits it again.
+  - The world keeps **one plan per party level**, like the Table Goblin bot's treasure plans. Each list can be **given**: its items
+    (from the system's equipment compendium) and its coin go onto a character, the party actor or a new loot actor (**Actors > Table
+    Goblin Treasure**), the list is marked given (who and when), and a short chat note lists what went where (whispered to the GMs
+    by default). **Mark as given** only records it. A given list is never paid twice and stays as it is when the plan is split again.
+  - **Copy as text**, **Download for Table Goblin** (the site's plan file, which the Discord bot imports) and **Load a plan** (a
+    file from the site or one the bot exported).
+
+More tools follow (NPC import).
 
 ## Install
 
@@ -60,12 +72,12 @@ other world).
 ## Use
 
 - **Quick access for GMs**: a **Table Goblin** group in the scene controls (left toolbar) with a button for each tool (GM Screen,
-  Crit cards, Pocket trinkets, Monster parts, Towns & Shops; the ones without a window open their settings tab) and the settings window. On each GM's first load the module also puts a **Table Goblin Tools** macro in
+  Crit cards, Pocket trinkets, Monster parts, Towns & Shops, Treasure Planner; the ones without a window open their settings tab) and the settings window. On each GM's first load the module also puts a **Table Goblin Tools** macro in
   that GM's first empty hotbar slot (never over a slot in use; made once, so a deleted macro stays deleted; turn it off on the
   **General** tab). The macro runs `game.modules.get("pf2e-table-goblin-tools").api.open()`, which opens a small launcher.
 - The tool buttons also sit at the bottom of the **Token controls** for every role the Permissions tab allows. A keybinding for the
   GM Screen can be set under **Configure Controls**. Macros: `game.modules.get("pf2e-table-goblin-tools").api.open("gm-screen")`
-  (also `"towns"`, `"crit-cards"`, `"trinkets"` and `"monster-parts"` for their settings tabs, `"settings"`).
+  (also `"towns"`, `"treasure"`, `"crit-cards"`, `"trinkets"` and `"monster-parts"` for their settings tabs, `"settings"`).
 - **Game Settings -> Configure Settings -> PF2e Table Goblin Tools -> Open Table Goblin settings**: one window with a tab per tool.
   The **Permissions** tab chooses which roles (Player, Trusted Player, Assistant GM, Game Master) may open the settings window
   and each tool. Everything is Game Master only until you allow more roles.
@@ -76,13 +88,19 @@ other world).
   journal sheet has the same buttons in its header menu. Macros (GM client): `api.towns.roll({seed, size, theme, biome, people,
   region})` (all optional) rolls straight into the world; `api.towns.activate(journalOrKey)`, `api.towns.deactivate()`,
   `api.towns.active()`, `api.towns.list()`, `api.towns.restock(actor)`, `api.towns.restockTown(journalOrKey)`.
+- Treasure Planner: the Treasure button, or `api.open("treasure")`; the **Treasure** tab sets the encounters per level, the
+  uncommon / rare boxes' defaults and who sees the chat note when a list is given. Only GMs roll and give (other roles the
+  Permissions tab allows can look). Macros (GM client): `api.treasure.roll({level, players, encounters, uncommon, rare})` (all
+  optional) rolls and stores that level's plan; `api.treasure.plan(level)`, `api.treasure.plans()`, `api.treasure.give(level, listId,
+  actor)` (no actor: a new loot actor), `api.treasure.mark(level, listId, given)`, `api.treasure.remove(level)`,
+  `api.treasure.party()`, `api.treasure.budget(level, players)`.
 - Monster parts and Pocket trinkets: the toggles sit in the Combat Tracker header for GMs; each tool's tab turns its toggle on or off
   for the world, sets the default for new encounters and who sees the chat note (and the parts per creature, or the trinket chance
   and filters). Only the active GM's client adds items. Macros (GM client): `api.parts.forActor(actorOrToken, {mode})`,
   `api.trinkets.forActor(actorOrToken, {useChance})` (a macro draws a trinket without the chance roll unless `useChance: true`),
   `api.parts.setEncounter(combat, on)` / `api.parts.encounter(combat)` (the same for `api.trinkets`).
 - Folders: each tool that writes several documents makes its own top-level folder named **Table Goblin <Tool>** the first time it
-  is used (Towns: **Table Goblin Towns** in the Journal and in Actors); a single document (the GM Screen journal) sits at the top
+  is used (Towns: **Table Goblin Towns** in the Journal and in Actors; Treasure Planner: **Table Goblin Treasure** in Actors, only for a list given to a new loot actor); a single document (the GM Screen journal) sits at the top
   level; Monster parts and Pocket trinkets make no folders (their items live on the creatures). Updating from 0.3.0 moves the module's own town journals out of the old **Table Goblin > Towns** folders once, on a GM's
   load; nothing without the module's marks is moved, renamed or deleted.
 

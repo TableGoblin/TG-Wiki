@@ -199,7 +199,7 @@ test("loot items: treasure, no price, flagged as the module's", () => {
 
 test("settings: a Monster parts tab and a Pocket trinkets tab that read back what they show", async () => {
   asGM();
-  eq(W.api.tools(), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns"]);
+  eq(W.api.tools(), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure"]);
   _resetLootTabs();
   const config = defaultConfig();
   await MONSTER_PARTS_TOOL.prepareTab({system: "pf2e"});

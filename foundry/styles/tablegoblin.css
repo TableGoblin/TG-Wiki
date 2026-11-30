@@ -117,6 +117,28 @@
 .tgt-badge { display: inline-block; padding: 0 6px; border-radius: 8px; background: var(--tgt-accent); color: #fff; font-size: 0.85em; }
 .tgt-active-line { font-weight: 600; }
 
+/* Treasure Planner */
+.tgt-treasure { max-height: 90vh; }
+.tgt-treasure .tgt-treasure-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.tgt-treasure .tgt-treasure-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 10px; align-items: end; }
+.tgt-treasure .tgt-treasure-inputs label { display: flex; flex-direction: column; gap: 2px; font-size: 0.9em; }
+.tgt-treasure .tgt-treasure-rarity { display: flex; flex-direction: column; gap: 2px; }
+.tgt-treasure .tgt-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.tgt-treasure .tgt-buttons button, .tgt-treasure .tgt-buttons select { width: auto; flex: 0 0 auto; }
+.tgt-treasure .tgt-treasure-plan h2 { margin: 8px 0 2px; border: 0; }
+.tgt-treasure input.tgt-plan-name, .tgt-treasure input.tgt-list-label { font-weight: 700; border-color: transparent; background: transparent; width: auto; min-width: 14ch; max-width: 100%; }
+.tgt-treasure input.tgt-plan-name:hover, .tgt-treasure input.tgt-plan-name:focus, .tgt-treasure input.tgt-list-label:hover, .tgt-treasure input.tgt-list-label:focus { border-color: var(--tgt-line); }
+.tgt-treasure .tgt-treasure-list { border: 1px solid var(--tgt-line); border-radius: 8px; padding: 6px 10px; margin: 8px 0; background: var(--tgt-panel); }
+.tgt-treasure .tgt-treasure-list.tgt-given { opacity: 0.6; }
+.tgt-treasure .tgt-treasure-list-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tgt-treasure .tgt-treasure-items td:nth-child(n+2) { white-space: nowrap; }
+.tgt-treasure .tgt-die { width: auto; padding: 0 6px; line-height: 1.4; }
+.tgt-rar { font-size: 0.75em; text-transform: uppercase; border: 1px solid var(--tgt-line); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+.tgt-rar.tgt-rar-uncommon { border-color: #c45f24; color: #c45f24; }
+.tgt-rar.tgt-rar-rare { border-color: #3b82c4; color: #3b82c4; }
+.tgt-rar.tgt-est { text-transform: none; }
+@media (max-width: 640px) { .tgt-treasure .tgt-treasure-inputs { grid-template-columns: 1fr 1fr; } }
+
 /* Launcher (api.open() / the hotbar macro) */
 .tgt-launcher .tgt-launcher-list { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; }
 

@@ -46,6 +46,7 @@ export const DISCORD_INVITE_URL = "https://discord.gg/cHMex5xFsV";
  */
 export const FOLDERS = Object.freeze({
   towns: "Table Goblin Towns",            // Journal and Actors: [Region] > "<Town> (Lv<n>)"
+  treasure: "Table Goblin Treasure",      // Actors: the Treasure Planner's loot actors (only when a list goes to a new one)
   creatures: "Table Goblin Creatures",    // the NPC tool (planned)
 });
 export const LEGACY_FOLDERS = Object.freeze({journalRoot: "Table Goblin", journalTowns: "Towns"});

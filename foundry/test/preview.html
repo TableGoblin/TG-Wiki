@@ -38,6 +38,7 @@
   <button id="openScreen"><i class="fa-solid fa-book-open"></i> GM Screen button</button>
   <button id="openSettings"><i class="fa-solid fa-dice-d20"></i> Settings button</button>
   <button id="openTowns"><i class="fa-solid fa-store"></i> Towns button</button>
+  <button id="openTreasure"><i class="fa-solid fa-gem"></i> Treasure button</button>
   <span class="note" id="controls"></span>
 </div>
 <main>
@@ -63,6 +64,7 @@
   document.getElementById("controls").textContent = "Token controls: " + Object.values(tools).map(t => `${t.name}${t.visible === false ? " (hidden)" : ""}`).join(", ");
   document.getElementById("openScreen").onclick = () => W.api.open("gm-screen");
   document.getElementById("openTowns").onclick = () => W.api.open("towns");
+  document.getElementById("openTreasure").onclick = () => W.api.open("treasure");
   const {TGSettingsPanel} = await import("../scripts/settings/panel.mjs");
   document.getElementById("openSettings").onclick = () => new TGSettingsPanel().render({force: true});
   const show = () => {
@@ -74,6 +76,7 @@
   step("opening");
   if (q.get("open") !== "none") {
     if (q.get("open") === "towns") await W.api.open("towns");
+    else if (q.get("open") === "treasure") await W.api.open("treasure");
     else await W.api.open("gm-screen");
     if (q.get("open") === "both") await new TGSettingsPanel().render({force: true});
   }

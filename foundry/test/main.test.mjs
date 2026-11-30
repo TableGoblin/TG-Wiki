@@ -11,8 +11,8 @@ export const W = await createFakeWorld({system: "pf2e", role: 4, stage});
 const ID = "pf2e-table-goblin-tools";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-test("init registers the hidden world config, active town and migrations, one per-user view state, ONE settings button and a keybinding", () => {
-  eq([...W.settings.keys()].sort(), [`${ID}.activeTown`, `${ID}.config`, `${ID}.migrations`, `${ID}.viewState`]);
+test("init registers the hidden world config, active town, treasure plans and migrations, one per-user view state, ONE settings button and a keybinding", () => {
+  eq([...W.settings.keys()].sort(), [`${ID}.activeTown`, `${ID}.config`, `${ID}.migrations`, `${ID}.treasurePlans`, `${ID}.viewState`]);
   for (const cfg of W.settings.values()) eq(cfg.config, false, "no loose settings in the list");
   eq(W.settings.get(`${ID}.config`).scope, "world");
   eq(W.settings.get(`${ID}.viewState`).scope, "user");
@@ -21,7 +21,7 @@ test("init registers the hidden world config, active town and migrations, one pe
 });
 
 test("the api: tools, system, data, open", async () => {
-  eq(W.api.tools(), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns"]);
+  eq(W.api.tools(), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure"]);
   eq(W.api.system, "pf2e");
   eq((await W.api.data.get("gm-screen-pf2e")).system, "pf2e");
 });

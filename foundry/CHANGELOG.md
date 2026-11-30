@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.5.0
+
+- New tool: **Treasure Planner**, the planner from tablegoblin.com inside Foundry. Set the party's level and players (they start
+  from the world's party actor, or its player characters; **Use the party** sets them again), the encounters to split the level's
+  treasure into and whether uncommon or rare items may turn up, then **Roll treasure**. GM Core's Party Treasure by Level is rolled
+  on the per-level treasure tables, as the Table Goblin bot does (a rune or material result says "choose base item"); Starfinder
+  worlds get random Starfinder items of each slot's level and kind, with amounts in credits. The split balances the encounters by
+  value. 🎲 rolls one item again; the plan and each list can be renamed; changing the players changes the coin (the items stay) and
+  changing the encounters splits it again.
+- The world keeps one plan per party level (a world setting; nothing in the Journal). Plans for other levels are listed and open
+  with a click.
+- **Give**: a list's items, from the system's equipment compendium, and its coin go onto a character, the party actor or a new loot
+  actor (in **Actors > Table Goblin Treasure**, made the first time); the list is marked given (to whom and when) and greyed out, keeps
+  out of later re-splits, and is never paid twice. Items with no compendium entry (and rune or material results) are named in the
+  chat note to add by hand. **Mark as given** / **Mark as not given** only change the record.
+- A chat note lists what was given, with item links: whispered to the GMs by default (or everyone, or no note: the Treasure tab).
+- **Copy as text**, **Download for Table Goblin** (the site's plan file; the Discord bot imports it under Loot & Treasure > Treasure
+  plans) and **Load a plan** (the site's file, or a plan the bot exported).
+- A **Treasure** settings tab (encounters per level, the uncommon / rare defaults, the chat note) and a Permissions row; the tool is
+  in the Table Goblin scene-control group, the launcher and the Token controls. Only GMs roll and give. Macros (GM client):
+  `api.treasure.roll(opts)`, `api.treasure.give(level, listId, actor)`, `api.treasure.mark(level, listId, given)`,
+  `api.treasure.remove(level)`, `api.treasure.plan(level)` / `plans()`, `api.treasure.party()`, `api.treasure.budget(level, players)`.
+- The data it uses is the site's town loot data the module already downloads (no new download).
+
 ## 0.4.0
 
 - New tools: **Monster parts** and **Pocket trinkets**, switched on **per encounter** by a GM: two toggles in the Combat Tracker

@@ -10,6 +10,8 @@ import {openGmScreen} from "./apps/gm-screen.mjs";
 import {addControlGroup, ensureHotbarMacro, openLauncher, openSettings} from "./apps/quick-access.mjs";
 import {openTowns, rollAndWriteTown, worldTowns} from "./apps/towns.mjs";
 import {TOWNS_TOOL} from "./apps/towns-tab.mjs";
+import {openTreasure, rollAndSavePlan} from "./apps/treasure.mjs";
+import {TREASURE_TOOL} from "./apps/treasure-tab.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
@@ -22,6 +24,8 @@ import {getTool, orderedTools, registerTool} from "./settings/registry.mjs";
 import {services, setServices} from "./services.mjs";
 import {ACTIVE_SETTING, MIGRATION_SETTING, activateTown, activeTown, deactivateTown, installTownHooks, migrateWorld, restockMerchant,
   restockTown} from "./towns/town-state.mjs";
+import {budget} from "./treasure/treasure-model.mjs";
+import {PLANS_SETTING, allPlans, getPlan, giveList, loadTreasureData, markList, partyDefaults, removePlan} from "./treasure/treasure-state.mjs";
 import {t} from "./util/i18n.mjs";
 
 /** IndexedDB opens lazily, the first time data is asked for. */
@@ -75,6 +79,13 @@ function townsApi(fn) {
   };
 }
 
+function treasureApi(fn) {
+  return (...args) => {
+    if (!canAccess(getConfig(), "treasure", services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t("Treasure.Title")});
+    return fn(...args);
+  };
+}
+
 function lootApi(tool) {
   return {
     forActor: (actor, opts) => forActor(tool, actor, opts ?? {}),
@@ -107,6 +118,13 @@ Hooks.once("init", () => {
     type: String,
     default: "",
     onChange: () => foundry.applications?.instances?.get?.("tgt-towns")?.render?.(),
+  });
+  game.settings.register(MODULE_ID, PLANS_SETTING, {
+    scope: scopes.WORLD ?? "world",          // Treasure Planner: the world's plans, one per party level ({plans: {"3": plan}})
+    config: false,
+    type: Object,
+    default: {plans: {}},
+    onChange: () => foundry.applications?.instances?.get?.("tgt-treasure")?.render?.(),
   });
   game.settings.register(MODULE_ID, MIGRATION_SETTING, {
     scope: scopes.WORLD ?? "world",          // which one-time world migrations have run ({layout031: timestamp})
@@ -160,6 +178,7 @@ Hooks.once("init", () => {
     installLootHooks();
     registerTool({...TOWNS_TOOL, open: openTowns});
     installTownHooks();                         // Restock / Activate buttons on merchant and town journal sheets (GMs)
+    registerTool({...TREASURE_TOOL, open: openTreasure});
   }
 });
 
@@ -194,6 +213,20 @@ Hooks.once("setup", () => {
       restockTown: townsApi((ref, opts) => restockTown(ref, opts ?? {})),
       active: () => activeTown(),
       list: () => worldTowns(),
+    },
+    /** Treasure Planner (GM client for anything that writes). roll(opts): opts all optional {level, players, encounters, uncommon,
+     *  rare} (level and players default to the world's party) -- rolls and stores that level's plan (replacing it); plan(level) /
+     *  plans(): the stored plans; give(level, listId, actorOrUuid) hands a list out (no actor: a new loot actor); mark(level, listId,
+     *  given); remove(level); party(): {level, players} from the world; budget(level, players): GM Core's numbers for the level. */
+    treasure: {
+      roll: treasureApi(opts => rollAndSavePlan(opts ?? {})),
+      give: treasureApi((level, listId, actor) => giveList(level, listId, actor)),
+      mark: treasureApi((level, listId, given = true) => markList(level, listId, given)),
+      remove: treasureApi(level => removePlan(level)),
+      plan: level => getPlan(level),
+      plans: () => allPlans(),
+      party: () => partyDefaults(),
+      budget: async (level, players = 4) => budget((await loadTreasureData()).data, level, players),
     },
     /** Monster parts (GM client): forActor(actorOrToken, {mode: "all"|"one"}) adds the creature's parts now (no price; flavor);
      *  setEncounter(combat, on) / encounter(combat) switch or read the per-encounter toggle. Starfinder: once the site publishes them. */

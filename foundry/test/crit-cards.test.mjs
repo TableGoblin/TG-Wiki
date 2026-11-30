@@ -322,6 +322,11 @@ test("crit flow: nat rule -- a plain critical, a non-natural-1 fumble and other 
   const f = await W.receive(attackMsg({outcome: "criticalFailure", natural: 1}));
   const card = await until(() => ours("crit-card").find(x => x.flags[ID].source === f.id));
   assert(card.content.includes("Fumble card") && card.content.includes(esc(t("Crit.Damage.Fumble"))), card.content);
+  // The random fumble card applies to the roller on the GM's client (apply is on by default) AFTER the card posts: wait for its
+  // applied line and undo it, so no dropped weapon or effect leaks into the later apply tests (the old 1-in-4 flake).
+  const line = await until(() => applied(card));
+  assert(line, "the fumble card's effects were applied");
+  await A.undo(line.flags[ID].receipt);
 });
 
 test("crit flow: one client draws -- the active GM's, or the roller's when no GM is online", async () => {
@@ -463,6 +468,7 @@ const applied = card => ours("crit-applied").find(x => x.flags[ID].cardMessage =
 /** Clear what the earlier flow tests' cards applied (conditions apply by default). */
 function resetActors() {
   for (const a of [PC, NPC]) for (const [id, item] of a.items) if (item !== SWORD) a.items.delete(id);
+  SWORD.system.equipped = {carryType: "held", handsHeld: 1};      // in hand again, whatever an earlier card did
 }
 
 test("apply: a crit card's persistent bleed goes on the target, its off-guard-to-you on the attacker; Undo takes both back", async () => {
@@ -629,7 +635,7 @@ test("0.2.1 owner case: the GM's Draw button with a target set -> the card links
   C.timing.rng = Math.random;
 });
 
-test("the module version (0.4.0) and the condition uuid comes from the system's condition (compendium entry)", async () => {
+test("the module version (0.5.0) and the condition uuid comes from the system's condition (compendium entry)", async () => {
   eq(A.conditionUuid("clumsy"), "Compendium.pf2e.conditionitems.Item.clumsy");
   const saved = game.pf2e;
   game.pf2e = {ConditionManager: {getCondition: () => ({uuid: "Compendium.pf2e.conditionitems.Item.abc", _stats: {}})}};
@@ -638,8 +644,8 @@ test("the module version (0.4.0) and the condition uuid comes from the system's 
   eq(A.conditionUuid("clumsy"), null, "never a world item");
   game.pf2e = saved;
   const manifest = await (await fetch(new URL("../module.json", import.meta.url))).json();
-  eq(manifest.version, "0.4.0");
-  assert(manifest.download.endsWith("module-v0.4.0/module.zip"), manifest.download);
+  eq(manifest.version, "0.5.0");
+  assert(manifest.download.endsWith("module-v0.5.0/module.zip"), manifest.download);
 });
 
 test("0.2.1 drag links: the card carries the system's draggable links for every condition and effect it gives, in every Apply mode", async () => {
