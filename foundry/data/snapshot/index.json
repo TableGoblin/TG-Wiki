@@ -58,10 +58,10 @@
    "version": 1
   },
   "salvage": {
-   "bytes": 362092,
+   "bytes": 365304,
    "file": "salvage.json",
    "format": "tablegoblin-salvage",
-   "revision": "64e8f53d765e",
+   "revision": "fc91fb5ac9fc",
    "system": "pf2e",
    "systems": [
     "pf2e"

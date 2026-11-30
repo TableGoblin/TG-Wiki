@@ -2,10 +2,13 @@
 // the vendored trinket draw), the settings tabs, and the encounter flow end to end in the fake world through the real main.mjs: the
 // per-encounter toggles (Combat Tracker header, new-encounter defaults), a defeated enemy getting its items once, allies and player
 // characters untouched, the GM's whispered note with links, the macros, and a Starfinder world before and after salvage-sf2e exists.
+// 0.5.1: a creature the data doesn't list is worked out by the rule from its own stat block (test/salvage-rule-cases.json: real stat
+// blocks with the parts the bot's rule gives them).
 
 import {MONSTER_PARTS_TOOL, TRINKETS_TOOL, _resetLootTabs} from "../scripts/apps/loot-tabs.mjs";
 import {_resetLootData, partsData, sweepCombat, toggleBarHTML} from "../scripts/loot/loot-drops.mjs";
 import * as R from "../scripts/loot/loot-rules.mjs";
+import * as S from "../scripts/loot/salvage-rule.mjs";
 import {defaultConfig, migrateConfig} from "../scripts/settings/config.mjs";
 import {readForm} from "../scripts/settings/panel-views.mjs";
 import {services} from "../scripts/services.mjs";
@@ -31,6 +34,11 @@ const snap = async name => (await fetch(new URL(`../data/snapshot/${name}.json`,
 const SALVAGE = await snap("salvage");
 const TRINKETS = await snap("trinkets");
 const rowIndex = name => SALVAGE.data.creatures.findIndex(r => r[0] === name);
+/** The pack whose hash a data key carries (the key is "<system>:<pack hash>.<id>"). */
+const PACKS = ["pathfinder-monster-core", "pathfinder-monster-core-2", "pathfinder-npc-core", "pathfinder-bestiary", "pathfinder-bestiary-2",
+  "pathfinder-bestiary-3", "howl-of-the-wild-bestiary", "rage-of-elements-bestiary", "war-of-immortals-bestiary", "kingmaker-bestiary",
+  "pathfinder-dark-archive", "book-of-the-dead-bestiary", "lost-omens-bestiary", "season-of-ghosts-bestiary"];
+const foundryPack = key => PACKS.find(p => R.packHash(p) === key.split(":")[1].split(".")[0]) ?? null;
 
 const asGM = () => {
   W.user.role = 4;
@@ -145,8 +153,23 @@ test("monster parts: a compendium creature is found by its source (pack hash + i
   eq(out.dc, row[7]);
   const words = new Set(row[10].flatMap(([, w]) => w.map(x => SALVAGE.data.words[x])));
   eq(out.parts.length, words.size, "every part once");
-  assert(out.parts.every(p => p.name.startsWith("Griffon ") && p.skills.length >= 1), out.parts.map(p => p.name).join(", "));
+  assert(out.parts.every(p => p.name.startsWith("Grumbletail ") && p.skills.length >= 1), out.parts.map(p => p.name).join(", "));
   eq(R.partsFor(SALVAGE, facts, {mode: "one", rng: seeded(3)}).parts.length, 1, "one random part");
+});
+
+test("monster parts: a creature matched by its key is named as the installed system names it, not the site's display name", () => {
+  const i = rowIndex("Clay Effigy");
+  const row = SALVAGE.data.creatures[i];
+  eq(row[1], "{} of the Frost Clay Effigy", "a construct's template with its flavor word");
+  const id = SALVAGE.keys.creatures[i].split(".")[1];
+  const pack = foundryPack(SALVAGE.keys.creatures[i]);
+  const actor = npc({name: "Sihedron Effigy", source: `Compendium.pf2e.${pack}.Actor.${id}`, level: row[2]});
+  const out = R.partsFor(SALVAGE, R.actorFacts(actor));
+  assert(out.row === row, "found by key");
+  assert(out.parts.length && out.parts.every(p => p.name.endsWith(" of the Frost Sihedron Effigy")), out.parts.map(p => p.name).join(", "));
+  eq(R.rowBase(["Griffon", "Griffon"], "Sihedron Griffon"), "Sihedron Griffon");
+  eq(R.rowBase(["Animated Armor (BB)", "{} of the Animated Armor"], "Haunted Armor"), "{} of the Haunted Armor");
+  eq(R.rowBase(["Griffon", "Griffon"]), "Griffon", "no own name: the row's");
 });
 
 test("monster parts: by name (Elite / numbered tokens), never humanoids or giants, unlisted creatures get none", () => {
@@ -158,6 +181,91 @@ test("monster parts: by name (Elite / numbered tokens), never humanoids or giant
   eq(R.sourceKey("Compendium.pf2e.pathfinder-monster-core.Actor.abcdefghijklmnop"), `${R.packHash("pathfinder-monster-core")}.abcdefghijklmnop`);
   eq(R.sourceKey("Actor.abcdefghijklmnop"), null);
   eq(R.partName(["Abysium Sentinel", "{} of the Abysium Sentinel"], "Core"), "Core of the Abysium Sentinel");
+});
+
+// ---------------------------------------------------------------------------------------------------- monster parts by the rule (0.5.1)
+
+const CASES = await (await fetch(new URL("./salvage-rule-cases.json", import.meta.url))).json();
+const caseOf = key => CASES.cases.find(c => c.key.endsWith(`/${key}`));
+/** A fake actor from a case: the stat block's fields plus what the encounter flow needs. */
+function caseActor(key, {name, source = null} = {}) {
+  const c = caseOf(key);
+  const a = npc({name: name ?? c.actor.name, level: c.actor.level, source});
+  a.system.traits = structuredClone(c.actor.system.traits);
+  a.system.attributes.resistances = structuredClone(c.actor.system.attributes.resistances ?? []);
+  a.items.push(...structuredClone(c.actor.items));
+  return a;
+}
+/** The salvage dataset without one creature (as if the site didn't list it). */
+function without(name) {
+  const keep = SALVAGE.data.creatures.map((r, i) => i).filter(i => SALVAGE.data.creatures[i][0] !== name);
+  return {...SALVAGE, data: {...SALVAGE.data, creatures: keep.map(i => SALVAGE.data.creatures[i])},
+    keys: {creatures: keep.map(i => SALVAGE.keys.creatures[i])}};
+}
+const SF2E = {...SALVAGE, system: "sf2e", systems: ["sf2e"], data: {...SALVAGE.data, creatures: [], ...CASES.sf2e}, keys: {creatures: []}};
+
+test("monster parts by the rule: the published data carries the rule's tables, in a version this module follows", () => {
+  const rules = SALVAGE.data.rules;
+  assert(rules && S.RULES_VERSIONS.includes(rules.version), "salvage.data.rules");
+  eq(S.usableRules(SALVAGE), rules);
+  eq(S.usableRules({data: {rules: {...rules, version: 999}}}), null, "a newer rule: nothing rather than a wrong answer");
+  eq(S.usableRules({data: {}}), null);
+  eq([S.salvageDC(rules, 4), S.salvageDC(rules, 4, "rare"), S.salvageDC(rules, 4, "common", "indirect"), S.salvageDC(rules, 99)],
+    [19, 24, 17, 50]);
+});
+
+test("monster parts by the rule: a listed creature worked out from its own stat block matches its row exactly", () => {
+  for (const [name, key] of [["Griffon", "griffon"], ["Giant Centipede", "giant-centipede"]]) {
+    const listed = R.partsFor(SALVAGE, R.actorFacts(caseActor(key)));
+    assert(!listed.computed && listed.row, `${name} is listed`);
+    const actor = caseActor(key);
+    const out = R.partsFor(without(name), R.actorFacts(actor), {actor});
+    assert(out.computed, `${name} worked out`);
+    eq(out.dc, listed.dc, `${name}: the DC`);
+    eq(out.parts, listed.parts, `${name}: the same parts, names, skills and order`);
+  }
+});
+
+test("monster parts by the rule: older creatures the data doesn't list get the bot's parts (Owlbear, golems by material)", () => {
+  for (const key of ["owlbear", "ice-golem", "flesh-golem", "wood-golem"]) {
+    const c = caseOf(key);
+    const actor = caseActor(key);
+    const facts = R.actorFacts(actor);
+    eq(R.partsFor(SALVAGE, facts).reason, "unlisted", `${key}: unlisted without the actor`);
+    const out = R.partsFor(SALVAGE, facts, {actor});
+    assert(out.computed && !out.reason, key);
+    const base = c.want.base;
+    const name = w => (base.includes("{}") ? base.replace("{}", w) : `${base} ${w}`);
+    eq(out.parts.map(p => p.name), [...new Set(Object.values(c.want.bySkill).flat())].map(name), key);
+    eq(out.dc, c.want.dc, `${key}: DC`);
+  }
+  const numbered = caseActor("owlbear", {name: "Owlbear 2"});
+  const owl = R.partsFor(SALVAGE, R.actorFacts(numbered), {actor: numbered});
+  eq(owl.parts.find(p => p.word === "Talon").skills, ["Crafting", "Nature"], "skills by label, every skill that gives it");
+  assert(owl.parts.every(p => p.name.startsWith("Owlbear ")), "named after the creature, not the numbered token");
+  const one = caseActor("owlbear");
+  eq(R.partsFor(SALVAGE, R.actorFacts(one), {actor: one, mode: "one", rng: seeded(2)}).parts.length, 1);
+});
+
+test("monster parts by the rule: humanoids none, no traits says why, Starfinder machines and cyborgs by salvage-sf2e's rules", () => {
+  const human = npc({name: "Homebrew Bandit", traits: ["human", "humanoid"]});
+  eq(R.partsFor(SALVAGE, R.actorFacts(human), {actor: human}).reason, "never");
+  const blank = npc({name: "Mystery Blob", traits: []});
+  eq(R.partsFor(SALVAGE, R.actorFacts(blank), {actor: blank}).reason, "no-traits");
+  const beast = npc({name: "Homebrew Thing", traits: ["beast"]});
+  eq(R.partsFor(SALVAGE, R.actorFacts(beast), {actor: beast}).parts.map(p => p.name),
+    ["Homebrew Thing Blood", "Homebrew Thing Hide", "Homebrew Thing Bone", "Homebrew Thing Meat"], "a bare beast: the rule's basics");
+  for (const key of ["line-class-soldier-robot", "cy-boar"]) {
+    const c = caseOf(key);
+    const actor = caseActor(key);
+    const out = R.partsFor(SF2E, R.actorFacts(actor), {actor, system: "sf2e"});
+    eq(out.parts.map(p => p.word), [...new Set(Object.values(c.want.bySkill).flat())], key);
+    eq(out.dc, c.want.dc, `${key}: DC`);
+  }
+  const robot = caseActor("line-class-soldier-robot");
+  eq(R.partsFor(SF2E, R.actorFacts(robot), {actor: robot, system: "sf2e"}).parts.find(p => p.word === "Data Core").skills, ["Computers"]);
+  eq(R.partsFor({...SF2E, data: {...SF2E.data, rules: undefined}}, R.actorFacts(robot), {actor: robot, system: "sf2e"}).reason, "unlisted",
+    "no rules published: the old note");
 });
 
 test("pocket trinkets: who carries one (ancestry list, alias traits, general, mindless), the chance and the site's draw", () => {
@@ -332,6 +440,48 @@ test("encounter: off encounters do nothing; switching on mid-fight sweeps the cr
   eq(combat.flags[ID].lootDone[combat.combatants[1].id], {"monster-parts": true, trinkets: true}, "settled once, even with nothing");
 });
 
+test("encounter: an unlisted creature gets the rule's parts; one with no traits gets the GM note saying why", async () => {
+  await setConfig({"monster-parts": {mode: "all", note: "gm"}, trinkets: {chance: 0}});
+  const combat = new FakeCombat();
+  useCombats(combat);
+  await W.api.parts.setEncounter(combat, true);
+  const owlbear = caseActor("owlbear");
+  const blob = npc({name: "Mystery Blob", traits: []});
+  const before = lootNotes().length;
+  for (const a of [owlbear, blob]) {
+    const c = combat.add(a);
+    c.defeated = true;
+    for (const h of W.hooksFor("updateCombatant")) h(c, {defeated: true});
+  }
+  const added = () => owlbear.items.filter(i => i.flags?.[ID]?.kind === "monster-part");
+  await until(() => added().length && lootNotes().length >= before + 2);
+  await wait(30);
+  eq(added().map(i => i.name), ["Owlbear Talon", "Owlbear Beak", "Owlbear Blood", "Owlbear Feathers", "Owlbear Bone", "Owlbear Meat"]);
+  assert(added()[0].system.description.value.includes(`DC ${caseOf("owlbear").want.dc}`), "the rule's DC on the part");
+  eq(blob.items.length, 0);
+  const notes = lootNotes().slice(before).map(m => m.content);
+  assert(notes.some(n => n.includes("<strong>Mystery Blob</strong>") && n.includes("it has no traits")), notes.join(" | "));
+});
+
+test("data: a saved copy from before the rule's tables were published borrows them from the bundled copy", async () => {
+  const keep = services.data;
+  const old = {...SALVAGE, data: {...SALVAGE.data, rules: undefined}};
+  services.data = {get: async () => old, bundled: async () => SALVAGE};
+  try {
+    _resetLootData();
+    const ds = await partsData("pf2e");
+    eq(ds.data.rules, SALVAGE.data.rules);
+    eq(ds.data.creatures, old.data.creatures, "the saved creatures stay");
+    const older = {...old};
+    services.data = {get: async () => older, bundled: async () => { throw new Error("none"); }};
+    _resetLootData();
+    eq((await partsData("pf2e")).data.rules, undefined, "nothing bundled: listed creatures only");
+  } finally {
+    services.data = keep;
+    _resetLootData();
+  }
+});
+
 test("encounter: only the active GM's client acts", async () => {
   await setConfig({"monster-parts": {mode: "all"}});
   const combat = new FakeCombat();
@@ -410,7 +560,15 @@ test("Starfinder: monster parts say 'not available yet' (once per encounter) unt
     _resetLootData();
     const ksarik = npc({name: "Big Bug", source: "Compendium.sf2e.alien-core-bestiary.Actor.AAAAAAAAAAAAAAAA", traits: ["animal"], level: 3});
     const r = await W.api.parts.forActor(ksarik);
-    eq(r.items.map(i => i.name), ["Ksarik Tendril", "Ksarik Hide"], "the sf2e dataset, found by its source");
+    eq(r.items.map(i => i.name), ["Big Bug Tendril", "Big Bug Hide"], "the sf2e dataset, found by its source; the actor's own name");
+    eq((await W.api.parts.forActor(caseActor("line-class-soldier-robot"))).reason, "unlisted", "no Starfinder rules published: none");
+    Object.assign(fixture.data, CASES.sf2e);
+    _resetLootData();
+    const robot = caseActor("line-class-soldier-robot");
+    const rr = await W.api.parts.forActor(robot);
+    const want = caseOf("line-class-soldier-robot").want;
+    eq(rr.items.map(i => i.name), [...want.bySkill.computers, ...want.bySkill.crafting].map(w => want.base.replace("{}", w)),
+      "an unlisted Starfinder robot (a construct: 'Servo of the ...'), worked out by salvage-sf2e's rules");
   } finally {
     services.system = keep.system;
     services.data = keep.data;

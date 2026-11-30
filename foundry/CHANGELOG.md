@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1
+
+- Monster parts work for **any creature**, not only the ones Table Goblin's Monster Parts page lists. A creature the site's data
+  doesn't list (an older creature such as an Owlbear, or a homebrew one) is worked out from its own traits, level,
+  rarity, Strikes, abilities and resistances by the same Salvage rule the Discord bot and the site use: the same parts, skills and DC
+  the bot would give it (a construct's material and element too, e.g. Timber Limb of the Wood Golem). The rule's tables come with the
+  site's monster parts data; an older saved copy without them borrows them from the copy bundled with the module.
+- Part names use the creature's name as your game system names it (the actor's own name), never the site's display name, also for
+  creatures the site lists.
+- Starfinder: creatures the Starfinder data doesn't list are worked out the same way once tablegoblin.com publishes Starfinder
+  creature parts.
+- Humanoids and giants still give none. A creature with no traits gets none, and the GM's note says why (give it its creature
+  traits, such as animal or beast); so does one the rule gives nothing.
+
 ## 0.5.0
 
 - New tool: **Treasure Planner**, the planner from tablegoblin.com inside Foundry. Set the party's level and players (they start

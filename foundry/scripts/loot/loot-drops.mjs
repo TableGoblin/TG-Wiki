@@ -16,6 +16,7 @@ import {
   DONE_FLAG, ITEM_KIND, LIGHT_BULK, LOOT_TOOLS, PARTS_ID, TRINKETS_ID, actorFacts, carries, drawTrinket, isDefeated, isEnemy,
   normalizePartsConfig, normalizeTrinketsConfig, partsDatasetName, partsFor, treasureData, trinketName, trinketPool, trinketTraitMap,
 } from "./loot-rules.mjs";
+import {usableRules} from "./salvage-rule.mjs";
 
 const ICONS = {[PARTS_ID]: "🦴", [TRINKETS_ID]: "🪙"};
 const settling = new Set();                 // "<combat>:<combatant>" being settled on this client
@@ -52,11 +53,26 @@ export async function partsData(system = services.system) {
   try {
     const ds = await services.data.get(name);
     if (!ds?.data?.creatures) throw new Error("no creatures");
-    return ds;
+    return await withRules(ds, name);
   } catch {
     unavailable[name] = Date.now();
     return null;
   }
+}
+
+const merged = new WeakMap();
+
+/** A saved copy from before the rule's tables were published borrows them from the module's bundled copy (when that has them). */
+async function withRules(ds, name) {
+  if (usableRules(ds)) return ds;
+  if (merged.has(ds)) return merged.get(ds);
+  let out = ds;
+  try {
+    const rules = usableRules(await services.data.bundled?.(name));
+    if (rules) out = {...ds, data: {...ds.data, rules}};
+  } catch { /* no bundled copy (Starfinder before it ships): the creatures the data lists only */ }
+  merged.set(ds, out);
+  return out;
 }
 
 export function _resetLootData() {
@@ -93,7 +109,7 @@ function partHtml(part, facts, dc) {
 
 /**
  * Monster parts for an actor: {items, reason, unavailable}. opts: {combat, combatant, mode} (mode defaults to the tab's).
- * reason: "never" | "unlisted" | null.
+ * reason: "never" | "no-traits" | "no-parts" | "unlisted" | null. An unlisted creature is worked out from its own traits (salvage-rule.mjs).
  */
 export async function addParts(actor, {combat = null, combatant = null, mode} = {}) {
   const facts = actorFacts(actor);
@@ -101,7 +117,7 @@ export async function addParts(actor, {combat = null, combatant = null, mode} = 
   if (!ds) return {items: [], reason: null, unavailable: true, facts};
   const cfg = lootConfig(PARTS_ID);
   const rng = rngFor(combat?.id ?? "none", combatant?.id ?? actor?.id ?? "", PARTS_ID, combat ? "" : Date.now());
-  const out = partsFor(ds, facts, {mode: mode ?? cfg.mode, rng});
+  const out = partsFor(ds, facts, {mode: mode ?? cfg.mode, rng, actor, system: services.system});
   if (!out.parts.length) return {items: [], reason: out.reason ?? "unlisted", facts};
   const data = out.parts.map(p => treasureData({
     name: p.name, html: partHtml(p, facts, out.dc), level: facts.level, bulk: LIGHT_BULK, moduleId: MODULE_ID,
@@ -137,6 +153,8 @@ function itemLink(item) {
   return uuid ? `@UUID[${uuid}]{${String(item.name).replace(/[{}\]]/g, "")}}` : esc(item?.name ?? "");
 }
 
+const NOTE_KEYS = {"unlisted": "Parts.NoteUnlisted", "no-traits": "Parts.NoteNoTraits", "no-parts": "Parts.NoteNoParts"};
+
 /** The note's lines for one creature: [{tool, html}]. */
 export function noteLines(results) {
   const lines = [];
@@ -147,8 +165,8 @@ export function noteLines(results) {
       lines.push({tool, html: `${ICONS[tool]} ${esc(t(key, {creature: "\u0000"})).replace("\u0000", `<strong>${who}</strong>`)} ${r.items.map(itemLink).join(", ")}`});
     } else if (tool === PARTS_ID && r.unavailable) {
       lines.push({tool, html: `${ICONS[tool]} ${esc(t("Parts.Unavailable"))}`});
-    } else if (tool === PARTS_ID && r.reason === "unlisted") {
-      lines.push({tool, html: `${ICONS[tool]} ${esc(t("Parts.NoteUnlisted", {creature: "\u0000"})).replace("\u0000", `<strong>${who}</strong>`)}`});
+    } else if (tool === PARTS_ID && NOTE_KEYS[r.reason]) {
+      lines.push({tool, html: `${ICONS[tool]} ${esc(t(NOTE_KEYS[r.reason], {creature: "\u0000"})).replace("\u0000", `<strong>${who}</strong>`)}`});
     }
   }
   return lines;

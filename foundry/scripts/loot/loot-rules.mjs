@@ -6,12 +6,14 @@
 // Monster parts follow the site's Monster Parts page and the bot's Salvage rule (the dataset "salvage" for Pathfinder, "salvage-sf2e"
 // for Starfinder once the site publishes it): a creature row is [name, base, level, rarity, size, pack, traits, dc, loreIndirect,
 // loreDirect, [[skill, [word...]]...]]; a part is named after the creature ("Griffon Talon"), has the creature's level, Light Bulk.
-// Humanoids and giants never give parts (the data doesn't list them). Pocket trinkets follow the bot's rule (pocket_trinkets.py) and the
+// Humanoids and giants never give parts (the data doesn't list them). A creature the data doesn't list (an older creature, a homebrew
+// one) is worked out from its own traits, level, Strikes and abilities by the same rule (salvage-rule.mjs, the dataset's `rules`). Pocket trinkets follow the bot's rule (pocket_trinkets.py) and the
 // site's draw (vendor/trinket-draw.mjs): a creature with an ancestry trait, or the humanoid trait, and not mindless, carries one
 // trinket on a chance roll (the bot's d4: on a 4, so 25% by default; the GM's tab sets the percent), half the time from its ancestry's
 // own list when there is one.
 
 import TGTrinketDraw from "../vendor/trinket-draw.mjs";
+import {computeCreature, salvageFacts, usableRules} from "./salvage-rule.mjs";
 
 export const PARTS_ID = "monster-parts";
 export const TRINKETS_ID = "trinkets";
@@ -175,20 +177,32 @@ export function findCreature(index, facts) {
   return -1;
 }
 
+/**
+ * The base a row's parts join, carrying `own` (the actor's own name, as the installed system calls it) in place of the site's display
+ * name (owner 2026-11-30: the site may rename a creature, the module keeps the system's names): "{} of the Frost <name>" keeps its
+ * flavor word. Without `own`, the row's base as published.
+ */
+export function rowBase(row, own = null) {
+  const base = String(row?.[1] ?? row?.[0] ?? "");
+  if (!own) return base;
+  const listed = baseName(row?.[0]);
+  return base.endsWith(listed) ? base.slice(0, base.length - listed.length) + own : base.includes("{}") ? `{} of the ${own}` : own;
+}
+
 /** A part's name: the row's base with "{}" filled ("Hand of the Sentinel"), else "<base> <word>" (salvage.py part_name_for). */
-export function partName(row, word) {
-  const base = String(row[1] ?? row[0]);
+export function partName(row, word, own = null) {
+  const base = rowBase(row, own);
   return base.includes("{}") ? base.replace("{}", word) : `${base} ${word}`;
 }
 
-/** Every part the creature can give, once each, in the data's order: [{name, word, skills: [labels]}]. */
-export function creatureParts(data, row) {
+/** Every part the creature can give, once each, in the data's order: [{name, word, skills: [labels]}]. own: the actor's own name. */
+export function creatureParts(data, row, own = null) {
   const out = new Map();
   for (const [skill, words] of row?.[10] ?? []) {
     const label = data.skills?.[skill]?.[1] ?? String(skill);
     for (const w of words) {
       const word = data.words?.[w] ?? String(w);
-      if (!out.has(word)) out.set(word, {name: partName(row, word), word, skills: []});
+      if (!out.has(word)) out.set(word, {name: partName(row, word, own), word, skills: []});
       if (!out.get(word).skills.includes(label)) out.get(word).skills.push(label);
     }
   }
@@ -200,19 +214,52 @@ export function neverParts(facts) {
   return NEVER_PART_TRAITS.find(t => facts.traits.includes(t)) ?? null;
 }
 
+/** Parts from a {skill: [word]} map: [{name, word, skills: [labels]}], once each, in the rule's order. */
+export function partsFromWords(data, base, bySkill) {
+  const labels = new Map((data?.skills ?? []).map(([k, label]) => [k, label]));
+  const out = new Map();
+  for (const [skill, words] of Object.entries(bySkill ?? {})) {
+    const label = labels.get(skill) ?? skill.charAt(0).toUpperCase() + skill.slice(1);
+    for (const word of words) {
+      if (!out.has(word)) out.set(word, {name: partName([null, base], word), word, skills: []});
+      if (!out.get(word).skills.includes(label)) out.get(word).skills.push(label);
+    }
+  }
+  return [...out.values()];
+}
+
 /**
- * The parts for a defeated creature: {row, dc, parts: [{name, word, skills}], reason}. reason: "never" (humanoid / giant), "unlisted"
- * (no row), or null. mode "one": one random part; "all": every part.
+ * The parts for a defeated creature: {row, dc, parts: [{name, word, skills}], reason, computed}. A listed creature gives its row; any
+ * other is worked out from the actor (opts.actor) by the rule when the dataset carries rules this module can follow. reason: "never"
+ * (humanoid / giant), "no-traits" (an unlisted creature with no traits to work from), "no-parts" (the rule gives it nothing),
+ * "unlisted" (no row and no rules), or null. mode "one": one random part; "all": every part.
  */
-export function partsFor(ds, facts, {mode = "all", rng = Math.random} = {}) {
+export function partsFor(ds, facts, {mode = "all", rng = Math.random, actor = null, system = null} = {}) {
   if (neverParts(facts)) return {row: null, dc: null, parts: [], reason: "never"};
   const index = salvageIndex(ds);
   const i = findCreature(index, facts);
-  if (i < 0) return {row: null, dc: null, parts: [], reason: "unlisted"};
-  const row = index.rows[i];
-  let parts = creatureParts(index.data, row);
+  let parts;
+  let dc;
+  let row = null;
+  let computed = false;
+  if (i >= 0) {
+    row = index.rows[i];
+    parts = creatureParts(index.data, row, baseName(facts.baseName ?? facts.name));   // the system's own name, not the site's
+    dc = row[7];
+  } else {
+    const rules = usableRules(ds);
+    if (!rules || !actor) return {row: null, dc: null, parts: [], reason: "unlisted"};
+    if (!facts.traits.length) return {row: null, dc: null, parts: [], reason: "no-traits"};
+    const sys = system ?? ds?.system ?? rules.system ?? "pf2e";
+    const f = salvageFacts(actor, sys, {name: facts.baseName ?? facts.name, level: facts.level});
+    const c = computeCreature(rules, f);
+    parts = partsFromWords(index?.data ?? ds?.data, c.base, c.bySkill);
+    dc = c.dc;
+    computed = true;
+    if (!parts.length) return {row: null, dc, parts: [], reason: "no-parts", computed};
+  }
   if (mode === "one" && parts.length > 1) parts = [parts[Math.floor(rng() * parts.length)]];
-  return {row, dc: row[7], parts, reason: parts.length ? null : "unlisted"};
+  return {row, dc, parts, reason: parts.length ? null : "unlisted", computed};
 }
 
 // ---------------------------------------------------------------------------------------------------- pocket trinkets

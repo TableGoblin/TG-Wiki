@@ -392,6 +392,8 @@
       "ItemSalvage": "Salvage (Table Goblin optional rule): {skills}, DC {dc}.",
       "NoteAdded": "Monster parts on {creature}:",
       "NoteUnlisted": "No monster parts listed for {creature}.",
+      "NoteNoTraits": "No monster parts for {creature}: it has no traits, so its parts can't be worked out (give it its creature traits, such as animal or beast).",
+      "NoteNoParts": "No monster parts for {creature}: by its traits and attacks the Salvage rule gives it none.",
       "Unavailable": "Monster parts aren't available for Starfinder yet: Table Goblin hasn't published Starfinder creature parts. They work here as soon as it does."
     },
     "Trinkets": {

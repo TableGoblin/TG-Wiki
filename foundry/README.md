@@ -38,8 +38,11 @@ brings the web tools to your table. Questions, ideas, bugs: [join the Table Gobl
   whispered note with links (or everyone, or no note: a setting).
   - Monster parts: the parts Table Goblin's Monster Parts page and Discord bot give for that creature (Griffon Feathers, Griffon
     Talon ...), with its level and Light Bulk; every part it can give, or one random part. Each part names the skill and DC that
-    salvage it, if you'd rather the party roll. Humanoids and giants give none. Starfinder creature parts work as soon as
-    tablegoblin.com publishes them; until then a Starfinder world gets a "not available for Starfinder yet" note.
+    salvage it, if you'd rather the party roll. **Any creature** works: one the site doesn't list (an older or homebrew creature) is
+    worked out from its own traits, level, rarity, Strikes and abilities by the same Salvage rule, so it gets what the bot would give
+    it. Parts carry the creature's name as your game system names it. Humanoids and giants give none; a creature with no traits gets
+    a note saying so. Starfinder creature parts work as soon as tablegoblin.com publishes them; until then a Starfinder world gets a
+    "not available for Starfinder yet" note.
   - Pocket trinkets: a creature with an ancestry trait or the humanoid trait (never a mindless one) may carry one worthless trinket
     from the site's lists: 25% of the time by default, like the bot (a percent on the tab; 100 = always), half the time from its
     ancestry's own list. The silly and story-hook entries can be left out.

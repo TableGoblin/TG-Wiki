@@ -1,0 +1,1545 @@
+{
+ "note": "Generated from the Table Goblin bot's own Salvage rule (salvage.py) over real stat blocks: each actor's relevant fields and the parts the bot gives it. sf2e: the salvage-sf2e dataset's skills and rules.",
+ "sf2e": {
+  "skills": [
+   [
+    "computers",
+    "Computers"
+   ],
+   [
+    "crafting",
+    "Crafting"
+   ],
+   [
+    "medicine",
+    "Medicine"
+   ],
+   [
+    "nature",
+    "Nature"
+   ],
+   [
+    "survival",
+    "Survival"
+   ],
+   [
+    "arcana",
+    "Arcana"
+   ],
+   [
+    "occultism",
+    "Occultism"
+   ],
+   [
+    "religion",
+    "Religion"
+   ]
+  ],
+  "rules": {
+   "bloodless": [
+    "construct",
+    "undead",
+    "elemental",
+    "spirit",
+    "incorporeal",
+    "ooze",
+    "plant",
+    "fungus"
+   ],
+   "boneless": [
+    "ooze",
+    "plant",
+    "fungus",
+    "elemental",
+    "construct",
+    "spirit",
+    "incorporeal"
+   ],
+   "constructPieces": [
+    "Arm",
+    "Chest Plate",
+    "Gears"
+   ],
+   "covered": [
+    "animal",
+    "beast",
+    "dragon",
+    "aberration"
+   ],
+   "dc": {
+    "levels": [
+     13,
+     14,
+     15,
+     16,
+     18,
+     19,
+     20,
+     22,
+     23,
+     24,
+     26,
+     27,
+     28,
+     30,
+     31,
+     32,
+     34,
+     35,
+     36,
+     38,
+     39,
+     40,
+     42,
+     44,
+     46,
+     48,
+     50
+    ],
+    "minLevel": -1,
+    "offsets": {
+     "common": [
+      0,
+      -2,
+      -5
+     ],
+     "rare": [
+      5,
+      2,
+      0
+     ],
+     "uncommon": [
+      2,
+      0,
+      -2
+     ],
+     "unique": [
+      10,
+      5,
+      2
+     ]
+    }
+   },
+   "elementFlavor": [
+    [
+     "cold",
+     "Frost",
+     [
+      "ice",
+      "frost",
+      "cold",
+      "snow",
+      "glacier",
+      "rime"
+     ]
+    ],
+    [
+     "fire",
+     "Flame",
+     [
+      "fire",
+      "flame",
+      "ember",
+      "magma",
+      "lava",
+      "burning",
+      "blaze",
+      "inferno"
+     ]
+    ],
+    [
+     "electricity",
+     "Storm",
+     [
+      "storm",
+      "lightning",
+      "thunder",
+      "shock",
+      "spark",
+      "electric"
+     ]
+    ],
+    [
+     "acid",
+     "Corrosive",
+     [
+      "acid",
+      "corrosive",
+      "caustic"
+     ]
+    ],
+    [
+     "sonic",
+     "Resonant",
+     [
+      "sonic",
+      "resonant",
+      "thunder"
+     ]
+    ],
+    [
+     "air",
+     "Wind",
+     [
+      "air",
+      "wind",
+      "cloud",
+      "sky"
+     ]
+    ],
+    [
+     "earth",
+     "Stone",
+     [
+      "earth",
+      "stone",
+      "rock",
+      "granite"
+     ]
+    ],
+    [
+     "water",
+     "Tide",
+     [
+      "water",
+      "tide",
+      "sea",
+      "wave"
+     ]
+    ],
+    [
+     "metal",
+     "Iron",
+     [
+      "metal",
+      "iron",
+      "steel",
+      "bronze"
+     ]
+    ],
+    [
+     "wood",
+     "Timber",
+     [
+      "wood",
+      "timber",
+      "oak"
+     ]
+    ]
+   ],
+   "feathered": [
+    "bird",
+    "roc",
+    "eagle",
+    "owl",
+    "hawk",
+    "raven",
+    "vulture",
+    "crow",
+    "falcon",
+    "harpy",
+    "cockatrice",
+    "phoenix",
+    "peacock",
+    "rooster"
+   ],
+   "fleshStems": [
+    "flesh",
+    "stitch",
+    "corpse"
+   ],
+   "furred": [
+    "wolf",
+    "bear",
+    "cat",
+    "lion",
+    "tiger",
+    "fox",
+    "rat",
+    "dog",
+    "hound",
+    "boar",
+    "ape",
+    "leopard",
+    "panther",
+    "jaguar",
+    "weasel",
+    "badger",
+    "otter",
+    "beaver",
+    "goat",
+    "ram",
+    "elk",
+    "deer",
+    "yak",
+    "mammoth",
+    "warg",
+    "worg",
+    "hyena",
+    "jackal",
+    "owlbear",
+    "bat"
+   ],
+   "ichor": [
+    "fiend",
+    "celestial",
+    "monitor",
+    "aberration"
+   ],
+   "materialPieces": {
+    "flesh": {
+     "crafting": [],
+     "medicine": [
+      "Preserved Organ"
+     ],
+     "survival": [
+      "Stitched Hide",
+      "Bone"
+     ]
+    },
+    "wood": {
+     "crafting": [
+      "Timber Limb",
+      "Carved Joint"
+     ],
+     "nature": [
+      "Heartwood"
+     ]
+    }
+   },
+   "maxParts": 5,
+   "meat": [
+    "animal",
+    "beast",
+    "dragon"
+   ],
+   "natureTraits": [
+    "animal",
+    "beast",
+    "elemental",
+    "fey",
+    "fungus",
+    "plant"
+   ],
+   "never": [
+    "humanoid",
+    "giant"
+   ],
+   "planarResidue": [
+    [
+     "astral",
+     "Astral Residue"
+    ],
+    [
+     "ethereal",
+     "Ethereal Residue"
+    ],
+    [
+     "shadow",
+     "Shadow Essence"
+    ],
+    [
+     "dream",
+     "Dream Residue"
+    ],
+    [
+     "time",
+     "Temporal Residue"
+    ]
+   ],
+   "scaled": [
+    "dragon",
+    "serpent",
+    "snake",
+    "lizard",
+    "reptile",
+    "crocodile",
+    "drake",
+    "wyvern",
+    "basilisk",
+    "naga",
+    "wyrm",
+    "linnorm",
+    "viper",
+    "cobra",
+    "python",
+    "kobold",
+    "fish",
+    "shark",
+    "eel"
+   ],
+   "sf2e": {
+    "augmentPart": "Cybernetic Implant",
+    "cosmicPart": "Vacuum Membrane",
+    "digitalData": [
+     "Code Fragment",
+     "Data Core"
+    ],
+    "gunWords": [
+     "artillery",
+     "beam",
+     "blaster",
+     "breacher",
+     "cannon",
+     "crossbolter",
+     "eyebeam",
+     "gun",
+     "laser",
+     "launcher",
+     "longrifle",
+     "pistol",
+     "pulsecaster",
+     "ray",
+     "rifle",
+     "rotolaser",
+     "scattergun",
+     "thrower"
+    ],
+    "livingTypes": [
+     "aberration",
+     "animal",
+     "beast",
+     "celestial",
+     "dragon",
+     "elemental",
+     "fey",
+     "fiend",
+     "fungus",
+     "monitor",
+     "ooze",
+     "plant",
+     "spirit",
+     "undead"
+    ],
+    "machineData": [
+     "Data Core",
+     "Circuitry"
+    ],
+    "machinePieces": [
+     "Armor Plating",
+     "Servo",
+     "Power Cell"
+    ],
+    "softStrikeParts": [
+     [
+      [
+       "proboscis"
+      ],
+      "Proboscis"
+     ],
+     [
+      [
+       "tendril",
+       "tendrils"
+      ],
+      "Tendril"
+     ]
+    ],
+    "strikeParts": [
+     [
+      [
+       "spur",
+       "spurs"
+      ],
+      "Spur"
+     ]
+    ],
+    "techTraits": [
+     "tech",
+     "robot"
+    ],
+    "weaponPart": "Weapon Module"
+   },
+   "shelled": [
+    "spider",
+    "scorpion",
+    "beetle",
+    "ant",
+    "centipede",
+    "mantis",
+    "wasp",
+    "tick",
+    "crab",
+    "lobster",
+    "turtle",
+    "tortoise",
+    "louse",
+    "bee",
+    "hornet",
+    "cockroach",
+    "locust",
+    "mosquito",
+    "flea",
+    "fly"
+   ],
+   "softBodied": [
+    "octopus",
+    "squid",
+    "worm",
+    "slug",
+    "leech",
+    "jellyfish",
+    "kraken",
+    "snail"
+   ],
+   "softStrikeParts": [
+    [
+     [
+      "tentacles",
+      "tentacle"
+     ],
+     "Tentacle"
+    ]
+   ],
+   "strikeParts": [
+    [
+     [
+      "jaws",
+      "jaw",
+      "fangs",
+      "fang",
+      "bite"
+     ],
+     "Fang"
+    ],
+    [
+     [
+      "teeth",
+      "tooth"
+     ],
+     "Tooth"
+    ],
+    [
+     [
+      "talons",
+      "talon"
+     ],
+     "Talon"
+    ],
+    [
+     [
+      "claws",
+      "claw"
+     ],
+     "Claw"
+    ],
+    [
+     [
+      "horns",
+      "horn",
+      "gore"
+     ],
+     "Horn"
+    ],
+    [
+     [
+      "tusks",
+      "tusk"
+     ],
+     "Tusk"
+    ],
+    [
+     [
+      "antlers",
+      "antler"
+     ],
+     "Antler"
+    ],
+    [
+     [
+      "beak"
+     ],
+     "Beak"
+    ],
+    [
+     [
+      "stinger",
+      "sting"
+     ],
+     "Stinger"
+    ],
+    [
+     [
+      "pincers",
+      "pincer",
+      "pincher"
+     ],
+     "Pincer"
+    ],
+    [
+     [
+      "mandibles",
+      "mandible"
+     ],
+     "Mandible"
+    ],
+    [
+     [
+      "hooves",
+      "hoof"
+     ],
+     "Hoof"
+    ],
+    [
+     [
+      "quills",
+      "quill"
+     ],
+     "Quill"
+    ],
+    [
+     [
+      "spines",
+      "spine"
+     ],
+     "Spine"
+    ],
+    [
+     [
+      "spikes",
+      "spike"
+     ],
+     "Spike"
+    ],
+    [
+     [
+      "barbs",
+      "barb"
+     ],
+     "Barb"
+    ]
+   ],
+   "system": "sf2e",
+   "version": 1,
+   "woodNames": [
+    "wood",
+    "wooden",
+    "timber",
+    "oak",
+    "wyrwood",
+    "scarecrow",
+    "topiary",
+    "wicker",
+    "straw",
+    "treant"
+   ],
+   "woodTraits": [
+    "wood",
+    "plant",
+    "wyrwood"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "system": "pf2e",
+   "key": "pathfinder-bestiary-2/ice-golem",
+   "actor": {
+    "name": "Ice Golem",
+    "type": "npc",
+    "level": 5,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Fist",
+      "system": {
+       "traits": {
+        "value": [
+         "magical",
+         "unarmed",
+         "versatile-p"
+        ]
+       },
+       "damageRolls": {
+        "0": {
+         "damage": "2d6+7",
+         "damageType": "bludgeoning"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": []
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Golem Antimagic",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Icy Demise",
+      "system": {
+       "traits": {
+        "value": [
+         "arcane",
+         "cold"
+        ]
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Vulnerable to Endure Elements",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Breath Weapon",
+      "system": {
+       "traits": {
+        "value": [
+         "arcane",
+         "cold"
+        ]
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Creeping Cold",
+      "system": {
+       "traits": {
+        "value": [
+         "arcane",
+         "cold"
+        ]
+       }
+      }
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "uncommon",
+      "size": {
+       "value": "med"
+      },
+      "value": [
+       "cold",
+       "construct",
+       "golem",
+       "mindless"
+      ]
+     },
+     "attributes": {
+      "resistances": [
+       {
+        "exceptions": [
+         "adamantine",
+         "bludgeoning"
+        ],
+        "type": "physical",
+        "value": 5
+       }
+      ]
+     }
+    }
+   },
+   "want": {
+    "base": "{} of the Ice Golem",
+    "dc": 22,
+    "loreIndirect": 20,
+    "loreDirect": 18,
+    "bySkill": {
+     "crafting": [
+      "Arm",
+      "Chest Plate",
+      "Gears"
+     ],
+     "arcana": [
+      "Core"
+     ]
+    }
+   }
+  },
+  {
+   "system": "pf2e",
+   "key": "pathfinder-bestiary-2/wood-golem",
+   "actor": {
+    "name": "Wood Golem",
+    "type": "npc",
+    "level": 6,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Fist",
+      "system": {
+       "traits": {
+        "value": [
+         "magical",
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "ndzpfo6yy7djls78v8y3": {
+         "damage": "2d8+8",
+         "damageType": "bludgeoning"
+        }
+       }
+      }
+     },
+     {
+      "type": "melee",
+      "name": "Splinter",
+      "system": {
+       "traits": {
+        "value": [
+         "magical"
+        ]
+       },
+       "damageRolls": {
+        "mdywnbjtpwp6nsmf4pii": {
+         "damage": "2d4+8",
+         "damageType": "piercing"
+        }
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Golem Antimagic",
+      "system": {
+       "slug": "golem-golem-antimagic"
+      }
+     },
+     {
+      "type": "action",
+      "name": "Splinter",
+      "system": {
+       "traits": {
+        "value": [
+         "arcane"
+        ]
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Vulnerable to Shape Wood",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Splinter Volley",
+      "system": {
+       "traits": {
+        "value": [
+         "arcane"
+        ]
+       }
+      }
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "uncommon",
+      "size": {
+       "value": "med"
+      },
+      "value": [
+       "construct",
+       "golem",
+       "mindless"
+      ]
+     },
+     "attributes": {
+      "resistances": [
+       {
+        "exceptions": [
+         "adamantine"
+        ],
+        "type": "physical",
+        "value": 5
+       }
+      ]
+     }
+    }
+   },
+   "want": {
+    "base": "{} of the Wood Golem",
+    "dc": 24,
+    "loreIndirect": 22,
+    "loreDirect": 20,
+    "bySkill": {
+     "crafting": [
+      "Timber Limb",
+      "Carved Joint"
+     ],
+     "nature": [
+      "Heartwood"
+     ],
+     "arcana": [
+      "Core"
+     ]
+    }
+   }
+  },
+  {
+   "system": "pf2e",
+   "key": "pathfinder-bestiary/flesh-golem",
+   "actor": {
+    "name": "Flesh Golem",
+    "type": "npc",
+    "level": 8,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Fist",
+      "system": {
+       "traits": {
+        "value": [
+         "magical",
+         "reach-10",
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "p5d1nbdm06qkq6wsqaq5": {
+         "damage": "2d10+7",
+         "damageType": "bludgeoning"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": []
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Berserk",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Electric Reflexes",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Golem Antimagic",
+      "system": {
+       "slug": "golem-golem-antimagic"
+      }
+     },
+     {
+      "type": "action",
+      "name": "Vulnerable to Flesh to Stone",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Berserk Slam",
+      "system": {}
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "uncommon",
+      "size": {
+       "value": "lg"
+      },
+      "value": [
+       "construct",
+       "golem",
+       "mindless"
+      ]
+     },
+     "attributes": {
+      "resistances": [
+       {
+        "exceptions": [
+         "adamantine"
+        ],
+        "type": "physical",
+        "value": 5
+       }
+      ]
+     }
+    }
+   },
+   "want": {
+    "base": "{} of the Flesh Golem",
+    "dc": 26,
+    "loreIndirect": 24,
+    "loreDirect": 22,
+    "bySkill": {
+     "medicine": [
+      "Preserved Organ"
+     ],
+     "survival": [
+      "Stitched Hide",
+      "Bone"
+     ],
+     "arcana": [
+      "Core"
+     ]
+    }
+   }
+  },
+  {
+   "system": "pf2e",
+   "key": "pathfinder-bestiary/owlbear",
+   "actor": {
+    "name": "Owlbear",
+    "type": "npc",
+    "level": 4,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Talon",
+      "system": {
+       "traits": {
+        "value": [
+         "agile",
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "9486b2kk8mrlln50qt9w": {
+         "damage": "1d10+6",
+         "damageType": "piercing"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": [
+         "grab"
+        ]
+       }
+      }
+     },
+     {
+      "type": "melee",
+      "name": "Beak",
+      "system": {
+       "traits": {
+        "value": [
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "ekcdli6u03agzl4ogde6": {
+         "damage": "1d12+6",
+         "damageType": "piercing"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": []
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Bloodcurdling Screech",
+      "system": {
+       "traits": {
+        "value": [
+         "auditory",
+         "emotion",
+         "fear",
+         "mental"
+        ]
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Gnaw",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Screeching Advance",
+      "system": {
+       "traits": {
+        "value": [
+         "auditory",
+         "emotion",
+         "fear",
+         "mental"
+        ]
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Grab",
+      "system": {
+       "slug": "grab"
+      }
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "common",
+      "size": {
+       "value": "lg"
+      },
+      "value": [
+       "animal"
+      ]
+     },
+     "attributes": {
+      "resistances": null
+     }
+    }
+   },
+   "want": {
+    "base": "Owlbear",
+    "dc": 19,
+    "loreIndirect": 17,
+    "loreDirect": 14,
+    "bySkill": {
+     "crafting": [
+      "Talon",
+      "Beak"
+     ],
+     "medicine": [
+      "Blood"
+     ],
+     "nature": [
+      "Feathers",
+      "Talon",
+      "Beak"
+     ],
+     "survival": [
+      "Feathers",
+      "Bone",
+      "Meat"
+     ]
+    }
+   }
+  },
+  {
+   "system": "pf2e",
+   "key": "pathfinder-monster-core/giant-centipede",
+   "actor": {
+    "name": "Giant Centipede",
+    "type": "npc",
+    "level": -1,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Mandibles",
+      "system": {
+       "traits": {
+        "value": [
+         "finesse",
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "i28pzph4jgh3a034vmwx": {
+         "damage": "1d4-1",
+         "damageType": "piercing"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": [
+         "giant-centipede-venom"
+        ]
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Giant Centipede Venom",
+      "system": {
+       "slug": "giant-centipede-venom",
+       "traits": {
+        "value": [
+         "poison"
+        ]
+       },
+       "description": {
+        "value": "<p><strong>Saving Throw</strong> @Check[fortitude|dc:14]</p><hr /><p><strong>Maximum Duration</strong> 6 rounds</p>\n<p><strong>Stage 1</strong> @Damage[1d4[poison]] damage (1 round)</p>\n<p><strong>Stage 2</strong> 1d4 poison damage and @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard] (1 round)</p>\n<p><strong>Stage 3</strong> 1d4 poison damage, @UUID[Compendium.pf2e.conditionitems.Item.Clumsy]{Clumsy 1}, and @UUID[Compendium.pf2e.conditionitems.Item.Fatigued] (1 round)</p>"
+       }
+      }
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "common",
+      "size": {
+       "value": "med"
+      },
+      "value": [
+       "animal"
+      ]
+     },
+     "attributes": {
+      "resistances": null
+     }
+    }
+   },
+   "want": {
+    "base": "Giant Centipede",
+    "dc": 13,
+    "loreIndirect": 11,
+    "loreDirect": 8,
+    "bySkill": {
+     "crafting": [
+      "Mandible"
+     ],
+     "medicine": [
+      "Blood",
+      "Venom Gland"
+     ],
+     "nature": [
+      "Carapace",
+      "Mandible"
+     ],
+     "survival": [
+      "Carapace",
+      "Bone",
+      "Meat"
+     ]
+    }
+   }
+  },
+  {
+   "system": "pf2e",
+   "key": "pathfinder-monster-core/griffon",
+   "actor": {
+    "name": "Griffon",
+    "type": "npc",
+    "level": 4,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Beak",
+      "system": {
+       "traits": {
+        "value": [
+         "deadly-d10",
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "ziusx055otp869eeys7n": {
+         "damage": "2d8+4",
+         "damageType": "piercing"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": []
+       }
+      }
+     },
+     {
+      "type": "melee",
+      "name": "Talon",
+      "system": {
+       "traits": {
+        "value": [
+         "agile",
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "pqcm1oree96cu6xcpnpr": {
+         "damage": "2d6+4",
+         "damageType": "piercing"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": []
+       }
+      }
+     },
+     {
+      "type": "melee",
+      "name": "Wing",
+      "system": {
+       "traits": {
+        "value": [
+         "reach-10"
+        ]
+       },
+       "damageRolls": {
+        "s3y99qfk86vaafrreuwr": {
+         "damage": "2d6+4",
+         "damageType": "bludgeoning"
+        }
+       },
+       "attackEffects": {
+        "custom": "",
+        "value": []
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Flying Strafe",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Pounce",
+      "system": {}
+     },
+     {
+      "type": "action",
+      "name": "Regal Shriek",
+      "system": {
+       "traits": {
+        "value": [
+         "auditory",
+         "emotion",
+         "fear",
+         "mental"
+        ]
+       }
+      }
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "common",
+      "size": {
+       "value": "lg"
+      },
+      "value": [
+       "animal"
+      ]
+     },
+     "attributes": {
+      "resistances": null
+     }
+    }
+   },
+   "want": {
+    "base": "Griffon",
+    "dc": 19,
+    "loreIndirect": 17,
+    "loreDirect": 14,
+    "bySkill": {
+     "crafting": [
+      "Beak",
+      "Talon"
+     ],
+     "medicine": [
+      "Blood"
+     ],
+     "nature": [
+      "Feathers",
+      "Beak",
+      "Talon"
+     ],
+     "survival": [
+      "Feathers",
+      "Bone",
+      "Meat"
+     ]
+    }
+   }
+  },
+  {
+   "system": "sf2e",
+   "key": "sf2e:alien-core-bestiary/line-class-soldier-robot",
+   "actor": {
+    "name": "Line-Class Soldier Robot",
+    "type": "npc",
+    "level": 3,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Hammer",
+      "system": {
+       "slug": "hammer",
+       "traits": {
+        "value": [
+         "analog",
+         "shove"
+        ]
+       },
+       "damageRolls": {
+        "oPdKTBE6JntqrKoX": {
+         "damage": "1d8+6",
+         "damageType": "bludgeoning"
+        }
+       }
+      }
+     },
+     {
+      "type": "melee",
+      "name": "Laser Rifle",
+      "system": {
+       "slug": "laser-rifle",
+       "traits": {
+        "value": [
+         "expend-2",
+         "reload-1",
+         "tech"
+        ]
+       },
+       "damageRolls": {
+        "uVPaM0qfm9T1yfoD": {
+         "damage": "1d8+3",
+         "damageType": "fire"
+        }
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Field Repairs",
+      "system": {
+       "traits": {
+        "value": [
+         "manipulate"
+        ]
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Formation",
+      "system": {}
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "common",
+      "size": {
+       "value": "med"
+      },
+      "value": [
+       "construct",
+       "robot",
+       "tech"
+      ]
+     },
+     "attributes": {
+      "resistances": null
+     }
+    }
+   },
+   "want": {
+    "base": "{} of the Line-Class Soldier Robot",
+    "dc": 18,
+    "loreIndirect": 16,
+    "loreDirect": 13,
+    "bySkill": {
+     "computers": [
+      "Data Core",
+      "Circuitry"
+     ],
+     "crafting": [
+      "Weapon Module",
+      "Armor Plating",
+      "Servo",
+      "Power Cell"
+     ]
+    }
+   }
+  },
+  {
+   "system": "sf2e",
+   "key": "sf2e:starfinder-society-bestiary/cy-boar",
+   "actor": {
+    "name": "Cy-Boar",
+    "type": "npc",
+    "level": 2,
+    "items": [
+     {
+      "type": "melee",
+      "name": "Tusk",
+      "system": {
+       "slug": "tusk",
+       "traits": {
+        "value": [
+         "unarmed"
+        ]
+       },
+       "damageRolls": {
+        "L7KwVOQk7usRodc7": {
+         "damage": "2d6+4",
+         "damageType": "piercing"
+        }
+       }
+      }
+     },
+     {
+      "type": "melee",
+      "name": "Laser Eye",
+      "system": {
+       "traits": {
+        "value": [
+         "agile"
+        ]
+       },
+       "damageRolls": {
+        "mVJGDyKGJoD65Jqv": {
+         "damage": "1d6",
+         "damageType": "fire"
+        }
+       }
+      }
+     },
+     {
+      "type": "action",
+      "name": "Ferocity",
+      "system": {
+       "slug": "ferocity"
+      }
+     },
+     {
+      "type": "action",
+      "name": "Boar Charge",
+      "system": {}
+     }
+    ],
+    "system": {
+     "traits": {
+      "rarity": "uncommon",
+      "size": {
+       "value": "med"
+      },
+      "value": [
+       "animal",
+       "tech"
+      ]
+     },
+     "attributes": {
+      "resistances": null
+     }
+    }
+   },
+   "want": {
+    "base": "Cy-Boar",
+    "dc": 18,
+    "loreIndirect": 16,
+    "loreDirect": 14,
+    "bySkill": {
+     "computers": [
+      "Circuitry"
+     ],
+     "crafting": [
+      "Tusk",
+      "Cybernetic Implant",
+      "Weapon Module"
+     ],
+     "medicine": [
+      "Blood"
+     ],
+     "nature": [
+      "Pelt",
+      "Tusk"
+     ],
+     "survival": [
+      "Pelt",
+      "Bone",
+      "Meat"
+     ]
+    }
+   }
+  }
+ ]
+}
