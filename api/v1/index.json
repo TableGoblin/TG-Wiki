@@ -58,21 +58,32 @@
    "version": 1
   },
   "salvage": {
-   "bytes": 362092,
+   "bytes": 365304,
    "file": "salvage.json",
    "format": "tablegoblin-salvage",
-   "revision": "64e8f53d765e",
+   "revision": "fc91fb5ac9fc",
    "system": "pf2e",
    "systems": [
     "pf2e"
    ],
    "version": 1
   },
+  "salvage-sf2e": {
+   "bytes": 64547,
+   "file": "salvage-sf2e.json",
+   "format": "tablegoblin-salvage",
+   "revision": "8096251074ac",
+   "system": "sf2e",
+   "systems": [
+    "sf2e"
+   ],
+   "version": 1
+  },
   "town-loot-pf2e": {
-   "bytes": 506191,
+   "bytes": 506221,
    "file": "town-loot-pf2e.json",
    "format": "tablegoblin-town-loot",
-   "revision": "aaae7c8a98db",
+   "revision": "c899da5b76f1",
    "system": "pf2e",
    "systems": [
     "pf2e"

@@ -32,6 +32,9 @@
   .more { font-size: 12.5px; color: var(--text-3); margin-top: 6px; }
   .rule-list { margin: 0; padding-left: 18px; font-size: 14px; } .rule-list li { margin: 0 0 6px; }
   #card h2 { overflow-wrap: anywhere; }
+  .sys-pick { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; align-items: center; }
+  .sys-pick .tiny-label { display: block; width: 100%; font-size: 13px; color: var(--text-2); }
+  .sys-pick label { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 13.5px; color: var(--text); }
   @media print { .rail, .topnav, .steps, .site-footer, .sv-cols > .panel:first-child { display: none !important; } .sv-cols { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -100,13 +103,16 @@
         <h1>Monster Parts</h1>
         <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html" aria-current="page">Monster Parts</a></nav>
         <p class="lede">Run <strong>Salvage creature parts</strong> at any table: find a creature and see which skills can take parts from it, the DC of each, and the parts each skill gives on a success. The same rules as the bot&rsquo;s <b>🦴 Salvage</b> button &mdash; this page is written from the bot&rsquo;s own rule. A <em>Table Goblin optional rule</em>, not a Paizo one: Paizo prints how parts are used (Monster Crafting, Craft Requirements that name a hide or a tooth) but no check for getting them.</p>
-        <ol class="steps"><li><strong>Search or filter</strong> the bestiary: name, level, trait, rarity, size, book.</li><li><strong>Pick the creature</strong> that died (on the enemy or neutral side &mdash; never an ally).</li><li><strong>One character rolls one check</strong> with a skill they are trained in (it takes 10 minutes): the skill decides the parts. One attempt per creature for the whole party.</li></ol>
+        <ol class="steps"><li><strong>Pick the game</strong> (Pathfinder or Starfinder), then <strong>search or filter</strong> the bestiary: name, level, trait, rarity, size, book.</li><li><strong>Pick the creature</strong> that died (on the enemy or neutral side &mdash; never an ally).</li><li><strong>One character rolls one check</strong> with a skill they are trained in (it takes 10 minutes): the skill decides the parts. One attempt per creature for the whole party.</li></ol>
       </header>
 
       <div class="tool-body">
         <div class="sv-cols">
           <div class="panel">
             <h2><span class="num">1</span> Find the creature</h2>
+            <div class="sys-pick" role="radiogroup" aria-label="Game system" id="sysPick"><span class="tiny-label">Game system</span>
+              <label><input type="radio" name="sys" value="pf2e"> Pathfinder 2e</label><label><input type="radio" name="sys" value="sf2e"> Starfinder 2e</label></div>
+            <p class="hint" id="sysMsg" hidden></p>
             <label>Search<input type="text" id="q" placeholder="manticore, dragon, spider..." autocomplete="off"></label>
             <div class="grid3">
               <label>Level from<input type="number" id="lmin" min="-1" max="25" placeholder="-1"></label>
@@ -129,9 +135,10 @@
               <ul class="rule-list">
                 <li><b>Who</b>: a creature that died in the fight on the enemy or neutral side &mdash; never a player character, companion, summon or ally, never a humanoid or giant.</li>
                 <li><b>The check</b>: one per creature for the whole party, with a skill the character is <b>trained</b> in (or better). It takes 10 minutes.</li>
-                <li><b>The DC</b>: GM Core&rsquo;s DC for the creature&rsquo;s level, +2 uncommon, +5 rare, +10 unique. A <b>fitting Lore</b> stands in for any skill at an easier DC: <span id="loreLine"></span> one step easier; a Lore about the creature itself (Dragon Lore, Manticore Lore) two.</li>
+                <li><b>The DC</b>: GM Core&rsquo;s DC for the creature&rsquo;s level, +2 uncommon, +5 rare, +10 unique. A <b>fitting Lore</b> stands in for any skill at an easier DC: <span id="loreLine"></span> one step easier; a Lore about the creature itself (<span id="exLore">Dragon Lore, Manticore Lore</span>) two.</li>
                 <li><b>Critical success</b>: two different parts of the roller&rsquo;s choice (two of it when the skill has only one). <b>Success</b>: one. <b>Failure</b>: nothing. <b>Critical failure</b>: the remains are ruined.</li>
-                <li><b>A part</b> is named after the creature (<i>Manticore Fang</i>; the GM can rename it), is tagged <code>monster part</code>, has the creature&rsquo;s level, <b>no Price</b>, Light Bulk, and can&rsquo;t be sold. It is what a crafted item is &ldquo;made from&rdquo;.</li>
+                <li id="sfLine" hidden><b>Starfinder</b>: <b>Computers</b> takes a robot&rsquo;s or tech creature&rsquo;s data core and circuitry; Crafting takes a machine&rsquo;s armor plating, servos, power cell and weapon module, or a cyborg&rsquo;s implant; a creature that survives the vacuum leaves a vacuum membrane.</li>
+                <li><b>A part</b> is named after the creature (<i id="exPart">Manticore Fang</i>; the GM can rename it), is tagged <code>monster part</code>, has the creature&rsquo;s level, <b>no Price</b>, Light Bulk, and can&rsquo;t be sold. It is what a crafted item is &ldquo;made from&rdquo;.</li>
               </ul>
             </div>
           </div>
@@ -152,12 +159,15 @@
   "use strict";
   // D1703 (owner 2026-11-17: "Salvage on the wiki site too") -- salvage-data.js is written by tools/salvage_site_data.py from salvage.py, the
   // bot's own rule: the skills, DCs and part words per creature. This page only filters and shows them.
+  // D3212: the game switch -- Starfinder's creatures (salvage-data-sf2e.js, the same shape) load when it is first picked.
   var D = window.TG_SALVAGE, STORE = "tg-salvage-v1", SHOW = 60;
+  var EXAMPLES = { pf2e: ["manticore, dragon, spider...", "Manticore Fang", "Dragon Lore, Manticore Lore"],
+                   sf2e: ["robot, ooze, dragon...", "Power Cell of the Security Robot", "Robot Lore, Dragon Lore"] };
   var SIZES = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"];
   var ALIGN = { lawful: 1, chaotic: 1, good: 1, evil: 1, neutral: 1 };
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  var state = { q: "", lmin: "", lmax: "", rarity: "", trait: "", size: "", source: "", pick: null };
+  var state = { sys: "pf2e", q: "", lmin: "", lmax: "", rarity: "", trait: "", size: "", source: "", pick: null };
   try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved) state = Object.assign(state, saved); } catch (e) { /* private window */ }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage blocked */ } }
 
@@ -166,12 +176,34 @@
     var el = $(id);
     el.innerHTML = '<option value="">' + esc(label) + "</option>" + values.map(function (v) { return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + "</option>"; }).join("");
   }
-  var traits = {};
-  D.creatures.forEach(function (c) { c[6].forEach(function (t) { if (!ALIGN[t]) traits[t] = 1; }); });
-  fill("trait", Object.keys(traits).sort().map(function (t) { return [t, t]; }), "Any trait");
-  fill("size", SIZES.filter(function (s) { return D.creatures.some(function (c) { return c[4] === s; }); }).map(function (s) { return [s, s]; }), "Any size");
-  fill("source", D.packs.map(function (p, i) { return [String(i), p]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); }), "All books");
-  $("loreLine").textContent = D.lore.indirect;
+  function loadScript(src) { return new Promise(function (ok, fail) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }); }
+  function setup() {
+    D = state.sys === "sf2e" ? window.TG_SALVAGE_SF2E : window.TG_SALVAGE;
+    var traits = {};
+    D.creatures.forEach(function (c) { c[6].forEach(function (t) { if (!ALIGN[t]) traits[t] = 1; }); });
+    fill("trait", Object.keys(traits).sort().map(function (t) { return [t, t]; }), "Any trait");
+    fill("size", SIZES.filter(function (s) { return D.creatures.some(function (c) { return c[4] === s; }); }).map(function (s) { return [s, s]; }), "Any size");
+    fill("source", D.packs.map(function (p, i) { return [String(i), p]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); }), "All books");
+    $("loreLine").textContent = D.lore.indirect;
+    var ex = EXAMPLES[state.sys];
+    $("q").placeholder = ex[0]; $("exPart").textContent = ex[1]; $("exLore").textContent = ex[2];
+    $("sfLine").hidden = state.sys !== "sf2e";
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="sys"]'), function (r) { r.checked = r.value === state.sys; });
+    if (state.pick != null && !D.creatures[state.pick]) state.pick = null;
+    if (state.trait && !traits[state.trait]) state.trait = "";
+    if (state.source !== "" && !D.packs[+state.source]) state.source = "";
+  }
+  function setSystem(sys, first) {
+    var changed = sys !== state.sys;
+    state.sys = sys === "sf2e" ? "sf2e" : "pf2e";
+    if (changed && !first) { state.pick = null; state.q = ""; state.trait = ""; state.source = ""; }
+    if (state.sys === "pf2e" || window.TG_SALVAGE_SF2E) { $("sysMsg").hidden = true; setup(); save(); render(); return; }
+    $("sysMsg").hidden = false; $("sysMsg").textContent = "Loading the Starfinder 2e creatures…";
+    loadScript("salvage-data-sf2e.js").then(function () { $("sysMsg").hidden = true; setup(); save(); render(); }, function () {
+      $("sysMsg").textContent = "Couldn't load the Starfinder 2e creatures. Check your connection and try again.";
+      state.sys = "pf2e"; setup(); save(); render();
+    });
+  }
 
   function matches(c) {
     var q = state.q.trim().toLowerCase();
@@ -226,9 +258,11 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Enter") choose(e.target); });
   document.addEventListener("input", function (e) {
     var t = e.target;
+    if (t.name === "sys") { setSystem(t.value); return; }
     if (t.id in state && t.id !== "pick") { state[t.id] = t.value; save(); renderResults(); }
   });
-  render();
+  document.addEventListener("change", function (e) { if (e.target.name === "sys" && e.target.value !== state.sys) setSystem(e.target.value); });
+  if (state.sys === "sf2e") setSystem("sf2e", true); else { setup(); render(); }
 })();
 </script>
 </body>
