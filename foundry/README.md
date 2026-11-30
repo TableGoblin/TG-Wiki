@@ -30,7 +30,21 @@ brings the web tools to your table. Questions, ideas, bugs: [join the Table Gobl
     rules as the roll (town level, the shop's wealth, its kind of goods). Sold-out items can return and quantities reset; items you
     added by hand stay; the shop's journal page lists the new stock.
 
-More tools follow (pocket trinkets, monster parts, a treasure planner, NPC import).
+- **Monster parts** and **Pocket trinkets** -- flavor for the fight's aftermath, switched on **per encounter** by a GM (two toggles
+  in the Combat Tracker header, 🦴 Monster parts and 🪙 Pocket trinkets; new encounters start with them off unless you change that
+  on their settings tabs). When a creature on the enemy side is defeated (the tracker's defeated mark, the dead status, or 0 Hit
+  Points) in an encounter with a toggle on, the module puts treasure items with **no Price** on it (its token's own copy for an
+  unlinked token), so the party can loot them; they can't be sold. Each creature gets them once per encounter, and the GMs get a short
+  whispered note with links (or everyone, or no note: a setting).
+  - Monster parts: the parts Table Goblin's Monster Parts page and Discord bot give for that creature (Griffon Feathers, Griffon
+    Talon ...), with its level and Light Bulk; every part it can give, or one random part. Each part names the skill and DC that
+    salvage it, if you'd rather the party roll. Humanoids and giants give none. Starfinder creature parts work as soon as
+    tablegoblin.com publishes them; until then a Starfinder world gets a "not available for Starfinder yet" note.
+  - Pocket trinkets: a creature with an ancestry trait or the humanoid trait (never a mindless one) may carry one worthless trinket
+    from the site's lists: 25% of the time by default, like the bot (a percent on the tab; 100 = always), half the time from its
+    ancestry's own list. The silly and story-hook entries can be left out.
+
+More tools follow (a treasure planner, NPC import).
 
 ## Install
 
@@ -46,12 +60,12 @@ other world).
 ## Use
 
 - **Quick access for GMs**: a **Table Goblin** group in the scene controls (left toolbar) with a button for each tool (GM Screen,
-  Crit cards, Towns & Shops) and the settings window. On each GM's first load the module also puts a **Table Goblin Tools** macro in
+  Crit cards, Pocket trinkets, Monster parts, Towns & Shops; the ones without a window open their settings tab) and the settings window. On each GM's first load the module also puts a **Table Goblin Tools** macro in
   that GM's first empty hotbar slot (never over a slot in use; made once, so a deleted macro stays deleted; turn it off on the
   **General** tab). The macro runs `game.modules.get("pf2e-table-goblin-tools").api.open()`, which opens a small launcher.
 - The tool buttons also sit at the bottom of the **Token controls** for every role the Permissions tab allows. A keybinding for the
   GM Screen can be set under **Configure Controls**. Macros: `game.modules.get("pf2e-table-goblin-tools").api.open("gm-screen")`
-  (also `"towns"`, `"crit-cards"` for its settings tab, `"settings"`).
+  (also `"towns"`, `"crit-cards"`, `"trinkets"` and `"monster-parts"` for their settings tabs, `"settings"`).
 - **Game Settings -> Configure Settings -> PF2e Table Goblin Tools -> Open Table Goblin settings**: one window with a tab per tool.
   The **Permissions** tab chooses which roles (Player, Trusted Player, Assistant GM, Game Master) may open the settings window
   and each tool. Everything is Game Master only until you allow more roles.
@@ -62,9 +76,14 @@ other world).
   journal sheet has the same buttons in its header menu. Macros (GM client): `api.towns.roll({seed, size, theme, biome, people,
   region})` (all optional) rolls straight into the world; `api.towns.activate(journalOrKey)`, `api.towns.deactivate()`,
   `api.towns.active()`, `api.towns.list()`, `api.towns.restock(actor)`, `api.towns.restockTown(journalOrKey)`.
+- Monster parts and Pocket trinkets: the toggles sit in the Combat Tracker header for GMs; each tool's tab turns its toggle on or off
+  for the world, sets the default for new encounters and who sees the chat note (and the parts per creature, or the trinket chance
+  and filters). Only the active GM's client adds items. Macros (GM client): `api.parts.forActor(actorOrToken, {mode})`,
+  `api.trinkets.forActor(actorOrToken, {useChance})` (a macro draws a trinket without the chance roll unless `useChance: true`),
+  `api.parts.setEncounter(combat, on)` / `api.parts.encounter(combat)` (the same for `api.trinkets`).
 - Folders: each tool that writes several documents makes its own top-level folder named **Table Goblin <Tool>** the first time it
   is used (Towns: **Table Goblin Towns** in the Journal and in Actors); a single document (the GM Screen journal) sits at the top
-  level. Updating from 0.3.0 moves the module's own town journals out of the old **Table Goblin > Towns** folders once, on a GM's
+  level; Monster parts and Pocket trinkets make no folders (their items live on the creatures). Updating from 0.3.0 moves the module's own town journals out of the old **Table Goblin > Towns** folders once, on a GM's
   load; nothing without the module's marks is moved, renamed or deleted.
 
 ## Data and privacy

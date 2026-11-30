@@ -5,6 +5,7 @@
 
 import {CRIT_CARDS_TOOL} from "./apps/crit-cards-tab.mjs";
 import {GM_SCREEN_TOOL} from "./apps/gm-screen-tab.mjs";
+import {MONSTER_PARTS_TOOL, TRINKETS_TOOL} from "./apps/loot-tabs.mjs";
 import {openGmScreen} from "./apps/gm-screen.mjs";
 import {addControlGroup, ensureHotbarMacro, openLauncher, openSettings} from "./apps/quick-access.mjs";
 import {openTowns, rollAndWriteTown, worldTowns} from "./apps/towns.mjs";
@@ -13,6 +14,8 @@ import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
+import {encounterOn, forActor, installLootHooks, toggleEncounter} from "./loot/loot-drops.mjs";
+import {PARTS_ID, TRINKETS_ID} from "./loot/loot-rules.mjs";
 import {canAccess, effectiveApiBase, migrateConfig} from "./settings/config.mjs";
 import {PANEL_MENU_ID, PANEL_MENU_KEY, TGSettingsPanel} from "./settings/panel.mjs";
 import {getTool, orderedTools, registerTool} from "./settings/registry.mjs";
@@ -69,6 +72,14 @@ function townsApi(fn) {
   return (...args) => {
     if (!canAccess(getConfig(), "towns", services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t("Towns.Title")});
     return fn(...args);
+  };
+}
+
+function lootApi(tool) {
+  return {
+    forActor: (actor, opts) => forActor(tool, actor, opts ?? {}),
+    setEncounter: (combat, on = true) => toggleEncounter(combat ?? game.combat, tool, !!on),
+    encounter: combat => encounterOn(combat ?? game.combat, tool),
   };
 }
 
@@ -144,6 +155,9 @@ Hooks.once("init", () => {
     registerTool({...GM_SCREEN_TOOL, open: openGmScreen});
     registerTool(CRIT_CARDS_TOOL);              // works in chat; no window of its own
     installCritCards();
+    registerTool(MONSTER_PARTS_TOOL);           // per-encounter toggles in the Combat Tracker; no window of its own
+    registerTool(TRINKETS_TOOL);
+    installLootHooks();
     registerTool({...TOWNS_TOOL, open: openTowns});
     installTownHooks();                         // Restock / Activate buttons on merchant and town journal sheets (GMs)
   }
@@ -181,6 +195,12 @@ Hooks.once("setup", () => {
       active: () => activeTown(),
       list: () => worldTowns(),
     },
+    /** Monster parts (GM client): forActor(actorOrToken, {mode: "all"|"one"}) adds the creature's parts now (no price; flavor);
+     *  setEncounter(combat, on) / encounter(combat) switch or read the per-encounter toggle. Starfinder: once the site publishes them. */
+    parts: lootApi(PARTS_ID),
+    /** Pocket trinkets (GM client): forActor(actorOrToken, {useChance: false}) draws one trinket now (a humanoid or ancestry creature;
+     *  useChance: true rolls the tab's percent first); setEncounter(combat, on) / encounter(combat). */
+    trinkets: lootApi(TRINKETS_ID),
     /** "pf2e" | "sf2e" | null */
     get system() { return services.system; },
     version: services.moduleVersion,

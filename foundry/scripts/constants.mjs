@@ -41,7 +41,8 @@ export const DISCORD_INVITE_URL = "https://discord.gg/cHMex5xFsV";
  * The module's sidebar folders, one place for every tool (owner 2026-11-29): each tool that writes several documents makes its OWN
  * top-level folder "Table Goblin <Tool>", only when the tool is first used; a tool that writes one document (the GM Screen's journal)
  * puts it at the top level with no folder. 0.3.0 used a shared "Table Goblin" journal folder with "Towns" inside (LEGACY_*); the
- * 0.3.1 migration moves the module's own documents out of it.
+ * 0.3.1 migration moves the module's own documents out of it. Monster parts and Pocket trinkets (0.4.0) write no world documents:
+ * their items are embedded on the defeated creatures, so they have no folder.
  */
 export const FOLDERS = Object.freeze({
   towns: "Table Goblin Towns",            // Journal and Actors: [Region] > "<Town> (Lv<n>)"

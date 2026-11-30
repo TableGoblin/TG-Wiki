@@ -287,6 +287,52 @@
         "credit": "Rolled with Table Goblin (tablegoblin.com).",
         "region": "Region"
       }
+    },
+    "Parts": {
+      "Title": "Monster parts",
+      "Toggle": "Monster parts",
+      "TabIntro": "When a creature on the enemy side is defeated in an encounter where a GM switched Monster parts on, its parts go onto the creature as treasure the party can loot: named after it (Griffon Talon), with its level and no Price. The same parts as Table Goblin's Monster Parts page and the bot's Salvage rule. Switch it on per encounter with the 🦴 Monster parts button in the Combat Tracker header.",
+      "Enabled": "Show the Monster parts toggle in the Combat Tracker",
+      "Mode": "Parts per creature",
+      "ModeAll": "Every part the creature can give",
+      "ModeOne": "One random part",
+      "ModeHint": "Each part says which skill salvages it and the DC, if you'd rather the party roll for them (the site's rule: a success gives one part, a critical success two).",
+      "RuleHint": "Humanoids and giants give no parts, and creatures Table Goblin's list doesn't cover get none (the GM is told). Player characters, allies and neutral creatures are never touched.",
+      "ItemText": "Taken from a defeated {creature}. A monster part: flavor, not loot. No Price, can't be sold; a crafted item can be made from it.",
+      "ItemSalvage": "Salvage (Table Goblin optional rule): {skills}, DC {dc}.",
+      "NoteAdded": "Monster parts on {creature}:",
+      "NoteUnlisted": "No monster parts listed for {creature}.",
+      "Unavailable": "Monster parts aren't available for Starfinder yet: Table Goblin hasn't published Starfinder creature parts. They work here as soon as it does."
+    },
+    "Trinkets": {
+      "Title": "Pocket trinkets",
+      "Toggle": "Pocket trinkets",
+      "TabIntro": "When a humanoid or ancestry creature on the enemy side is defeated in an encounter where a GM switched Pocket trinkets on, it may carry a worthless flavor trinket, put onto the creature as treasure with no Price. The same lists and draw as Table Goblin's Pocket trinkets page and the bot. Switch it on per encounter with the 🪙 Pocket trinkets button in the Combat Tracker header.",
+      "Enabled": "Show the Pocket trinkets toggle in the Combat Tracker",
+      "Chance": "Chance a humanoid carries a trinket (%)",
+      "ChanceHint": "25% by default, like the Table Goblin bot (a d4: it carries one on a 4). 100 = every humanoid. One trinket per creature.",
+      "Silly": "Include silly trinkets",
+      "SillyHint": "The crude or goofy entries.",
+      "Hooks": "Include story-hook trinkets",
+      "HooksHint": "Entries that hint at a story you may not want to follow up.",
+      "RuleHint": "Who: a creature with an ancestry trait, or the humanoid trait; mindless creatures never carry one. Half the time the trinket comes from its ancestry's own list when it has one.",
+      "ItemText": "A pocket trinket: flavor, not loot. No Price, can't be sold.",
+      "NoteAdded": "Pocket trinket on {creature}:"
+    },
+    "Loot": {
+      "EnabledHint": "On by default. Nothing happens until a GM switches an encounter on.",
+      "NewEncounters": "New encounters start with it on",
+      "NewEncountersHint": "Off by default: switch it on per encounter in the Combat Tracker.",
+      "Note": "Chat note listing what was added",
+      "NoteGm": "Whispered to the GMs",
+      "NotePublic": "Everyone",
+      "NoteOff": "No note",
+      "NoteHint": "A short note with links to the new items.",
+      "ItemsHint": "Items go onto the defeated creature (its token's own copy for an unlinked token), once per creature per encounter, and are marked as Table Goblin's. Only a GM's client adds them.",
+      "NoteTitle": "Monster parts & trinkets",
+      "ToggleOn": "{tool}: on for this encounter (click to switch off)",
+      "ToggleOff": "{tool}: off for this encounter (click to switch on)",
+      "GmOnly": "Only a GM can add monster parts or trinkets."
     }
   }
 }

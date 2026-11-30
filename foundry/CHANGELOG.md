@@ -1,6 +1,29 @@
 # Changelog
 
-## 0.3.2 (unreleased)
+## 0.4.0
+
+- New tools: **Monster parts** and **Pocket trinkets**, switched on **per encounter** by a GM: two toggles in the Combat Tracker
+  header (🦴 Monster parts, 🪙 Pocket trinkets). New encounters start with both off; each tool's settings tab can make new
+  encounters start with it on.
+- When a creature on the enemy side (an NPC in the opposition, no player's) is defeated in an encounter with a toggle on -- the
+  tracker's defeated mark, the dead status, or 0 Hit Points -- the module puts **treasure items with no Price** on it (its token's
+  own copy for an unlinked token) for the party to loot. They are flavor, not loot: no Price, can't be sold, marked as Table
+  Goblin's. Each creature gets them once per encounter; switching a toggle on mid-fight covers the creatures already down. Player
+  characters, allies and neutral creatures are never touched. Only the active GM's client adds items.
+- Monster parts: the parts Table Goblin's Monster Parts page and Discord bot give for the creature, named after it, with its level and
+  Light Bulk; every part it can give (default) or one random part. Each part names the skill and DC that salvage it. Humanoids and
+  giants give none; a creature Table Goblin doesn't list gets none (the GM's note says so). Starfinder worlds: parts work as soon as
+  tablegoblin.com publishes Starfinder creature parts (no module update needed); until then the GM's note says they aren't
+  available for Starfinder yet.
+- Pocket trinkets: a creature with an ancestry trait or the humanoid trait (never a mindless one) carries one worthless trinket from
+  the site's lists on a chance roll -- 25% by default, like the bot's d4-on-a-4, set as a percent on the tab -- half the time from its
+  ancestry's own list. Silly and story-hook trinkets can be left out.
+- A short chat note lists what was added, with links: whispered to the GMs by default (or everyone, or no note).
+- Two new settings tabs (and rows on the Permissions tab); both tools are in the Table Goblin scene-control group and the launcher
+  (they open their tab). Macros (GM client): `api.parts.forActor(actor)`, `api.trinkets.forActor(actor)`, and
+  `api.parts.setEncounter(combat, on)` / `api.trinkets.setEncounter(combat, on)`.
+
+## 0.3.2 (unreleased; in 0.4.0)
 
 - Towns & Shops: the window's body now scrolls, so with many towns the Activate / Deactivate / Restock buttons and the
   footer links (the website and the Table Goblin Discord) stay reachable. The window is capped at 90% of the screen height.

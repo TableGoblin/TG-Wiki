@@ -57,7 +57,7 @@ test("scene controls: a Table Goblin group for GMs with a button per tool and th
   const group = W.controls().tablegoblin;
   assert(group, "the group");
   eq(group.visible, true);
-  eq(Object.keys(group.tools), ["tgt-q-gm-screen", "tgt-q-crit-cards", "tgt-q-towns", "tgt-q-settings"]);
+  eq(Object.keys(group.tools), ["tgt-q-gm-screen", "tgt-q-crit-cards", "tgt-q-trinkets", "tgt-q-monster-parts", "tgt-q-towns", "tgt-q-settings"]);
   assert(Object.values(group.tools).every(tool => tool.button), "buttons, not modes");
   eq(group.tools["tgt-q-towns"].title, "TGT.Towns.Title");
   group.tools["tgt-q-towns"].onChange();
@@ -81,7 +81,7 @@ test("api.open() opens the launcher (the macro's command); its buttons open each
   asGM();
   const app = await W.api.open();
   assert(app?.element?.id === "tgt-launcher", "the launcher");
-  eq([...app.element.querySelectorAll('[data-action="launch"]')].map(b => b.dataset.tool), ["gm-screen", "crit-cards", "towns", "settings"]);
+  eq([...app.element.querySelectorAll('[data-action="launch"]')].map(b => b.dataset.tool), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "settings"]);
   app.element.querySelector('[data-tool="gm-screen"]').click();
   for (let i = 0; i < 100 && !foundry.applications.instances.get("tgt-gm-screen"); i++) await wait(20);
   const gm = foundry.applications.instances.get("tgt-gm-screen");
