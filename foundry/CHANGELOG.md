@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (unreleased)
+
+- Towns & Shops: the window's body now scrolls, so with many towns the Activate / Deactivate / Restock buttons and the
+  footer links (the website and the Table Goblin Discord) stay reachable. The window is capped at 90% of the screen height.
+
 ## 0.3.1 (unreleased)
 
 - Towns & Shops: **one active town per world**, like the Table Goblin bot's active settlement. Players see every town's name (its

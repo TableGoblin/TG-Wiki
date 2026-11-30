@@ -102,6 +102,8 @@
 .tgt-crit-card .tgt-effect-link { cursor: grab; }
 
 /* Towns & Shops */
+.tgt-towns { max-height: 90vh; }
+.tgt-towns .tgt-town-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
 .tgt-towns .tgt-town-roll button { font-size: 1.1em; padding: 4px 14px; }
 .tgt-towns .tgt-town-picks { margin: 8px 0; }
 .tgt-towns .tgt-town-picks summary { cursor: pointer; font-weight: 600; }

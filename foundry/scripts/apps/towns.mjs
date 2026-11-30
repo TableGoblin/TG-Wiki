@@ -92,7 +92,7 @@ export class TGTowns extends ApplicationV2 {
   }
 
   async _renderHTML(context) {
-    return renderTowns(context) + footerHTML(t("Towns.Credit"));
+    return `<div class="tgt-town-body">${renderTowns(context)}</div>` + footerHTML(t("Towns.Credit"));   // the body scrolls; the footer stays put
   }
 
   _replaceHTML(result, content) {
