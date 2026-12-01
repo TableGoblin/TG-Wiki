@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3
+
+- The **Table Goblin Tools** hotbar macro uses the goblin face too. A macro the module made earlier switches to it on the GM's next load, unless its image was changed by hand.
+
 ## 0.5.2
 
 - The **Table Goblin** group in the left-hand scene controls now shows the Table Goblin goblin face instead of a d20.

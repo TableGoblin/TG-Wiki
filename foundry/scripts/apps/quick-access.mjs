@@ -129,6 +129,18 @@ export function firstEmptySlot(hotbar, macroExists) {
   return null;
 }
 
+export const MACRO_ICON = `modules/${MODULE_ID}/assets/tg-goblin-icon.webp`;
+const OLD_MACRO_ICON = `modules/${MODULE_ID}/assets/table-goblin.png`;
+
+/** 0.5.3: macros this module made before the goblin icon keep their old logo -- move each one this GM owns to the new icon (a macro whose
+ * image the GM changed is left alone). */
+async function refreshMacroIcon() {
+  for (const macro of game.macros ?? []) {
+    if (macro?.flags?.[MODULE_ID]?.kind !== "hotbar-macro" || macro.img !== OLD_MACRO_ICON || !macro.isOwner) continue;
+    try { await macro.update({img: MACRO_ICON}); } catch (err) { console.error(`${MODULE_ID} | macro icon`, err); }
+  }
+}
+
 /**
  * On a GM's load: make the "Table Goblin Tools" macro once for this GM (owned by them) and put it in their first empty hotbar slot.
  * Resolves to {macro, slot} when it made one, else null (not a GM, turned off, or already made once -- even if since deleted).
@@ -136,12 +148,13 @@ export function firstEmptySlot(hotbar, macroExists) {
 export async function ensureHotbarMacro() {
   const user = game.user;
   if (!user?.isGM || !services.system) return null;
+  await refreshMacroIcon();
   if (services.getConfig()?.general?.hotbarMacro === false) return null;
   if (user.getFlag?.(MODULE_ID, HOTBAR_FLAG)) return null;
   const macro = await Macro.create({
     name: t("Quick.MacroName"),
     type: "script",
-    img: `modules/${MODULE_ID}/assets/table-goblin.png`,
+    img: MACRO_ICON,
     command: MACRO_COMMAND,
     ownership: {default: 0, [user.id]: 3},
     flags: {[MODULE_ID]: {kind: "hotbar-macro", user: user.id}},
