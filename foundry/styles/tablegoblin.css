@@ -148,12 +148,12 @@
 .tgt-encounter-toggles .tgt-enc-toggle.active { opacity: 1; box-shadow: inset 0 0 0 1px var(--color-border-highlight, #ff6400); font-weight: 600; }
 .tgt-app .tgt-warn { color: var(--color-level-warning, #c45f24); }
 
-/* 0.5.2: the Table Goblin group's button in the left-hand scene controls shows an image instead of a font icon (0.5.5: the "TG" badge). */
+/* 0.5.2: the Table Goblin group's button in the left-hand scene controls shows an image instead of a font icon (0.5.5: the Table Goblin logo, in color). */
 #scene-controls .tgt-goblin-icon::before {
   content: "";
   display: inline-block;
   width: 1.6em;
   height: 1.6em;
-  background: url("../assets/tg-icon.webp") center / contain no-repeat;
+  background: url("../assets/table-goblin.png") center / contain no-repeat;
   vertical-align: middle;
 }
