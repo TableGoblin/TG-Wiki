@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change Log Foundry - Table Goblin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>
+  /* Discord-style mockups on the Change Log (Nov 16, 2026). Always dark, like Discord's default theme. */
+  .dmock { margin: 14px 0 6px; max-width: 560px; background: #313338; color: #dbdee1; border-radius: 8px; padding: 12px 14px;
+           font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; overflow: hidden; }
+  .dmock-cap { font-size: 12px; opacity: .75; margin: 2px 0 14px; }
+  .dmock-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .dmock-av { width: 32px; height: 32px; border-radius: 50%; background: #5865f2; color: #fff; object-fit: cover; flex: none; }
+  .dmock-name { color: #f2f3f5; font-weight: 600; }
+  .dmock-tag { background: #5865f2; color: #fff; font-size: 10px; font-weight: 600; border-radius: 3px; padding: 1px 4px; }
+  .dmock-text { margin: 0 0 6px 40px; }
+  .dmock-embed { margin-left: 40px; background: #2b2d31; border-left: 4px solid var(--dm-bar, #3182ce); border-radius: 4px;
+                 padding: 8px 12px 10px; }
+  .dmock-title { color: #f2f3f5; font-weight: 600; margin-bottom: 6px; }
+  .dmock-fields { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .dmock-f { flex: 1 1 100%; min-width: 0; }
+  .dmock-f.in { flex: 0 1 auto; }
+  .dmock-fn { color: #f2f3f5; font-weight: 600; font-size: 13px; }
+  .dmock-foot { font-size: 11px; opacity: .7; margin-top: 8px; }
+  .dmock-rows { margin: 6px 0 0 40px; display: grid; gap: 6px; }
+  .dmock-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dmock-b { border-radius: 4px; padding: 3px 10px; font-size: 13px; font-weight: 500; color: #fff; background: #4e5058; white-space: nowrap; }
+  .dmock-b.p { background: #5865f2; }
+  .dmock-b.s { background: #248046; }
+  .dmock-mention { background: rgba(88,101,242,.3); color: #c9cdfb; border-radius: 3px; padding: 0 2px; }
+  @media (max-width: 480px) { .dmock-text, .dmock-embed, .dmock-rows { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Install Table Goblin</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="changelog-foundry.html" aria-current="page"><span>Change Log Foundry</span></a>
+      <a class="top" href="commands.html"><span>Commands</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Change Log Foundry</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html" aria-current="page">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Every release of the Table Goblin Tools module for Foundry VTT, newest first. In Foundry's Setup screen, <strong>Add-on Modules</strong> &rarr; <strong>Check for Updates</strong> installs the newest one; to install it fresh, use the manifest URL <code>https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json</code>. The Discord bot's changes are on the <a href="changelog.html">Change Log Bot</a>.</p>
+      </header>
+
+            <section id="releases" style="padding-top:34px">
+        <h3 class="new-date" id="v0-5-4"><span class="new-ver">0.5.4</span> Dec 1, 2026</h3>
+        <ul class="new-list">
+          <li><p><strong>Region colors.</strong> Each region folder under <strong>Table Goblin Towns</strong> (Journal and Actors) gets its own color from a fixed, readable palette, so regions stand apart at a glance. A region always gets the same color in both trees. Existing region folders are colored on the GM's next load.</p></li>
+          <li><p><strong>Town titles show the size, not the level.</strong> A town's journal entry and Actors folder are now named like "Elderstead (Town)": Village, Town, City or Metro. Towns named "(Lv4)" by earlier versions are renamed on the GM's next load; a town you renamed yourself keeps your name.</p></li>
+          <li><p><strong>Fewer repeats.</strong> The town tables now have many more law, mood and welcome lines and shop-name words. A new town also avoids a law or mood line and a shop name another town in your world already uses, when the tables have another.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-5-3"><span class="new-ver">0.5.3</span> Nov 30, 2026</h3>
+        <ul class="new-list">
+          <li><p>The <strong>Table Goblin Tools</strong> hotbar macro uses the goblin face too. A macro the module made earlier switches to it on the GM's next load, unless its image was changed by hand.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-5-2"><span class="new-ver">0.5.2</span> Nov 30, 2026</h3>
+        <ul class="new-list">
+          <li><p>The <strong>Table Goblin</strong> group in the left-hand scene controls now shows the Table Goblin goblin face instead of a d20.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-5-1"><span class="new-ver">0.5.1</span> Nov 30, 2026</h3>
+        <ul class="new-list">
+          <li><p>Monster parts work for <strong>any creature</strong>, not only the ones Table Goblin's Monster Parts page lists. A creature the site's data doesn't list (an older creature such as an Owlbear, or a homebrew one) is worked out from its own traits, level, rarity, Strikes, abilities and resistances by the same Salvage rule the Discord bot and the site use: the same parts, skills and DC the bot would give it (a construct's material and element too, e.g. Timber Limb of the Wood Golem). The rule's tables come with the site's monster parts data; an older saved copy without them borrows them from the copy bundled with the module.</p></li>
+          <li><p>Part names use the creature's name as your game system names it (the actor's own name), never the site's display name, also for creatures the site lists.</p></li>
+          <li><p>Starfinder: creatures the Starfinder data doesn't list are worked out the same way once tablegoblin.com publishes Starfinder creature parts.</p></li>
+          <li><p>Humanoids and giants still give none. A creature with no traits gets none, and the GM's note says why (give it its creature traits, such as animal or beast); so does one the rule gives nothing.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-5-0"><span class="new-ver">0.5.0</span> Nov 30, 2026 (shipped in 0.5.1)</h3>
+        <ul class="new-list">
+          <li><p>New tool: <strong>Treasure Planner</strong>, the planner from tablegoblin.com inside Foundry. Set the party's level and players (they start from the world's party actor, or its player characters; <strong>Use the party</strong> sets them again), the encounters to split the level's treasure into and whether uncommon or rare items may turn up, then <strong>Roll treasure</strong>. GM Core's Party Treasure by Level is rolled on the per-level treasure tables, as the Table Goblin bot does (a rune or material result says "choose base item"); Starfinder worlds get random Starfinder items of each slot's level and kind, with amounts in credits. The split balances the encounters by value. 🎲 rolls one item again; the plan and each list can be renamed; changing the players changes the coin (the items stay) and changing the encounters splits it again.</p></li>
+          <li><p>The world keeps one plan per party level (a world setting; nothing in the Journal). Plans for other levels are listed and open with a click.</p></li>
+          <li><p><strong>Give</strong>: a list's items, from the system's equipment compendium, and its coin go onto a character, the party actor or a new loot actor (in <strong>Actors &gt; Table Goblin Treasure</strong>, made the first time); the list is marked given (to whom and when) and greyed out, keeps out of later re-splits, and is never paid twice. Items with no compendium entry (and rune or material results) are named in the chat note to add by hand. <strong>Mark as given</strong> / <strong>Mark as not given</strong> only change the record.</p></li>
+          <li><p>A chat note lists what was given, with item links: whispered to the GMs by default (or everyone, or no note: the Treasure tab).</p></li>
+          <li><p><strong>Copy as text</strong>, <strong>Download for Table Goblin</strong> (the site's plan file; the Discord bot imports it under Loot &amp; Treasure &gt; Treasure plans) and <strong>Load a plan</strong> (the site's file, or a plan the bot exported).</p></li>
+          <li><p>A <strong>Treasure</strong> settings tab (encounters per level, the uncommon / rare defaults, the chat note) and a Permissions row; the tool is in the Table Goblin scene-control group, the launcher and the Token controls. Only GMs roll and give. Macros (GM client): <code>api.treasure.roll(opts)</code>, <code>api.treasure.give(level, listId, actor)</code>, <code>api.treasure.mark(level, listId, given)</code>, <code>api.treasure.remove(level)</code>, <code>api.treasure.plan(level)</code> / <code>plans()</code>, <code>api.treasure.party()</code>, <code>api.treasure.budget(level, players)</code>.</p></li>
+          <li><p>The data it uses is the site's town loot data the module already downloads (no new download).</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-4-0"><span class="new-ver">0.4.0</span> Nov 30, 2026 (shipped in 0.5.1)</h3>
+        <ul class="new-list">
+          <li><p>New tools: <strong>Monster parts</strong> and <strong>Pocket trinkets</strong>, switched on <strong>per encounter</strong> by a GM: two toggles in the Combat Tracker header (🦴 Monster parts, 🪙 Pocket trinkets). New encounters start with both off; each tool's settings tab can make new encounters start with it on.</p></li>
+          <li><p>When a creature on the enemy side (an NPC in the opposition, no player's) is defeated in an encounter with a toggle on -- the tracker's defeated mark, the dead status, or 0 Hit Points -- the module puts <strong>treasure items with no Price</strong> on it (its token's own copy for an unlinked token) for the party to loot. They are flavor, not loot: no Price, can't be sold, marked as Table Goblin's. Each creature gets them once per encounter; switching a toggle on mid-fight covers the creatures already down. Player characters, allies and neutral creatures are never touched. Only the active GM's client adds items.</p></li>
+          <li><p>Monster parts: the parts Table Goblin's Monster Parts page and Discord bot give for the creature, named after it, with its level and Light Bulk; every part it can give (default) or one random part. Each part names the skill and DC that salvage it. Humanoids and giants give none; a creature Table Goblin doesn't list gets none (the GM's note says so). Starfinder worlds: parts work as soon as tablegoblin.com publishes Starfinder creature parts (no module update needed); until then the GM's note says they aren't available for Starfinder yet.</p></li>
+          <li><p>Pocket trinkets: a creature with an ancestry trait or the humanoid trait (never a mindless one) carries one worthless trinket from the site's lists on a chance roll -- 25% by default, like the bot's d4-on-a-4, set as a percent on the tab -- half the time from its ancestry's own list. Silly and story-hook trinkets can be left out.</p></li>
+          <li><p>A short chat note lists what was added, with links: whispered to the GMs by default (or everyone, or no note).</p></li>
+          <li><p>Two new settings tabs (and rows on the Permissions tab); both tools are in the Table Goblin scene-control group and the launcher (they open their tab). Macros (GM client): <code>api.parts.forActor(actor)</code>, <code>api.trinkets.forActor(actor)</code>, and <code>api.parts.setEncounter(combat, on)</code> / <code>api.trinkets.setEncounter(combat, on)</code>.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-3-2"><span class="new-ver">0.3.2</span> Nov 30, 2026 (shipped in 0.5.1)</h3>
+        <ul class="new-list">
+          <li><p>Towns &amp; Shops: the window's body now scrolls, so with many towns the Activate / Deactivate / Restock buttons and the footer links (the website and the Table Goblin Discord) stay reachable. The window is capped at 90% of the screen height.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-3-1"><span class="new-ver">0.3.1</span> Nov 29, 2026</h3>
+        <ul class="new-list">
+          <li><p>Towns &amp; Shops: <strong>one active town per world</strong>, like the Table Goblin bot's active settlement. Players see every town's name (its journal entry and overview page); only the active town's shop pages and merchants open for them (Observer: the system's merchant sheet lets them buy while a GM is online). Activating a town closes the shops of the one before. Only the default ownership changes; per-player ownership you set yourself stays. Activate / Deactivate in the Towns window (which now lists the world's towns and marks the active one) and in a town journal's header menu; <code>api.towns.activate(journalOrKey)</code>, <code>api.towns.deactivate()</code>, <code>api.towns.active()</code>, <code>api.towns.list()</code>.</p></li>
+          <li><p>Towns &amp; Shops: <strong>Restock</strong>. A GM-only button on each merchant's sheet and <strong>Restock all shops</strong> for a town (window and journal header) draw fresh random shelves with the roll's rules (town level, shop wealth, the shop's kinds of goods). The module's stock is replaced (sold-out items can return, quantities reset); items you added by hand stay; the shop's journal page lists the new stock. The town's seed still rolls the same town and first shelves. <code>api.towns.restock(actor)</code>, <code>api.towns.restockTown(journalOrKey)</code>. Merchants from 0.3.0 carry no stock marks: there, the items the shop's journal page lists count as the module's stock.</p></li>
+          <li><p>Towns &amp; Shops: town names carry the level (<strong>Elderstead (Lv4)</strong>) on the journal entry and the Actors folder, and an optional <strong>Region</strong> field (remembered for your next roll; <code>region</code> in <code>api.towns.roll</code>) files the town under a folder of that name and shows it on the overview page.</p></li>
+          <li><p>Folders: each tool makes its own top-level folder, <strong>Table Goblin &lt;Tool&gt;</strong>, when first used (Towns: <strong>Table Goblin Towns</strong> in the Journal and in Actors); the GM Screen's one journal sits at the top level. On a GM's first load of 0.3.1, the module's own town journals move out of the old <strong>Table Goblin &gt; Towns</strong> journal folders, 0.3.0 towns get their level in their names and the new visibility (inactive), and the GM Screen journal moves to the top level. Nothing without the module's marks is moved, renamed or deleted; 0.3.0's old folders weren't marked, so if they end up empty the GM is told they can be deleted.</p></li>
+          <li><p>Quick access for GMs: a <strong>Table Goblin</strong> group in the scene controls with a button per tool and the settings window; a <strong>Table Goblin Tools</strong> macro in each GM's first empty hotbar slot on their first load (never over a slot in use, never made again once made; off on the General tab); <code>api.open()</code> with no tool opens a small launcher.</p></li>
+          <li><p>The windows' footer links to the Table Goblin Discord server (join link) instead of the bot install; the website link stays.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-3-0"><span class="new-ver">0.3.0</span> Nov 29, 2026</h3>
+        <ul class="new-list">
+          <li><p>New tool: <strong>Towns &amp; Shops</strong>. One "Roll a town" button that works with no input; size, theme, biome, people and seed are optional picks (the site's Town builder's lists, for your world's system). The town, its shops, vendors, personalities, hooks and services come from the same generator as the site and the Discord bot.</p></li>
+          <li><p>Each town is one Journal entry in <strong>Table Goblin &gt; Towns</strong>, named after the town: an overview page (region, notes, the seed and picks, the shops with links to their merchants) and a page per shop (vendor, personality, hook, services, stock with item links).</p></li>
+          <li><p>Each shop is the system's own loot actor set to <strong>Merchant</strong>, in <strong>Actors &gt; Table Goblin Towns &gt; &lt;town&gt;</strong>, stocked from the installed system's equipment compendium (quantities included; ammunition in its batch), with the vendor details in its description. Starfinder worlds stock from Starfinder equipment; items with no compendium entry are left off and listed on the shop's page.</p></li>
+          <li><p>The same seed and picks give the same town and the same shelves; rolling them again opens the town already in the world instead of making a copy. Only GMs can roll (it creates documents); journals and merchants start GM-only until you share them.</p></li>
+          <li><p>A <strong>Towns</strong> tab in the settings window (the quick roll's default size and theme), a Towns button in the Token controls, <code>api.open("towns")</code> and <code>api.towns.roll(opts)</code> for macros.</p></li>
+          <li><p>The bundled data snapshot is refreshed (shop items carry the compendium references the module resolves).</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-2-1"><span class="new-ver">0.2.1</span> Nov 29, 2026</h3>
+        <ul class="new-list">
+          <li><p>Fix: the released 0.2.0 was built before the conditions feature below, so crit cards stated their conditions but never applied them. 0.2.1 ships it.</p></li>
+          <li><p>Conditions named on a card (and on its picker and the applied line) are condition links, like the system's own chat cards (Clumsy 1, Off-Guard, Prone ...), from the installed system's condition entries.</p></li>
+          <li><p>Every card shows a "Drag onto a token or sheet" row, whatever the Apply setting (the manual fallback): each condition as the system's condition link with its value (Clumsy 1), persistent damage as the system's draggable persistent-damage roll, the card's save as a check link with its DC, and each timed or custom effect (a penalty, "until the end of its next turn", off-guard to one attacker) as a link that drops the effect item onto a token or sheet.</p></li>
+          <li><p>Crit cards apply their conditions (on by default; or after a GM confirms; or never): critical cards act on the attack's target, fumble cards on the roller, through the active GM's client only. Conditions with a duration become an effect that grants the condition and expires on the right creature's turn; penalties (AC, attacks, saves, Perception, damage, Speed, further attacks this turn) become effects with modifiers; persistent damage, prone, "off-guard to you" (only against that attacker), a dropped weapon and the card's save (rolled by the creature against the DC, then that result's effects) apply too; "can't use reactions" is a reminder effect. A line in chat says what was applied and what the GM still handles (damage), with an Undo button for GMs. A card drawn on a player's client always waits for a GM's yes.</p></li>
+          <li><p>The Crit cards tab: settings side by side in pairs (the two checkboxes, the two rules, cards offered and card style).</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-2-0"><span class="new-ver">0.2.0</span> Nov 29, 2026</h3>
+        <ul class="new-list">
+          <li><p>Crit cards: critical hit and fumble cards drawn in chat on a Strike or spell attack roll, read from the system's own roll data (the degree of success, the natural d20, the attack's damage types, mode and traits). Rules like the Table Goblin bot's: off, natural 20 / natural 1, or every critical, separately for player characters and NPCs; a natural 20 always draws, and one that still misses deals no damage while the card's other effects apply. 1 card posts at once; with 2 or 3 the player who rolled picks in a private chat message (the GM can pick for them and picks for NPCs), and after 30 seconds one is chosen at random. The chosen card posts for everyone (or the roller and GMs, or GMs only; a whispered or blind roll keeps its card private). No card repeats within a combat while others fit. Off by default; a "Draw a card" button on critical and fumbled attack rolls for the roles the Permissions tab allows. Damage changes are stated on the card for the GM, not applied.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-1-0"><span class="new-ver">0.1.0</span> Nov 29, 2026</h3>
+        <ul class="new-list">
+          <li><p>First version: the GM Screen (Pathfinder and Starfinder, picked by the world's game system), the one Table Goblin settings window (General, Permissions and a tab per tool), per-role access to the settings and each tool, data from tablegoblin.com saved in the browser with a bundled snapshot for offline play.</p></li>
+        </ul>
+      </section>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a; see <a href="legal.html">Legal</a>.</span>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Live server status under the left rail's "Join the Discord" link, from
+  // Discord's own public widget.json (no auth, CORS-enabled). Stays hidden
+  // until a real response lands, and stays hidden on any failure -- the
+  // "Join the Discord" link is the real call to action either way, this
+  // is only a bonus.
+  (function () {
+    var box = document.getElementById('discordWidget');
+    if (!box) return;
+    fetch('https://discord.com/api/guilds/1541832648870076526/widget.json')
+      .then(function (r) { if (!r.ok) throw new Error('widget disabled'); return r.json(); })
+      .then(function (data) {
+        var avatarsEl = document.getElementById('dwAvatars');
+        var textEl = document.getElementById('dwText');
+        var members = Array.isArray(data.members) ? data.members : [];
+        var shown = members.slice(0, 5);
+        shown.forEach(function (m) {
+          if (!m.avatar_url) return;
+          var img = document.createElement('img');
+          img.src = m.avatar_url;
+          img.alt = '';
+          img.title = m.username || '';
+          img.loading = 'lazy';
+          avatarsEl.appendChild(img);
+        });
+        var extra = members.length - shown.length;
+        if (extra > 0) {
+          var more = document.createElement('span');
+          more.className = 'dw-more';
+          more.textContent = '+' + extra;
+          avatarsEl.appendChild(more);
+        }
+        var count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+        textEl.innerHTML = '<b>' + count + '</b> online' + (data.name ? ' in ' + data.name : '');
+        box.hidden = false;
+      })
+      .catch(function () { /* widget stays hidden -- Join the Discord link still works fine alone */ });
+  })();
+</script>
+
+</body>
+</html>
