@@ -1,12 +1,12 @@
 // Towns & Shops, the Foundry part: resolve the shop items' opaque keys (D3183) in the installed system's compendium, then write the
-// town into the world -- Journal: "Table Goblin Towns" > [the GM's region] > one entry per town, "<Town> (Lv<n>)" (an overview page +
-// a page per shop); Actors: "Table Goblin Towns" > [region] > "<Town> (Lv<n>)" > one PF2e/SF2e Loot actor per shop, set to Merchant
-// and stocked (owner 2026-11-29). Runs on a GM client only (the window refuses others). Who sees what: town-model's townVisibility
+// town into the world -- Journal: "Table Goblin Towns" > [the GM's region] > one entry per town, "<Town> (<Size>)" (an overview page +
+// a page per shop); Actors: "Table Goblin Towns" > [region] > "<Town> (<Size>)" > one PF2e/SF2e Loot actor per shop, set to Merchant
+// and stocked (owner 2026-11-29; the size, not the level, in titles and a color per region folder: owner 2026-12-01). Runs on a GM client only (the window refuses others). Who sees what: town-model's townVisibility
 // (a new town is inactive; town-state.mjs activates one per world).
 
 import {FOLDERS, MODULE_ID} from "../constants.mjs";
 import {findOrCreateFolder, folderParentId} from "../foundry/docs.mjs";
-import {actorDescription, fnv1a8, journalPages, levelName, parseKey, shopSpec, townKey, townVisibility} from "./town-model.mjs";
+import {actorDescription, fnv1a8, journalPages, parseKey, regionColor, shopSpec, townKey, townTitle, townVisibility} from "./town-model.mjs";
 
 export const TOWNS_ROOT = FOLDERS.towns;
 
@@ -81,14 +81,14 @@ export function findTownJournal(key) {
 async function townActorFolder(parent, town, key) {
   const found = game.folders.find(f => f.type === "Actor" && folderParentId(f) === parent.id && f.getFlag?.(MODULE_ID, "key") === key);
   if (found) return found;
-  return Folder.create({name: levelName(town.name, town.level), type: "Actor", folder: parent.id, color: "#2f6b3a",
+  return Folder.create({name: townTitle(town.name, town.size, town.level), type: "Actor", folder: parent.id, color: "#2f6b3a",
     flags: {[MODULE_ID]: {kind: "folder", key}}});
 }
 
-/** The folder a town's documents go in: "Table Goblin Towns", then the GM's region (when one was typed) inside it. */
+/** The folder a town's documents go in: "Table Goblin Towns", then the GM's region (when one was typed, in its own color) inside it. */
 export async function townFolder(type, region) {
   const root = await findOrCreateFolder(TOWNS_ROOT, type);
-  return region ? findOrCreateFolder(region, type, root, {region: true}) : root;
+  return region ? findOrCreateFolder(region, type, root, {region: true}, regionColor(region)) : root;
 }
 
 /** A town's shop pages in shop order (by the merchant's page flag, else the page order: the overview, then a page per shop). */
@@ -146,7 +146,7 @@ export async function writeTown(town, {tables, loot, system, labels}) {
   const jFolder = await townFolder("JournalEntry", region);
   const pages = journalPages(town, tables, system, {actors: actors.map(a => a?.uuid ?? null), items: shopItems, skipped}, labels);
   const journal = await JournalEntry.create({
-    name: levelName(town.name, town.level),
+    name: townTitle(town.name, town.size, town.level),
     folder: jFolder.id,
     ownership: {default: vis.entry},
     pages: pages.map((p, i) => ({
@@ -155,7 +155,7 @@ export async function writeTown(town, {tables, loot, system, labels}) {
       text: {content: p.html, format: CONST.JOURNAL_ENTRY_PAGE_FORMATS.HTML},
     })),
     flags: {[MODULE_ID]: {kind: "town", key, seed: town.seed, system, picks: town.picks, level: town.level, size: town.size,
-      name: town.name, region, vis: 1, actors: actors.map(a => a?.id ?? null)}},
+      name: town.name, region, notes: town.notes ?? "", vis: 1, actors: actors.map(a => a?.id ?? null)}},
   });
   const sorted = [...journal.pages].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
   const pageIds = town.shops.map((s, n) => sorted[n + 1]?.id ?? null);

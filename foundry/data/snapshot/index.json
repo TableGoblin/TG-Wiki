@@ -91,10 +91,10 @@
    "version": 1
   },
   "town-tables": {
-   "bytes": 165290,
+   "bytes": 189335,
    "file": "town-tables.json",
    "format": "tablegoblin-town-tables",
-   "revision": "6e122df5d5cd",
+   "revision": "a02ec07424fc",
    "systems": [
     "pf2e",
     "sf2e"

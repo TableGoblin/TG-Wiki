@@ -23,11 +23,11 @@ export async function postCard({title, html, source = "", credit = "", mode = "w
 
 /** The folder of `type` named `name` (top level, or inside `parent`), created when missing (needs a GM / Assistant GM); a folder
  *  the module creates carries flags.<module>.kind = "folder" (so a later migration knows it is ours). */
-export async function findOrCreateFolder(name, type, parent = null, flags = {}) {
+export async function findOrCreateFolder(name, type, parent = null, flags = {}, color = "#2f6b3a") {
   const parentId = parent?.id ?? parent ?? null;
   const found = game.folders.find(f => f.type === type && f.name === name && (folderParentId(f) ?? null) === parentId);
   if (found) return found;
-  return Folder.create({name, type, color: "#2f6b3a", folder: parentId, flags: {[MODULE_ID]: {kind: "folder", ...flags}}});
+  return Folder.create({name, type, color, folder: parentId, flags: {[MODULE_ID]: {kind: "folder", ...flags}}});
 }
 
 /** Documents (of a world collection) and subfolders directly inside a folder: empty = [] for both. */

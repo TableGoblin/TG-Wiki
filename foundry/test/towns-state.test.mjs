@@ -22,12 +22,12 @@ const asGM = () => {
 };
 const vis = j => ({entry: j.ownership.default, pages: j.pages.map(p => p.ownership?.default), actors: S.townActors(j).map(a => a.ownership.default)});
 
-test("0.3.1 towns: the GM's region nests the town (Journal and Actors), the level is in the names, the overview shows the region", async () => {
+test("0.3.1 towns: the GM's region nests the town (Journal and Actors), the size is in the names, the overview shows the region", async () => {
   asGM();
   const out = await W.api.towns.roll({seed: "region-one", size: "town", region: "  North   March "});
   const t = out.town;
   eq(t.gmRegion, "North March", "trimmed, one line");
-  const name = `${t.name} (Lv${t.level})`;
+  const name = `${t.name} (Town)`;
   eq(out.journal.name, name);
   const jf = folder(out.journal.folder);
   eq([jf.name, jf.type, folder(jf.folder)?.name, folder(jf.folder)?.folder], ["North March", "JournalEntry", "Table Goblin Towns", null]);
@@ -39,7 +39,7 @@ test("0.3.1 towns: the GM's region nests the town (Journal and Actors), the leve
   const none = await W.api.towns.roll({seed: "region-none", size: "village"});
   eq(folder(none.journal.folder).name, "Table Goblin Towns", "blank region: no region layer");
   eq(M.cleanRegion("x".repeat(80)).length, 60);
-  eq(M.levelName("Elderstead", 4), "Elderstead (Lv4)");
+  eq(M.townTitle("Elderstead", "town", 4), "Elderstead (Town)");
 });
 
 test("0.3.1 towns: the window remembers the last region and lists the world's towns", async () => {
@@ -187,7 +187,7 @@ test("0.3.1 window: Activate from the town list marks the active town", async ()
   await app.close();
 });
 
-test("0.3.1 migration: a 0.3.0 town (old Table Goblin > Towns layout, no marks) moves, gets its level and 0.3.1 visibility; old folders handled", async () => {
+test("0.3.1 migration: a 0.3.0 town (old Table Goblin > Towns layout, no marks) moves, gets its title and 0.3.1 visibility; old folders handled", async () => {
   asGM();
   // Build a town as 0.3.0 left it.
   const town = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: "elderstead-like", size: "town"});
@@ -213,8 +213,8 @@ test("0.3.1 migration: a 0.3.0 town (old Table Goblin > Towns layout, no marks) 
   const report = await S.migrateWorld({force: true});
   eq(folder(j.folder)?.name, "Table Goblin Towns", "moved into the tool's own folder");
   eq(folder(j.folder)?.folder, null);
-  eq(j.name, `${town.name} (Lv${town.level})`);
-  eq(af.name, `${town.name} (Lv${town.level})`, "the town's Actors folder too");
+  eq(j.name, `${town.name} (Town)`);
+  eq(af.name, `${town.name} (Town)`, "the town's Actors folder too");
   eq(vis(j), {entry: 2, pages: [-1, ...out.actors.map(() => 0)], actors: out.actors.map(() => 0)}, "inactive visibility");
   eq(gmScreen.folder, null, "the GM Screen journal at the top level");
   eq(mine.folder, null);
@@ -256,4 +256,119 @@ test("0.3.1 restock rules: isModuleStock and the page's stock section", () => {
   eq(next, "<p>vendor</p><h2>Stock</h2><ul><li>2 &times; @UUID[Compendium.pf2e.x.Item.n]{New}</li></ul><p>GM note</p>");
   eq(M.replaceStockSection("<p>only</p>", [], ["Gone"], L), `<p>only</p><p class="tgt-hint">${esc(L.skipped)} Gone</p>`);
   eq(M.replaceStockSection(next.replace("<h2>Stock</h2>", "<h2>Stock</h2>"), [], [], L), "<p>vendor</p><p>GM note</p>", "an empty shelf: no list");
+});
+
+// ---------- 0.5.4 (owner 2026-12-01): size titles, region colors, fewer repeats ----------
+
+test("0.5.4 titles: the size (Village / Town / City / Metro) replaces the level; no size -> from the level; neither -> the name", () => {
+  eq(["village", "town", "city", "metropolis"].map(s => M.townTitle("Elderstead", s, 1)),
+    ["Elderstead (Village)", "Elderstead (Town)", "Elderstead (City)", "Elderstead (Metro)"]);
+  eq([0, 1, 2, 4, 5, 9, 10, 20, 25].map(l => M.sizeForLevel(l)),
+    ["village", "village", "town", "town", "city", "city", "metropolis", "metropolis", "metropolis"], "the generator's size ladder");
+  eq(M.townTitle("Elderstead", undefined, 12), "Elderstead (Metro)");
+  eq(M.townTitle("Elderstead", "", undefined), "Elderstead");
+  eq(M.baseName("Elderstead (Lv4)"), "Elderstead");
+  eq(M.baseName("Elderstead (City)"), "Elderstead");
+  eq(M.baseName("Elderstead (Old)"), "Elderstead (Old)");
+});
+
+test("0.5.4 region colors: a fixed palette by a stable hash; the same region has the same color in Journal and Actors", async () => {
+  asGM();
+  const names = ["North March", "Gloomwood", "The Low Fens", "Saltmarsh Reach", "Ember Vale", "Cinder Coast", "Frostholm", "Greyhills"];
+  assert(names.every(n => M.REGION_COLORS.includes(M.regionColor(n))), "palette colors only");
+  eq(M.regionColor("  north march "), M.regionColor("North March"), "trimmed, case-blind");
+  assert(new Set(names.map(M.regionColor)).size >= 5, "regions spread over the palette");
+  assert(!M.REGION_COLORS.includes("#2f6b3a"), "never the root folders' green");
+  const out = await W.api.towns.roll({seed: "color-one", size: "village", region: "Cinder Coast"});
+  const jf = folder(out.journal.folder);
+  const af = folder(folder(out.actors[0].folder).folder);
+  eq([jf.name, af.name], ["Cinder Coast", "Cinder Coast"]);
+  eq([jf.color, af.color], [M.regionColor("Cinder Coast"), M.regionColor("Cinder Coast")]);
+  eq(folder(jf.folder).color, "#2f6b3a", "the root stays green");
+  eq(folder(out.actors[0].folder).color, "#2f6b3a", "the town's own Actors folder stays green");
+});
+
+test("0.5.4 migration: '(LvN)' towns get their size title, region folders their color; a GM-renamed town is left; once per world", async () => {
+  asGM();
+  const a = await W.api.towns.roll({seed: "mig054-a", size: "city", region: "Frostholm"});
+  const b = await W.api.towns.roll({seed: "mig054-b", size: "village"});
+  const c = await W.api.towns.roll({seed: "mig054-c", size: "town"});
+  const d = await W.api.towns.roll({seed: "mig054-d", size: "town"});
+  const fa = folder(a.actors[0].folder);
+  // As 0.5.3 left them: level titles, green region folders.
+  a.journal.name = `${a.town.name} (Lv${a.town.level})`;
+  fa.name = `${a.town.name} (Lv${a.town.level})`;
+  folder(a.journal.folder).color = "#2f6b3a";
+  folder(fa.folder).color = "#2f6b3a";
+  b.journal.name = `${b.town.name} (Lv${b.town.level})`;
+  delete b.journal.flags[ID].size;                                         // no size stored: from the level
+  c.journal.name = "Our Home Town";                                        // the GM's own name
+  d.journal.name = `${d.town.name} (Lv3)`;
+  delete d.journal.flags[ID].size;
+  delete d.journal.flags[ID].level;                                        // neither: left, logged
+  await game.settings.set(ID, "migrations", {layout031: 1});
+  const report = await S.migrateWorld();
+  eq(a.journal.name, `${a.town.name} (City)`);
+  eq(fa.name, `${a.town.name} (City)`, "its Actors folder, found by the town's key");
+  eq(b.journal.name, `${b.town.name} (Village)`, "level 0-1: Village");
+  eq(c.journal.name, "Our Home Town");
+  eq(d.journal.name, `${d.town.name} (Lv3)`);
+  assert(report.untitled.includes(`${d.town.name} (Lv3)`));
+  eq(report.retitled, 3);
+  eq(folder(a.journal.folder).color, M.regionColor("Frostholm"));
+  eq(folder(fa.folder).color, M.regionColor("Frostholm"));
+  assert(report.colored >= 2);
+  eq(report.moved, 0, "the 0.3.1 layout step did not run again");
+  assert(game.settings.get(ID, "migrations").titles054 > 0);
+  eq(await S.migrateWorld(), null, "once per world");
+  eq(S.resolveTown(a.journal.flags[ID].key), a.journal, "still found by its key");
+});
+
+test("0.5.4 repeats: a new town avoids the world's law / vibe lines and shop names when the tables have others", async () => {
+  const one = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: "repeat-check", size: "city"});
+  const used = {lines: M.noteRows(TABLES, one.notes), shops: one.shops.map(s => s.name)};
+  eq(used.lines.length, 2, "one vibe and one law line");
+  const two = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: "repeat-check", size: "city"});
+  const kinds = two.shops.map(M.shopSpec);
+  const stock = two.shops.map(s => s.stock);
+  M.avoidRepeats(TABLES, two, "pf2e", used);
+  assert(M.noteRows(TABLES, two.notes).every(t => !used.lines.includes(t)), "fresh law and vibe lines");
+  eq(M.noteRows(TABLES, two.notes).length, 2);
+  const low = used.shops.map(s => s.toLowerCase());
+  assert(two.shops.every(s => !low.includes(s.name.toLowerCase())), "fresh shop names");
+  eq(new Set(two.shops.map(s => s.name)).size, two.shops.length, "no two alike in the town");
+  eq(two.shops.map(M.shopSpec), kinds, "kinds and wealth stay the seed's");
+  eq(two.shops.map(s => s.stock), stock, "shelves stay the seed's");
+  const same = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: "repeat-check", size: "city"});
+  M.avoidRepeats(TABLES, same, "pf2e", {});
+  eq(same.notes, one.notes, "nothing used: nothing changes");
+
+  // Eight towns in a row, each avoiding the ones before (as the module's Roll does against the world).
+  const seen = {lines: [], shops: []};
+  for (let i = 0; i < 8; i++) {
+    const t = M.avoidRepeats(TABLES, M.rollTown(TABLES, LOOT.data, "pf2e", {seed: `spread-${i}`, size: "town"}), "pf2e", seen);
+    const rows = M.noteRows(TABLES, t.notes);
+    eq(rows.length, 2, "a vibe and a law line");
+    assert(rows.every(r => !seen.lines.includes(r)), `town ${i}: no law or vibe line an earlier town has`);
+    assert(t.shops.every(s => !seen.shops.map(x => x.toLowerCase()).includes(s.name.toLowerCase())), `town ${i}: no shop name again`);
+    seen.lines.push(...rows);
+    seen.shops.push(...t.shops.map(s => s.name));
+  }
+
+  // In the world: the Roll button uses the world's towns (the journals' notes flag, or the overview page for an older town). The
+  // harness may serve a saved copy of an older table revision, so the rows come from the tables the module loaded.
+  asGM();
+  const T = (await S.loadTownData("pf2e")).tables;
+  const first = await W.api.towns.roll({seed: "world-repeat", size: "town"});
+  const second = await W.api.towns.roll({seed: "world-repeat", size: "city"});
+  const r1 = M.noteRows(T, first.journal.flags[ID].notes);
+  const r2 = M.noteRows(T, second.journal.flags[ID].notes);
+  eq([r1.length, r2.length], [2, 2]);
+  // (A saved copy of an older revision has 5 untargeted law lines, all used by the harness's earlier towns: nothing to switch to.)
+  if (T.revision === TABLES.revision) assert(r2.every(t => !r1.includes(t)), "the second town's lines differ from the first's");
+  const n1 = first.actors.map(a => a.name.toLowerCase());
+  assert(second.actors.every(a => !n1.includes(a.name.toLowerCase())), "and its shop names");
+  assert(first.journal.pages[0].text.content.includes(esc(first.journal.flags[ID].notes)), "the overview shows the notes it stores");
+  delete first.journal.flags[ID].notes;                                    // a 0.5.3 town: read from its overview page
+  assert(r1.every(t => S.usedInWorld(T).lines.includes(t)));
 });

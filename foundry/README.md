@@ -18,10 +18,12 @@ brings the web tools to your table. Questions, ideas, bugs: [join the Table Gobl
   through the GM's client, with an Undo button for GMs (or after a GM confirms, or never: a setting). Cards say what happens to the
   damage; the GM applies it (the module never changes a roll).
 - **Towns & Shops** -- one "Roll a town" button (size, theme, biome, people, seed and your own region name are optional picks). The
-  town goes into the Journal (**Table Goblin Towns > [region] > Elderstead (Lv4)**, one entry per town: an overview page and a page
+  town goes into the Journal (**Table Goblin Towns > [region] > Elderstead (Town)**, one entry per town: an overview page and a page
   per shop with its vendor, personality, hook, services and stock) and each shop becomes the system's own loot actor set to
-  **Merchant** (**Actors > Table Goblin Towns > [region] > Elderstead (Lv4)**), stocked from the system's equipment compendium. The
-  same seed and picks give the same town again.
+  **Merchant** (**Actors > Table Goblin Towns > [region] > Elderstead (Town)**), stocked from the system's equipment compendium. The
+  same seed and picks give the same town again. Titles show the size (Village, Town, City, Metro), each region folder has its own
+  color, and a new town avoids law and mood lines and shop names your other towns already use (so in a busy world those can
+  differ from what the seed gives on the site).
   - **One active town per world**, like the Table Goblin bot's active settlement. Players see every town's name and overview page;
     only the active town's shop pages and merchants open for them (Observer, which the system's merchant sheet needs to buy; a GM
     must be online for purchases). Activating a town closes the shops of the one before. Only the default ownership changes:

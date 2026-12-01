@@ -14,8 +14,8 @@ import {FOLDERS, LEGACY_FOLDERS, MODULE_ID} from "../constants.mjs";
 import {findOrCreateFolder, folderContents, folderParentId} from "../foundry/docs.mjs";
 import {services} from "../services.mjs";
 import {t} from "../util/i18n.mjs";
-import {KINDS, isModuleStock, levelName, replaceSkippedNote, replaceStockSection, restockShelves, rollTown, shopSpec, stockUuids,
-  townVisibility} from "./town-model.mjs";
+import {KINDS, LEVEL_SUFFIX, TITLE_SUFFIX, isModuleStock, noteRows, regionColor, replaceSkippedNote, replaceStockSection, restockShelves,
+  rollTown, shopSpec, stockUuids, townTitle, townVisibility} from "./town-model.mjs";
 import {findTownJournal, resolveItems, shelfItems, shopPage} from "./town-writer.mjs";
 
 export const ACTIVE_SETTING = "activeTown";
@@ -228,22 +228,84 @@ export async function restockTown(ref, opts = {}) {
   return out;
 }
 
-// ---------- the 0.3.1 migration (once per world, the active GM only) ----------
-
-const hasLevel = name => /\(Lv\d+\)$/.test(String(name ?? ""));
-
 /**
- * 0.3.0 -> 0.3.1, run once (world setting `migrations`.layout031) by the active GM: every town journal the module made (its flags)
- * moves from "Table Goblin" > "Towns" into "Table Goblin Towns"; town journals and town Actors folders get the level in their name
- * ("Elderstead (Lv4)"); the GM Screen's journal goes to the top level; the old journal folders are deleted only when they carry the
- * module's folder flag and are empty (0.3.0 made them without one, so those are left and the GM is told they can go); towns get the
- * 0.3.1 visibility (inactive unless active). Nothing without the module's flags is moved, renamed or deleted.
+ * What the world's towns already use (owner 2026-12-01: a new town avoids repeats -- town-model avoidRepeats): the law / vibe rows of
+ * every town's notes (its journal's notes flag, 0.5.4+; else its overview page's text) and every merchant's name.
  */
+export function usedInWorld(tables) {
+  const lines = new Set();
+  for (const j of townJournals()) {
+    const notes = flag(j, "notes");
+    const text = typeof notes === "string" ? notes
+      : [...(j.pages ?? [])].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))[0]?.text?.content ?? "";
+    for (const row of noteRows(tables, text)) lines.add(row);
+  }
+  const shops = [...(game.actors ?? [])].filter(isTownShop).map(a => a.name).filter(Boolean);
+  return {lines: [...lines], shops};
+}
+
+// ---------- migrations (once per world each, the active GM only) ----------
+
+const hasTitle = name => TITLE_SUFFIX.test(String(name ?? ""));
+
+/** Run the world's pending migrations (layout031, titles054) once each; `force` runs them all again. Resolves to the report, or null
+ *  when nothing was pending. */
 export async function migrateWorld({force = false} = {}) {
   if (!game.user?.isGM) return null;
   const done = (() => { try { return game.settings.get(MODULE_ID, MIGRATION_SETTING) ?? {}; } catch { return {}; } })();
-  if (done.layout031 && !force) return null;
-  const report = {moved: 0, renamed: 0, deleted: 0, leftEmpty: [], visibility: 0, gmScreen: 0};
+  const run = {layout031: force || !done.layout031, titles054: force || !done.titles054};
+  if (!run.layout031 && !run.titles054) return null;
+  const report = {moved: 0, renamed: 0, deleted: 0, leftEmpty: [], visibility: 0, gmScreen: 0, retitled: 0, colored: 0, untitled: []};
+  if (run.layout031) await migrateLayout031(report);
+  if (run.titles054) await migrateTitles054(report);
+  const now = Date.now();
+  await game.settings.set(MODULE_ID, MIGRATION_SETTING, {...done, ...(run.layout031 ? {layout031: now} : {}), ...(run.titles054 ? {titles054: now} : {})});
+  if (report.moved || report.gmScreen) services.notify("info", "Towns.Migrated", {count: report.moved + report.gmScreen});
+  if (report.leftEmpty.length) services.notify("info", "Towns.OldFoldersEmpty", {names: report.leftEmpty.join(", ")});
+  return report;
+}
+
+/**
+ * 0.5.3 -> 0.5.4 (owner 2026-12-01), once per world (`migrations`.titles054): a town journal or town Actors folder still named
+ * "<Town> (LvN)" becomes "<Town> (<Size>)" -- the size from the town's journal flags, else from its level on the generator's size
+ * ladder; with neither the name is left and logged. A name the GM changed (no "(LvN)" at the end) is left alone. Towns are found by
+ * their flags (kind / key), never by name. Every region folder the module made (flags.region) gets its region's color.
+ */
+async function migrateTitles054(report) {
+  const retitle = async (doc, j) => {
+    if (!LEVEL_SUFFIX.test(String(doc.name ?? ""))) return;
+    const base = String(doc.name).replace(LEVEL_SUFFIX, "");
+    const name = townTitle(base, flag(j, "size"), flag(j, "level"));
+    if (name === base) {
+      report.untitled.push(doc.name);
+      console.warn(`${MODULE_ID} | ${doc.name}: no size or level stored, name left as it is`);
+      return;
+    }
+    await doc.update({name});
+    report.retitled++;
+  };
+  for (const j of townJournals()) await retitle(j, j);
+  for (const f of [...game.folders].filter(f => f.type === "Actor" && flag(f, "key")?.startsWith?.("town:"))) {
+    const j = findTownJournal(flag(f, "key"));
+    if (j) await retitle(f, j);
+  }
+  for (const f of [...game.folders].filter(f => (f.type === "JournalEntry" || f.type === "Actor") && flag(f, "region"))) {
+    const color = regionColor(f.name);
+    if (f.color !== color) {
+      await f.update({color});
+      report.colored++;
+    }
+  }
+}
+
+/**
+ * 0.3.0 -> 0.3.1, run once (world setting `migrations`.layout031) by the active GM: every town journal the module made (its flags)
+ * moves from "Table Goblin" > "Towns" into "Table Goblin Towns"; town journals and town Actors folders get their title ("Elderstead
+ * (Town)"; 0.3.1-0.5.3 wrote the level); the GM Screen's journal goes to the top level; the old journal folders are deleted only when
+ * they carry the module's folder flag and are empty (0.3.0 made them without one, so those are left and the GM is told they can go);
+ * towns get the 0.3.1 visibility (inactive unless active). Nothing without the module's flags is moved, renamed or deleted.
+ */
+async function migrateLayout031(report) {
   const towns = townJournals();
   const active = activeTownKey();
   let root = null;
@@ -259,8 +321,8 @@ export async function migrateWorld({force = false} = {}) {
       report.moved++;
     }
     const level = flag(j, "level");
-    if (level !== undefined && !hasLevel(j.name)) {
-      changes.name = levelName(j.name, level);
+    if (level !== undefined && !hasTitle(j.name)) {
+      changes.name = townTitle(j.name, flag(j, "size"), level);
       report.renamed++;
     }
     if (Object.keys(changes).length) await j.update(changes);
@@ -272,8 +334,8 @@ export async function migrateWorld({force = false} = {}) {
   for (const f of [...game.folders].filter(f => f.type === "Actor" && flag(f, "key")?.startsWith?.("town:"))) {
     const j = findTownJournal(flag(f, "key"));
     const level = flag(j, "level");
-    if (level !== undefined && !hasLevel(f.name)) {
-      await f.update({name: levelName(f.name, level)});
+    if (level !== undefined && !hasTitle(f.name)) {
+      await f.update({name: townTitle(f.name, flag(j, "size"), level)});
       report.renamed++;
     }
   }
@@ -296,10 +358,6 @@ export async function migrateWorld({force = false} = {}) {
       } else report.leftEmpty.push(f.name);
     }
   }
-  await game.settings.set(MODULE_ID, MIGRATION_SETTING, {...done, layout031: Date.now()});
-  if (report.moved || report.gmScreen) services.notify("info", "Towns.Migrated", {count: report.moved + report.gmScreen});
-  if (report.leftEmpty.length) services.notify("info", "Towns.OldFoldersEmpty", {names: report.leftEmpty.join(", ")});
-  return report;
 }
 
 // ---------- header buttons (GM only) ----------

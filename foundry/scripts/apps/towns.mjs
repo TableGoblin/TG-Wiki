@@ -10,10 +10,10 @@ import {canAccess} from "../settings/config.mjs";
 import {services} from "../services.mjs";
 import {esc} from "../util/html.mjs";
 import {t} from "../util/i18n.mjs";
-import {SIZES, TOOL_ID, cleanRegion, normalizeTownConfig, pickerOptions, rollTown} from "../towns/town-model.mjs";
+import {SIZES, TOOL_ID, avoidRepeats, cleanRegion, normalizeTownConfig, pickerOptions, rollTown, townKey} from "../towns/town-model.mjs";
 import {activateTown, activeTownKey, deactivateTown, loadTownData, restockTown, townActors, townJournals,
-  townLabels} from "../towns/town-state.mjs";
-import {writeTown} from "../towns/town-writer.mjs";
+  townLabels, usedInWorld} from "../towns/town-state.mjs";
+import {findTownJournal, writeTown} from "../towns/town-writer.mjs";
 
 export {townLabels};
 
@@ -30,6 +30,7 @@ export async function rollAndWriteTown(opts = {}) {
   }
   const {tables, loot} = await loadTownData(system);
   const town = rollTown(tables, loot.data ?? loot, system, opts);
+  if (!findTownJournal(townKey(town, system))) avoidRepeats(tables, town, system, usedInWorld(tables));   // owner 2026-12-01
   const out = await writeTown(town, {tables, loot, system, labels: townLabels()});
   services.notify("info", out.existing ? "Towns.Existing" : "Towns.Created", {name: town.name, shops: town.shops.length});
   if (out.skipped) services.notify("info", "Towns.SkippedNote", {count: out.skipped});

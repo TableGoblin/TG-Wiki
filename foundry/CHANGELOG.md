@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.4
+
+- **Region colors.** Each region folder under **Table Goblin Towns** (Journal and Actors) gets its own color from a fixed, readable
+  palette, so regions stand apart at a glance. A region always gets the same color in both trees. Existing region folders are colored
+  on the GM's next load.
+- **Town titles show the size, not the level.** A town's journal entry and Actors folder are now named like "Elderstead (Town)":
+  Village, Town, City or Metro. Towns named "(Lv4)" by earlier versions are renamed on the GM's next load; a town you renamed
+  yourself keeps your name.
+- **Fewer repeats.** The town tables now have many more law, mood and welcome lines and shop-name words. A new town also avoids a law
+  or mood line and a shop name another town in your world already uses, when the tables have another.
+
 ## 0.5.3
 
 - The **Table Goblin Tools** hotbar macro uses the goblin face too. A macro the module made earlier switches to it on the GM's next load, unless its image was changed by hand.

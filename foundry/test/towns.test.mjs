@@ -1,6 +1,6 @@
 // Towns & Shops: the pack hash and key parsing (D3183), the seeded roll (the site's generator unchanged; the shelves seeded too),
 // the settings tab, and the world writes end to end in the fake world through the real main.mjs: the window's quick roll, folders
-// (Journal: Table Goblin Towns; Actors: Table Goblin Towns > <town (LvN)>), one journal per town with a page per shop, Merchant loot
+// (Journal: Table Goblin Towns; Actors: Table Goblin Towns > <town (Size)>), one journal per town with a page per shop, Merchant loot
 // actors stocked from a fake system compendium by the opaque keys, GM-only ownership, no duplicate on the same seed, the GM-only
 // roll, and SF2e's loot with its null (bot-built) keys skipped.
 
@@ -144,9 +144,9 @@ test("towns: Roll a town with no input writes a journal and a Merchant per shop 
   eq(W.journals.length, before.j + 1, "one journal entry");
   const journal = W.journals.at(-1);
   const town = app.results[0];
-  eq(journal.name, town.name, "named after the town, with its level");
+  eq(journal.name, town.name, "named after the town, with its size");
   const rolledTown = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: journal.flags[ID].seed, size: "town"});
-  eq(journal.name, `${rolledTown.name} (Lv${rolledTown.level})`, "\"Elderstead (Lv4)\" style (owner 2026-11-29)");
+  eq(journal.name, `${rolledTown.name} (Town)`, "\"Elderstead (Town)\" style (owner 2026-12-01; the level until 0.5.3)");
   const shops = W.actors.slice(before.a);
   eq(shops.length, town.shops.length, "an actor per shop");
   eq(journal.pages.length, 1 + shops.length, "an overview page + a page per shop");
@@ -161,7 +161,7 @@ test("towns: Roll a town with no input writes a journal and a Merchant per shop 
 
   const seedNow = journal.flags[ID].seed;
   const rolled = M.rollTown(TABLES, LOOT.data, "pf2e", {seed: seedNow, size: "town"});
-  eq(M.levelName(rolled.name, rolled.level), town.name, "the journal's seed rolls the same town again");
+  eq(M.townTitle(rolled.name, rolled.size, rolled.level), town.name, "the journal's seed rolls the same town again");
   for (const [n, a] of shops.entries()) {
     eq(a.type, "loot");
     eq(a.system.lootSheetType, "Merchant");

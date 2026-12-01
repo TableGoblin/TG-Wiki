@@ -45,7 +45,7 @@ export const DISCORD_INVITE_URL = "https://discord.gg/cHMex5xFsV";
  * their items are embedded on the defeated creatures, so they have no folder.
  */
 export const FOLDERS = Object.freeze({
-  towns: "Table Goblin Towns",            // Journal and Actors: [Region] > "<Town> (Lv<n>)"
+  towns: "Table Goblin Towns",            // Journal and Actors: [Region] > "<Town> (<Size>)"
   treasure: "Table Goblin Treasure",      // Actors: the Treasure Planner's loot actors (only when a list goes to a new one)
   creatures: "Table Goblin Creatures",    // the NPC tool (planned)
 });

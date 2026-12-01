@@ -91,9 +91,83 @@ export function cleanRegion(value) {
   return String(value ?? "").replace(/\s+/g, " ").trim().slice(0, 60);
 }
 
-/** "Elderstead (Lv4)" -- the town's name with its level, as its Actors folder and journal entry are named (owner 2026-11-29). */
-export function levelName(name, level) {
-  return `${name} (Lv${Math.max(0, Number(level) || 0)})`;
+/** The owner's size words for titles (2026-12-01: "village, town, city, metro") -- the level stays hidden, the general range shows. */
+export const SIZE_LABELS = Object.freeze({village: "Village", town: "Town", city: "City", metropolis: "Metro"});
+
+/** The size a level falls in (SIZE_LEVELS, the generator's ladder); "" for no level. */
+export function sizeForLevel(level) {
+  if (level === undefined || level === null || level === "" || !Number.isFinite(Number(level))) return "";
+  const n = Number(level);
+  const hit = SIZES.find(s => SIZE_LEVELS[s][0] <= n && n <= SIZE_LEVELS[s][1]);
+  return hit ?? (n > 20 ? "metropolis" : "village");
+}
+
+/** "Elderstead (Town)" -- the town's name with its size, as its Actors folder and journal entry are named (owner 2026-12-01; 0.3.1-0.5.3
+ *  used the level, "Elderstead (Lv4)"). No known size or level: the name alone. */
+export function townTitle(name, size, level) {
+  const s = SIZE_LABELS[size] ? size : sizeForLevel(level);
+  return s ? `${name} (${SIZE_LABELS[s]})` : String(name);
+}
+
+/** A title's 0.3.1-0.5.3 level suffix, and any title suffix the module writes. */
+export const LEVEL_SUFFIX = /\s\(Lv\d+\)$/;
+export const TITLE_SUFFIX = /\s\((?:Lv\d+|Village|Town|City|Metro)\)$/;
+export const baseName = title => String(title ?? "").replace(TITLE_SUFFIX, "");
+
+/** Region folders' colors: a fixed, readable palette (white sidebar text on each), picked by a stable hash of the region's name, so the
+ *  same region has the same color in Journal and Actors and in every world (owner 2026-12-01). The root and town folders stay green. */
+export const REGION_COLORS = Object.freeze(["#8e3b46", "#2f5d8a", "#8a6418", "#5b3f8c", "#1f6f68", "#9a4f1d", "#4f6b22", "#863b78",
+  "#3d566e", "#6b4a2f"]);
+export function regionColor(name) {
+  return REGION_COLORS[parseInt(fnv1a8(String(name ?? "").trim().toLowerCase()), 16) % REGION_COLORS.length];
+}
+
+/** The law and vibe rows a town's notes use: their text found in the notes (or in an overview page's HTML). */
+export function noteRows(tables, text) {
+  const s = String(text ?? "");
+  if (!s) return [];
+  return ["vibe", "law"].flatMap(k => tables?.lines?.[k] ?? []).map(r => r.t).filter(t => t && (s.includes(t) || s.includes(esc(t))));
+}
+
+const REPEAT_TRIES = 8;
+
+/**
+ * Owner 2026-12-01: a new town avoids the law / vibe lines and the shop names other towns in the world already use, when the tables
+ * have another. used: {lines: [row text], shops: [shop names]}. The notes are drawn again from a seed derived from the town's (the
+ * generator's own per-piece roll), each clashing shop's name likewise; with no clash-free draw the town keeps what it rolled. Changes
+ * only names and notes (shop kinds, vendors and shelves stay the seed's). Returns the town.
+ */
+export function avoidRepeats(tables, town, system, used = {}) {
+  const lines = new Set(used.lines ?? []);
+  const shops = new Set((used.shops ?? []).map(n => String(n).toLowerCase()));
+  const ctx = {systems: [system], level: town.level, size: town.size, theme: town.theme, acceptance: town.acceptance};
+  const clash = notes => noteRows(tables, notes).some(t => lines.has(t));
+  if (lines.size && clash(town.notes)) {
+    for (let k = 1; k <= REPEAT_TRIES; k++) {
+      const notes = TGTownGen.rollPiece(tables, fnv1a8(`${town.seed}/notes/${k}`), ctx, "notes");
+      if (!clash(notes)) {
+        town.notes = notes;
+        break;
+      }
+    }
+  }
+  if (!shops.size) return town;
+  const mine = new Set(town.shops.map(s => String(s.name).toLowerCase()));
+  town.shops.forEach((shop, i) => {
+    if (!shops.has(String(shop.name).toLowerCase())) return;
+    for (let k = 1; k <= REPEAT_TRIES; k++) {
+      const name = TGTownGen.rollPiece(tables, fnv1a8(`${town.seed}/shop/${i}/${k}`), ctx, "shopName", {kind: shop.kind,
+        subkind: shop.subkind ?? "", wealth: shop.wealth || "modest", owner: shop.vendor?.name ?? "", taken_names: [...shops, ...mine]});
+      const low = String(name).toLowerCase();
+      if (name && !shops.has(low) && !mine.has(low) && !/\s\d+$/.test(name)) {
+        mine.delete(String(shop.name).toLowerCase());
+        mine.add(low);
+        shop.name = name;
+        break;
+      }
+    }
+  });
+  return town;
 }
 
 /** What a shop's shelves are drawn from, kept on its merchant so a restock never needs the generator again. */
