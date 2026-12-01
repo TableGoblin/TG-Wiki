@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.5
+
+- **New icon.** The **Table Goblin** button in the left-hand scene controls and the **Table Goblin Tools** hotbar macro now show a
+  simple "TG" badge in place of the goblin face. A macro the module made earlier switches to it on the GM's next load, unless its
+  image was changed by hand.
+
 ## 0.5.4
 
 - **Region colors.** Each region folder under **Table Goblin Towns** (Journal and Actors) gets its own color from a fixed, readable

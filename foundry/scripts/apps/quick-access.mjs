@@ -68,7 +68,7 @@ export function addControlGroup(controls) {
   controls[CONTROL_GROUP] = {
     name: CONTROL_GROUP,
     title: "TGT.Quick.Group",
-    icon: "tgt-goblin-icon",                  // the Table Goblin face (styles: a background image on the button's ::before)
+    icon: "tgt-goblin-icon",                  // the "TG" badge (styles: a background image on the button's ::before)
     order: Object.keys(controls).length + 1,
     visible: services.isGM(),
     tools,
@@ -129,14 +129,14 @@ export function firstEmptySlot(hotbar, macroExists) {
   return null;
 }
 
-export const MACRO_ICON = `modules/${MODULE_ID}/assets/tg-goblin-icon.webp`;
-const OLD_MACRO_ICON = `modules/${MODULE_ID}/assets/table-goblin.png`;
+export const MACRO_ICON = `modules/${MODULE_ID}/assets/tg-icon.webp`;
+const OLD_MACRO_ICONS = [`modules/${MODULE_ID}/assets/table-goblin.png`, `modules/${MODULE_ID}/assets/tg-goblin-icon.webp`];
 
-/** 0.5.3: macros this module made before the goblin icon keep their old logo -- move each one this GM owns to the new icon (a macro whose
- * image the GM changed is left alone). */
+/** 0.5.3 / 0.5.5: macros this module made with an earlier icon (the logo, then the goblin face) move to the "TG" badge, each one this GM
+ * owns (a macro whose image the GM changed is left alone). */
 async function refreshMacroIcon() {
   for (const macro of game.macros ?? []) {
-    if (macro?.flags?.[MODULE_ID]?.kind !== "hotbar-macro" || macro.img !== OLD_MACRO_ICON || !macro.isOwner) continue;
+    if (macro?.flags?.[MODULE_ID]?.kind !== "hotbar-macro" || !OLD_MACRO_ICONS.includes(macro.img) || !macro.isOwner) continue;
     try { await macro.update({img: MACRO_ICON}); } catch (err) { console.error(`${MODULE_ID} | macro icon`, err); }
   }
 }
