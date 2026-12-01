@@ -68,7 +68,7 @@ export function addControlGroup(controls) {
   controls[CONTROL_GROUP] = {
     name: CONTROL_GROUP,
     title: "TGT.Quick.Group",
-    icon: "fa-solid fa-dice-d20",
+    icon: "tgt-goblin-icon",                  // the Table Goblin face (styles: a background image on the button's ::before)
     order: Object.keys(controls).length + 1,
     visible: services.isGM(),
     tools,

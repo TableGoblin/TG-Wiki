@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+- The **Table Goblin** group in the left-hand scene controls now shows the Table Goblin goblin face instead of a d20.
+
 ## 0.5.1
 
 - Monster parts work for **any creature**, not only the ones Table Goblin's Monster Parts page lists. A creature the site's data

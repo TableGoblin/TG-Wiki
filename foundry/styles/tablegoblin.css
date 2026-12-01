@@ -147,3 +147,14 @@
 .tgt-encounter-toggles .tgt-enc-toggle { flex: 1 1 auto; width: auto; min-height: 24px; line-height: 22px; padding: 0 6px; font-size: 12px; opacity: .65; }
 .tgt-encounter-toggles .tgt-enc-toggle.active { opacity: 1; box-shadow: inset 0 0 0 1px var(--color-border-highlight, #ff6400); font-weight: 600; }
 .tgt-app .tgt-warn { color: var(--color-level-warning, #c45f24); }
+
+/* 0.5.2: the Table Goblin group's button in the left-hand scene controls shows the goblin face instead of a font icon. */
+#scene-controls .tgt-goblin-icon::before {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
+  height: 1.6em;
+  background: url("../assets/tg-goblin-icon.webp") center / cover no-repeat;
+  border-radius: 50%;
+  vertical-align: middle;
+}
