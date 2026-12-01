@@ -104,6 +104,8 @@
           <div class="checks" id="systemChecks"></div>
           <div class="error" id="sysMsg" role="status"></div>
           <p class="hint">Which game's ancestries, classes, feats and gear this campaign offers. Tick both to use them together. A campaign code sets this for you.</p>
+          <div class="checks"><label><input type="checkbox" id="legacyOn"> Include legacy (OGL) options</label></div>
+          <p class="hint" id="legacyMsg" role="status">Off by default: heritages, backgrounds, feats, spells and gear printed only in the older books, tagged legacy. Tick it if your GM has turned those books on for your campaign; the bot leaves out a legacy feat whose book the campaign hasn't turned on.</p>
           <div class="checks" id="ruleChecks"></div>
           <div class="checks">
             <label><input type="checkbox" id="allowUncommon"> Uncommon options allowed</label>
@@ -117,7 +119,7 @@
           <h3>Books you own</h3>
           <p class="hint">Tick the books you own and the builder offers only their content (anything with no book is always offered). Nothing ticked means every book; the list of books your build needs then appears in the summary. Your ticks stay in this browser and travel in the recipe.</p>
           <details id="bookBox"><summary id="bookSummary">Every book</summary>
-            <div style="margin:6px 0"><button class="tbtn" id="bookClear" type="button">Every book (untick all)</button> <button class="tbtn" id="bookSociety" type="button">Society-legal books</button></div>
+            <div style="margin:6px 0"><button class="tbtn" id="bookClear" type="button">Every book (untick all)</button></div>
             <div id="bookChecks"></div>
           </details>
         </div>
@@ -240,11 +242,15 @@
 <script src="builder-items.js"></script>
 <script src="builder-books.js"></script>
 <script src="campaign-code.js"></script>
+<script src="legacy-content.js"></script>
 <script>
 (function () {
   "use strict";
   var BASE = { b: window.TG_BUILDER, i: window.TG_ITEMS }, EXTRA = {};                 /* Pathfinder 2e loads with the page; Starfinder 2e loads the first time it is ticked */
   var D = BASE.b, ITEMS = BASE.i;
+  /* Owner 2026-12-01: the legacy (OGL) tick -- builder-data-legacy.js + builder-items-legacy.js (and the feats / text files when needed) load only
+     when it is on; their rows join the Pathfinder 2e lists after the ORC ones and are tagged "legacy" (LEG holds their names). */
+  var legacyOn = TGLegacy.on("builder"), LEG = {};
   var SYS_NAMES = { pf2e: "Pathfinder 2e", sf2e: "Starfinder 2e" }, SYS_FILES = { sf2e: ["builder-data-sf2e.js", "builder-items-sf2e.js"] };
   var $ = function (id) { return document.getElementById(id); };
   var RULE_LABELS = { free_archetype: "Free Archetype", ancestry_paragon: "Ancestry Paragon", dual_class: "Dual Class", skill_paragon: "Skill Paragon",
@@ -265,7 +271,7 @@
 
   /* ---------------------------------------------------------------- books (D988) */
   var BOOK_COVERS = window.TG_BOOK_COVERS || {};                             /* family -> families it brings along (a hardcover's volumes, a book's web supplements), one way */
-  var BOOKS = window.TG_BOOKS || [];                                         /* docs/builder-books.js: [family, name, category, edition, society, system] */
+  var BOOKS = window.TG_BOOKS || [];                                         /* docs/builder-books.js: [family, name, category, edition, system] */
   var BOOK_KEY = "tg-builder-books", BOOK_CATS = { rulebook: "Rulebooks", "lost-omens": "Lost Omens", "adventure-path": "Adventure Paths", adventure: "Adventures", society: "Society", other: "Blogs and other" };
   function loadBooks() { try { var v = JSON.parse(window.localStorage.getItem(BOOK_KEY) || "[]"); return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string"; }) : []; } catch (e) { return []; } }
   function saveBooks() { try { window.localStorage.setItem(BOOK_KEY, JSON.stringify(S.books)); } catch (e) { /* private window or blocked storage: the ticks just don't persist */ } }
@@ -308,7 +314,8 @@
     return out;
   }
   function withText(kind, done) {                                            /* the text files are large, so they load the first time a choice needs one */
-    var files = TEXT_FILES[kind].filter(function (f) { return S.systems.indexOf(f[2]) >= 0; }), key = kind + ":" + S.systems.join(",");
+    var files = TEXT_FILES[kind].filter(function (f) { return S.systems.indexOf(f[2]) >= 0; }), key = kind + ":" + S.systems.join(",") + (legacyData() ? ":legacy" : "");
+    if (legacyData()) files = files.concat([kind === "feats" ? ["builder-text-feats-legacy.js", "TG_TEXT_FEATS_LEGACY", "pf2e"] : ["builder-text-legacy.js", "TG_TEXT_LEGACY", "pf2e"]]);
     if (textMerged[key]) { done(textMerged[key]); return; }
     if (textWaiting[key]) { textWaiting[key].push(done); return; }
     textWaiting[key] = [done];
@@ -351,6 +358,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "opt"; b.setAttribute("aria-pressed", e.name === selected ? "true" : "false");
       var t = document.createElement("span"); t.textContent = e.label || e.name; b.appendChild(t);
+      if (LEG[e.name]) { var lg = document.createElement("span"); lg.className = "tag"; lg.textContent = "legacy"; b.appendChild(lg); }
       if (e.rarity && e.rarity !== "common") { var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = e.rarity; b.appendChild(tag); }
       if (e.note) { var s = document.createElement("small"); s.textContent = e.note; b.appendChild(s); }
       b.addEventListener("click", function () { onPick(e.name); });
@@ -482,7 +490,43 @@
     lists.forEach(function (l) { (l || []).forEach(function (x) { var k = keyOf(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }); });
     return out;
   }
-  function mergeData() {                                                     /* D and ITEMS become what the ticked systems offer together; the first ticked system wins a name both have */
+  function legacyData() { return legacyOn && S.systems.indexOf("pf2e") >= 0 && window.TG_BUILDER_LEGACY ? window.TG_BUILDER_LEGACY : null; }
+  function addLegacy() {
+    LEG = {};
+    var L = legacyData(); if (!L) return;
+    var mark = function (list) { (list || []).forEach(function (x) { LEG[x.name] = 1; if (!x.sys) x.sys = "pf2e"; }); return list || []; };
+    var copy = function (o) { var c = {}; Object.keys(o).forEach(function (k) { c[k] = o[k]; }); return c; };
+    var m = copy(D), versatile = mark(L.versatile);
+    m.ancestries = D.ancestries.map(function (a) {
+      if (a.sys && a.sys !== "pf2e") return a;
+      var add = mark(L.heritages[a.name]).concat(versatile); if (!add.length) return a;
+      var c = copy(a); c.heritages = a.heritages.concat(add); return c;
+    }).concat(mark(L.ancestries).map(function (a) { mark(a.heritages); return a; }));
+    m.backgrounds = D.backgrounds.concat(mark(L.backgrounds));
+    m.feats = {}; Object.keys(D.feats).forEach(function (k) { m.feats[k] = D.feats[k].concat(mark(L.feats[k])); });
+    m.spells = {};
+    Object.keys(D.spells).forEach(function (t) {
+      m.spells[t] = {};
+      Object.keys(D.spells[t]).forEach(function (r) { var add = ((L.spells[t] || {})[r]) || []; add.forEach(function (x) { LEG[x[0]] = 1; }); m.spells[t][r] = D.spells[t][r].concat(add); });
+    });
+    var items = window.TG_ITEMS_LEGACY || []; items.forEach(function (x) { LEG[x[0]] = 1; });
+    D = m; ITEMS = ITEMS.concat(items);
+  }
+  function setLegacy(on) {
+    legacyOn = on; $("legacyOn").checked = on; TGLegacy.remember("builder", on);
+    if (!on) { $("legacyMsg").textContent = "Off: only ORC options. A legacy pick you had made is left out."; afterSystems(); return; }
+    var need = [["builder-data-legacy.js", "TG_BUILDER_LEGACY"], ["builder-items-legacy.js", "TG_ITEMS_LEGACY"]], left = need.length, failed = false;
+    $("legacyMsg").textContent = "Loading the legacy options…";
+    need.forEach(function (f) { TGLegacy.load(f[0], f[1], function (got) {
+      if (!got) failed = true;
+      if (--left) return;
+      if (failed) { legacyOn = false; $("legacyOn").checked = false; $("legacyMsg").textContent = "Couldn't load the legacy options. Check your connection and try again."; return; }
+      $("legacyMsg").textContent = "Legacy heritages, backgrounds, feats, spells and gear added, tagged legacy (Pathfinder 2e; Starfinder 2e has none). The bot keeps a legacy feat only if your campaign has its book turned on.";
+      afterSystems();
+    }); });
+  }
+  function mergeData() { mergeSystems(); addLegacy(); }
+  function mergeSystems() {                                                  /* D and ITEMS become what the ticked systems offer together; the first ticked system wins a name both have */
     var parts = S.systems.filter(systemSource).map(function (s) {
       var src = systemSource(s);
       ["ancestries", "backgrounds", "classes"].forEach(function (k) { tagAll(src.b[k], s); });
@@ -511,6 +555,7 @@
     mergeData(); FEATS = null; FEAT_BY = {}; featsLoading = false; ALL_NAMES = null;
     var dropped = false;                                                      /* a choice the ticked systems don't offer goes, with what hangs on it */
     if (S.ancestry && !curAncestry()) { S.ancestry = ""; S.heritage = ""; S.arrayKey = ""; S.ancestryFree = []; dropped = true; }
+    if (S.heritage && curAncestry() && !byName(curAncestry().heritages, S.heritage)) S.heritage = "";          /* a legacy heritage with the tick off */
     if (S.background && !curBackground()) { S.background = ""; S.bgBoosts = {}; dropped = true; }
     if (S.cls && !curClass()) { S.cls = ""; S.keyAttr = ""; S.groups = {}; S.free = []; S.skills = []; S.spells = {}; dropped = true; }
     if (dropped) { S.feats = {}; S.levels = {}; }
@@ -825,7 +870,7 @@
       shown++;
       (function (it) {
         var b = document.createElement("button"); b.type = "button"; b.className = "opt";
-        var t = document.createElement("span"); t.textContent = it[0]; b.appendChild(t);
+        var t = document.createElement("span"); t.textContent = it[0] + (LEG[it[0]] ? TGLegacy.TAG : ""); b.appendChild(t);
         var s = document.createElement("small"); s.textContent = it[4] + " · level " + it[1] + " · " + fmtPrice(it[2]) + (it[4] === "ammo" ? " per " + unitLabel(it) : "") + (it[3] ? " · bulk " + it[3] : ""); b.appendChild(s);
         b.addEventListener("click", function () {
           var have = S.gear.filter(function (g) { return g.name === it[0]; })[0];
@@ -892,7 +937,7 @@
         pool.forEach(function (p) {
           if (q && p[0].toLowerCase().indexOf(q) < 0) return;
           var on = picked.indexOf(p[0]) >= 0, b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.setAttribute("aria-pressed", on ? "true" : "false");
-          var t = document.createElement("span"); t.textContent = p[0]; b.appendChild(t); var s = document.createElement("small"); s.textContent = p[1]; b.appendChild(s);
+          var t = document.createElement("span"); t.textContent = p[0] + (LEG[p[0]] ? TGLegacy.TAG : ""); b.appendChild(t); var s = document.createElement("small"); s.textContent = p[1]; b.appendChild(s);
           b.addEventListener("click", function () { if (on) picked.splice(picked.indexOf(p[0]), 1); else if (picked.length < need) picked.push(p[0]); refresh(); });
           list.appendChild(b);
         });
@@ -914,11 +959,12 @@
     if (featsLoading) return;
     featsLoading = true;
     var files = [["builder-feats.js", "TG_FEATS", "pf2e"], ["builder-feats-sf2e.js", "TG_FEATS_SF2E", "sf2e"]].filter(function (f) { return S.systems.indexOf(f[2]) >= 0; });
+    if (legacyData()) files.push(["builder-feats-legacy.js", "TG_FEATS_LEGACY", "legacy"]);
     var left = files.length, failed = false, rows = [];
     function finish() {
       featsLoading = false;
       if (failed) { $("levelsBox").textContent = "Couldn't load the feat list. Reload the page to try again."; return; }
-      files.forEach(function (f) { (window[f[1]] || []).forEach(function (r) { rows.push({ name: r[0], display: r[1] || r[0], level: r[2], cat: r[3], rarity: r[4], traits: r[5], arch: r[6], ded: !!r[7], prereq: r[8], summary: r[9], rep: !!r[10], trains: r[11] || [], lore: r[12] || "", first: !!r[13], b: r[14], sys: f[2] }); }); });
+      files.forEach(function (f) { (window[f[1]] || []).forEach(function (r) { rows.push({ name: r[0], display: r[1] || r[0], level: r[2], cat: r[3], rarity: r[4], traits: r[5], arch: r[6], ded: !!r[7], prereq: r[8], summary: r[9], rep: !!r[10], trains: r[11] || [], lore: r[12] || "", first: !!r[13], b: r[14], sys: f[2] === "legacy" ? "pf2e" : f[2] }); if (f[2] === "legacy") LEG[r[0]] = 1; }); });
       FEATS = mergeNamed([rows], function (f) { return f.name; });
       FEATS.forEach(function (f) { FEAT_BY[f.name] = f; });
       ALL_NAMES = null; done();
@@ -1329,7 +1375,7 @@
 
   function bookFamilies() {                                                  /* one row per family with content in the ticked systems, by category */
     var seen = {}, out = [];
-    BOOKS.forEach(function (r) { if (S.systems.indexOf(r[5]) >= 0 && !seen[r[0]]) { seen[r[0]] = 1; out.push(r); } });
+    BOOKS.forEach(function (r) { if (S.systems.indexOf(r[4]) >= 0 && !seen[r[0]]) { seen[r[0]] = 1; out.push(r); } });
     return out;
   }
   function renderBookChecks() {
@@ -1337,7 +1383,7 @@
     var rows = bookFamilies();
     S.systems.forEach(function (sys) {
       Object.keys(BOOK_CATS).forEach(function (cat) {
-        var mine = rows.filter(function (r) { return r[5] === sys && r[2] === cat; });
+        var mine = rows.filter(function (r) { return r[4] === sys && r[2] === cat; });
         if (!mine.length) return;
         var det = document.createElement("details"), sum = document.createElement("summary"), grid = el("div", "checks");
         if (cat === "rulebook" || cat === "lost-omens") det.open = true;
@@ -1347,8 +1393,8 @@
           var l = document.createElement("label"), c = document.createElement("input");
           c.type = "checkbox"; c.checked = S.books.indexOf(r[0]) >= 0; c.dataset.fam = r[0];
           c.addEventListener("change", function () { if (c.checked) { if (S.books.indexOf(r[0]) < 0) S.books.push(r[0]); } else toggleOff(r[0]); saveBooks(); refresh(); renderItems(); });
-          l.appendChild(c); l.appendChild(document.createTextNode(" " + r[1] + (r[4] ? " ✦" : "")));
-          l.title = [r[3], r[4] ? "Society legal" : ""].filter(Boolean).join(" · ");
+          l.appendChild(c); l.appendChild(document.createTextNode(" " + r[1]));
+          l.title = r[3] || "";
           grid.appendChild(l);
         });
         det.appendChild(grid); box.appendChild(det);
@@ -1393,12 +1439,6 @@
     list.forEach(function (n) { box.appendChild(el("div", "", n.label + ": " + n.names.slice(0, 6).join(", ") + (n.names.length > 6 ? " and " + (n.names.length - 6) + " more" : ""))); });
   }
   $("bookClear").addEventListener("click", function () { S.books = []; saveBooks(); renderBookChecks(); refresh(); renderItems(); });
-  $("bookSociety").addEventListener("click", function () {
-    S.books = bookFamilies().filter(function (r) { return r[4]; }).map(function (r) { return r[0]; });
-    /* owner 2026-11-14: society legality is the books, not rarity -- uncommon and rare are open */
-    S.allowUncommon = true; S.allowRare = true; $("allowUncommon").checked = true; $("allowRare").checked = true;
-    saveBooks(); renderBookChecks(); refresh(); renderItems();
-  });
 
   function refresh() { syncRuleChecks(); renderAncestry(); renderBackground(); renderClass(); renderFree(); renderSkills(); renderFeats(); renderSpells(); renderLevels(); renderSummary(); renderBooks(); }
 
@@ -1509,7 +1549,7 @@
       return new Promise(function (resolve) { setSystems(systems, resolve); }).then(function () {
         renderBookChecks();
         var skipped = applyRecipe(doc);
-        msg.textContent = "Opened " + (S.name || "the recipe") + ", level " + (doc.level || 1) + "." + (skipped.length ? " Not found in this page's lists, so left out: " + skipped.join(", ") + "." : "")
+        msg.textContent = "Opened " + (S.name || "the recipe") + ", level " + (doc.level || 1) + "." + (skipped.length ? " Not found in this page's lists, so left out: " + skipped.join(", ") + "." + (legacyOn ? "" : " If any are legacy (OGL) options, tick Include legacy (OGL) options and open the file again.") : "")
           + (doc.reconstructed ? " This recipe was worked out from the character's sheet (no build history was recorded): check the boosts, skills and feats." : "");
       });
     }).catch(function (e) { LOADED = null; msg.textContent = e.message || "Couldn't open that file."; }).then(function () { input.value = ""; });
@@ -1565,6 +1605,9 @@
     set(false); panel.insertBefore(btn, head.nextSibling);
   });
   buildRuleChecks(); renderBookChecks(); refresh(); renderItems(); renderGear();
+  $("legacyOn").checked = legacyOn;
+  $("legacyOn").addEventListener("change", function () { setLegacy(this.checked); });
+  if (legacyOn) setLegacy(true);
 }());
 </script>
 <script>

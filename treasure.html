@@ -119,6 +119,7 @@
         <div class="panel controls">
         <div class="checks" id="sysChecks" role="group" aria-label="Game systems"><span class="tiny-label">Game system</span>
           <label><input type="checkbox" value="pf2e"> Pathfinder 2e</label><label><input type="checkbox" value="sf2e"> Starfinder 2e</label><span class="hint" id="sysMsg" role="status"></span></div>
+        <div class="checks"><label><input type="checkbox" id="legacyOn"> Include legacy (OGL) items</label><span class="hint" id="legacyMsg" role="status">Off by default: the loot tables also roll items printed only in the older books, marked (legacy).</span></div>
         <div class="grid4">
           <label>Party level<input type="number" id="level" min="1" max="20"></label>
           <label>Players<input type="number" id="players" min="1" max="10"></label>
@@ -146,6 +147,7 @@
 
 <script src="town-loot-data.js"></script>
 <script src="treasure-file.js"></script>
+<script src="legacy-content.js"></script>
 <script>
 (function () {
   "use strict";
@@ -162,6 +164,27 @@
   try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.level) state = saved; } catch (e) { /* private window */ }
   if (!state.systems || !state.systems.length) state.systems = ["pf2e"];
   if (state.plan) TF.ensure(state.plan);                 // master step 140: an older saved plan gets its name and list ids here
+
+  // ---------- legacy (OGL) items (owner 2026-12-01) ----------
+  // town-loot-data-legacy.js loads only when the tick is on: its items follow this file's (an index past them is a legacy item) and its
+  // loot tables -- the same tables with their legacy entries kept -- replace the ORC ones while the tick is on.
+  var BASE_N = D.items.length, BASE_TR = TR, legacyOn = TGLegacy.on("treasure");
+  function applyLegacy() {
+    var L = window.TG_TOWN_LEGACY;
+    if (legacyOn && L) { ITEMS = D.items.concat(L.items); TR = { byLevel: BASE_TR.byLevel, tables: L.tables }; }
+    else { ITEMS = D.items; TR = BASE_TR; }
+    typical = {}; known = null;
+  }
+  function setLegacy(on) {
+    legacyOn = on; $("legacyOn").checked = on; TGLegacy.remember("treasure", on);
+    if (!on) { applyLegacy(); $("legacyMsg").textContent = "Off: the loot tables roll ORC items only. Items already rolled stay until you roll again."; return; }
+    $("legacyMsg").textContent = "Loading the legacy items…";
+    TGLegacy.load("town-loot-data-legacy.js", "TG_TOWN_LEGACY", function (L) {
+      if (!L) { legacyOn = false; $("legacyOn").checked = false; $("legacyMsg").textContent = "Couldn't load the legacy items. Check your connection and try again."; return; }
+      applyLegacy();
+      $("legacyMsg").textContent = "The loot tables now also roll legacy items, marked (legacy). Roll treasure to use them.";
+    });
+  }
 
   // ---------- game systems (D1053) ----------
   // There are no Starfinder treasure tables, so a Starfinder slot is a random Starfinder item of the slot's level and kind (permanent:
@@ -217,7 +240,8 @@
       var r = rollOnce(key);
       if (r[3] < 0 || allowed(ITEMS[r[3]][4])) {
         var it = r[3] >= 0 ? ITEMS[r[3]] : null;
-        return { name: it ? it[0] : r[2], level: it ? it[1] : level, price: it ? it[2] : typicalPrice(key), estimate: !it, rarity: it ? it[4] : "", kind: kind, table: level };
+        return { name: it ? it[0] : r[2], level: it ? it[1] : level, price: it ? it[2] : typicalPrice(key), estimate: !it, rarity: it ? it[4] : "", kind: kind, table: level,
+                 legacy: r[3] >= BASE_N || undefined };
       }
     }
     return null;
@@ -310,7 +334,7 @@
     p.encounters.forEach(function (e, i) {
       var rows = e.items.map(function (it, j) {
         var name = it.estimate ? esc(it.name) + ' <span class="rar est" title="A rune or material: pick the base item">choose base item</span>'
-          : '<a href="' + (it.sys === "sf2e" ? "https://2e.aonsrd.com" : "https://2e.aonprd.com") + '/Search.aspx?q=' + encodeURIComponent(it.name) + '" target="_blank" rel="noopener">' + esc(it.name) + "</a>" +
+          : '<a href="' + (it.sys === "sf2e" ? "https://2e.aonsrd.com" : "https://2e.aonprd.com") + '/Search.aspx?q=' + encodeURIComponent(it.name) + '" target="_blank" rel="noopener">' + esc(it.name) + "</a>" + (it.legacy ? TGLegacy.TAG : "") +
             (it.rarity && it.rarity !== "common" ? ' <span class="rar ' + it.rarity + '">' + it.rarity + "</span>" : "");
         return "<tr><td>" + name + "</td><td>" + (it.kind === "permanent" ? "Permanent" : "Consumable") + "</td><td>" + it.level + "</td><td>" + (it.estimate ? "≈ " : "") + gp(it.price) +
           '</td><td>' + (e.given ? "" : '<button type="button" class="die" data-reroll="' + i + ":" + j + '" title="Roll this item again" aria-label="Roll this item again">🎲</button>') + "</td></tr>";
@@ -330,7 +354,7 @@
     var out = [(p.name || "Level " + p.level + " treasure") + ": level " + p.level + ", " + p.players + " players, " + p.encounters.length + " encounters", ""];
     p.encounters.forEach(function (e, i) {
       out.push((e.label || "Encounter " + (i + 1)) + " (about " + gp(e.value) + ")" + (e.given ? " -- given in Discord" : ""));
-      e.items.forEach(function (it) { out.push("  - " + it.name + " (" + it.kind + ", level " + it.level + ", " + (it.estimate ? "about " : "") + gp(it.price) + ")" + (it.rarity && it.rarity !== "common" ? " [" + it.rarity + "]" : "")); });
+      e.items.forEach(function (it) { out.push("  - " + it.name + (it.legacy ? TGLegacy.TAG : "") + " (" + it.kind + ", level " + it.level + ", " + (it.estimate ? "about " : "") + gp(it.price) + ")" + (it.rarity && it.rarity !== "common" ? " [" + it.rarity + "]" : "")); });
       out.push("  - Coin: " + gp(e.coin), "");
     });
     return out.join("\n");
@@ -375,6 +399,9 @@
     }
     render();
   });
+  $("legacyOn").addEventListener("change", function (e) { setLegacy(e.target.checked); });
+  $("legacyOn").checked = legacyOn;
+  if (legacyOn) setLegacy(true);
   applySystems();
   if (state.systems.indexOf("sf2e") >= 0) { $("plan").innerHTML = '<p class="hint">Loading…</p>'; setSystems(state.systems); }
   else render();

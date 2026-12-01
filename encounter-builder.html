@@ -31,6 +31,7 @@
   .rar { font: 600 10.5px "IBM Plex Mono", monospace; text-transform: uppercase; border-radius: 3px; padding: 1px 5px; margin-left: 4px; border: 1px solid var(--line-strong); color: var(--text-2); }
   .rar.uncommon { border-color: #c45f24; color: #c45f24; } .rar.rare { border-color: #0b4f8a; color: #3b82c4; } .rar.unique { border-color: #6b4fbb; color: #8b6fdb; }
   .rar.custom { border-color: #6b4fbb; color: #8b6fdb; } .rar.adj { text-transform: none; }
+  .legacy-tag { color: var(--text-2); font-size: .9em; }
   .seg3 { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
   .seg3 button { border: 0; background: var(--ground); color: var(--text-2); padding: 3px 8px; font: 600 11.5px "IBM Plex Mono", monospace; cursor: pointer; }
   .seg3 button.on { background: var(--accent); color: #fff; }
@@ -147,6 +148,7 @@
                 <label>Trait<select id="trait"><option value="">Any trait</option></select></label>
                 <label>Source<select id="source"><option value="">All sources</option></select></label>
               </div>
+              <div class="checks"><label><input type="checkbox" id="legacy"> Include legacy (OGL) creatures</label><span class="hint" id="legacyHint">Off by default: creatures printed only in the older books, marked (legacy). In Discord a campaign plays them once the GM turns their book on in the rules panel.</span></div>
               <div class="table-scroll"><table class="stock"><thead><tr><th>Creature</th><th>Level</th><th>Version</th><th></th></tr></thead><tbody id="results"></tbody></table></div>
               <div class="more" id="resultsMore"></div>
             </div>
@@ -184,6 +186,7 @@
   </main>
 </div>
 <script src="encounter-data.js"></script>
+<script src="legacy-content.js"></script>
 <script>
 (function () {
   "use strict";
@@ -215,7 +218,7 @@
   function rarityOk(r) { return r === "common" || (r === "uncommon" && state.uncommon) || (r === "rare" && state.rare) || (r === "unique" && state.unique); }
   function fillFilters() {
     var traits = {}, sources = {};
-    D.creatures.forEach(function (c) { if (!systemOk(c[4])) return; sources[c[5]] = 1; c[6].forEach(function (t) { traits[t] = (traits[t] || 0) + 1; }); });
+    D.creatures.forEach(function (c) { if (!systemOk(c[4]) || (isLegacy(c) && !legacyOn)) return; sources[c[5]] = 1; c[6].forEach(function (t) { traits[t] = (traits[t] || 0) + 1; }); });
     var tlist = Object.keys(traits).filter(function (t) { return traits[t] >= 5; }).sort();
     $("trait").innerHTML = '<option value="">Any trait</option>' + tlist.map(function (t) { return '<option' + (t === state.trait ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("");
     $("source").innerHTML = '<option value="">All sources</option>' + Object.keys(sources).map(Number).sort(function (a, b) { return D.packs[a].localeCompare(D.packs[b]); })
@@ -230,18 +233,44 @@
     var q = state.q.trim().toLowerCase(), lo = -99, hi = 99;
     if (state.range !== "any") { lo = state.level - +state.range; hi = state.level + +state.range; }
     var hits = D.creatures.filter(function (c) {
-      return systemOk(c[4]) && rarityOk(c[3]) && c[2] >= lo && c[2] <= hi && (!q || c[1].toLowerCase().indexOf(q) >= 0)
+      return systemOk(c[4]) && (legacyOn || !isLegacy(c)) && rarityOk(c[3]) && c[2] >= lo && c[2] <= hi && (!q || c[1].toLowerCase().indexOf(q) >= 0)
         && (!state.trait || c[6].indexOf(state.trait) >= 0) && (state.source === "" || String(c[5]) === String(state.source));
     });
     $("results").innerHTML = hits.slice(0, SHOW).map(function (c) {
       var rar = c[3] === "common" ? "" : '<span class="rar ' + c[3] + '">' + c[3] + "</span>";
-      return "<tr><td>" + esc(c[1]) + rar + '<span class="src">' + esc(c[6].slice(0, 4).join(" ")) + " · " + esc(D.packs[c[5]]) + (state.system === "both" ? " · " + (c[4] === "sf2e" ? "SF2e" : "PF2e") : "") +
+      return "<tr><td>" + esc(c[1]) + legacyMark(isLegacy(c)) + rar + '<span class="src">' + esc(c[6].slice(0, 4).join(" ")) + " · " + esc(D.packs[c[5]]) + (state.system === "both" ? " · " + (c[4] === "sf2e" ? "SF2e" : "PF2e") : "") +
         '</span></td><td class="lvl">' + c[2] + "</td><td>" + seg(c[0]) + '</td><td><button type="button" class="add" data-add="' + esc(c[0]) + '">Add</button></td></tr>';
     }).join("") || '<tr><td colspan="4" class="hint">No creature matches. Widen the level, or tick Uncommon / Rare.</td></tr>';
     $("resultsMore").textContent = hits.length > SHOW ? "Showing " + SHOW + " of " + hits.length + " -- search to narrow it." : "";
   }
   var byKey = {};
   D.creatures.forEach(function (c) { byKey[c[0]] = c; });
+
+  // ---------- legacy (OGL) creatures: encounter-data-legacy.js, loaded only when the tick is on (owner 2026-12-01) ----------
+  var BASE_PACKS = D.packs.length, legacyOn = false, legacyMerged = false;
+  function isLegacy(c) { return !!(c && c[7]); }
+  function legacyMark(on) { return on ? '<span class="legacy-tag">' + TGLegacy.TAG + "</span>" : ""; }
+  function mergeLegacy(L) {
+    if (legacyMerged || !L) return;
+    legacyMerged = true;
+    var off = D.packs.length;
+    L.packs.forEach(function (p) { D.packs.push(p); });
+    L.creatures.forEach(function (c) { c[5] += off; c[6] = c[6].filter(function (t) { return !ALIGN[t]; }); c[7] = 1; byKey[c[0]] = c; });
+    D.creatures = D.creatures.concat(L.creatures).sort(function (a, b) {
+      var x = a[1].toLowerCase(), y = b[1].toLowerCase(); return x < y ? -1 : x > y ? 1 : a[2] - b[2]; });
+  }
+  function setLegacy(on) {
+    legacyOn = on; $("legacy").checked = on; TGLegacy.remember("encounter", on);
+    if (!on) { if (state.source !== "" && +state.source >= BASE_PACKS) state.source = ""; render(); return; }
+    if (legacyMerged) { render(); return; }
+    $("legacyHint").textContent = "Loading the legacy creatures...";
+    TGLegacy.load("encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
+      if (!L) { legacyOn = false; $("legacy").checked = false; $("legacyHint").textContent = "Couldn't load the legacy creatures. Try again."; return; }
+      mergeLegacy(L);
+      $("legacyHint").textContent = L.creatures.length + " legacy creatures added, marked (legacy). In Discord a campaign plays them once the GM turns their book on in the rules panel.";
+      render();
+    });
+  }
 
   // ---------- custom creatures (the NPC builder's file) ----------
   function renderCustoms() {
@@ -273,7 +302,7 @@
       if (diff > 4) warn.push(esc(e.name) + " is more than 4 levels above the party -- past what the budget can rate.");
       if (diff < -4) warn.push(esc(e.name) + " is more than 4 levels below the party: it counts at the table's lowest, " + each + " XP.");
       var adj = e.adjustment === "normal" ? "" : '<span class="rar adj">' + e.adjustment + "</span>";
-      return "<tr><td>" + esc(e.name) + adj + (e.source === "custom" ? '<span class="rar custom">custom</span>' : "") + '</td><td class="lvl">' + lvl +
+      return "<tr><td>" + esc(e.name) + legacyMark(e.legacy || isLegacy(byKey[e.key])) + adj + (e.source === "custom" ? '<span class="rar custom">custom</span>' : "") + '</td><td class="lvl">' + lvl +
         '</td><td><input type="number" class="qty" min="1" max="20" data-qty="' + i + '" value="' + e.count + '"></td><td>' + each + "</td><td>" + xp +
         '</td><td><button type="button" class="x" data-del="' + i + '" aria-label="Remove">✕</button></td></tr>';
     }).join("") || '<tr><td colspan="6" class="hint">Add creatures from the bestiary or your NPC builder file.</td></tr>';
@@ -337,7 +366,7 @@
     var t = e.target;
     if (t.dataset.seg) { state.picks[t.dataset.seg] = t.dataset.adj; renderResults(); renderCustoms(); save(); }
     else if (t.dataset.add) { var c = byKey[t.dataset.add];
-      addEntry({ source: "bestiary", key: c[0], name: c[1], level: c[2], adjustment: pick(c[0]), count: 1 }); renderList(); save(); }
+      addEntry({ source: "bestiary", key: c[0], name: c[1], level: c[2], adjustment: pick(c[0]), count: 1, legacy: isLegacy(c) || undefined }); renderList(); save(); }
     else if (t.dataset.addc != null) { var n = state.customs[+t.dataset.addc];
       addEntry({ source: "custom", npc: n, name: n.name, level: +n.level || 0, adjustment: pick("custom:" + t.dataset.addc), count: 1 }); renderList(); save(); }
     else if (t.dataset.del != null) { state.list.splice(+t.dataset.del, 1); renderList(); save(); }
@@ -366,10 +395,12 @@
         if (!d || d.format !== NPC_FORMAT || !Array.isArray(d.npcs)) { $("fileMsg").textContent = "That isn't an NPC builder file."; return; }
         state.customs = d.npcs.filter(function (n) { return n && n.name; }); $("fileMsg").textContent = state.customs.length + " creature(s) from the NPC builder."; render(); }); return; }
     else if (t.id === "encFile") { readFile(t, openEncounter); return; }
+    else if (t.id === "legacy") { setLegacy(t.checked); return; }
     else return;
     render();
   });
   render();
+  if (TGLegacy.on("encounter")) setLegacy(true);
 })();
 </script>
 </body>

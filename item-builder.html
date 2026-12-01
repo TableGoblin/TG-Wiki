@@ -150,6 +150,10 @@
           <label><input type="checkbox" value="sf2e"> Starfinder 2e</label>
           <span class="tiny" id="sysMsg" role="status"></span>
         </div>
+        <div class="inline-checks" id="legacyChecks">
+          <label><input type="checkbox" id="legacyOn"> Include legacy (OGL) items</label>
+          <span class="tiny" id="legacyMsg" role="status">Off by default: also start from weapons, armor, shields and worn items printed only in the older books, marked (legacy).</span>
+        </div>
         <div class="item-tabs" id="tabs"></div>
         <div class="layout">
           <div id="editor"></div>
@@ -186,6 +190,7 @@
 
 <script src="item-builder-data.js"></script>
 <script src="builder-items.js"></script>
+<script src="legacy-content.js"></script>
 <script>
 (function () {
   "use strict";
@@ -261,6 +266,23 @@
   function item() { return state.items[Math.min(state.current, state.items.length - 1)]; }
   function D(sys) { return DATA[sys] || DATA.pf2e; }
 
+  // ---------- legacy (OGL) items (owner 2026-12-01) ----------
+  // item-builder-data-legacy(-sf2e).js loads only when the tick is on: its rows are extra "Start from a printed ..." choices, marked
+  // (legacy); the comparisons and the bucket statistics stay the ORC items'. builder-items-legacy.js adds their names to the printed-name check.
+  var legacyOn = TGLegacy.on("items"), NOLEG = { weapons: [], armor: [], shields: [], equipment: [] };
+  function LD(sys) { return (legacyOn && window[sys === "sf2e" ? "TG_ITEMB_LEGACY_SF2E" : "TG_ITEMB_LEGACY"]) || NOLEG; }
+  function ensureLegacy() {
+    if (!legacyOn) return Promise.resolve();
+    var need = [["builder-items-legacy.js", "TG_ITEMS_LEGACY"], ["item-builder-data-legacy.js", "TG_ITEMB_LEGACY"]];
+    if (state.systems.indexOf("sf2e") >= 0) need.push(["item-builder-data-legacy-sf2e.js", "TG_ITEMB_LEGACY_SF2E"]);
+    if (need.every(function (f) { return !!window[f[1]]; })) return Promise.resolve();
+    $("legacyMsg").textContent = "Loading the legacy items…";
+    return Promise.all(need.map(function (f) { return new Promise(function (ok) { TGLegacy.load(f[0], f[1], ok); }); })).then(function (got) {
+      if (got.some(function (x) { return !x; })) { legacyOn = false; $("legacyOn").checked = false; $("legacyMsg").textContent = "Couldn't load the legacy items. Check your connection and try again."; }
+      else $("legacyMsg").textContent = "Legacy weapons, armor, shields and worn items added to Start from a printed item, marked (legacy).";
+    });
+  }
+
   // ---------- game systems ----------
   function sfReady() { return !!(window.TG_ITEMB_SF2E && window.TG_ITEMS_SF2E); }
   function ensureSystem(sys) {
@@ -275,7 +297,7 @@
     var boxes = document.querySelectorAll("#sysChecks input");
     for (var i = 0; i < boxes.length; i++) boxes[i].checked = state.systems.indexOf(boxes[i].value) >= 0;
     save();
-    if (state.systems.indexOf("sf2e") >= 0) ensureSystem("sf2e").then(render, function () {
+    if (state.systems.indexOf("sf2e") >= 0) ensureSystem("sf2e").then(ensureLegacy).then(render, function () {
       state.systems = state.systems.filter(function (s) { return s !== "sf2e"; }); if (!state.systems.length) state.systems = ["pf2e"]; render();
     });
     else render();
@@ -363,7 +385,7 @@
   function printedName(name) {
     var low = String(name || "").trim().toLowerCase();
     if (!low) return null;
-    var lists = [NAMES.pf2e, NAMES.sf2e];
+    var lists = [NAMES.pf2e, NAMES.sf2e, window.TG_ITEMS_LEGACY];
     for (var l = 0; l < lists.length; l++) for (var i = 0; lists[l] && i < lists[l].length; i++) if (String(lists[l][i][0]).toLowerCase() === low) return lists[l][i][0];
     return null;
   }
@@ -535,8 +557,10 @@
     $("tabs").innerHTML = html;
   }
   function baseOptions(it) {
-    var d = D(it.system), list = it.kind === "weapon" ? d.weapons : it.kind === "armor" ? d.armor : it.kind === "equipment" ? (d.equipment || []) : d.shields;
-    return '<option value="">Start from scratch</option>' + list.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0]) + "</option>"; }).join("");
+    var key = it.kind === "weapon" ? "weapons" : it.kind === "armor" ? "armor" : it.kind === "equipment" ? "equipment" : "shields";
+    var list = D(it.system)[key] || [], legacy = LD(it.system)[key] || [];
+    return '<option value="">Start from scratch</option>' + list.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0]) + "</option>"; }).join("")
+      + (legacy.length ? '<optgroup label="Legacy (OGL)">' + legacy.map(function (r, i) { return '<option value="L' + i + '">' + esc(r[0]) + TGLegacy.TAG + "</option>"; }).join("") + "</optgroup>" : "");
   }
   function renderEditor() {
     var it = item(), d = D(it.system), sysBtns = ["pf2e", "sf2e"].map(function (s) {
@@ -646,6 +670,7 @@
   function fromBase(it, idx) {
     var d = D(it.system), r;
     if (idx === "") return;
+    if (String(idx).charAt(0) === "L") { d = LD(it.system); idx = String(idx).slice(1); }
     if (it.kind === "weapon") { r = d.weapons[+idx]; it.category = r[1]; it.hands = r[2] === 2 ? "2" : "1"; it.die = r[4]; it.dtype = r[5] || it.dtype; it.group = r[6] || ""; it.range = r[7] || 0; it.traits = r[8].slice(); it.price = Math.round(r[9] / (it.system === "sf2e" ? 10 : 100)) || 0; }
     else if (it.kind === "armor") { r = d.armor[+idx]; it.category = r[1]; it.ac = r[2]; it.dex = r[3] == null ? "" : String(r[3]); it.check = r[4]; it.speed = r[5]; it.strength = r[6] == null ? "" : String(r[6]); it.bulk = r[7] === 0.1 ? "L" : String(r[7] || "-"); it.group = r[8] || ""; it.traits = r[9].slice(); }
     else if (it.kind === "equipment") { r = d.equipment[+idx]; it.level = r[1]; it.usage = USAGES[r[2]] ? r[2] : (usageGroup(r[2]) === "held" ? "held-in-one-hand" : "worn");
@@ -766,6 +791,13 @@
   });
 
   setSystems(state.systems && state.systems.length ? state.systems : ["pf2e"]);
+  $("legacyOn").checked = legacyOn;
+  $("legacyOn").addEventListener("change", function (e) {
+    legacyOn = e.target.checked; TGLegacy.remember("items", legacyOn);
+    if (!legacyOn) $("legacyMsg").textContent = "Off: only ORC printed items to start from.";
+    ensureLegacy().then(render);
+  });
+  if (legacyOn) ensureLegacy().then(render);
 })();
 </script>
 </body>

@@ -177,6 +177,10 @@
           <label><input type="checkbox" value="sf2e"> Starfinder 2e</label>
           <span class="tiny" id="sysMsg" role="status"></span>
         </div>
+        <div class="inline-checks" id="legacyChecks">
+          <label><input type="checkbox" id="legacyOn"> Include legacy (OGL) options</label>
+          <span class="tiny" id="legacyMsg" role="status">Off by default: weapons, damage runes, spells and gear printed only in the older books, marked (legacy).</span>
+        </div>
         <div class="npc-tabs" id="tabs"></div>
         <div class="layout">
           <div id="editor"></div>
@@ -247,6 +251,7 @@
 
 <script src="npc-builder-data.js"></script>
 <script src="builder-items.js"></script>
+<script src="legacy-content.js"></script>
 <script>
 (function () {
   "use strict";
@@ -269,7 +274,26 @@
   // ---------- game systems (D1053) ----------
   // Starfinder's weapons, spells, skills (Computers, Piloting) and gear load when first ticked; with both ticked the lists merge and a
   // Pathfinder name wins a shared one. The creature tables are the same GM Core numbers in both systems.
-  var BASE = { weapons: D.weapons, spells: D.spells, skills: D.skills, items: ITEMS };
+  var BASE = { weapons: D.weapons, spells: D.spells, skills: D.skills, items: ITEMS, runes: D.propertyRunes };
+  // Owner 2026-12-01: the legacy (OGL) tick -- npc-builder-data-legacy(-sf2e).js and builder-items-legacy.js load only when it is on; their
+  // weapons, runes, spells and gear join the lists after the ORC ones (an ORC name wins a shared one) and are marked (legacy) in the pickers.
+  var legacyOn = TGLegacy.on("npc"), LEG = {};
+  function legacyNeeds() { var n = [["npc-builder-data-legacy.js", "TG_NPC_LEGACY"], ["builder-items-legacy.js", "TG_ITEMS_LEGACY"]];
+    if (state.systems.indexOf("sf2e") >= 0) n.push(["npc-builder-data-legacy-sf2e.js", "TG_NPC_LEGACY_SF2E"]); return n; }
+  function legacyReady() { return legacyNeeds().every(function (f) { return !!window[f[1]]; }); }
+  function legMark(name) { return LEG[String(name).toLowerCase()] ? " (legacy)" : ""; }
+  function ensureLegacy(then) {
+    if (!legacyOn || legacyReady()) { then(); return; }
+    var need = legacyNeeds(), left = need.length, failed = false;
+    $("legacyMsg").textContent = "Loading the legacy options…";
+    need.forEach(function (f) { TGLegacy.load(f[0], f[1], function (data) {
+      if (!data) failed = true;
+      if (--left) return;
+      if (failed) { legacyOn = false; $("legacyOn").checked = false; $("legacyMsg").textContent = "Couldn't load the legacy options. Check your connection and try again."; }
+      else $("legacyMsg").textContent = "Legacy weapons, damage runes, spells and gear added, marked (legacy).";
+      then();
+    }); });
+  }
   function sfReady() { return !!(window.TG_NPC_SF2E && window.TG_ITEMS_SF2E); }
   function loadScript(src) { return new Promise(function (ok, fail) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }); }
   function mergeNamed(lists, key) { var seen = {}, out = []; lists.forEach(function (l) { (l || []).forEach(function (x) { var k = key(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }); }); return out; }
@@ -278,6 +302,22 @@
     var sys = state.systems, sf = sys.indexOf("sf2e") >= 0 && sfReady(), pf = sys.indexOf("pf2e") >= 0 || !sf, S2 = window.TG_NPC_SF2E, parts = [];
     if (pf) parts.push({ weapons: BASE.weapons, spells: BASE.spells, skills: BASE.skills, items: BASE.items });
     if (sf) parts.push({ weapons: S2.weapons, spells: S2.spells, skills: S2.skills, items: window.TG_ITEMS_SF2E });
+    LEG = {}; D.propertyRunes = BASE.runes;
+    if (legacyOn && legacyReady()) {
+      var legs = [];
+      if (pf) legs.push({ weapons: window.TG_NPC_LEGACY.weapons, spells: window.TG_NPC_LEGACY.spells, skills: [], items: window.TG_ITEMS_LEGACY, runes: window.TG_NPC_LEGACY.propertyRunes });
+      if (sf) legs.push({ weapons: window.TG_NPC_LEGACY_SF2E.weapons, spells: window.TG_NPC_LEGACY_SF2E.spells, skills: [], items: [], runes: window.TG_NPC_LEGACY_SF2E.propertyRunes });
+      var ownNames = {};
+      parts.forEach(function (p) { [p.weapons, p.items].forEach(function (l) { (l || []).forEach(function (x) { ownNames[first(x)] = 1; }); });
+        Object.keys(p.spells).forEach(function (t) { Object.keys(p.spells[t]).forEach(function (r) { p.spells[t][r].forEach(function (x) { ownNames[first(x)] = 1; }); }); }); });
+      legs.forEach(function (l) {
+        [l.weapons, l.items, l.runes].forEach(function (list) { (list || []).forEach(function (x) { if (!ownNames[first(x)]) LEG[first(x)] = 1; }); });
+        Object.keys(l.spells).forEach(function (t) { Object.keys(l.spells[t]).forEach(function (r) { l.spells[t][r].forEach(function (x) { if (!ownNames[first(x)]) LEG[first(x)] = 1; }); }); });
+      });
+      parts = parts.concat(legs);
+      D.propertyRunes = mergeNamed([BASE.runes].concat(legs.map(function (l) { return l.runes; })), first);
+    }
+    RUNES = {}; D.propertyRunes.forEach(function (r) { RUNES[r[0]] = r; });
     D.weapons = mergeNamed(parts.map(function (p) { return p.weapons; }), first);
     D.skills = mergeNamed(parts.map(function (p) { return p.skills; }), function (k) { return k; });
     D.spells = {};
@@ -294,10 +334,10 @@
   function setSystems(list) {
     state.systems = list.length ? list : ["pf2e"];
     save();
-    if (state.systems.indexOf("sf2e") < 0 || sfReady()) { applySystems(); render(); return; }
+    if (state.systems.indexOf("sf2e") < 0 || sfReady()) { ensureLegacy(function () { applySystems(); render(); }); return; }
     $("sysMsg").textContent = "Loading the Starfinder 2e options…";
     Promise.all([loadScript("npc-builder-data-sf2e.js"), loadScript("builder-items-sf2e.js")]).then(function () {
-      $("sysMsg").textContent = ""; applySystems(); render();
+      $("sysMsg").textContent = ""; ensureLegacy(function () { applySystems(); render(); });
     }, function () {
       $("sysMsg").textContent = "Couldn't load the Starfinder 2e options. Check your connection and try again.";
       state.systems = state.systems.filter(function (s) { return s !== "sf2e"; }); if (!state.systems.length) state.systems = ["pf2e"]; save(); applySystems(); render();
@@ -483,7 +523,7 @@
       tierSeg("sd-" + i, T4, s.dmg.tier, "strike_damage", L) +
       '<input type="number" data-sdice="' + i + '" value="' + c.dice + '" min="0" max="12" title="Number of dice"></div>');
     if (s.kind === "weapon" && s.weapon) {
-      var runeOpts = ['<option value="">None</option>'].concat(D.propertyRunes.map(function (r) { return '<option value="' + esc(r[0]) + '"' + (r[0] === s.rune ? " selected" : "") + ">" + esc(r[0]) + " (+" + r[2] + r[3] + " " + esc(r[4]) + ", level " + r[1] + ")</option>"; }));
+      var runeOpts = ['<option value="">None</option>'].concat(D.propertyRunes.map(function (r) { return '<option value="' + esc(r[0]) + '"' + (r[0] === s.rune ? " selected" : "") + ">" + esc(r[0] + legMark(r[0])) + " (+" + r[2] + r[3] + " " + esc(r[4]) + ", level " + r[1] + ")</option>"; }));
       parts.push('<div class="grid3"><label>Potency rune<select data-s="potency" data-i="' + i + '">' + [0, 1, 2, 3].map(function (p) { return '<option value="' + p + '"' + (p === s.potency ? " selected" : "") + ">" + (p ? "+" + p : "None") + "</option>"; }).join("") + "</select></label>" +
         '<label>Striking rune<select data-s="striking" data-i="' + i + '">' + [["", "None"], ["striking", "Striking"], ["greater striking", "Greater"], ["major striking", "Major"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === s.striking ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>" +
         '<label>Property rune (damage)<select data-s="rune" data-i="' + i + '">' + runeOpts.join("") + "</select></label></div>" +
@@ -843,14 +883,14 @@
     var q = text.trim().toLowerCase(), hits = [];
     if (id === "gear") {
       if (q.length < 2) { box.innerHTML = ""; return; }
-      ITEMS.forEach(function (it) { if (hits.length < 40 && it[0].toLowerCase().indexOf(q) >= 0) hits.push('<button class="opt" type="button" data-pick="gear" data-name="' + esc(it[0]) + '">' + esc(it[0]) + "<small>" + esc(cap(it[4])) + ", level " + it[1] + "</small></button>"); });
+      ITEMS.forEach(function (it) { if (hits.length < 40 && it[0].toLowerCase().indexOf(q) >= 0) hits.push('<button class="opt" type="button" data-pick="gear" data-name="' + esc(it[0]) + '">' + esc(it[0] + legMark(it[0])) + "<small>" + esc(cap(it[4])) + ", level " + it[1] + "</small></button>"); });
     } else if (id.indexOf("weapon-") === 0) {
-      D.weapons.forEach(function (w) { if (hits.length < 40 && (!q || w[0].toLowerCase().indexOf(q) >= 0)) hits.push('<button class="opt" type="button" data-pick="' + id + '" data-name="' + esc(w[0]) + '">' + esc(w[0]) + "<small>d" + w[1] + " " + esc(w[2]) + (w[4] ? ", range " + w[4] + " ft" : "") + (w[3].length ? " · " + esc(w[3].join(", ")) : "") + "</small></button>"); });
+      D.weapons.forEach(function (w) { if (hits.length < 40 && (!q || w[0].toLowerCase().indexOf(q) >= 0)) hits.push('<button class="opt" type="button" data-pick="' + id + '" data-name="' + esc(w[0]) + '">' + esc(w[0] + legMark(w[0])) + "<small>d" + w[1] + " " + esc(w[2]) + (w[4] ? ", range " + w[4] + " ft" : "") + (w[3].length ? " · " + esc(w[3].join(", ")) : "") + "</small></button>"); });
     } else if (id.indexOf("spell-") === 0) {
       var c = npc().casting[+id.split("-")[1]], rank = +(c.pickRank || 0), lists = D.spells[c.tradition];
       for (var r = rank === 0 ? 0 : 1; r <= (rank === 0 ? 0 : rank); r++) {
         (lists[String(r)] || []).forEach(function (s) {
-          if (hits.length < 50 && (!q || s[0].toLowerCase().indexOf(q) >= 0)) hits.push('<button class="opt" type="button" data-pick="' + id + '" data-name="' + esc(s[0]) + '">' + esc(s[0]) + "<small>" + (r === 0 ? "cantrip" : "rank " + r) + (r < rank ? ", heightened to " + rank : "") + " · " + esc(s[1]) + "</small></button>");
+          if (hits.length < 50 && (!q || s[0].toLowerCase().indexOf(q) >= 0)) hits.push('<button class="opt" type="button" data-pick="' + id + '" data-name="' + esc(s[0]) + '">' + esc(s[0] + legMark(s[0])) + "<small>" + (r === 0 ? "cantrip" : "rank " + r) + (r < rank ? ", heightened to " + rank : "") + " · " + esc(s[1]) + "</small></button>");
         });
       }
     }
@@ -950,8 +990,15 @@
     for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) list.push(boxes[i].value);
     setSystems(list);
   });
+  document.getElementById("legacyOn").addEventListener("change", function (e) {
+    legacyOn = e.target.checked; TGLegacy.remember("npc", legacyOn);
+    if (!legacyOn) $("legacyMsg").textContent = "Off: weapons, damage runes, spells and gear printed only in the older books are hidden.";
+    ensureLegacy(function () { applySystems(); render(); });
+  });
+  $("legacyOn").checked = legacyOn;
   applySystems();
   render();
+  if (legacyOn && state.systems.indexOf("sf2e") < 0) ensureLegacy(function () { applySystems(); render(); });
   if (state.systems.indexOf("sf2e") >= 0) setSystems(state.systems);
 })();
 </script>
