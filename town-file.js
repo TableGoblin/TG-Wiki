@@ -16,7 +16,8 @@
   function clean(text, max) { return String(text == null ? "" : text).replace(/\s+/g, " ").trim().slice(0, max); }
   function cap1(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
-  // The page keeps a manner and a hook apart; the bot keeps one line, "Manner; hook." -- as a generated town's vendor reads.
+  // The page keeps a manner and a hook apart. Since D3246 the bot does too (vendors.hook, GM only) and a town file carries `hook`
+  // beside `personality` (the manner); an older file's (or a rolled town's) one line "Manner; hook." is split here.
   function joinPersonality(manner, hook) {
     manner = clean(manner, 300); hook = clean(hook, 300);
     if (!hook) return manner;
@@ -37,8 +38,9 @@
       var carry = s.carry || {}, v0 = carry.v0 || {};
       var vendors = [];
       if (clean(s.merchant, 60)) {
-        var first = { name: clean(s.merchant, 60), ancestry: clean(s.ancestry, 60), personality: joinPersonality(s.personality, s.notes),
+        var first = { name: clean(s.merchant, 60), ancestry: clean(s.ancestry, 60), personality: clean(s.personality, 300),
                       notes: v0.notes || "", attitude: v0.attitude || "indifferent" };
+        if (clean(s.notes, 300)) first.hook = clean(s.notes, 300);     // the GM's hook, apart: never shown to players in Discord
         if (v0.relations && v0.relations.length) first.relations = v0.relations;
         vendors.push(first);
       }
@@ -78,7 +80,8 @@
                   uncommon: false, seedChanged: false, adds: 0, shops: [] };
     TOWN_KEYS.forEach(function (k) { state[k] = t[k] ? String(t[k]) : ""; });
     (Array.isArray(data.shops) ? data.shops : []).forEach(function (s) {
-      var vendors = Array.isArray(s.vendors) ? s.vendors : [], v = vendors[0] || {}, split = splitPersonality(v.personality);
+      var vendors = Array.isArray(s.vendors) ? s.vendors : [], v = vendors[0] || {};
+      var split = clean(v.hook, 300) ? [clean(v.personality, 300), clean(v.hook, 300)] : splitPersonality(v.personality);
       var carry = { vendors: vendors.slice(1), v0: { notes: v.notes || "", attitude: v.attitude || "indifferent", relations: v.relations || [] },
                     rows: [] };
       var stock = [];

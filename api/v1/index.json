@@ -140,10 +140,10 @@
    "revision": "4d5ebe4d2813"
   },
   "town-file": {
-   "bytes": 10193,
+   "bytes": 10512,
    "file": "lib/town-file.mjs",
    "global": "TG_TOWN_FILE",
-   "revision": "c16322bdef46"
+   "revision": "9fdcef78f03c"
   },
   "town-gen": {
    "bytes": 23369,
