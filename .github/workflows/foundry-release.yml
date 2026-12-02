@@ -1,9 +1,10 @@
 # Release PF2e Table Goblin Tools (the Foundry VTT module in foundry/) when a tag module-vX.Y.Z is pushed. The "module-" prefix
 # keeps it apart from the site's own version labels (v0.NNNN, v0.NNNN.1).
 # Builds with foundry/tools/build_release.py (fresh data snapshot + vendored libraries from tablegoblin.com/api/v1, stamped
-# module.json, module.zip) and publishes module.json + module.zip as the GitHub Release's assets, so the stable manifest URL
-#   https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json
-# always points at the newest release. Nothing else in the repo (the site) is touched.
+# module.json, module.zip) and publishes module.json + module.zip as the GitHub Release's assets, then copies the release's module.json
+# to foundry-module/module.json on main, so the stable manifest URL
+#   https://tablegoblin.com/foundry-module/module.json
+# always points at the newest release (its "download" stays the release's module.zip). Nothing else in the site is touched.
 name: Foundry module release
 
 on:
@@ -33,4 +34,20 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" dist/module.json dist/module.zip \
             --title "PF2e Table Goblin Tools ${GITHUB_REF_NAME}" \
-            --notes "PF2e Table Goblin Tools ${GITHUB_REF_NAME}. Install in Foundry with the manifest URL https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/module.json -- changes: foundry/CHANGELOG.md."
+            --notes "PF2e Table Goblin Tools ${GITHUB_REF_NAME}. Install in Foundry with the manifest URL https://tablegoblin.com/foundry-module/module.json -- changes: foundry/CHANGELOG.md."
+
+      - name: Publish the manifest on the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          mkdir -p foundry-module
+          cp dist/module.json foundry-module/module.json
+          git add foundry-module/module.json
+          if git diff --cached --quiet; then
+            echo "foundry-module/module.json is already current"
+            exit 0
+          fi
+          git commit -m "Foundry module manifest: ${GITHUB_REF_NAME}"
+          git push origin main || { git pull --rebase origin main && git push origin main; }

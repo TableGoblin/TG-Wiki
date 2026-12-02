@@ -1,0 +1,51 @@
+{
+  "id": "pf2e-table-goblin-tools",
+  "title": "PF2e Table Goblin Tools",
+  "description": "Table Goblin's free GM tools inside Foundry VTT. Tools: a GM Screen with the rules a GM reaches for mid-session, critical hit / fumble cards drawn on a natural 20 or a critical attack, a town and shop generator that writes each town into the Journal and each shop as a stocked merchant, per-encounter monster parts and pocket trinkets left on defeated foes as flavor treasure, and a treasure planner that rolls a level's treasure for the party, splits it across encounters and hands each list to a character, the party or a loot actor. The rules data comes from tablegoblin.com (public files; nothing is sent, no login) and is saved in the browser, with a bundled copy for offline play.",
+  "version": "0.5.5",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Table Goblin",
+      "url": "https://tablegoblin.com"
+    }
+  ],
+  "socket": true,
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/tablegoblin.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {}
+      },
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  },
+  "url": "https://tablegoblin.com",
+  "manifest": "https://tablegoblin.com/foundry-module/module.json",
+  "download": "https://github.com/TableGoblin/TG-Wiki/releases/download/module-v0.5.5/module.zip",
+  "readme": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/README.md",
+  "changelog": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/CHANGELOG.md",
+  "bugs": "https://github.com/TableGoblin/TG-Wiki/issues",
+  "license": "LICENSE"
+}

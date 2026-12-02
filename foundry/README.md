@@ -68,7 +68,7 @@ More tools follow (NPC import).
 In Foundry's setup screen: **Add-on Modules -> Install Module**, paste this manifest URL and click Install:
 
 ```
-https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json
+https://tablegoblin.com/foundry-module/module.json
 ```
 
 Foundry VTT v14 (v13 also works). Enable the module in a world whose game system is `pf2e` or `sf2e` (the module stays idle in any

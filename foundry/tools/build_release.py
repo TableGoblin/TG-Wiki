@@ -129,10 +129,13 @@ def check(manifest: dict, files: list) -> list:
     return errors
 
 
+MANIFEST_URL = "https://tablegoblin.com/foundry-module/module.json"
+
+
 def stamp(manifest: dict, version: str, repo: str) -> dict:
     m = dict(manifest)
     m["version"] = version
-    m["manifest"] = f"https://github.com/{repo}/releases/latest/download/module.json"
+    m["manifest"] = MANIFEST_URL                     # the site's copy (foundry-module/module.json), updated by the release workflow
     m["download"] = f"https://github.com/{repo}/releases/download/module-v{version}/module.zip"
     return m
 

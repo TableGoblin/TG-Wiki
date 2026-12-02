@@ -42,7 +42,7 @@
     ]
   },
   "url": "https://tablegoblin.com",
-  "manifest": "https://github.com/TableGoblin/TG-Wiki/releases/latest/download/module.json",
+  "manifest": "https://tablegoblin.com/foundry-module/module.json",
   "download": "https://github.com/TableGoblin/TG-Wiki/releases/download/module-v0.5.5/module.zip",
   "readme": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/README.md",
   "changelog": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/CHANGELOG.md",
