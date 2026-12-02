@@ -2176,27 +2176,11 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <p><strong>You can't buy out in the woods.</strong> <code>/tgshop</code> refuses outright with no active town set — a shop typed by hand from a different town is refused too, not just left off the list. Set one with <code>/tgtown set_active</code> once the party reaches a settlement.</p>
         </div>
 
-        <p class="dm-caption">Browsing a settlement, then one shop's shelves — mock-ups, not live screenshots.</p>
+        <div class="shots">
+          <figure><a href="tgtown_view.png" target="_blank" rel="noopener"><img src="tgtown_view.png" alt="The tgtown view card for a town: level, size, region and its five shops with their vendors" loading="lazy"></a><figcaption><code>/tgtown view</code>: the active town&rsquo;s level, size and region, every shop with its specialty and vendor, and what is generally on sale.</figcaption></figure>
+        </div>
+        <p class="dm-caption">One shop&rsquo;s shelves — a mock-up, not a live screenshot.</p>
         <div class="dm-seq">
-          <div class="dm-msg">
-            <div class="dm-used">↳ used <code>/tgtown view</code></div>
-            <div class="dm-head"><span class="dm-avatar"></span><span class="dm-name">Table Goblin</span><span class="dm-tag">APP</span><span class="dm-time">Today at 8:51 AM</span></div>
-            <div class="dm-embed">
-              <h4>🏘️ Oakhaven</h4>
-              <div class="dm-line" style="color:var(--dc-text-3)">Nestled along the muddy banks of the Elderrun, Oakhaven is a lawless sanctuary built around an ancient, hollowed-out ironwood tree. River pirates, honest merchants, and exiles mingle freely beneath its shaded canopy.</div>
-              <div class="dm-fields">
-                <div class="dm-f"><b>Level</b><span>8</span></div>
-                <div class="dm-f"><b>Size</b><span>City</span></div>
-                <div class="dm-f"><b>Region</b><span>Elderrun</span></div>
-              </div>
-              <div class="dm-heading">Shops (4)</div>
-              <div class="dm-line">• <b>Anvil &amp; Ember</b> — weaponsmith +1</div>
-              <div class="dm-line">• <b>Oakhaven Emporium</b> — general</div>
-              <div class="dm-line">• <b>The Bubbling Crucible</b> — alchemist</div>
-              <div class="dm-line">• <b>The Gilded Cuirass</b> — armorer</div>
-              <div class="dm-line" style="color:var(--dc-text-3)">Items of level 8 or lower are generally available here.</div>
-            </div>
-          </div>
           <div class="dm-msg">
             <div class="dm-used">↳ used <code>/tgshop view</code></div>
             <div class="dm-head"><span class="dm-avatar"></span><span class="dm-name">Table Goblin</span><span class="dm-tag">APP</span><span class="dm-time">Today at 8:52 AM</span></div>
@@ -2219,14 +2203,14 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <tbody>
               <tr><td>Village</td><td>0–1</td><td>A general store, and that's your lot.</td></tr>
               <tr><td>Town</td><td>2–4</td><td>Adds a smith and an armorer.</td></tr>
-              <tr><td>City</td><td>5–9</td><td>Adds the specialists — alchemist, jeweller.</td></tr>
+              <tr><td>City</td><td>5–9</td><td>Adds the specialists — alchemist, jeweler.</td></tr>
               <tr><td>Metropolis</td><td>10+</td><td>Everything, and sometimes two of something.</td></tr>
             </tbody>
           </table>
         </div>
         <p>
           The shop list is a ladder rather than a random draw, because the ordinary shop is the one
-          that always exists. A village with a jeweller and no provisioner is backwards.
+          that always exists. A village with a jeweler and no provisioner is backwards.
         </p>
 
 
