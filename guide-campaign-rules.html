@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campaign rules — Table Goblin Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>.plan-steps{padding-left:22px;margin:10px 0 14px}.plan-steps li{margin:0 0 9px;line-height:1.55}</style>
+<style>
+  /* Discord-style mockups (the Change Log's .dmock styles). Always dark, like Discord's default theme. */
+  .dmock { margin: 14px 0 6px; max-width: 560px; background: #313338; color: #dbdee1; border-radius: 8px; padding: 12px 14px;
+           font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; overflow: hidden; }
+  .dmock-cap { font-size: 12px; opacity: .75; margin: 2px 0 14px; }
+  .dmock-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .dmock-av { width: 32px; height: 32px; border-radius: 50%; background: #5865f2; color: #fff; object-fit: cover; flex: none; }
+  .dmock-name { color: #f2f3f5; font-weight: 600; }
+  .dmock-tag { background: #5865f2; color: #fff; font-size: 10px; font-weight: 600; border-radius: 3px; padding: 1px 4px; }
+  .dmock-text { margin: 0 0 6px 40px; }
+  .dmock-embed { margin-left: 40px; background: #2b2d31; border-left: 4px solid var(--dm-bar, #3182ce); border-radius: 4px; padding: 8px 12px 10px; }
+  .dmock-title { color: #f2f3f5; font-weight: 600; margin-bottom: 6px; }
+  .dmock-foot { font-size: 11px; opacity: .7; margin-top: 8px; }
+  .dmock-rows { margin: 6px 0 0 40px; display: grid; gap: 6px; }
+  .dmock-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dmock-b { border-radius: 4px; padding: 3px 10px; font-size: 13px; font-weight: 500; color: #fff; background: #4e5058; white-space: nowrap; }
+  .dmock-b.p { background: #5865f2; }
+  .dmock-b.s { background: #248046; }
+  .dmock-sel { border-radius: 4px; padding: 5px 10px; font-size: 13px; background: #1e1f22; color: #b5bac1; flex: 1 1 100%; }
+  @media (max-width: 480px) { .dmock-text, .dmock-embed, .dmock-rows { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="commands.html"><span>Commands</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="guide-campaign-rules.html" aria-current="page"><span>Campaign rules</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="challenge-builder.html"><span>Challenge builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Campaign rules</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Every setting your table can change, section by section. <a href="wiki.html">Back to the wiki</a></p>
+      </header>
+
+      <section id="guide">
+        <p>
+          <code>/tgm campaign_rules edit</code> opens a private panel — buttons and dropdowns, not a wall of
+          arguments — holding everything about how your table plays. <strong>Nothing is saved until you
+          press Save</strong>, and only the GM who opened it can touch it. On the GM dashboard, <b>📏 Rules</b> &rarr;
+          <b>✏️ Edit the rules</b> opens the same panel. <i>The command moved:</i> it was <code>/tgm campaign_rules</code>;
+          <code>campaign_rules</code> now holds three commands, <code>edit</code>, <code>export</code> and <code>import</code>.
+        </p>
+        <p>
+          The panel is in <strong>sections</strong>. Its first page sums up your rules, one line per section, with a button
+          for each: press one to see and change that section's rules on its own page of the same private message. Every
+          page ends in <b>◀ Rules</b> (back to the summary, keeping your changes), <b>Save</b> (saves every change on every
+          page at once) and <b>Cancel</b> (throws them all away). A section you have changed turns green, and a
+          <i>Changed, not saved yet</i> line names it, so you know what one Save will write.
+        </p>
+        <p class="dm-caption">The rules panel.</p>
+        <div class="shots">
+          <figure><a href="campaignrules.png" target="_blank" rel="noopener"><img src="campaignrules.png" alt="The campaign rules panel summary with a button for each section" loading="lazy"></a><figcaption>The main page sums up every section; pick one to change it. Nothing is saved until Save.</figcaption></figure>
+          <figure><a href="initiative.png" target="_blank" rel="noopener"><img src="initiative.png" alt="The Initiative page of the campaign rules panel" loading="lazy"></a><figcaption>Each section is its own page of dropdowns, here Initiative: merged creature initiative, ties and turn reminders.</figcaption></figure>
+          <figure><a href="campaignrules_import.png" target="_blank" rel="noopener"><img src="campaignrules_import.png" alt="Attaching a rules file to the import command" loading="lazy"></a><figcaption><code>/tgm campaign_rules import</code> takes a rules file exported from another campaign.</figcaption></figure>
+        </div>
+        <div class="cmds">
+          <div class="cmd-row"><div class="cmd">📚 Content</div><span class="badge b-gm">gm only</span>
+            <div class="desc">What players may pick from. One dropdown holds the <b>game systems</b> (Pathfinder 2e, Starfinder 2e or both, once Starfinder is installed; one always stays on) and <b>Uncommon options allowed</b> / <b>Rare options allowed</b> (common is always allowed). Two more dropdowns hold the <b>ancestry exceptions</b>, uncommon and rare: an exception flips the rule for that one ancestry, and the page says how many heritages and feats come with it. <b>Books</b> opens the books page (below); every book is allowed until you choose otherwise, in Society campaigns too. <b>📜 Legacy (OGL) books</b> opens the same kind of page for the older books still printed under the Open Game License (the Core Rulebook, Advanced Player's Guide, the Bestiaries, Lost Omens books, Adventure Paths and more): none is on by default, so players pick content under the ORC License only; tick a book to make its spells, feats, items and creatures pickable everywhere the books apply. Names keep Table Goblin's own forms. In Society play the button reads <b>Legacy books: all on (Society)</b>: every legacy book is on automatically (Society scenarios still use legacy creatures and items).</div></div>
+          <div class="cmd-row"><div class="cmd">🧙 Characters</div><span class="badge b-gm">gm only</span>
+            <div class="desc">How characters are built: one dropdown with <b>Free Archetype</b>, <b>Keep the dedication rule</b>, <b>Ancestry Paragon</b>, <b>Dual Class</b>, <b>Skill Paragon</b>, <b>Automatic Bonus Progression</b>, <b>Gradual Ability Boosts</b>, <b>Voluntary flaws (legacy)</b> and <b>Mythic</b> (locked in Society play); the <b>Party level</b> dropdown (how high players may level; no limit by default); and the level <b>new characters start at</b> (1 to 20).</div></div>
+          <div class="cmd-row"><div class="cmd">⚔️ Initiative</div><span class="badge b-gm">gm only</span>
+            <div class="desc">Everything about turn order: <b>Merge creature initiative</b> and <b>Party turn blocks</b> (one dropdown), the two tie rules and <b>Turn reminders</b>. <b>A player tied with an enemy</b>: <b>NPC First</b> (the standard rule, the default), <b>PC First</b>, or <b>Rollies</b> (the bot rolls a d20 for the player and one for the other side, the higher goes first, a tie rolls again, and the roll-off is posted). <b>Two players tied</b>: <b>Highest Perception</b> (the default; rollies if that ties too) or <b>Rollies</b>. An allied or neutral NPC tied with a player goes after the players. Creatures tied with creatures keep the usual order. A tie you settle yourself with <code>/tge tiebreak</code> before <code>/tge begin</code> is kept. <b>Turn reminders</b>: off, or remind a player whose turn has waited 1 to 48 hours (the GMs are alerted at twice that). Initiative rules apply from the next encounter.</div></div>
+          <div class="cmd-row"><div class="cmd">🎲 Table rules</div><span class="badge b-gm">gm only</span>
+            <div class="desc">How the table runs: <b>Relaxed Mounting</b>, <b>Boosted Reroll</b>, <b>Recall Knowledge to the GM</b> and <b>Recall Knowledge from the GM persona</b> (one dropdown); <b>Cost of living</b> (off, subsistence, comfortable, fine or extravagant); and the <b>GM dashboard</b> (off or on: a pinned summary in your GM channel, posted when you save it on and removed when you save it off).</div></div>
+          <div class="cmd-row"><div class="cmd">💎 Loot</div><span class="badge b-gm">gm only</span>
+            <div class="desc"><b>Salvage creature parts</b>, <b>Pocket trinkets</b> and its two filters (silly entries, story hooks). All four are unavailable in Society play: there the page says so and has no dropdown.</div></div>
+          <div class="cmd-row"><div class="cmd">🏘️ Towns and shops</div><span class="badge b-gm">gm only</span>
+            <div class="desc">What shops pay for gear: 25, 50 (the default), 75 or 100% of list price. Gems, art and trade goods always sell for full value. Then the <b>vendor house rules</b>, all off by default (no printed rule ties a price to how a vendor feels): <b>Vendor discounts</b> (a helpful or friendly vendor takes a little off), <b>Hostile vendors refuse</b> (a hostile vendor won't trade with that character), <b>Regular customers</b> and <b>Vendors notice</b>; <b>🪙 Vendor percentages</b> sets the helpful and friendly discounts (0-50%, 10 and 5 by default) and an unfriendly vendor's markup (0-100%, 0 = none). They only change what a purchase costs; the prices on the shelf never change. Unavailable in Society play, where the page holds only what shops pay.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgm campaign_rules edit</div><span class="badge b-gm">gm only</span>
+            <div class="desc">The <b>GM dashboard</b> (turn it on in <b>🎲 Table rules</b>) is a pinned summary in your GM channel: party HP and conditions, the fight, XP and treasure. Its buttons, for this campaign's GMs only, run the commands you would otherwise type: <b>📖 GM Screen</b>, <b>☕ Break</b> (a form; the break panel goes to the in-character channel), <b>🎁 Give</b> (pick the character, with Previous / More for long lists, then the kind of thing -- weapon, armor, shield, consumable, gear, ammunition, treasure, a property rune, gold (credits in a Starfinder campaign) or XP only -- then the item from that kind's list, paged with Previous / More and narrowed with <b>🔎 Search</b>, your campaign's homebrew included; then a short form: how many, a rune on a weapon or armor, XP, and whether the <i>Gave</i> line is shown at the table or only to you), <b>💎 Loot &amp; Treasure</b> (roll a find or see a level's budget, posted in the GM channel; with Salvage creature parts on, <b>🦴 Monster part</b> puts a creature part in the loot pool), <b>📜 Recap</b> (a private preview, posted to the in-character channel) and <b>🔍 Lookup</b> (only you see the answer). A second row of fight buttons follows the fight: <b>⚔️ Start a fight</b> (a form), then <b>➕ Add creature</b> (pick the side -- Party, Enemy or Neutral, as <code>/tge add</code>; enemies by default -- then the creatures), <b>🎲 Roll initiative</b>, <b>▶️ Begin</b> and <b>⏹️ End fight</b> while you set it up, and <b>⏭️ Next turn</b>, <b>➕ Add creature</b>, <b>⚠️ Condition</b> (pick who and which condition from paged lists, then its value and, if you like, the creature that caused it, paged in a big fight -- as <code>/tge condition</code>) and <b>⏹️ End fight</b> (it asks first) while it runs -- the same as the <code>/tge</code> commands, run in the fight's channel. The fifth row always holds <b>⚠️ Conditions</b>, the conditions menu: pick anyone in the campaign (the fight's creatures first, then the party and your creatures, paged) and see what they have &mdash; each condition with its value, what caused it, its DC and how long it lasts, and their timed bonuses and penalties &mdash; then <b>➕ Add</b> one (every condition, paged, with its value, how long it lasts and, in a fight, who caused it; or <b>Persistent damage</b>: an amount such as <code>2d6</code>, its type and the flat check's DC), pick one to <b>✏️ Change value</b> or <b>🗑️ Remove</b> it, remove a timed effect, or <b>💫 Bring back</b> a dead creature (a short form asks the Hit Points it returns with; wounded and doomed stay as they are). Every change has <b>↩️ Undo</b>; a change to a creature in the running fight is posted in the fight's channel, anything else only to you, with <b>📢 Tell the table</b>. With a fight being set up or running, the fifth row also holds <b>💥 Damage</b> (next to <b>🏷️ Traits</b>, always there: set a creature's traits, those with none listed first; the Fight field names any fighting creature with none): pick who, then a form with the amount, the damage type, what dealt it (a weapon, spell or creature), a spell's caster and one list for its tradition, a critical hit or nonlethal damage -- as <code>/tge damage</code>. A third row holds the tools -- without premium only their free options show (single NPCs -- narrative, combat or from the bestiary -- a CSV of NPCs and its template, removing and exporting homebrew), and the panel names the premium ones; <b>🗺️ Maps</b> is fully premium, so it is hidden without premium: <b>🗺️ Maps</b> (library, upload a map, use one on the fight, paint terrain, fog, save the fight's map), <b>👹 NPCs</b> (make one NPC -- a narrative NPC, a combat NPC with your numbers and GM Core's moderate ones for the rest, or a creature from the bestiary, picked from a paged list with <b>🔎 Search</b> -- build one step by step, or import a CSV or NPC builder file), <b>🧪 Homebrew</b> (add, edit, remove, import, export) and <b>📥 Import file</b> (an encounter, NPC, Map prep terrain, homebrew or campaign rules file, attached right in the form, or run the named command with the file). A fourth row: <b>📏 Rules</b> (a small private panel: <b>✏️ Edit the rules</b>, <b>📤 Export rules file</b>, <b>📥 Import rules file</b>), <b>👥 Players &amp; GMs</b> (add or remove players and GMs from a member picker; or <i>Make mythic now</i>: with the Mythic rule on, the characters named gain mythic power at once and pick a mythic calling on the sheet's Combat tab, Choices; <i>Remove mythic</i> takes it away again &mdash; calling and Mythic Points; their mythic feats are kept, unused, until they're made mythic again), <b>🌲 Environment</b> and <b>🌅 New session</b> (asks first, then gives every player character exactly 1 Hero Point &mdash; any left from last session go away &mdash; and, with the Mythic rule on, refills every mythic character's Mythic Points; once-per-session uses such as Mythic Echo come back; a short line is posted at the table), and <b>🎚️ Creature toggles</b> (the campaign's creatures with a situational toggle &mdash; those in the fight first; pick one to tick what's true now, privately, the same menu as on its sheet). Dashboards already pinned get the buttons on their next refresh. The rules panel runs itself automatically right after <code>campaign_create</code>, and is there whenever you want to change your mind. Saving also posts (and pins) the <b>campaign code</b> in your character channel: a short string such as <code>TG-BC3Y5-V95G5-0Y860</code> that carries your variant rules, rarity settings, rarity exceptions and party level. Give it to your players; the wiki's character builder will read it so they are only offered what your campaign allows. The pinned message updates itself whenever you change the rules or raise the party level.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgm campaign_rules export</div><span class="badge b-gm">gm only</span>
+            <div class="desc">Sends you, privately, this campaign's whole rule set as a <b>rules file</b> (<code>the-lantern-road.tgrules.json</code>), to import into another campaign so you don't pick every option again. Also the dashboard's <b>📏 Rules</b> &rarr; <b>📤 Export rules file</b>. It carries every setting of the rules panel, plus loot pacing (<code>/tgm loot_settings</code>) and automatic player saves (<code>/tgm auto_saves</code>). It never carries the campaign's name, its server, channels, GMs, players or characters, its party level (how far this party has got) or whether it is a Society campaign. It is not the campaign code: the code is for your players and the Character builder; the rules file is only for GMs. Free.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgm campaign_rules import <b>file</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc">Shows you, privately, what a rules file would change in the campaign you run it in, then <b>Apply</b> or <b>Cancel</b>; nothing changes until you press Apply (the buttons keep working for a week, even after a bot restart). Also the dashboard's <b>📏 Rules</b> &rarr; <b>📥 Import rules file</b>, or <b>📥 Import file</b> &rarr; <b>Campaign rules file</b>. A file with a bad value is refused whole, every problem listed. A setting the file leaves out stays as it is. What this campaign can't take is skipped and named: a rule locked in Society play, a game system that isn't installed, an ancestry or book the bot doesn't have, a starting level above your party level. Free.</div></div>
+        </div>
+        <div class="shots">
+          <figure><a href="campaignrules_import_confirm.png" target="_blank" rel="noopener"><img src="campaignrules_import_confirm.png" alt="The private preview of a rules file import with Apply and Cancel buttons" loading="lazy"></a><figcaption>Only you see the preview: every setting the file would change, old → new. Nothing changes until ✅ Apply.</figcaption></figure>
+        </div>
+        <div class="cmds">
+          <div class="cmd-row"><div class="cmd">/tgm levelup</div><span class="badge b-gm">gm only</span>
+            <div class="desc">Also sends each player a direct message with the new campaign code, their recipe files and how to level up. Opens the next level to your players: raises the party level by one and tells the channel. Players can't level a character past the party level, so you can't be surprised by someone running ahead. Set it to any level in the <b>Party level</b> dropdown on the panel's <b>🧙 Characters</b> page instead (a campaign starting at level 10 sets it once and lets everyone build up to it). It starts with no limit. At a Society table it only raises the table's top level (for building and checking out) and tells nobody to level: Society characters level by their XP.</div></div>
+          <div class="cmd-row"><div class="cmd">Books</div><span class="badge b-gm">gm only</span>
+            <div class="desc"><b>Books</b> on the <b>📚 Content</b> page opens the books page (<b>◀ Content</b> goes back): which books your players may build from. <b>Every book</b> is the default. Pick a category (Rulebooks, Lost Omens, Adventure Paths, Adventures, Society&hellip; for each game system), tick the books you allow (25 to a page, &#9664; / &#9654; for more), or use <b>Tick all here</b> / <b>Untick all here</b>. A legacy book and its remaster count as one book. Anything with no book is always available, and something printed in several books needs only one of them. The limit applies to building, levelling up, retraining, spell and feat pickers, daily preparation, the starting vendor, shop shelves and rolled treasure. Importing a character is never refused: anything from a book you didn't allow is listed as a warning for you to decide. The Society home campaigns are never limited.</div></div>
+        </div>
+
+        <h4>Optional rules</h4>
+        <p>
+          Tick the ones your table uses. <strong>The character builder and level-up follow them from the
+          start</strong>, so a player builds the right character the first time rather than patching it afterwards.
+        </p>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>Rule</th><th>What the bot does with it</th></tr></thead>
+            <tbody>
+              <tr><td><b>Free Archetype</b></td><td>An archetype feat at every even level. Nothing to pick at 1st — the builder says so, and the first one (a dedication) arrives at 2nd through <code>/tgchar levelup</code>.</td></tr>
+              <tr><td><b>Ancestry Paragon</b></td><td>A second 1st-level ancestry feat in the builder, then another at every odd level.</td></tr>
+              <tr><td><b>Skill Paragon</b></td><td>Adds a <em>Paragon Skill</em> step: the character is trained in it (or trains something else if they already were). At 3rd, 7th and 15th an extra increase for that skill is applied for you, and every common general feat requiring it is granted as they qualify.</td></tr>
+              <tr><td><b>Dual Class</b></td><td>Adds a <em>Second Class</em> step. The character gets both classes' features and specialisations, a class feat from each class that grants one at 1st, both key attribute boosts, the higher Hit Points, the better proficiencies, and both spellcastings if both classes cast.</td></tr>
+              <tr><td><b>Keep the dedication rule</b></td><td>With Free Archetype, a character still needs two feats from an archetype before taking another dedication.</td></tr>
+              <tr><td><b>Relaxed Mounting</b></td><td>Riding another PC, a familiar (not your own) or an Eidolon without Steed Form costs no extra action to remain mounted.</td></tr>
+              <tr><td><b>Automatic Bonus Progression</b></td><td>Potency, striking and resilient runes aren't bought, found or applied: your Strikes (and Fist) gain a potency bonus to hit at 2nd, 10th and 16th level, an extra damage die at 4th, 12th and 19th (the striking rune), your AC a potency bonus at 5th, 11th and 18th, and your saves one at 8th, 14th and 20th; Perception at 7th, 13th and 19th. A potency bonus stacks with item bonuses but not with another potency bonus. <b>Skill potency</b> (from 3rd) and the <b>attribute apex</b> (17th) are your picks: you're asked after a level-up, and <code>/tgretrain kind:Skill Potency (ABP)</code> changes them. A potency, striking or resilient rune you already have counts only if it is better (never both). If the GM turns the rule off, the Hit Points a Constitution apex gave are taken back &mdash; unless you carry a Constitution apex item (Belt of Long Life...). Shops stop stocking those runes, and <code>/tgchar weapon edit</code> and <code>armor edit</code> refuse to change them; property runes still work.</td></tr>
+              <tr><td><b>Gradual Ability Boosts</b></td><td>Instead of four boosts at 5th, 10th, 15th and 20th level, one boost at each level of the tier: 2nd to 5th, 7th to 10th, 12th to 15th and 17th to 20th. The level-up offers one boost and not an attribute you already boosted earlier in that tier (the bot checks this against the recipe it recorded for the character).</td></tr>
+              <tr><td><b>Voluntary flaws (legacy)</b></td><td>Off by default; Society campaigns may use it too. The old Core Rulebook rule (1st to 3rd printings): while building, a character may take two extra attribute flaws and gain one extra free boost. The builder (in Discord and on this site) adds an optional <em>Voluntary Flaws</em> step after the attribute boosts. The two flaws go on different attributes, except one your ancestry boosts by a fixed boost, which can take both; the extra boost can't go on an attribute your ancestry boosts unless a voluntary flaw went there.</td></tr>
+              <tr><td><b>Mythic</b></td><td>Off by default, and not available in Society campaigns. On, characters may take mythic options: feats with the mythic trait (the mythic destinies and their feats), mythic callings, spells and items, Mythic Points and mythic proficiency. On, the builder asks for a <b>mythic calling</b> (a level-up asks for one if the character has none yet, or the GM makes a character mythic at once from the dashboard's Players &amp; GMs form and the calling is picked on the sheet's Choices), and every even level from 2nd adds a <b>Mythic feat</b> slot &mdash; at 12th it is your <b>mythic destiny's dedication</b>, and the destiny's feats follow at 14th&ndash;20th. A mythic character has at most 3 Mythic Points and starts with 3; the GM dashboard's <b>🌅 New session</b> refills them. A Student of Apotheosis with a calling has <b>Mythic Echo</b> (a reaction: regain 1 Mythic Point, once per game session); its use comes back with New session, not daily preparations. Off, none of it is offered by the builder (in Discord and on this site), level-ups, retraining or the Combat tab, and what a character already has is kept but not used &mdash; innate spells a mythic feat gave and mythic items too (not on the sheet, not invested, no Strike or Use Item, not in the GM's Give list or a shop, and <code>/tgm give</code> refuses one), and Mythic Points can't be set &mdash; turn the rule on and it all comes back. A mythic creature has its own pool of Mythic Points (usually 3, as its stat block says): its actions that cost a Mythic Point spend one and are refused when the pool is empty, the GM sees <b>Mythic Points n/3</b> on the creature's action menu and can set the count there, and its Undying Myth or Mythic Ferocity is offered to the GM when it would die.</td></tr>
+              <tr><td><b>Merge creature initiative</b></td><td>Your enemy creatures (the GM's, on the enemy side) roll one initiative: a d20 plus their average Perception modifier, rounded down. Each creature still takes its own turn, one after another on that number, with its own turn post and its own start- and end-of-turn effects. A creature that joins the enemy side later takes the same number instead of rolling. Allies, companions, player characters and hazards roll their own. Turning it on or off applies from the next encounter. Not in the campaign code (the builder doesn't need it).</td></tr>
+              <tr><td><b>Party turn blocks</b></td><td>Off by default; Society campaigns may use it too. When the turn reaches two or more party members in a row in initiative, they take their turns in any order: the bot posts one <em>Party turn</em> message (who is waiting, who is done, who comes after the party) with a <b>take my turn</b> button for each member and a GM-only <b>Skip the rest</b>. Each player presses their own button when ready; their normal turn post follows, and ending it goes back to the party message. The last one left starts on their own, then initiative moves on. Party members are everyone on the party side, a GM-run ally included; companions, eidolons, familiars and other minions act on their master's turn and never split a block. The order taken inside a block never changes initiative. Applies from the next encounter. Not in the campaign code (the builder doesn't need it).</td></tr>
+              <tr><td><b>Salvage creature parts</b></td><td>Off by default, free, and not available in Society campaigns. A Table Goblin optional rule, not a Paizo one: after a fight the party may take named parts (no Price, can&rsquo;t be sold) from a dead enemy or neutral creature with one skill check per creature &mdash; see <a href="wiki.html#salvage">Salvage creature parts</a> under Loot. Not in the campaign code.</td></tr>
+              <tr><td><b>Pocket trinkets</b></td><td>Off by default, free, and not available in Society campaigns. A Table Goblin optional rule: a defeated creature with an ancestry (or a humanoid) may carry a worthless flavor trinket into the loot (a d4: on a 4). Two more ticks, <b>Trinkets: silly entries</b> and <b>Trinkets: story hooks</b>, both on, leave out the goofy ones or the ones that hint at a story &mdash; see <a href="wiki.html#trinkets">Pocket trinkets</a> under Loot. Not in the campaign code.</td></tr>
+              <tr><td><b>Boosted Reroll</b></td><td>A Hero Point reroll whose natural d20 comes up 10 or under gets +10 added to it: a 1 counts as 11, a 2 as 12, and so on up to a 10 counting as a natural 20 (which can be a critical success). A natural 11 or higher is used as rolled.</td></tr>
+              <tr><td><b>Recall Knowledge to the GM</b></td><td>On by default. A Recall Knowledge result (<code>&#123;rk&#125;</code>) goes to the GM channel with the roll and which answer is true, and a <b>Send to player</b> button shares it when the GM is ready. Off: the player gets the answer privately and straight away, with no roll shown.</td></tr>
+              <tr><td><b>Recall Knowledge from the GM persona</b></td><td>Off by default. When the GM presses <b>Send to player</b>, the answer is posted by the campaign's GM persona (the name and picture set with <code>/tgm persona</code>) instead of by Table Goblin. Without a GM persona it still comes from the bot.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Uncommon and rare</h4>
+        <p>
+          Common is always available. Uncommon and rare are two switches, <strong>both off to begin
+          with</strong> — which is stricter than it sounds, since only 8 of the game's 50 ancestries are
+          common. Turn on what your table allows.
+        </p>
+        <p>
+          Then there are <strong>ancestry exceptions</strong>: two dropdowns, one for the 20 uncommon
+          ancestries and one for the 22 rare ones. <strong>An exception flips the switch for that one
+          ancestry.</strong> With rare off, ticking Poppet makes Poppet available; with rare on, ticking
+          Poppet takes it away. An ancestry you allow brings <em>all</em> its heritages and ancestry
+          feats with it whatever their own rarity — and the panel tells you exactly how many uncommon or
+          rare ones that means before you save.
+        </p>
+        <div class="note">
+          <p><strong>Everything else follows the two switches.</strong> Backgrounds, heritages outside an allowed ancestry, feats, spells and items. Unique content is never offered at all — that is a GM handing it over by name.</p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a; see <a href="legal.html">Legal</a>.</span>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  // In-page links scroll the one continuous page themselves. Where the handbook is embedded (a sandboxed
+  // frame) the browser's own #anchor jump can fail or reload the frame, which read as "one screen per section".
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest && event.target.closest('a[href*="#"]');
+    if (!a) return;
+    var u = new URL(a.href, location.href);
+    if (u.pathname !== location.pathname || u.hash.length < 2) return;
+    var target = document.getElementById(u.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+</script>
+<script>
+  // Marks the rail link for whichever section is currently in view. Progressive: without
+  // JavaScript the links still jump, they just don't light up.
+  (function () {
+    var links = {}, order = [];
+    document.querySelectorAll('.rail-sub a').forEach(function (a) {
+      var id = new URL(a.href, location.href).hash.slice(1);
+      links[id] = a;
+      order.push(id);
+    });
+    var sections = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    var visible = new Set();
+    function paint() {
+      var current = order.filter(function (id) { return visible.has(id); })[0];
+      if (!current) return;
+      Object.keys(links).forEach(function (id) { links[id].classList.toggle('active', id === current); });
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { visible.add(entry.target.id); } else { visible.delete(entry.target.id); }
+      });
+      paint();
+    }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (section) { observer.observe(section); });
+  })();
+</script>
+<script>
+  // Live server status under the left rail's "Join the Discord" link, from
+  // Discord's own public widget.json (no auth, CORS-enabled). Stays hidden
+  // until a real response lands, and stays hidden on any failure -- the
+  // "Join the Discord" link is the real call to action either way, this
+  // is only a bonus.
+  (function () {
+    var box = document.getElementById('discordWidget');
+    if (!box) return;
+    fetch('https://discord.com/api/guilds/1541832648870076526/widget.json')
+      .then(function (r) { if (!r.ok) throw new Error('widget disabled'); return r.json(); })
+      .then(function (data) {
+        var avatarsEl = document.getElementById('dwAvatars');
+        var textEl = document.getElementById('dwText');
+        var members = Array.isArray(data.members) ? data.members : [];
+        var shown = members.slice(0, 5);
+        shown.forEach(function (m) {
+          if (!m.avatar_url) return;
+          var img = document.createElement('img');
+          img.src = m.avatar_url;
+          img.alt = '';
+          img.title = m.username || '';
+          img.loading = 'lazy';
+          avatarsEl.appendChild(img);
+        });
+        var extra = members.length - shown.length;
+        if (extra > 0) {
+          var more = document.createElement('span');
+          more.className = 'dw-more';
+          more.textContent = '+' + extra;
+          avatarsEl.appendChild(more);
+        }
+        var count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+        textEl.innerHTML = '<b>' + count + '</b> online' + (data.name ? ' in ' + data.name : '');
+        box.hidden = false;
+      })
+      .catch(function () { /* widget stays hidden -- Join the Discord link still works fine alone */ });
+  })();
+</script>
+
+</body>
+</html>

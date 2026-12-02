@@ -482,6 +482,7 @@ img { max-width: 100%; }
   /* ---------------- real screenshots (wiki) ---------------- */
   .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px 18px; margin: 12px 0 24px; align-items: start; }
   .shots.one { grid-template-columns: minmax(0, 560px); }
+  .guide-link { margin: 4px 0 18px; } .guide-link a { font-weight: 600; }
   .shots figure { margin: 0; }
   .shots img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #313338; }
   .shots figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
