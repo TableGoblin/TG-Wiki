@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building a character — Table Goblin Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>.plan-steps{padding-left:22px;margin:10px 0 14px}.plan-steps li{margin:0 0 9px;line-height:1.55}</style>
+<style>
+  /* Discord-style mockups (the Change Log's .dmock styles). Always dark, like Discord's default theme. */
+  .dmock { margin: 14px 0 6px; max-width: 560px; background: #313338; color: #dbdee1; border-radius: 8px; padding: 12px 14px;
+           font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; overflow: hidden; }
+  .dmock-cap { font-size: 12px; opacity: .75; margin: 2px 0 14px; }
+  .dmock-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .dmock-av { width: 32px; height: 32px; border-radius: 50%; background: #5865f2; color: #fff; object-fit: cover; flex: none; }
+  .dmock-name { color: #f2f3f5; font-weight: 600; }
+  .dmock-tag { background: #5865f2; color: #fff; font-size: 10px; font-weight: 600; border-radius: 3px; padding: 1px 4px; }
+  .dmock-text { margin: 0 0 6px 40px; }
+  .dmock-embed { margin-left: 40px; background: #2b2d31; border-left: 4px solid var(--dm-bar, #3182ce); border-radius: 4px; padding: 8px 12px 10px; }
+  .dmock-title { color: #f2f3f5; font-weight: 600; margin-bottom: 6px; }
+  .dmock-foot { font-size: 11px; opacity: .7; margin-top: 8px; }
+  .dmock-rows { margin: 6px 0 0 40px; display: grid; gap: 6px; }
+  .dmock-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dmock-b { border-radius: 4px; padding: 3px 10px; font-size: 13px; font-weight: 500; color: #fff; background: #4e5058; white-space: nowrap; }
+  .dmock-b.p { background: #5865f2; }
+  .dmock-b.s { background: #248046; }
+  .dmock-sel { border-radius: 4px; padding: 5px 10px; font-size: 13px; background: #1e1f22; color: #b5bac1; flex: 1 1 100%; }
+  @media (max-width: 480px) { .dmock-text, .dmock-embed, .dmock-rows { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="commands.html"><span>Commands</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="guide-building-a-character.html" aria-current="page"><span>Building a character</span></a>
+        <a href="guide-campaign-rules.html"><span>Campaign rules</span></a>
+        <a href="guide-chat-triggers.html"><span>Chat triggers</span></a>
+        <a href="guide-character-commands.html"><span>More character commands</span></a>
+        <a href="guide-plan-an-encounter.html"><span>Plan an encounter</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="challenge-builder.html"><span>Challenge builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Building a character</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Every step of the character builder, with screenshots. <a href="wiki.html">Back to the wiki</a></p>
+      </header>
+
+      <section id="guide">
+        <div class="note">
+          <p><strong>Premium coming.</strong> When subscriptions start, <code>/tgchar create build</code>, <code>/tgchar levelup</code>, starting gear and recipe files from the site's character builder will need a campaign subscription (a player or the GM can subscribe the campaign). Importing a Table Goblin export file needs one too; exporting stays free. Still free: importing and resyncing from Pathbuilder (Pathfinder and Starfinder) and <code>/tgretrain</code>. A character you built stays fully playable and an unfinished build is kept. Free while we test.</p>
+        </div>
+        <p>
+          <code>/tgchar create build</code> walks you through ancestry, heritage, background, class, boosts,
+          skills and feats, one dropdown at a time, saving as it goes. A companion or familiar a class or feat grants gets
+          its own name-and-species step right there in the wizard, not a separate command afterward. A background that asks you
+          something &mdash; which skill (Hermit), which feat (Professional Letter Writer), a skill that decides the feat (Martial Disciple:
+          Acrobatics brings Cat Fall, Athletics brings Quick Jump), an energy resistance (Energy Scarred), or a ranged weapon you treat as one
+          category simpler (Student of Archery) &mdash; asks it right on the background step, each option showing what it grants. Anything that grants
+          alchemical formulas gets a <strong>Formulas</strong> step with a dropdown per source &mdash; an Alchemist, a hobgoblin's Alchemical Scholar, an Investigator's
+          Alchemical Sciences, or a background that grants Alchemical Crafting. A new character finishes with real starting wealth (15gp) and a searchable
+          shopping-cart vendor for common starting gear, opened automatically right after creation &mdash; 7 specialist vendors (Melee Weapons, Ranged Weapons, Armor, Shields,
+          Adventuring Gear, Alchemical, Scrolls). The top line shows what you're actually trained in, grouped by rank, and each weapon/armor result is flagged
+          <strong>⚠️ Not proficient</strong> if you aren't trained in it yet (shields have no proficiency of their own to check) &mdash; each result also shows real stats
+          (a weapon's damage die/category/group/traits, armor's AC/Dex cap/Str/type, a shield's AC/Hardness/HP) rather than just its price. Search each vendor, add matches to a cart,
+          remove one with the cart's own "Remove an item" dropdown if you change your mind, and check out once at the end.
+          Ammunition is sold, priced, and tracked in packs of 10 (real Core Rulebook pricing) &mdash; each click is one pack, and the cart spells out the real round count.
+        </p>
+        <div class="cmds">
+          <div class="cmd-row"><div class="cmd">/tgchar create build <b>name</b> <b>alias</b> <span class="opt">[assist_me] [level] [tg_file]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Starts a build, or resumes one already in progress under the same <b>name</b>/<b>alias</b>. Attach a recipe from the <a href="builder.html">Character builder</a> page as <b>tg_file</b> to start with its choices already in (the page plans every level up to your party level); the bot checks them against your campaign's rules and asks you for anything missing. <code>assist_me</code> makes the wizard visible to the whole table instead of just you, for a GM walking a new player through their first build. <code>level</code> (1&ndash;20) builds a higher-level character: after the 1st-level build, the bot walks you through levels 2 to that level, one level-up at a time, within the party level your GM has set. <strong>What you are offered follows the campaign's rules</strong> (<code>/tgm campaign_rules edit</code>) — common always, uncommon and rare where your GM allows them, and whichever optional rules your table runs add their own steps. If your GM limited the campaign to chosen books, only their content is offered.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchar sheet <span class="opt">[alias] [player] [show_all] [print] [all_fields]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Opens the character sheet. <code>print:True</code> instead lists what was chosen at each level, in plain messages only you can see: ancestry, heritage, background and class, the attribute boosts, the skills picked, every feat and skill increase, and a caster's first spells. <code>all_fields:True</code> attaches the file of every stored field.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchar update <span class="opt">[expression] [newname] [alt_alias] [form] [alias] [player]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Edits a sheet value (<code>hp-=5</code>, <code>str=18</code>, <code>fortitude=expert</code>), renames the sheet, or sets a GM shorthand. Spell slots too: <code>slot3+=1</code> gives back a used rank 3 slot (never above the max), <code>slot3-=1</code> spends one, <code>slot3=2</code> sets what's left; a prepared caster picks which prepared spell comes back, and with several spellcastings you pick which. Run it with nothing set, or with <code>expression:help</code>, for a private list of every field it accepts, with examples.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchar leave_society <span class="opt">[alias]</span></div><span class="badge b-self">self</span>
+            <div class="desc">Society games only. Saves the character (with its familiar, animal companion or eidolon) back to the society home campaign and removes it from this game; you can check it out again later. While it is checked out, the home record is also updated every 12 hours, and it can't be changed in the home campaign until it is released.</div></div>
+          <div class="cmd-row"><div class="cmd">/tgchar starting_gear <span class="opt">[alias] [player]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Reopens your still-open starting-gear shopping trip if it closed early or timed out — no GM needed. Only works while it's genuinely still open; once you check out or click Done shopping, this refuses and points to <code>/tgm starting_gear</code> for a real re-do.</div></div>
+        </div>
+        <div class="eg">
+          <span class="eg-label">Example</span>
+          <code>/tgchar create build name:Manyjurr alias:manyjurr</code>
+          <p>A brand-new character, visible only to you.</p>
+          <code>/tgchar create build name:Manyjurr alias:manyjurr assist_me:true</code>
+          <p>The same build, shown to the whole table &mdash; for a GM walking a new player through it.</p>
+          <code>/tgchar update alias:kyra expression:slot3+=1</code>
+          <p>Gives Tamsin back one used rank 3 spell slot &mdash; for a GM undoing a cast the table took back. A prepared caster is asked which spell returns; <code>slot3=2</code> sets the count outright.</p>
+        </div>
+
+        <p class="dm-caption">The builder, step by step.</p>
+        <div class="shots">
+          <figure><a href="char-build-ancestry.png" target="_blank" rel="noopener"><img src="char-build-ancestry.png" alt="The ancestry step of the character builder" loading="lazy"></a><figcaption>Ancestry: each step is one message that edits itself, with everything chosen so far listed and Back, Next and Abandon in reach.</figcaption></figure>
+          <figure><a href="char-build-attribute-array.png" target="_blank" rel="noopener"><img src="char-build-attribute-array.png" alt="The attribute array step" loading="lazy"></a><figcaption>Attribute array: take the ancestry's boosts as printed, or trade them for two free ones.</figcaption></figure>
+          <figure><a href="char-build-heritage.png" target="_blank" rel="noopener"><img src="char-build-heritage.png" alt="The heritage step" loading="lazy"></a><figcaption>Heritage: the pick's own rules show before you move on.</figcaption></figure>
+          <figure><a href="char-build-background.png" target="_blank" rel="noopener"><img src="char-build-background.png" alt="The background step" loading="lazy"></a><figcaption>Background, with 🔍 Search for long lists.</figcaption></figure>
+          <figure><a href="char-build-class.png" target="_blank" rel="noopener"><img src="char-build-class.png" alt="The class step" loading="lazy"></a><figcaption>Class: the step count grows to fit what the class asks.</figcaption></figure>
+          <figure><a href="char-build-subclass.png" target="_blank" rel="noopener"><img src="char-build-subclass.png" alt="The subclass step" loading="lazy"></a><figcaption>The class's defining choice, here a Rogue's racket.</figcaption></figure>
+          <figure><a href="char-build-attribute-selected-initially.png" target="_blank" rel="noopener"><img src="char-build-attribute-selected-initially.png" alt="The attribute boosts step before any boost is spent" loading="lazy"></a><figcaption>Attribute boosts: a dropdown for each source, with the ancestry's flaw already applied.</figcaption></figure>
+          <figure><a href="char-build-attribute-selected-final.png" target="_blank" rel="noopener"><img src="char-build-attribute-selected-final.png" alt="The attribute boosts step with every boost spent" loading="lazy"></a><figcaption>Every boost spent: ancestry, background and the four free ones, with running scores.</figcaption></figure>
+          <figure><a href="char-build-skills-initial.png" target="_blank" rel="noopener"><img src="char-build-skills-initial.png" alt="The skill training step before any pick" loading="lazy"></a><figcaption>Skill Training lists what is already trained and why, and adds a pick when two sources train the same skill.</figcaption></figure>
+          <figure><a href="char-build-skills-final.png" target="_blank" rel="noopener"><img src="char-build-skills-final.png" alt="The skill training step with every skill picked" loading="lazy"></a><figcaption>The skills picked, ready for Next.</figcaption></figure>
+          <figure><a href="char-build-ancestryfeat.png" target="_blank" rel="noopener"><img src="char-build-ancestryfeat.png" alt="The ancestry feat step" loading="lazy"></a><figcaption>Ancestry feat: a dropdown of the feats your ancestry and heritage allow.</figcaption></figure>
+          <figure><a href="char-build-ancestryparagon.png" target="_blank" rel="noopener"><img src="char-build-ancestryparagon.png" alt="The second ancestry feat step" loading="lazy"></a><figcaption>Ancestry Paragon, when your campaign uses it, adds a second 1st-level ancestry feat.</figcaption></figure>
+          <figure><a href="char-build-classfeat.png" target="_blank" rel="noopener"><img src="char-build-classfeat.png" alt="The class feat step" loading="lazy"></a><figcaption>Class feat: a 1st-level feat for your class.</figcaption></figure>
+          <figure><a href="char-build-skillfeat.png" target="_blank" rel="noopener"><img src="char-build-skillfeat.png" alt="The skill feat step with a Search button" loading="lazy"></a><figcaption>Skill feat, for classes that get one at 1st level, with 🔍 Search.</figcaption></figure>
+          <figure><a href="char-build-spells.png" target="_blank" rel="noopener"><img src="char-build-spells.png" alt="The spells step of the character builder" loading="lazy"></a><figcaption>Spellcasters pick cantrips and spells from dropdowns that show how many are still to choose.</figcaption></figure>
+          <figure><a href="char-build-final.png" target="_blank" rel="noopener"><img src="char-build-final.png" alt="The review step with a Create character button" loading="lazy"></a><figcaption>Review: everything at once, with your campaign's variant rules explained, then ✅ Create character.</figcaption></figure>
+          <figure><a href="char-build-token-setup.png" target="_blank" rel="noopener"><img src="char-build-token-setup.png" alt="The Still to set up panel with token image and starting gear" loading="lazy"></a><figcaption>After creating: 🧰 Still to set up lists what's left, such as the token image and starting gear.</figcaption></figure>
+          <figure><a href="char-build-starting-vendor.png" target="_blank" rel="noopener"><img src="char-build-starting-vendor.png" alt="The starting gear shop with a cart" loading="lazy"></a><figcaption>Starting gear: shop by category into a cart, with the coin left shown as you go.</figcaption></figure>
+          <figure><a href="char-build-token-select.png" target="_blank" rel="noopener"><img src="char-build-token-select.png" alt="The images panel for a new character" loading="lazy"></a><figcaption>Images: upload a token, add a portrait, or open the Token creator.</figcaption></figure>
+        </div>
+        <div class="note">
+          <p><strong>Society games:</strong> in a Pathfinder Society or Starfinder Society campaign, building (or importing) a new character first asks for your Organized Play number and character number. The character is also saved in the society home campaign, with its familiar, animal companion or eidolon, so you never have to join that server. If those numbers already belong to one of your characters, you are offered a check-out to this game instead of a second build.</p>
+          <p><strong>Society XP:</strong> a Society character earns XP when the GM wraps up an adventure (a Scenario 4 XP, a Quest or Bounty 1 or 2) and gains a level for every <b>12 XP</b>. The sheet's Overview shows it (<i>🗂️ Society XP: 16 (4/12 to level 3)</i>, and <i>⬆️ Ready for level 3</i> when you have earned one), as do the home sheet post and the GM dashboard. Take the level with the <b>⬆️ Level up</b> button on the wrap-up post or with <code>/tgchar levelup</code>; neither goes past the level your XP has earned, and nor does a Pathbuilder re-import (<code>/tgchar create import</code> with <code>sync:Update existing</code>). Leveling with the bot's own builder needs the campaign's subscription; leveling the character in Pathbuilder and re-importing it is free, up to the level your XP has earned. Checking a character out tells you when it has a level waiting, with the same button. A Society table has no party level: the 12 XP rule alone decides a character's level. Instead the GM sets the level range of the event being run (<b>🎲 Table rules → Characters</b>, e.g. levels 1-4), and a character outside it &mdash; or one whose XP has earned a level above it &mdash; can't check out to that table. <b>📜 Chronicles</b> on the Overview lists every adventure the character has finished, newest first, 10 a page with Previous / More: only you (and the GM) see it. Its <b>✏️ Set XP</b> button lets you correct your own character's XP total (self-reported); the change is posted for the table with who made it and an <b>↩️ Undo</b> button. Characters that were already registered start at 0 XP at their current level.</p>
+          <p><strong>Society Lore and a free language:</strong> every Pathfinder Society character is <b>trained in Guild Society Lore</b>, added for you and never doubled if a background or a Pathbuilder file already gave it (Starfinder Society characters get no Lore). Every Society character, Pathfinder or Starfinder, also learns <b>one regional language free</b>, whatever its Intelligence: open the sheet's <b>Choices</b> button (Overview), pick <b>Regional language</b> and type the language your GM or the campaign's setting allows (letters only, up to 40 characters; it is written the way the sheet writes every language, so <i>kELISH</i> becomes <i>Kelish</i>). You can change it there any time. Until you pick one, the <b>🧰 Still to set up</b> list reminds you. Both show on the sheet and on the home sheet post, and travel home with the character.</p>
+          <p><strong>A build resumes exactly where you left off.</strong> Run <code>/tgchar create build</code> again with the same <b>name</b> and <b>alias</b> and it picks the draft back up — nothing is lost to a closed laptop or a bot restart.</p>
+        </div>
+        <div class="note">
+          <p><strong>A feat that grants an innate cantrip asks for it on the spot.</strong> Roughly 60 ancestry feats and heritages work this way — Open Mind lets a Kashrishi cast any occult cantrip, Arcane Tattoos lets a Human pick from seven named schools, Oracular Samsaran asks a tradition first and then a cantrip from it. Picking one immediately asks its own follow-up right there in the same step, the same way Assurance already asks for a skill.</p>
+        </div>
+        <div class="note">
+          <p><strong>Deity: type the name, pick the rest.</strong> A Cleric or Champion types their deity's name (✍️ Deity name) and picks what the deity decides from plain lists — the <b>favored weapon</b> (🔍 to search every base weapon, plus Fist, Claw and the other unarmed favorites), the <b>divine skill</b> (you become trained in it) and <b>sanctification</b> (the button cycles None → Holy → Unholy). A Cloistered Cleric also picks Domain Initiate's <b>domain</b> from all 64. The bot never lists deities. A Cleric then gets a <b>Deity Spells</b> step: <b>📖 Deities on AoN</b> links out to look yours up; a real deity's exact name can <b>✨ fill its spells in</b>, otherwise pick a rank, a tradition and the spell (one per rank, most deities add three). Each joins your known spells once you can cast its rank. Forge-Blessed Dwarf asks which of its seven spells on the heritage step.</p>
+        </div>
+        <div class="note">
+          <p><strong>Signature spells (Bard, Oracle, Psychic, Sorcerer, Summoner).</strong> From 3rd level, once you've chosen your spells the Spells step asks for one signature spell per rank &mdash; cast freely heightened, with its lower ranks too. A 1st- or 2nd-level build has none yet (the rules give them at 3rd). <em>Reset signature picks</em> starts over.</p>
+        </div>
+        <div class="note">
+          <p><strong>Non-spell ancestry choices work the same way.</strong> Kobold's Draconic Benefactor — one shared choice of 40 dragons, made once no matter which of its 3 feats you take first — sets your breath weapon's real damage type, shape and save, plus a matching resistance. A damage-type resistance pick and an unarmed-strike-form pick (claws, jaws, tails, and more) both ask inline the same way. <code>/tgchar ancestry_choice</code> re-asks any of these for a character built before this shipped, or to change a pick later.</p>
+        </div>
+        <div class="note">
+          <p><strong>Surki get one extra step: Magiphage.</strong> Every Surki's own automatic ancestry feature picks which tradition (arcane/divine/occult/primal) all of their spells and magical actions use — asked right after ancestry, since a Surki feat like Sequestered Spell depends on the answer. Yaoguai, Anadi and Kitsune builds also get a real, trackable shapeshift form — see <code>/tgchar shape</code> below.</p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a; see <a href="legal.html">Legal</a>.</span>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  // In-page links scroll the one continuous page themselves. Where the handbook is embedded (a sandboxed
+  // frame) the browser's own #anchor jump can fail or reload the frame, which read as "one screen per section".
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest && event.target.closest('a[href*="#"]');
+    if (!a) return;
+    var u = new URL(a.href, location.href);
+    if (u.pathname !== location.pathname || u.hash.length < 2) return;
+    var target = document.getElementById(u.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+</script>
+<script>
+  // Marks the rail link for whichever section is currently in view. Progressive: without
+  // JavaScript the links still jump, they just don't light up.
+  (function () {
+    var links = {}, order = [];
+    document.querySelectorAll('.rail-sub a').forEach(function (a) {
+      var id = new URL(a.href, location.href).hash.slice(1);
+      links[id] = a;
+      order.push(id);
+    });
+    var sections = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    var visible = new Set();
+    function paint() {
+      var current = order.filter(function (id) { return visible.has(id); })[0];
+      if (!current) return;
+      Object.keys(links).forEach(function (id) { links[id].classList.toggle('active', id === current); });
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { visible.add(entry.target.id); } else { visible.delete(entry.target.id); }
+      });
+      paint();
+    }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (section) { observer.observe(section); });
+  })();
+</script>
+<script>
+  // Live server status under the left rail's "Join the Discord" link, from
+  // Discord's own public widget.json (no auth, CORS-enabled). Stays hidden
+  // until a real response lands, and stays hidden on any failure -- the
+  // "Join the Discord" link is the real call to action either way, this
+  // is only a bonus.
+  (function () {
+    var box = document.getElementById('discordWidget');
+    if (!box) return;
+    fetch('https://discord.com/api/guilds/1541832648870076526/widget.json')
+      .then(function (r) { if (!r.ok) throw new Error('widget disabled'); return r.json(); })
+      .then(function (data) {
+        var avatarsEl = document.getElementById('dwAvatars');
+        var textEl = document.getElementById('dwText');
+        var members = Array.isArray(data.members) ? data.members : [];
+        var shown = members.slice(0, 5);
+        shown.forEach(function (m) {
+          if (!m.avatar_url) return;
+          var img = document.createElement('img');
+          img.src = m.avatar_url;
+          img.alt = '';
+          img.title = m.username || '';
+          img.loading = 'lazy';
+          avatarsEl.appendChild(img);
+        });
+        var extra = members.length - shown.length;
+        if (extra > 0) {
+          var more = document.createElement('span');
+          more.className = 'dw-more';
+          more.textContent = '+' + extra;
+          avatarsEl.appendChild(more);
+        }
+        var count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+        textEl.innerHTML = '<b>' + count + '</b> online' + (data.name ? ' in ' + data.name : '');
+        box.hidden = false;
+      })
+      .catch(function () { /* widget stays hidden -- Join the Discord link still works fine alone */ });
+  })();
+</script>
+
+</body>
+</html>

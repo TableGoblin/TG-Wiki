@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan an encounter — Table Goblin Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>.plan-steps{padding-left:22px;margin:10px 0 14px}.plan-steps li{margin:0 0 9px;line-height:1.55}</style>
+<style>
+  /* Discord-style mockups (the Change Log's .dmock styles). Always dark, like Discord's default theme. */
+  .dmock { margin: 14px 0 6px; max-width: 560px; background: #313338; color: #dbdee1; border-radius: 8px; padding: 12px 14px;
+           font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; overflow: hidden; }
+  .dmock-cap { font-size: 12px; opacity: .75; margin: 2px 0 14px; }
+  .dmock-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .dmock-av { width: 32px; height: 32px; border-radius: 50%; background: #5865f2; color: #fff; object-fit: cover; flex: none; }
+  .dmock-name { color: #f2f3f5; font-weight: 600; }
+  .dmock-tag { background: #5865f2; color: #fff; font-size: 10px; font-weight: 600; border-radius: 3px; padding: 1px 4px; }
+  .dmock-text { margin: 0 0 6px 40px; }
+  .dmock-embed { margin-left: 40px; background: #2b2d31; border-left: 4px solid var(--dm-bar, #3182ce); border-radius: 4px; padding: 8px 12px 10px; }
+  .dmock-title { color: #f2f3f5; font-weight: 600; margin-bottom: 6px; }
+  .dmock-foot { font-size: 11px; opacity: .7; margin-top: 8px; }
+  .dmock-rows { margin: 6px 0 0 40px; display: grid; gap: 6px; }
+  .dmock-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dmock-b { border-radius: 4px; padding: 3px 10px; font-size: 13px; font-weight: 500; color: #fff; background: #4e5058; white-space: nowrap; }
+  .dmock-b.p { background: #5865f2; }
+  .dmock-b.s { background: #248046; }
+  .dmock-sel { border-radius: 4px; padding: 5px 10px; font-size: 13px; background: #1e1f22; color: #b5bac1; flex: 1 1 100%; }
+  @media (max-width: 480px) { .dmock-text, .dmock-embed, .dmock-rows { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="commands.html"><span>Commands</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="guide-building-a-character.html"><span>Building a character</span></a>
+        <a href="guide-campaign-rules.html"><span>Campaign rules</span></a>
+        <a href="guide-chat-triggers.html"><span>Chat triggers</span></a>
+        <a href="guide-character-commands.html"><span>More character commands</span></a>
+        <a href="guide-plan-an-encounter.html" aria-current="page"><span>Plan an encounter</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="challenge-builder.html"><span>Challenge builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Plan an encounter</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Build a fight on the site, map, creatures and where they stand, and start it in Discord. <a href="wiki.html">Back to the wiki</a></p>
+      </header>
+
+      <section id="guide">
+        <p>
+          Build the fight before the session, on the site, and bring it to Discord in one command: the map with its terrain, every creature
+          (weak, normal or elite, your own NPC builder creatures too), and where each one stands. Two files do it, and each has one place to go.
+        </p>
+        <ol class="plan-steps">
+          <li><strong>Make the map</strong> on the <a href="map-prep.html">Map prep</a> page: load your map image, set the grid's columns and rows,
+            paint walls, water, doors and light, and <strong>download the terrain file</strong>.</li>
+          <li><strong>Build the fight</strong> on the <a href="encounter-builder.html">Encounter builder</a> page: choose Pathfinder 2e, Starfinder 2e
+            or both, set the party's level and size, add creatures from the bestiary as weak, normal or elite (or open your NPC builder file and add
+            yours), and watch the rating (Trivial to Extreme, the same one <code>/tge begin</code> shows). The bestiary lists ORC creatures; tick
+            <b>Include legacy (OGL) creatures</b> to add the ones printed only in the older books, marked <em>(legacy)</em> (the page remembers the
+            tick). In Discord a legacy creature starts only once the GM has turned its book on (📏 Rules → 📚 Content → 📜 Legacy (OGL) books);
+            otherwise the bot names the book and starts nothing. <strong>Export the encounter file</strong>.</li>
+          <li><strong>Place the creatures</strong> back on the <a href="map-prep.html">Map prep</a> page, step 5: open the encounter file, click each
+            creature onto its square (click again to take it off), and <strong>download the encounter file</strong>. It now remembers where everyone
+            stands; the terrain file is unchanged.</li>
+          <li><strong>Save the map in Discord</strong>: <code>/tgmap upload_gridless</code> (or <code>upload_gridded</code>) with your image, the same
+            columns and rows, the <strong>terrain file</strong> as <code>terrain_file</code>, and a library <code>slot</code> (1&ndash;5) and
+            <code>name</code>. Do it any time before the session.</li>
+          <li><strong>Start the fight</strong>: <code>/tge start map_slot:</code><em>that slot</em> <code>encounter_file:</code><em>the encounter
+            file</em> (add <code>add_party:true</code> to bring the party in). The map goes up, every creature is made and joins as an enemy, and
+            each one stands on the square you gave it. You alone are told the aliases the creatures got, how many were custom creatures from the file (they are now your campaign's NPCs), and any square that couldn't take one.</li>
+        </ol>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>File</th><th>Made on</th><th>Goes to</th></tr></thead>
+            <tbody>
+              <tr><td><b>Terrain file</b> (the map: grid, walls, water, doors, light)</td><td><a href="map-prep.html">Map prep</a>, steps 1&ndash;4</td>
+                <td><code>/tgmap upload_gridless</code> or <code>upload_gridded</code> as <code>terrain_file</code> (with a <code>slot</code> to keep it in your
+                library), or <code>/tgmap import_terrain</code> for a map you already uploaded</td></tr>
+              <tr><td><b>Encounter file</b> (the creatures, and where they stand once placed)</td><td><a href="encounter-builder.html">Encounter builder</a>;
+                placed on <a href="map-prep.html">Map prep</a>, step 5</td><td><code>/tge start encounter_file:</code>, with <code>map_slot:</code> for the map</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <p><strong>Good to know.</strong> Keep the grid the same size (columns and rows) on the Map prep page and in the upload, or the squares won't
+          line up. Without a <code>map_slot</code> the creatures still join the fight; they just wait to be placed with <code>/tgmap place</code>.
+          The creatures become ordinary campaign NPCs, so you can look at, edit or reuse them like any other. The encounter file needs no map, so you
+          can skip step 3 and use the Encounter builder's file on its own.</p>
+        </div>
+
+
+        <div class="cmds">
+          <div class="cmd-row"><div class="cmd">/tge start <span class="opt">[name] [add_party] [loot] [map_slot] [add_enemies] [encounter_file]</span></div><span class="badge b-gm">gm only</span>
+            <div class="desc"><code>add_party:true</code> pulls in every PC and their companions; leave it out and nobody is added, so you can add just who's playing with <code>/tge add</code>. <code>add_enemies</code> takes your creatures' aliases, comma-separated (<code>goblin1, goblin2, boss</code>), so a whole fight can be written ahead of time and pasted in; only how many joined is shown to the table, and anything that didn't match is reported to you alone. Set <code>loot:true</code> and the fight pays out when it ends. <code>encounter_file</code> takes a fight planned on the <a href="encounter-builder.html">Encounter builder</a> page: its creatures are made (weak, normal or elite; your NPC builder creatures too -- each needs at least one trait, or the file is refused naming it) and join as enemies, and with a <code>map_slot</code> the ones you placed on the <a href="map-prep.html">Map prep</a> page stand where you put them.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge add <b>alias</b> <span class="opt">[side] [player]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Adds a character, companion or creature to the running encounter, mid-fight included. Comma-separate several aliases to add a group at once. <code>side</code> is Party, Enemy or Neutral; creatures default to Enemy and characters to Party.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge roll <span class="opt">[alias]</span></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Roll initiative. <code>/tge init</code> sets a value by hand; <code>/tge tiebreak</code> settles a clash. <b>Ties</b> follow your campaign's rule (<code>/tgm campaign_rules edit</code>, on <b>⚔️ Initiative</b>): a player tied with a creature goes after it (<b>NPC First</b>, the standard rule), before it (<b>PC First</b>), or the bot rolls a d20 for each side, again on a tie, and posts the roll-off (<b>Rollies</b>); two tied players go by the higher Perception (rollies if that ties too) or by rollies. Allied or neutral NPCs tied with a player go after the players. Creatures tied with creatures keep the usual order. With <b>Merge creature initiative</b> on, the enemy creatures roll once with their average Perception (rounded down) and take their turns back to back on that number; a creature joining the enemy side mid-fight takes the same number. Allies, companions, players and hazards roll their own. Both rules apply from the next encounter.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge begin</div><span class="badge b-gm">gm only</span>
+            <div class="desc">Locks the order and starts round one. You (and only you) are told how hard the fight is: Trivial to Extreme by the XP budget for the PCs in it, with a warning at Severe, Extreme or a creature more than 4 levels above the party. You see it too when adding enemies before the fight and in <code>/tge status detail:True</code>.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge next · prev · delay [after]</div><span class="badge b-self">turn / gm</span>
+            <div class="desc">Advance the turn (a player's <code>next</code> moves only their own turn; if the GM already moved it on, it does nothing). With <b>turn reminders</b> on (<code>/tgm campaign_rules edit</code>, on <b>⚔️ Initiative</b>: off, or 1 to 48 hours) a pinned board shows whose turn it is, a player whose turn has waited that long is reminded, and at twice the time the GM gets <b>Skip turn</b> and <b>Delay to end of round</b> buttons; the bot never moves a turn on its own. <b>Delay</b> asks whose turn you return after (leave <b>after</b> empty to pick from a list, which also offers <b>Forfeit this turn</b>); you come back automatically right after that turn (joining a party block that follows), and the turn is lost if you're not back by the end of the round. A forfeited turn's end-of-turn effects come at the end of the round. Delaying runs no end-of-turn effects (persistent damage, frightened going down): they come once, when your returned turn ends, or at the end of the round if you never return (a table rule over Player Core's). On a map, the turn message carries a small view of it beside the turn text: click it to see the whole map. The turn message, the player's reminder and the GM's alert for an NPC's turn have <b>Stride</b>, <b>Step</b>, <b>Strike</b>, <b>Cast</b> and <b>Action</b> buttons; each opens privately for the character's player or a GM. The second row starts with <b>💬 Say &amp; act</b>: a form with a message (posted as the character, with its name and picture) and what comes with it -- a Strike, a spell, an action, or just the line -- exactly as typing <code>pc::"text"{strike}</code> would. Leave the message empty and no line is posted: the picker opens privately for you. With companions, <b>Post as</b> picks who speaks and acts: the character or any companion it owns (as typing <code>alt::</code>, <code>eidolon::</code> or <code>familiar::</code>): and the turn message has a row of its own with one button per companion (<b>🐾 Companion: act &amp; speak</b>, <b>🦉 Familiar: act &amp; speak</b>, <b>✨ Eidolon: act &amp; speak</b>; the companion's name when two share a type), each opening the form set to that companion with its own Strikes, spells and actions (more than five: four and <b>More...</b>, which lists them all). A player character's row goes on with <b>Ready</b>, <b>Recall Knowledge</b>, <b>Hero Point</b> and <b>Undo</b>, and <b>End turn</b> sits alone on the row below: with actions left it asks <i>End turn with 2 actions left?</i> (only you see it) before it ends the turn. Every button but Action (Stride, Step, Strike, Cast, Ready and Recall Knowledge) works only on that character's own turn (for the GM too); reactions, a reaction spell and a readied action going off come from their alert or the Action button's Combat menu. <b>Party turn blocks</b> (a campaign rule, off by default): two or more party members in a row get one <em>Party turn</em> message instead: each presses <b>take my turn</b> when ready, in any order (only their own button, or a GM), takes a normal turn, and <b>End turn</b> or <code>/tge next</code> goes back to the party message, which pings whoever is still waiting; the last one starts on their own, then the enemies go as usual. A delaying member leaves the block and comes back at their new place. The GM's <code>/tge next</code> there starts the first member waiting; <b>Skip the rest</b> has the others <b>Delay</b>: each gets a <b>return after this turn</b> button and comes back after any other creature's turn ends (not back by the end of the round, those actions are lost). <code>/tge prev</code> at a block undoes the last turn end: whoever acted last is up again, the block as it was. A member put back to waiting whose turn had already begun doesn't get its start-of-turn effects twice (no second recovery check). Turn reminders ping everyone still waiting. A player character's turn message and reminder also have <b>End turn</b> (as <code>/tge next</code>, only while it is still your turn), <b>Ready</b> (the Combat menu's Ready, privately), <b>Recall Knowledge</b> (a private panel: the creature you last targeted, its traits' skills with your best one picked, then Roll; a creature the party can't see isn't offered), <b>Hero Point</b> (only while you have one -- it appears on the turn message as soon as you get one: reroll your latest failed roll this turn, or Cheat Death while dying) and <b>Undo</b> (takes back your own last action this turn when it was a route-planner move; anything else, it tells you it can't). With no room left on the message they fold into <b>End turn</b> and <b>More...</b>, which opens the rest privately. On a map, the turn message also has <b>🗺️ Map</b>: anyone in the campaign can press it to see the current map privately -- the GM sees everything, a player what their character (or the party) can see, as <code>/tgmap show</code> shows it (under <b>More...</b> when there is no room). When the posted map has more than 20 messages below it, its next update (a move, a token change, the next turn) posts it again at the bottom and removes the old copy.<div class="shots" style="grid-template-columns:minmax(0,760px)"><figure><img src="turn-buttons.png" alt="A turn post in Discord: Orrin's turn, round 2, with Stride, Step, Strike, Cast and Action buttons under it" loading="lazy"><figcaption>A mockup of the turn post with its buttons. Each one opens privately for whoever pressed it.</figcaption></figure></div></div> Every action is posted in the channel as it is taken (a move from the turn buttons or <code>/tgmap move</code> too), and the turn message keeps a <b>This turn</b> line the bot updates as you act: <i>Bob's turn: &#9670; Stride (25 ft) &middot; &#9670; Strike &middot; &#9670; Step (5 ft) (3 actions)</i>. Each action shows its real cost (&#9670;&#9670; two actions, &#9671; free, &#10558; reaction); free actions and reactions count 0, an action of unknown cost counts 1. A creature moving when it isn't its turn (its own player, or <code>{step}</code>) is a reaction, listed under <i>Reactions</i>; a GM repositioning a token isn't posted. On your own turn, changing what you hold (<code>/tgchar weapon set</code>, the Gear tab's Equip, a Strike's draw) is an Interact. A creature the party hasn't seen shows as <i>hidden creature</i>.</div>
+          <div class="cmd-row"><div class="cmd">/tge damage <b>alias</b> <b>amount</b> <span class="opt">[damage_type] [attacker] [critical] [nonlethal] [magical] [source] [caster] [tradition]</span></div><span class="badge b-gm">gm only</span>
+            <div class="desc">Applies damage through resistances and weaknesses; <code>source</code> (a Strike, creature, weapon or spell) lets a resistance that only counts against some sources count. For a spell, <code>caster</code> (blank: the attacker, else whose turn it is) and <code>tradition</code> (arcane, divine, occult, primal) tell the bot the spell's tradition, so a resistance to spells of a tradition (a Superstition barbarian's rage) counts. The result (and that of <code>/tge heal</code> and <code>/tge condition</code>) has an <b>↩️ Undo</b> button for the GM: one click puts the creature's HP, conditions and effects back as they were, unless something has changed on it since.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge heal <b>alias</b> <b>amount</b></div><span class="badge b-self">self / gm</span>
+            <div class="desc">The other direction.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge condition <b>alias</b> <b>name</b> <span class="opt">[value] [dc] [source]</span></div><span class="badge b-gm">gm only</span>
+            <div class="desc">Applies a PF2e condition, with its value where it has one. <code>source</code> names the creature that caused it (a Grabbed set this way is held by that creature). Or use the <b>⚠️ Conditions</b> button on the GM dashboard or a character's sheet. Value 0 clears it; <code>name:dead value:0</code> brings a dead creature back with the Hit Points it has (at 0, unconscious but not dying).</div></div>
+          <div class="cmd-row"><div class="cmd">/tge resist <b>alias</b> <b>damage_type</b> <b>kind</b> <b>duration</b> <span class="opt">[amount] [minutes] [owner_alias] [sustain_of]</span></div><span class="badge b-gm">gm only</span>
+            <div class="desc">A fight-only resistance, weakness or immunity on top of the sheet's own &mdash; a spell's <i>resist energy</i>, a hazard's weakness. <code>duration</code> picks how long it lasts (end of turn, end of next turn, minutes, while a spell is sustained, until dismissed); choose <b>Remove it</b> with the same type and kind to take one off again.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge remove <b>alias</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc">Takes a combatant out of the running encounter. Removing a defeated foe (an enemy creature at 0 HP) puts what it still carried, gear and unused potions, bombs or scrolls, into this fight's loot; <code>/tge end</code> offers it. An enemy removed still standing (it fled or surrendered) keeps its things, and you are asked privately whether to drop them as loot. A dead ally creature is looted the same way; player characters and companions never are.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge cast_sustained <b>alias</b> <b>spell_name</b> <span class="opt">[target] [minutes]</span> · sustain · dismiss <b>alias</b> <b>spell_name</b></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Tracks a spell you have to Sustain (with a maximum in <code>minutes</code> if it has one), Sustains it on your turn, or Dismisses it.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge reload <b>alias</b></div><span class="badge b-self">self / gm</span>
+            <div class="desc">Load a crossbow, firearm or sling (spending its reload actions), or ready a special arrow for a bow (free &mdash; it's nocked as part of the Strike). Pick the round from what you carry, and optionally coat it with an injury poison. A round that forces a save (Freezing, Terrifying, Rattling, Black Tendril, Glue...) rolls it for the target and applies its condition. Only ammunition you carry that fits the weapon is offered, and a crossbow, firearm or sling with nothing loaded can't fire until you reload it. The next Strike with that weapon fires it: its extra damage, persistent damage and splash are rolled for you (Rhino Shot's force, Garrote Bolt's bleed, Elemental Ammunition's fire), a round that changes the damage type changes it, and a poisoned round exposes the target on a hit.</div></div>
+            <div class="desc" style="margin-top:6px"><b>Anonymous on the infosphere</b> (Starfinder games): <code>/tgcheck</code> offers <i>Coerce (anonymous on the infosphere)</i> and <i>Lie (anonymous on the infosphere)</i> &mdash; a -2 circumstance penalty, which <b>Cyberbully</b> (Coerce) and <b>Digital Branding</b> (Lie) remove.</div>
+            <div class="desc" style="margin-top:6px"><b>Injection weapons</b> (Starfinder: Force Needle, Syringe Skewer, a gnarefuroid's tendril, Injection Rifle, Waspslicer) load from the Combat tab's <b>Load Injection Weapon</b>: an injury poison you carry, 3 actions with two hands (a ranged round takes 6, so load twice; a ranged weapon also takes a serum or spell amp, and the Injection Shotgun -- trained, with Primary Target -- injects only your primary target). After a melee hit the post offers <b>Inject (1 action)</b>; a ranged hit injects on its own. With <b>Inject Serum</b> you can load a hypopen, poison or serum in 1 action instead &mdash; the next hit deals no damage and administers it.</div>
+          <div class="cmd-row"><div class="cmd">/tge affliction expose <b>alias</b> <b>affliction</b> <span class="opt">[dc]</span></div><span class="badge b-gm">gm only</span>
+            <div class="desc">Expose a creature to a poison, disease or curse that didn't come from a hit &mdash; a trap's needle, a drink, filth fever from a sewer. <code>affliction</code> searches every poison and disease item and every affliction in the bestiaries. The bot rolls the save and, if it fails, tracks the stages (below). <code>dc</code> overrides the listed DC.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge affliction cure <b>alias</b> <b>affliction</b> · list <b>alias</b></div><span class="badge b-gm">gm only</span>
+            <div class="desc"><code>cure</code> ends one early (Treat Poison, a cure, a counteracted curse) and removes its conditions; <code>list</code> shows what a creature has and its stage.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge status <span class="opt">[detail]</span></div><span class="badge b-player">player</span>
+            <div class="desc">The current order, who's up, and everyone's state.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge environment</div><span class="badge b-gm">gm only</span>
+            <div class="desc">This fight's own surroundings, overriding the campaign's (<code>/tgm environment</code>) &mdash; the ambush in the swamp while the party is traveling through plains. Pick <i>Use the campaign's environment</i> to go back.</div></div>
+          <div class="cmd-row"><div class="cmd">/tge end</div><span class="badge b-gm">gm only</span>
+            <div class="desc">Ends the fight, reports the damage taken, ends every spell and ability that lasts a minute or less (and the timed conditions left over; longer effects, persistent damage, Dying and Wounded stay), banishes thralls and summons, and pays out the loot if you flagged it. Every defeated foe's leftover gear, the magic items its stat block wears or holds, and unused consumables (a potion it drank or a bomb it threw is gone) are posted as loot for the party to claim, even with no payout; each item is offered once. If the fight had a map, offers to save it to a library slot first (you pick the slot; a used one is replaced). Then asks — as its own Yes/No confirmation — whether to purge the fight's roster and map data; the fight stays in history either way, only its storage footprint is reclaimed.</div></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a; see <a href="legal.html">Legal</a>.</span>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  // In-page links scroll the one continuous page themselves. Where the handbook is embedded (a sandboxed
+  // frame) the browser's own #anchor jump can fail or reload the frame, which read as "one screen per section".
+  document.addEventListener('click', function (event) {
+    var a = event.target.closest && event.target.closest('a[href*="#"]');
+    if (!a) return;
+    var u = new URL(a.href, location.href);
+    if (u.pathname !== location.pathname || u.hash.length < 2) return;
+    var target = document.getElementById(u.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+</script>
+<script>
+  // Marks the rail link for whichever section is currently in view. Progressive: without
+  // JavaScript the links still jump, they just don't light up.
+  (function () {
+    var links = {}, order = [];
+    document.querySelectorAll('.rail-sub a').forEach(function (a) {
+      var id = new URL(a.href, location.href).hash.slice(1);
+      links[id] = a;
+      order.push(id);
+    });
+    var sections = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    var visible = new Set();
+    function paint() {
+      var current = order.filter(function (id) { return visible.has(id); })[0];
+      if (!current) return;
+      Object.keys(links).forEach(function (id) { links[id].classList.toggle('active', id === current); });
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { visible.add(entry.target.id); } else { visible.delete(entry.target.id); }
+      });
+      paint();
+    }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (section) { observer.observe(section); });
+  })();
+</script>
+<script>
+  // Live server status under the left rail's "Join the Discord" link, from
+  // Discord's own public widget.json (no auth, CORS-enabled). Stays hidden
+  // until a real response lands, and stays hidden on any failure -- the
+  // "Join the Discord" link is the real call to action either way, this
+  // is only a bonus.
+  (function () {
+    var box = document.getElementById('discordWidget');
+    if (!box) return;
+    fetch('https://discord.com/api/guilds/1541832648870076526/widget.json')
+      .then(function (r) { if (!r.ok) throw new Error('widget disabled'); return r.json(); })
+      .then(function (data) {
+        var avatarsEl = document.getElementById('dwAvatars');
+        var textEl = document.getElementById('dwText');
+        var members = Array.isArray(data.members) ? data.members : [];
+        var shown = members.slice(0, 5);
+        shown.forEach(function (m) {
+          if (!m.avatar_url) return;
+          var img = document.createElement('img');
+          img.src = m.avatar_url;
+          img.alt = '';
+          img.title = m.username || '';
+          img.loading = 'lazy';
+          avatarsEl.appendChild(img);
+        });
+        var extra = members.length - shown.length;
+        if (extra > 0) {
+          var more = document.createElement('span');
+          more.className = 'dw-more';
+          more.textContent = '+' + extra;
+          avatarsEl.appendChild(more);
+        }
+        var count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+        textEl.innerHTML = '<b>' + count + '</b> online' + (data.name ? ' in ' + data.name : '');
+        box.hidden = false;
+      })
+      .catch(function () { /* widget stays hidden -- Join the Discord link still works fine alone */ });
+  })();
+</script>
+
+</body>
+</html>
