@@ -361,14 +361,9 @@
           <div class="cmd-row"><div class="cmd">/tgm campaign_rules import <b>file</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Shows you, privately, what a rules file would change in the campaign you run it in, then <b>Apply</b> or <b>Cancel</b>; nothing changes until you press Apply (the buttons keep working for a week, even after a bot restart). Also the dashboard's <b>📏 Rules</b> &rarr; <b>📥 Import rules file</b>, or <b>📥 Import file</b> &rarr; <b>Campaign rules file</b>. A file with a bad value is refused whole, every problem listed. A setting the file leaves out stays as it is. What this campaign can't take is skipped and named: a rule locked in Society play, a game system that isn't installed, an ancestry or book the bot doesn't have, a starting level above your party level. Free.</div></div>
         </div>
-        <div class="dmock" role="img" aria-label="Mockup of a rules file import preview">
-          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
-          <div class="dmock-text">📥 <b>Campaign rules file</b> -- 4 settings would change in <b>Ashfall Nights</b>:<br>
-            • Free Archetype: off → on<br>• Rare options allowed: off → on<br>• Shops pay: 50% of list price → 75% of list price<br>• Merge creature initiative: off → on<br>
-            Not applied: Mythic (unavailable in Society play)<br>Left as they are (not in the file): Turn reminders</div>
-          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b s">✅ Apply 4 changes</span><span class="dmock-b">Cancel</span></div></div>
+        <div class="shots">
+          <figure><a href="campaignrules_import_confirm.png" target="_blank" rel="noopener"><img src="campaignrules_import_confirm.png" alt="The private preview of a rules file import with Apply and Cancel buttons" loading="lazy"></a><figcaption>Only you see the preview: every setting the file would change, old → new. Nothing changes until ✅ Apply.</figcaption></figure>
         </div>
-        <p class="dmock-cap">Mockup (invented campaigns). Only you see the preview.</p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgm levelup</div><span class="badge b-gm">gm only</span>
             <div class="desc">Also sends each player a direct message with the new campaign code, their recipe files and how to level up. Opens the next level to your players: raises the party level by one and tells the channel. Players can't level a character past the party level, so you can't be surprised by someone running ahead. Set it to any level in the <b>Party level</b> dropdown on the panel's <b>🧙 Characters</b> page instead (a campaign starting at level 10 sets it once and lets everyone build up to it). It starts with no limit. At a Society table it only raises the table's top level (for building and checking out) and tells nobody to level: Society characters level by their XP.</div></div>
@@ -1998,24 +1993,12 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           the action. Every card, with a draw-three button for tables that use cards by hand, is on the
           <a href="crit-cards.html">Critical cards</a> page.
         </p>
-        <div class="dmock" role="img" aria-label="Mockup of a critical hit with a card under the damage line">
-          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Wren Ashby</span><span class="dmock-tag">APP</span></div>
-          <div class="dmock-text">⚔️ <b>Longsword</b> vs <b>Bog Lurker</b>: <b>31</b> (d20 20 +11) -- <b>Critical Hit!</b><br>
-            💥 Damage: <b>14</b> slashing (doubled: 28)<br>
-            🃏 Critical card -- <b>Gushing Gash</b> (picked by Wren Ashby)<br>
-            <span style="opacity:.75">&gt; There is more blood than either of you expected.</span><br>
-            Normal damage instead of double: <b>14</b> slashing (not 28). The target takes 1d6 persistent bleed damage and is frightened 1.</div>
+        <div class="shots">
+          <figure><a href="critcard_critrolled.png" target="_blank" rel="noopener"><img src="critcard_critrolled.png" alt="A critical hit post with a Pick a card button" loading="lazy"></a><figcaption>A critical hit with cards drawn: the 🃏 Pick a card button, chosen at random after 30 seconds.</figcaption></figure>
         </div>
-        <p class="dmock-cap">Mockup (invented names). The card sits directly under the damage line.</p>
-        <div class="dmock" role="img" aria-label="Mockup of the private card picker">
-          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
-          <div class="dmock-text">🃏 <b>Wren Ashby</b> rolled a critical hit against <b>Bog Lurker</b>: pick a card.<br>
-            <b>Gushing Gash</b> -- Normal damage instead of double. The target takes 1d6 persistent bleed damage and is frightened 1.<br>
-            <span style="opacity:.7">normal hit <b>14</b> instead of critical <b>28</b></span><br>
-            <b>Strap Cut</b> -- The target is clumsy 1 until the end of its next turn.</div>
-          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b">Gushing Gash -- normal damage, not doubled</span><span class="dmock-b">Strap Cut -- critical damage</span></div></div>
+        <div class="shots">
+          <figure><a href="critcard_selectcard.png" target="_blank" rel="noopener"><img src="critcard_selectcard.png" alt="The private card picker listing three cards with a button for each" loading="lazy"></a><figcaption>The choices, private to the player and the GM; a normal-damage card shows both totals.</figcaption></figure>
         </div>
-        <p class="dmock-cap">Mockup. Only the player and the GM see the choices; after 30 seconds the bot picks.</p>
 
         <h3 id="salvage">Salvage creature parts</h3>
         <p>
@@ -2322,31 +2305,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <figure><a href="towns_and_shops_menu.png" target="_blank" rel="noopener"><img src="towns_and_shops_menu.png" alt="The Towns and Shops menu listing towns by region" loading="lazy"></a><figcaption>The menu's first page: the active town, every town by region with its level, size, shop count and what the players know.</figcaption></figure>
           <figure><a href="towns_and_shops_townselected.png" target="_blank" rel="noopener"><img src="towns_and_shops_townselected.png" alt="One town's screen with its shops and buttons" loading="lazy"></a><figcaption>A town: its shops, then make it active, edit, restock, generate or add a shop, set what players know, theme or export it.</figcaption></figure>
         </div>
-        <div class="dmock" role="img" aria-label="Mockup of a town's screen in the Towns and Shops menu">
-          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
-          <div class="dmock-embed"><div class="dmock-title">🏘️ Millbrook -- level 4 Town, Greywater Vale</div>
-            🎨 Seed <code>k7m2x9pq</code> · Maritime and pirate · Coastal · Balanced<br>
-            Items of level 4 or lower are generally available here.<br>
-            <b>Shops (3)</b><br>
-            • <b>The Salted Keel</b> -- general · 14 items · Odessa Fennick<br>
-            • <b>The Gleaming Anchor</b> -- weaponsmith +1 · 13 items · Bort Kessel<br>
-            • <b>The Weary Badger</b> -- services · Ilmyra Quillmark</div>
-          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b">🎲 Generate a shop</span><span class="dmock-b">➕ Add an empty shop</span><span class="dmock-b">📦 Restock every shop</span></div>
-            <div class="dmock-row"><span class="dmock-b">✏️ Edit town</span><span class="dmock-b">👁️ Players: known</span><span class="dmock-b">🎨 Theme</span><span class="dmock-b">📤 Export town</span></div>
-            <div class="dmock-row"><span class="dmock-b">🗑️ Remove town</span><span class="dmock-b">↩️ Towns</span></div></div>
+        <div class="shots">
+          <figure><a href="towns_and_shops_vendor.png" target="_blank" rel="noopener"><img src="towns_and_shops_vendor.png" alt="A vendor's screen with attitude, relationship and edit buttons" loading="lazy"></a><figcaption>A vendor: name, ancestry and shop, the party's attitude and manner, with Warmer/Cooler, attitudes by character, relationships and edit. Only the GM sees this screen; players see the name, ancestry and manner on the shop card.</figcaption></figure>
         </div>
-        <p class="dmock-cap">Mockup (invented town). Only the GM who opened it sees it.</p>
-        <div class="dmock" role="img" aria-label="Mockup of a vendor's screen">
-          <div class="dmock-head"><img class="dmock-av" src="table-goblin.png" alt="" aria-hidden="true"><span class="dmock-name">Table Goblin</span><span class="dmock-tag">APP</span></div>
-          <div class="dmock-embed"><div class="dmock-title">👤 Bort Kessel (Dwarf) -- The Gleaming Anchor (Millbrook)</div>
-            Gruff but fair; keeps a sea chest nobody is allowed to open.<br>
-            Toward the party: indifferent<br>
-            Tamsin: friendly (regular customer)<br>
-            🔗 father of Ilmyra Quillmark (The Weary Badger)</div>
-          <div class="dmock-rows"><div class="dmock-row"><span class="dmock-b">⬆️ Warmer to the party</span><span class="dmock-b">⬇️ Cooler to the party</span><span class="dmock-b">🎭 Attitudes by character</span></div>
-            <div class="dmock-row"><span class="dmock-b">🔗 Relationships</span><span class="dmock-b">✏️ Edit vendor</span><span class="dmock-b">🗑️ Remove vendor</span><span class="dmock-b">↩️ Back to the vendors</span></div></div>
-        </div>
-        <p class="dmock-cap">Mockup (invented vendor). Vendor notes and relationships are for GMs only; players see the name, ancestry and personality on the shop card.</p>
 
         <h4>What players know of a town</h4>
         <p>Every town is <b>hidden</b>, <b>aware</b> or <b>known</b> (👁️ Players, or <code>/tgtown status</code>). <code>/tgtown list</code> shows players the towns they know (👣) and the ones they have only heard of (👂, name and region); a hidden town isn't listed at all, and <code>/tgtown view</code> of an aware town shows no shops. A new or imported town starts hidden; making a town active makes it known.</p>
