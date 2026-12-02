@@ -4,7 +4,8 @@
 # module.json, module.zip) and publishes module.json + module.zip as the GitHub Release's assets, then copies the release's module.json
 # to foundry-module/module.json on main, so the stable manifest URL
 #   https://tablegoblin.com/foundry-module/module.json
-# always points at the newest release (its "download" stays the release's module.zip). Nothing else in the site is touched.
+# always points at the newest release (its "download" stays the release's module.zip), and to foundry-module/X.Y.Z/module.json, that
+# version's own manifest for the package listing's version entries. Nothing else in the site is touched.
 name: Foundry module release
 
 on:
@@ -42,9 +43,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git checkout -B main origin/main
-          mkdir -p foundry-module
+          VERSION="${GITHUB_REF_NAME#module-v}"
+          mkdir -p "foundry-module/${VERSION}"
           cp dist/module.json foundry-module/module.json
-          git add foundry-module/module.json
+          cp dist/module.json "foundry-module/${VERSION}/module.json"     # the version's own manifest, for the package listing's version entry
+          git add foundry-module/module.json "foundry-module/${VERSION}/module.json"
           if git diff --cached --quiet; then
             echo "foundry-module/module.json is already current"
             exit 0
