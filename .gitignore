@@ -1,0 +1,19 @@
+# This repo and the site it publishes are public: never commit anything that grants access.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+credentials*.json
+*service-account*.json
+*service_account*.json
+client_secret*.json
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
