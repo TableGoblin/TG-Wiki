@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Table Goblin — Home (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+  /* Alternate home page (preview, owner 2026-12-02). Light only, like the concept. Not linked from the site. */
+  :root {
+    color-scheme: light;
+    --g900: #0f3d1f; --g800: #145a2b; --g700: #1b7a38; --g600: #23963f; --g500: #2fb24c; --g300: #a8deb2; --g200: #cdeed3; --g100: #e8f7eb; --g50: #f4fbf5;
+    --ink: #142017; --ink-2: #3c4a40; --ink-3: #66736a; --line: #d7e6da; --card: #ffffff; --page: #f6faf4; --gold: #c8962a;
+    --radius: 16px; --shadow: 0 6px 22px rgba(20, 60, 30, .10);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 "Nunito Sans", system-ui, sans-serif; }
+  a { color: var(--g700); }
+  h1, h2, h3, .brandfont { font-family: "Nunito", system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 20; padding: 12px 0; }
+  .bar { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+         border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px 8px 14px; box-shadow: var(--shadow); }
+  .brand { display: flex; align-items: center; flex: none; }
+  .brand img { height: 56px; width: auto; display: block; }
+  .nav { display: flex; align-items: center; gap: 4px; margin: 0 auto; }
+  .nav > a, .nav summary { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px; color: var(--ink);
+         text-decoration: none; font: 700 15px/1 "Nunito", sans-serif; cursor: pointer; list-style: none; white-space: nowrap; }
+  .nav summary::-webkit-details-marker { display: none; }
+  .nav > a:hover, .nav summary:hover { background: var(--g100); }
+  .nav > a[aria-current="page"] { background: var(--g600); color: #fff; box-shadow: 0 3px 10px rgba(35,150,63,.35); }
+  .nav svg { width: 17px; height: 17px; flex: none; }
+  .drop { position: relative; }
+  .drop summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); margin-left: 2px; }
+  .drop[open] summary { background: var(--g100); }
+  .menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 230px; background: #fff; border: 1px solid var(--line); border-radius: 14px;
+          box-shadow: var(--shadow); padding: 8px; display: grid; gap: 2px; }
+  .menu a { padding: 8px 12px; border-radius: 9px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .menu a:hover { background: var(--g100); color: var(--g800); }
+  .actions { display: flex; gap: 8px; flex: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 12px; text-decoration: none;
+         font: 800 15px/1 "Nunito", sans-serif; white-space: nowrap; border: 2px solid transparent; transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-green { background: linear-gradient(180deg, var(--g600), var(--g700)); color: #fff; box-shadow: 0 4px 12px rgba(27,122,56,.35); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-ghost svg { color: #5865f2; }
+  .btn-lg { padding: 16px 28px; font-size: 18px; border-radius: 14px; }
+  .burger { display: none; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; padding: 34px 0 56px; overflow: hidden;
+          background: radial-gradient(1200px 500px at 85% 10%, #e2f4e6 0%, transparent 60%), linear-gradient(180deg, #eef8f0 0%, var(--page) 100%); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px; align-items: center; }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.02; margin: 0 0 14px; font-weight: 900; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: var(--g700); }
+  .tag { font: 800 clamp(19px, 2.2vw, 24px)/1.25 "Nunito", sans-serif; margin: 0 0 14px; }
+  .blurb { max-width: 470px; color: var(--ink-2); margin: 0 0 26px; font-size: 17px; }
+  .art-slot { position: relative; aspect-ratio: 4 / 3.2; border-radius: 22px; border: 3px dashed var(--g300); background:
+              repeating-linear-gradient(135deg, rgba(47,178,76,.06) 0 14px, transparent 14px 28px), #f9fdf9;
+              display: grid; place-items: center; text-align: center; color: var(--ink-3); padding: 20px; }
+  .art-slot b { display: block; font: 800 18px "Nunito", sans-serif; color: var(--g800); margin-bottom: 4px; }
+  .art-slot img { width: 34%; max-width: 190px; opacity: .9; margin: 0 auto 12px; display: block; }
+
+  /* ---------- section heads ---------- */
+  .sec { padding: 44px 0; }
+  .sec-title { text-align: center; margin: 0 0 30px; }
+  .sec-title h2 { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: clamp(28px, 3.4vw, 38px); font-weight: 900; margin: 0; }
+  .sec-title h2::before, .sec-title h2::after { content: ""; flex: 0 1 190px; height: 3px; border-radius: 3px;
+          background: linear-gradient(90deg, transparent, var(--g600)); }
+  .sec-title h2::after { background: linear-gradient(90deg, var(--g600), transparent); }
+  .sec-title p { margin: 6px 0 0; color: var(--ink-2); font-weight: 600; }
+
+  /* ---------- tools ---------- */
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tool { position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 46px 18px 16px; min-height: 92px; border-radius: var(--radius);
+          background: linear-gradient(160deg, #fff 0%, var(--g50) 100%); border: 1px solid var(--line); text-decoration: none; color: var(--ink);
+          box-shadow: 0 2px 10px rgba(20,60,30,.06); transition: transform .14s, box-shadow .14s, border-color .14s; }
+  .tool:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--g300); }
+  .tool .ico { width: 54px; height: 54px; flex: none; }
+  .tool span { font: 800 17px/1.2 "Nunito", sans-serif; }
+  .tool .go { position: absolute; right: 12px; bottom: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--g700); color: #fff;
+              display: grid; place-items: center; }
+  .tool .go svg { width: 14px; height: 14px; }
+
+  /* ---------- why ---------- */
+  .why { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .why > div { text-align: center; padding: 8px 22px; }
+  .why > div + div { border-left: 1px solid var(--line); }
+  .why .badge { width: 66px; height: 66px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center;
+                background: radial-gradient(circle at 35% 30%, #fff, var(--g200)); color: var(--g700); box-shadow: inset 0 0 0 1px var(--g300); }
+  .why .badge svg { width: 32px; height: 32px; }
+  .why h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+  .why p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+  /* ---------- updates ---------- */
+  .updates-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .updates-head .sec-title { text-align: left; margin: 0; }
+  .updates-head .sec-title h2 { justify-content: flex-start; }
+  .updates-head .sec-title h2::before, .updates-head .sec-title h2::after { display: none; }
+  .updates-head .sec-title h2 { white-space: nowrap; }
+  .logs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .log { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(20,60,30,.05); overflow: hidden; }
+  .log-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--g50); border-bottom: 1px solid var(--line); }
+  .log-head h3 { margin: 0; font-size: 18px; font-weight: 800; }
+  .log-head a { font-weight: 800; font-size: 14px; text-decoration: none; }
+  .entries { list-style: none; margin: 0; padding: 6px 18px 14px; }
+  .entry { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .entry:last-child { border-bottom: 0; }
+  .entry-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .pill { font: 800 12px/1 "Nunito", sans-serif; padding: 5px 9px; border-radius: 999px; background: var(--g600); color: #fff; }
+  .pill.site { background: #e8f0ff; color: #2c4fa8; }
+  .date { color: var(--ink-3); font-size: 14px; display: inline-flex; align-items: center; gap: 5px; }
+  .date svg { width: 14px; height: 14px; color: var(--g600); }
+  .entry p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+  .entry b { color: var(--ink); }
+  .muted { color: var(--ink-3); }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 40px; background: linear-gradient(180deg, var(--g800), var(--g900)); color: #dcefe0; padding: 46px 0 0; }
+  .foot { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.3fr; gap: 30px; }
+  .foot img { width: 220px; max-width: 100%; display: block; margin-bottom: 10px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); }
+  .foot h4 { margin: 0 0 12px; font: 800 16px "Nunito", sans-serif; color: #fff; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .foot a { color: #dcefe0; text-decoration: none; }
+  .foot a:hover { color: #fff; text-decoration: underline; }
+  .social { display: flex; gap: 10px; margin-top: 12px; }
+  .social a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+  .social svg { width: 19px; height: 19px; color: #fff; }
+  .legal { margin-top: 36px; padding: 16px 0 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #a9c9b0; }
+  .legal a { color: #dcefe0; }
+  .legal .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 8px; }
+
+  /* ---------- narrow screens ---------- */
+  @media (max-width: 1040px) {
+    .tools { grid-template-columns: repeat(2, 1fr); }
+    .why { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+    .why > div:nth-child(3) { border-left: 0; }
+    .foot { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .bar { flex-wrap: wrap; }
+    .burger { display: inline-flex; margin-left: auto; }
+    .burger summary { list-style: none; cursor: pointer; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); font: 800 14px "Nunito", sans-serif; }
+    .burger summary::-webkit-details-marker { display: none; }
+    .nav, .actions { display: none; }
+    .burger[open] ~ .nav, .burger[open] ~ .actions { display: flex; flex-direction: column; align-items: stretch; width: 100%; margin: 6px 0 0; }
+    .burger[open] ~ .nav > a, .burger[open] ~ .nav summary { justify-content: flex-start; }
+    .menu { position: static; box-shadow: none; margin: 4px 0 6px 12px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .logs { grid-template-columns: 1fr; }
+    .updates-head { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .brand img { height: 44px; }
+    .tools { grid-template-columns: 1fr; }
+    .why { grid-template-columns: 1fr; }
+    .why > div + div { border-left: 0; border-top: 1px solid var(--line); padding-top: 22px; }
+    .foot { grid-template-columns: 1fr; }
+    .sec-title h2::before, .sec-title h2::after { flex-basis: 30px; }
+    .btn-lg { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= TOP BAR ======================= -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="home-preview.html" aria-label="Table Goblin home"><img src="tg-banner.png" alt="Table Goblin"></a>
+      <details class="burger"><summary>Menu</summary></details>
+      <nav class="nav" aria-label="Site">
+        <a href="home-preview.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Home</a>
+        <details class="drop">
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5 4 4M4 20l8.5-8.5"/><path d="M13 4.5c1.6-1.6 4.2-1.6 5.8 0l.7.7c1.6 1.6 1.6 4.2 0 5.8L17 13.5 10.5 7z"/><path d="M4 4l5 5M3.5 8.5 8.5 3.5"/></svg>Tools</summary>
+          <div class="menu">
+            <a href="builder.html">Character builder</a>
+            <a href="encounter-builder.html">Encounter builder</a>
+            <a href="gm-screen.html">GM Screen</a>
+            <a href="treasure.html">Treasure planner</a>
+            <a href="town-builder.html">Town builder</a>
+            <a href="map-prep.html">Map prep</a>
+            <a href="npc-builder.html">NPC builder</a>
+            <a href="item-builder.html">Item builder</a>
+            <a href="challenge-builder.html">Challenge builder</a>
+            <a href="token-creator.html">Token creator</a>
+            <a href="crit-cards.html">Critical cards</a>
+            <a href="pocket-trinkets.html">Pocket trinkets</a>
+            <a href="monster-parts.html">Monster Parts</a>
+            <a href="class-commands.html">Class Commands</a>
+          </div>
+        </details>
+        <a href="wiki.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z"/><path d="M12 6.5v13"/></svg>Wiki</a>
+        <details class="drop">
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>Change Log</summary>
+          <div class="menu">
+            <a href="changelog.html">Change Log Bot</a>
+            <a href="changelog-foundry.html">Change Log Foundry</a>
+          </div>
+        </details>
+      </nav>
+      <div class="actions">
+        <a class="btn btn-ghost" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Join Discord</a>
+        <a class="btn btn-green" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Get Table Goblin Tools</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your table has a <em>goblin</em> in it now.</h1>
+      <p class="tag">Less bookkeeping. More adventure.</p>
+      <p class="blurb">Table Goblin is a tabletop RPG Discord bot for Pathfinder and Starfinder. It runs your characters, rolls and
+        encounters, keeps the maps, the loot and the rules straight, and leaves your table free to play.</p>
+      <a class="btn btn-green btn-lg" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Install Table Goblin Bot</a>
+    </div>
+    <div class="art-slot" role="img" aria-label="Space for the hero illustration">
+      <div><img src="tg-banner.png" alt=""><b>Hero illustration goes here</b>The goblin at the table with dice and a tankard (about 1200 × 960, transparent PNG).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TOOLS ======================= -->
+<section class="sec" id="tools">
+  <div class="wrap">
+    <div class="sec-title"><h2>Our Tools</h2><p>Everything you need for an epic campaign.</p></div>
+    <div class="tools">
+      <a class="tool" href="builder.html">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b7a38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="26" cy="22" r="10" fill="#cdeed3"/><path d="M8 52c1.5-10 9-16 18-16s16.5 6 18 16z" fill="#cdeed3"/>
+          <circle cx="48" cy="40" r="9" fill="#2fb24c" stroke="#145a2b"/><path d="M48 35.5v9M43.5 40h9" stroke="#fff"/></svg>
+        <span>Character Builder</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+
+      <a class="tool" href="encounter-builder.html">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#145a2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 10l26 26-4 4L6 14V10z" fill="#a8deb2"/><path d="M54 10 28 36l4 4 26-26V10z" fill="#a8deb2"/>
+          <path d="M22 38l-8 8M42 38l8 8" stroke-width="3"/><path d="M18 34l12 12M46 34 34 46" stroke-width="3.4"/>
+          <circle cx="12" cy="50" r="4" fill="#2fb24c"/><circle cx="52" cy="50" r="4" fill="#2fb24c"/></svg>
+        <span>Encounter Builder</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+
+      <a class="tool" href="gm-screen.html">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#145a2b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 16l14 4v32L4 48z" fill="#a8deb2"/><path d="M60 16l-14 4v32l14-4z" fill="#a8deb2"/>
+          <path d="M18 20h28v32H18z" fill="#cdeed3"/>
+          <path d="M23 27h18M23 33h18M23 39h12" stroke="#1b7a38"/><path d="M8 25l6 1.6M8 31l6 1.6M50 26.6l6-1.6M50 32.6l6-1.6" stroke="#1b7a38"/>
+          <path d="M32 44.5l2 4h-4z" fill="#2fb24c" stroke="#145a2b" stroke-width="1.6"/></svg>
+        <span>GM Screen</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+
+      <a class="tool" href="treasure.html">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#145a2b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M10 30c0-10 9-16 22-16s22 6 22 16z" fill="#2fb24c"/><path d="M10 30h44v22H10z" fill="#a8deb2"/>
+          <path d="M20 16.5V30M44 16.5V30M20 30v22M44 30v22" stroke-width="3" stroke="#145a2b"/>
+          <path d="M10 30h44" stroke-width="3"/><rect x="27.5" y="26" width="9" height="11" rx="2" fill="#e8f7eb"/><circle cx="32" cy="31" r="1.6" fill="#145a2b"/>
+          <path d="M24 12.5l2.5 3M40 12.5l-2.5 3M32 8.5v4" stroke="#2fb24c"/></svg>
+        <span>Treasure Planner</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+
+      <a class="tool" href="town-builder.html">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#145a2b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M10 28h44v26H10z" fill="#e8f7eb"/>
+          <path d="M8 16h48l4 12H4z" fill="#cdeed3"/>
+          <path d="M4 28c0 4 7 4 7 0 0 4 7 4 7 0 0 4 7 4 7 0 0 4 7 4 7 0 0 4 7 4 7 0 0 4 7 4 7 0 0 4 7 4 7 0 0 4 7 4 7 0" fill="#2fb24c"/>
+          <path d="M18 16l-3 12M32 16v12M46 16l3 12" stroke="#145a2b"/><path d="M14 16l-4 12M26 16l-1 12M38 16l1 12M50 16l4 12" stroke="#2fb24c" stroke-width="5" opacity=".55"/>
+          <path d="M18 54V40h10v14" fill="#a8deb2"/><path d="M36 38h12v9H36z" fill="#fff"/><path d="M42 38v9M36 42.5h12" stroke="#1b7a38" stroke-width="1.8"/>
+          <path d="M14 8h36v8H14z" fill="#a8deb2"/></svg>
+        <span>Towns &amp; Shops</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+
+      <a class="tool" href="map-prep.html">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#145a2b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M8 12c6 2 9-2 15 0s9 3 14 1 10-2 18 1l-2 9 3 8-3 7 3 9-2 7c-7-3-11 1-17-1s-9-2-14 0-9 1-15-1l2-8-3-7 3-9-3-8z" fill="#e8f7eb"/>
+          <path d="M15 46c4-6 8-1 11-6s1-9 6-11 8 2 12-3" stroke="#1b7a38" stroke-dasharray="1 5.2" stroke-width="3.2"/>
+          <path d="M42 18l7 7M49 18l-7 7" stroke="#145a2b" stroke-width="3.6"/>
+          <path d="M14 18c2-2 4 0 6-1M44 44c2 1 4-1 6 0M12 32c2 1 3-1 5 0" stroke="#2fb24c" stroke-width="2"/>
+          <circle cx="14" cy="46.5" r="3.4" fill="#2fb24c"/><path d="M24 50l3-3M24 47l3 3" stroke="#2fb24c" stroke-width="2"/></svg>
+        <span>Map Prep</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+
+      <a class="tool" href="wiki.html#dice">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#145a2b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M32 5l24 13.5v27L32 59 8 45.5v-27z" fill="#cdeed3"/>
+          <path d="M32 17l13 22H19z" fill="#2fb24c"/>
+          <path d="M32 5v12M56 18.5 45 39M8 18.5 19 39M32 59l-13-20M32 59l13-20M8 45.5l11-6.5M56 45.5 45 39M8 18.5 32 17l24 1.5"/>
+          <text x="32" y="35" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="11" fill="#fff" stroke="none">20</text></svg>
+        <span>Dice Roller</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+
+      <a class="tool" href="wiki.html">
+        <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#145a2b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M28 6h8l1.5 7 5 2.2 6-4 5.6 5.6-4 6 2.2 5 7 1.5v8l-7 1.5-2.2 5 4 6-5.6 5.6-6-4-5 2.2L36 58h-8l-1.5-7-5-2.2-6 4-5.6-5.6 4-6-2.2-5L6 36v-8l7-1.5 2.2-5-4-6 5.6-5.6 6 4 5-2.2z" fill="#2fb24c"/>
+          <circle cx="32" cy="32" r="9" fill="#e8f7eb"/></svg>
+        <span>And More&hellip;</span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHY ======================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>Why Choose Table Goblin?</h2></div>
+    <div class="why">
+      <div><div class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.5z"/></svg></div>
+        <h3>Quick &amp; Easy</h3><p>Invite the bot, register a campaign, and play. Buttons and menus, no wall of commands.</p></div>
+      <div><div class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="3.5"/><circle cx="5" cy="9.5" r="2.6"/><circle cx="19" cy="9.5" r="2.6"/><path d="M5.5 20c0-4 2.9-7 6.5-7s6.5 3 6.5 7z"/><path d="M1 19c0-3 1.7-5.3 4.2-5.3 1 0 1.9.3 2.6.9A9 9 0 0 0 4.4 19zM23 19c0-3-1.7-5.3-4.2-5.3-1 0-1.9.3-2.6.9a9 9 0 0 1 3.4 4.4z"/></svg></div>
+        <h3>Built for Players &amp; GMs</h3><p>Players roll and track their own characters. GMs run the fight, the map and the loot.</p></div>
+      <div><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg></div>
+        <h3>Always Updated</h3><p>New features and fixes land every week, with every change in the Change Log.</p></div>
+      <div><div class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+        <h3>A Growing Community</h3><p>Ask questions, report bugs and shape what comes next on <a href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">Discord</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LATEST UPDATES ======================= -->
+<section class="sec" id="updates">
+  <div class="wrap">
+    <div class="updates-head">
+      <div class="sec-title"><h2>Latest Updates</h2><p>The newest changes, straight from the Change Logs.</p></div>
+    </div>
+    <div class="logs">
+      <div class="log">
+        <div class="log-head"><h3>Table Goblin Bot</h3><a href="changelog.html">Full Change Log &rarr;</a></div>
+        <ul class="entries" id="log-bot"><li class="entry muted">Loading the latest updates&hellip;</li></ul>
+      </div>
+      <div class="log">
+        <div class="log-head"><h3>Table Goblin Tools (VTT module)</h3><a href="changelog-foundry.html">Full Change Log &rarr;</a></div>
+        <ul class="entries" id="log-module"><li class="entry muted">Loading the latest updates&hellip;</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="tg-banner.png" alt="Table Goblin">
+        <div>Tools for better adventures.</div>
+        <div class="social">
+          <a href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg></a>
+          <a href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener" aria-label="Reddit"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="14" r="7.5"/><circle cx="18.5" cy="5" r="1.8"/><path d="M12 6.5 13.3 3l5.2 2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="9.2" cy="13.3" r="1.2" fill="#145a2b"/><circle cx="14.8" cy="13.3" r="1.2" fill="#145a2b"/><path d="M9 16.6c1.7 1.3 4.3 1.3 6 0" stroke="#145a2b" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Quick Links</h4><ul>
+        <li><a href="home-preview.html">Home</a></li><li><a href="#tools">Tools</a></li><li><a href="wiki.html">Wiki</a></li>
+        <li><a href="changelog.html">Change Log Bot</a></li><li><a href="changelog-foundry.html">Change Log Foundry</a></li></ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Install Bot</a></li>
+        <li><a href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener">Get Table Goblin Tools</a></li>
+        <li><a href="commands.html">Commands</a></li><li><a href="class-commands.html">Class Commands</a></li>
+        <li><a href="guide-building-a-character.html">Guides</a></li></ul></div>
+      <div><h4>About Table Goblin</h4>
+        <p style="margin:0">A tabletop RPG Discord bot for Pathfinder and Starfinder, with site tools to prepare your campaign and bring your world to life.</p></div>
+    </div>
+    <div class="legal">
+      Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc.
+      <div class="row"><span>&copy; 2026 Table Goblin</span><span><a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a></span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Close an open dropdown when another opens or the page is clicked elsewhere.
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.drop[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+
+  // Latest updates: the three newest entries of each Change Log, read from the pages themselves (text only).
+  function fill(listId, url, linkBase) {
+    var list = document.getElementById(listId);
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var heads = Array.prototype.slice.call(doc.querySelectorAll('h3.new-date'), 0, 3);
+      if (!heads.length) throw new Error('none');
+      list.innerHTML = '';
+      heads.forEach(function (h) {
+        var ver = h.querySelector('.new-ver');
+        var verText = ver ? ver.textContent.trim() : '';
+        var site = ver && ver.classList.contains('new-ver-site');
+        var dateText = h.textContent.replace(verText, '').replace(/·\s*\d+\s+changes?.*$/, '').replace(/·\s*patch:.*$/, '').trim().replace(/\s*·\s*$/, '');
+        var ul = h.nextElementSibling;
+        var titles = ul ? Array.prototype.slice.call(ul.querySelectorAll('li > strong, li > p > strong:first-child'), 0, 3)
+                            .map(function (s) { return s.textContent.replace(/^[^\w"'(]+/, '').replace(/[.:]\s*$/, '').trim(); }) : [];
+        var li = document.createElement('li'); li.className = 'entry';
+        var top = document.createElement('div'); top.className = 'entry-top';
+        var pill = document.createElement('span'); pill.className = 'pill' + (site ? ' site' : ''); pill.textContent = site ? 'Website' : (/^\d/.test(verText) ? 'v' + verText : verText);
+        var date = document.createElement('span'); date.className = 'date';
+        date.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+        date.appendChild(document.createTextNode(dateText));
+        top.appendChild(pill); top.appendChild(date); li.appendChild(top);
+        var p = document.createElement('p');
+        titles.forEach(function (t, i) { if (i) p.appendChild(document.createTextNode(' · ')); var b = document.createElement('b'); b.textContent = t; p.appendChild(b); });
+        var more = ul ? ul.querySelectorAll(':scope > li').length - titles.length : 0;
+        if (more > 0) p.appendChild(document.createTextNode(' and ' + more + ' more'));
+        li.appendChild(p); list.appendChild(li);
+      });
+    }).catch(function () {
+      list.innerHTML = '<li class="entry">See the <a href="' + linkBase + '">full Change Log</a>.</li>';
+    });
+  }
+  fill('log-bot', 'changelog.html', 'changelog.html');
+  fill('log-module', 'changelog-foundry.html', 'changelog-foundry.html');
+</script>
+</body>
+</html>
