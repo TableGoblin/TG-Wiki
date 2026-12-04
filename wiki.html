@@ -687,8 +687,8 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         <h3>What it looks like</h3>
         <div class="shots">
-          <figure><a href="inchar-strike-choose.png" target="_blank" rel="noopener"><img src="inchar-strike-choose.png" alt="Choosing a strike from a dropdown" loading="lazy"></a><figcaption>Type <code>pc::{strike}</code> and pick the strike. It's rolled as your character.</figcaption></figure>
-          <figure><a href="inchar-cast-result.png" target="_blank" rel="noopener"><img src="inchar-cast-result.png" alt="The result of casting a spell" loading="lazy"></a><figcaption>Casting reports the spell's effect and puts any lasting bonus on the right character.</figcaption></figure>
+          <figure><a href="inchar-strike-choose.png" target="_blank" rel="noopener"><img src="inchar-strike-choose.png" alt="Choosing the target, flanking and a strike from dropdowns" loading="lazy"></a><figcaption>Type <code>pc::{strike}</code>, then pick the target, whether you&rsquo;re flanking, and the Strike. It&rsquo;s rolled as your character.</figcaption></figure>
+          <figure><a href="inchar-cast-result.png" target="_blank" rel="noopener"><img src="inchar-cast-result.png" alt="A spell attack result with an Apply to Hit Points button" loading="lazy"></a><figcaption>A spell&rsquo;s result: the attack, the damage, and <b>Apply to Hit Points</b> to put it on the sheets.</figcaption></figure>
           <figure><a href="inchar-action-grapple-result.png" target="_blank" rel="noopener"><img src="inchar-action-grapple-result.png" alt="The result of a Grapple" loading="lazy"></a><figcaption>Skill actions like Grapple roll against the right defense and apply the result.</figcaption></figure>
           <figure><a href="combat_strike_withoutput.png" target="_blank" rel="noopener"><img src="combat_strike_withoutput.png" alt="A creature's Strike picked from dropdowns and its posted result with an Apply damage button" loading="lazy"></a><figcaption>A GM's creature on its turn: pick the target, flanking and the Strike, and the result posts with the damage and a 💥 Apply damage button.</figcaption></figure>
         </div>
@@ -796,6 +796,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
         <h3>Applying a roll to Hit Points (GM)</h3>
         <p>A Strike&rsquo;s result and a spell&rsquo;s cast post mention the GM (never the player, a role or everyone), so the GM knows there is something to apply. A Strike that missed, or a roll the GM made, mentions nobody. When the post shows damage or healing the bot has not put on anyone, it carries one button only a GM can use: <b>💥 Apply damage</b> or <b>💚 Apply healing</b>. That covers a Strike that hit, a spell cast with no target named, and a dice roll that names what it deals (<code>/tgroll 2d6+3 fire</code>, <code>&#123;roll: 2d8 healing&#125;</code>). The GM presses it, ticks who it lands on (the creatures in the fight come first, the target of the roll is already ticked, long lists have Previous and More) and presses Apply. Each damage type meets the target&rsquo;s resistances, weaknesses and immunities, temporary Hit Points go first, and a critical hit applies the doubled amount as rolled. For a spell or a typed dice roll the GM can also pick half or double, for a save. The result is posted with an <b>↩️ Undo</b> button. A roll can be applied once; anyone else who presses the button gets a private note. A spell cast with targets keeps its own <b>Apply to Hit Points</b> button, so nothing is ever applied twice.</p>
+        <div class="shots one">
+          <figure><a href="combat_strike_applydamage.png" target="_blank" rel="noopener"><img src="combat_strike_applydamage.png" alt="The private Apply damage picker: the damage, a target list and Apply and Cancel buttons" loading="lazy"></a><figcaption>💥 Apply damage: tick who takes it, then Apply. Only the GM sees this.</figcaption></figure>
+        </div>
         <h3>The dice channel</h3>
         <p>Every roll is posted where it was made. When your campaign has a dice rolls channel (or, in a society game, the dice thread), each public roll is also copied there with a <i>Jump to the roll</i> link back to the original: character and creature rolls, <code>/tgroll</code>, <code>/tgcheck</code> and creature initiative. A roll made in the dice channel isn't copied again, and nothing secret is ever copied: secret rolls and checks, private answers, rolls in the GM channel, or anything a creature the party can't see is doing.</p>
         <h3>Where the number comes from</h3>
@@ -862,10 +865,10 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         <p class="dm-caption">From initiative to the first move.</p>
         <div class="shots">
-          <figure><a href="roll-initiative.png" target="_blank" rel="noopener"><img src="roll-initiative.png" alt="Rolling initiative from a dropdown" loading="lazy"></a><figcaption>Initiative: pick Perception or any skill from the dropdown.</figcaption></figure>
-          <figure><a href="map-turn-start.png" target="_blank" rel="noopener"><img src="map-turn-start.png" alt="A turn announced with the battle map" loading="lazy"></a><figcaption>The turn comes with the map, whose gold ring is whoever's turn it is.</figcaption></figure>
-          <figure><a href="map-movement.png" target="_blank" rel="noopener"><img src="map-movement.png" alt="Planning a move on the battle map" loading="lazy"></a><figcaption>Moving: the shading shows what each step costs in actions, and Commit makes it real.</figcaption></figure>
-          <figure><a href="map-movement-wall-blocked.png" target="_blank" rel="noopener"><img src="map-movement-wall-blocked.png" alt="A move blocked by a wall" loading="lazy"></a><figcaption>Walls stop a move, and the bot says so.</figcaption></figure>
+          <figure><a href="roll-initiative.png" target="_blank" rel="noopener"><img src="roll-initiative.png" alt="The creatures rolling initiative as one group, and a player asked to roll with a dropdown" loading="lazy"></a><figcaption>Initiative: the creatures roll as one group, and each player picks Perception or a skill from the dropdown.</figcaption></figure>
+          <figure><a href="encounter-next-turn.png" target="_blank" rel="noopener"><img src="encounter-next-turn.png" alt="A turn post with Hit Points, this turn's actions and the turn buttons" loading="lazy"></a><figcaption>A turn post: whose turn, Hit Points, what&rsquo;s been done this turn, and the buttons to act.</figcaption></figure>
+          <figure><a href="map-stride.png" target="_blank" rel="noopener"><img src="map-stride.png" alt="Planning a Stride on the battle map with arrow buttons" loading="lazy"></a><figcaption>Moving: the shading shows how far you can go, the arrows plan the route, and Commit makes it real.</figcaption></figure>
+          <figure><a href="map-stride-wallblocked.png" target="_blank" rel="noopener"><img src="map-stride-wallblocked.png" alt="A planned move with a note that a wall is in the way" loading="lazy"></a><figcaption>Walls stop a move, and the bot says so.</figcaption></figure>
         </div>
 
         <h3>Thralls &amp; summons</h3>
@@ -1171,8 +1174,8 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           names only the creatures their map shows: a hidden, invisible or undetected creature, or one out of sight in the fog, is left
           off it, while the GM's copy lists everyone. A long list wraps into two columns. No commands to learn: it is on every map.</p>
         <div class="shots">
-          <figure><a href="map-creatures-players.png" target="_blank" rel="noopener"><img src="map-creatures-players.png" alt="The players' map with numbered goblin tokens and the Creatures list" loading="lazy"></a><figcaption>The players' map: the hidden Goblin Archer is not on it, or on its list.</figcaption></figure>
-          <figure><a href="map-creatures-gm.png" target="_blank" rel="noopener"><img src="map-creatures-gm.png" alt="The GM's map with every creature listed" loading="lazy"></a><figcaption>The GM's copy of the same moment lists everyone.</figcaption></figure>
+          <figure><a href="map-fog-of-war.png" target="_blank" rel="noopener"><img src="map-fog-of-war.png" alt="The players' map under fog of war, with one creature on its list" loading="lazy"></a><figcaption>The players&rsquo; map in fog: ground in sight now, ground seen earlier, and never seen. The goblin out of sight is not on it, or on its list.</figcaption></figure>
+          <figure><a href="map-gm-view.png" target="_blank" rel="noopener"><img src="map-gm-view.png" alt="The GM's map with no fog and every creature listed" loading="lazy"></a><figcaption>The GM&rsquo;s copy of the same moment shows the whole map and lists everyone.</figcaption></figure>
         </div>
 
         <h3>Terrain at a glance</h3>
@@ -1395,6 +1398,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
         <div class="shots">
           <figure><a href="critcard_selectcard.png" target="_blank" rel="noopener"><img src="critcard_selectcard.png" alt="The private card picker listing three cards with a button for each" loading="lazy"></a><figcaption>The choices, private to the player and the GM; a normal-damage card shows both totals.</figcaption></figure>
+          <figure><a href="crit-cards-selected.png" target="_blank" rel="noopener"><img src="crit-cards-selected.png" alt="A critical hit result with the chosen card's text and effect under the damage" loading="lazy"></a><figcaption>The picked card posts under the damage line, with its effect and an Apply damage button.</figcaption></figure>
         </div>
 
         <h3 id="salvage">Salvage creature parts</h3>
@@ -1625,7 +1629,8 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         <div class="shots">
           <figure><a href="tgtown_view.png" target="_blank" rel="noopener"><img src="tgtown_view.png" alt="The tgtown view card for a town: level, size, region and its five shops with their vendors" loading="lazy"></a><figcaption><code>/tgtown view</code>: the active town&rsquo;s level, size and region, every shop with its specialty and vendor, and what is generally on sale.</figcaption></figure>
-          <figure><a href="tgshop_view.png" target="_blank" rel="noopener"><img src="tgshop_view.png" alt="The tgshop view card for an alchemist: its vendor and every item on the shelves by level with prices" loading="lazy"></a><figcaption><code>/tgshop view</code>: one shop, its vendor and manner, and the whole shelf by level with prices.</figcaption></figure>
+          <figure><a href="town_shop_view.png" target="_blank" rel="noopener"><img src="town_shop_view.png" alt="The tgshop view card for an alchemist: its vendor and every item on the shelves by level with prices, and a Talk to a vendor button" loading="lazy"></a><figcaption><code>/tgshop view</code>: one shop, its vendor and manner, the whole shelf by level with prices, and 🤝 Talk to a vendor.</figcaption></figure>
+          <figure><a href="tgshop_buy.png" target="_blank" rel="noopener"><img src="tgshop_buy.png" alt="The tgshop buy command with a shop and item picked and its optional settings listed" loading="lazy"></a><figcaption><code>/tgshop buy</code>: pick the shop and the item; who is buying, the party fund, how many and the vendor are optional.</figcaption></figure>
         </div>
 
         <h4>How big is a town?</h4>
@@ -1672,6 +1677,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         <h4>🤝 Talking to a vendor</h4>
         <p>The shop card's <b>🤝 Talk to a vendor</b> (or <code>/tgshop talk</code>) is about a minute of conversation: <b>Make an Impression</b> (Diplomacy) or <b>Coerce</b> (Intimidation) against the town's level-based DC. A better impression lasts for this visit; a successful Coerce makes the vendor comply for up to a day, then turn unfriendly, and a failed one can sour them for good. One impression per vendor per visit, and after a critically failed Coerce that vendor won't be coerced by you again for a week.</p>
+        <div class="shots one">
+          <figure><a href="tgshop_talk_vendor.png" target="_blank" rel="noopener"><img src="tgshop_talk_vendor.png" alt="Talking with a vendor: their manner and Make an Impression and Coerce buttons" loading="lazy"></a><figcaption>🤝 Talk to a vendor: Make an Impression or Coerce, privately.</figcaption></figure>
+        </div>
 
         <h4>Vendor house rules</h4>
         <p>Four <strong>house rules</strong>, all <strong>off by default</strong> and not available in Society play, in <code>/tgm campaign_rules edit</code> → 🏘️ Towns and shops. No printed rule ties a price to an attitude, so these are the table's choice.</p>
