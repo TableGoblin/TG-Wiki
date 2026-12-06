@@ -1,0 +1,4793 @@
+{
+ "format": "tablegoblin-model-parts",
+ "version": 1,
+ "units": "mm",
+ "note": "Parts for the Model assembler (model-assembler.html). Each row is one GLB; its origin is the plug, its named empties are sockets.",
+ "slots": [
+  {
+   "id": "base",
+   "label": "Base",
+   "socket": "root",
+   "parent": null
+  },
+  {
+   "id": "body",
+   "label": "Body",
+   "socket": "socket_base",
+   "parent": "base"
+  },
+  {
+   "id": "head",
+   "label": "Head",
+   "socket": "socket_head",
+   "parent": "body"
+  },
+  {
+   "id": "hat",
+   "label": "Hat or helmet",
+   "socket": "socket_hat",
+   "parent": "head"
+  },
+  {
+   "id": "main_hand",
+   "label": "Main hand",
+   "socket": "socket_hand_r",
+   "parent": "body"
+  },
+  {
+   "id": "off_hand",
+   "label": "Off hand",
+   "socket": "socket_hand_l",
+   "parent": "body"
+  },
+  {
+   "id": "back",
+   "label": "Back",
+   "socket": "socket_back",
+   "parent": "body"
+  },
+  {
+   "id": "armor",
+   "label": "Armor",
+   "socket": "socket_armor",
+   "parent": "body"
+  },
+  {
+   "id": "extras",
+   "label": "Extras",
+   "socket": "socket_base",
+   "parent": "base"
+  }
+ ],
+ "sizes": [
+  {
+   "id": "tiny",
+   "base_mm": 20.0
+  },
+  {
+   "id": "small",
+   "base_mm": 25.0
+  },
+  {
+   "id": "medium",
+   "base_mm": 25.0
+  },
+  {
+   "id": "large",
+   "base_mm": 50.0
+  },
+  {
+   "id": "huge",
+   "base_mm": 75.0
+  },
+  {
+   "id": "gargantuan",
+   "base_mm": 100.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "lp-base-tiny",
+   "slot": "base",
+   "name": "Tiny base (20 mm)",
+   "file": "parts/lp-base-tiny.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 4876,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#3d4a3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-base-tiny.glb",
+   "size": "tiny"
+  },
+  {
+   "id": "lp-base-small",
+   "slot": "base",
+   "name": "Small base (25 mm)",
+   "file": "parts/lp-base-small.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 4880,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#3d4a3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-base-small.glb",
+   "size": "small"
+  },
+  {
+   "id": "lp-base-medium",
+   "slot": "base",
+   "name": "Medium base (25 mm)",
+   "file": "parts/lp-base-medium.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 4880,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#3d4a3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-base-medium.glb",
+   "size": "medium"
+  },
+  {
+   "id": "lp-base-large",
+   "slot": "base",
+   "name": "Large base (50 mm)",
+   "file": "parts/lp-base-large.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 4880,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#3d4a3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-base-large.glb",
+   "size": "large"
+  },
+  {
+   "id": "lp-base-huge",
+   "slot": "base",
+   "name": "Huge base (75 mm)",
+   "file": "parts/lp-base-huge.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 4876,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#3d4a3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-base-huge.glb",
+   "size": "huge"
+  },
+  {
+   "id": "lp-base-gargantuan",
+   "slot": "base",
+   "name": "Gargantuan base (100 mm)",
+   "file": "parts/lp-base-gargantuan.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 4892,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#3d4a3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-base-gargantuan.glb",
+   "size": "gargantuan"
+  },
+  {
+   "id": "lp-body-sturdy",
+   "slot": "body",
+   "name": "Sturdy build",
+   "file": "parts/lp-body-sturdy.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 632,
+   "bytes": 52088,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5a6e8c",
+    "detail": "#6b4a2e",
+    "skin": "#d8a982"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-body-sturdy.glb",
+   "modesty": true
+  },
+  {
+   "id": "lp-body-robed",
+   "slot": "body",
+   "name": "Robed build",
+   "file": "parts/lp-body-robed.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 696,
+   "bytes": 57136,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6a4f8a",
+    "detail": "#c9a548",
+    "skin": "#c48d68"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-body-robed.glb",
+   "modesty": true
+  },
+  {
+   "id": "lp-body-stout",
+   "slot": "body",
+   "name": "Short and stout",
+   "file": "parts/lp-body-stout.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 616,
+   "bytes": 50836,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#7a5a3a",
+    "detail": "#4b3424",
+    "skin": "#e0b494"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-body-stout.glb",
+   "modesty": true
+  },
+  {
+   "id": "lp-head-plain",
+   "slot": "head",
+   "name": "Plain head",
+   "file": "parts/lp-head-plain.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 160,
+   "bytes": 14376,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#d8a982",
+    "detail": "#2b2b2b"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-head-plain.glb"
+  },
+  {
+   "id": "lp-head-ears",
+   "slot": "head",
+   "name": "Pointed ears",
+   "file": "parts/lp-head-ears.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 208,
+   "bytes": 18120,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e3bf9c",
+    "detail": "#2e4f3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-head-ears.glb"
+  },
+  {
+   "id": "lp-head-beard",
+   "slot": "head",
+   "name": "Bearded",
+   "file": "parts/lp-head-beard.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 216,
+   "bytes": 18744,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e0b494",
+    "detail": "#8a4b26"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-head-beard.glb"
+  },
+  {
+   "id": "lp-head-tusks",
+   "slot": "head",
+   "name": "Tusked",
+   "file": "parts/lp-head-tusks.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 220,
+   "bytes": 19808,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#7f9466",
+    "detail": "#1f1f1f",
+    "accent": "#efe6cf"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-head-tusks.glb"
+  },
+  {
+   "id": "lp-hat-wizard",
+   "slot": "hat",
+   "name": "Pointed hat",
+   "file": "parts/lp-hat-wizard.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 240,
+   "bytes": 20480,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#3b3f8a",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-hat-wizard.glb"
+  },
+  {
+   "id": "lp-hat-helmet",
+   "slot": "hat",
+   "name": "Dome helmet",
+   "file": "parts/lp-hat-helmet.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 92,
+   "bytes": 8960,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#9aa0a6",
+    "detail": "#6e7378"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-hat-helmet.glb"
+  },
+  {
+   "id": "lp-hat-horned",
+   "slot": "hat",
+   "name": "Horned helmet",
+   "file": "parts/lp-hat-horned.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 336,
+   "bytes": 28776,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8d9399",
+    "detail": "#6b4a2e",
+    "accent": "#efe6cf"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-hat-horned.glb"
+  },
+  {
+   "id": "lp-weapon-sword",
+   "slot": "main_hand",
+   "name": "Longsword",
+   "file": "parts/lp-weapon-sword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 124,
+   "bytes": 11480,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#c2c7cc",
+    "detail": "#5a3b22"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-weapon-sword.glb"
+  },
+  {
+   "id": "lp-weapon-axe",
+   "slot": "main_hand",
+   "name": "Battle axe",
+   "file": "parts/lp-weapon-axe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 60,
+   "bytes": 6420,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#b4b9bf",
+    "detail": "#7a5233"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-weapon-axe.glb"
+  },
+  {
+   "id": "lp-weapon-spear",
+   "slot": "main_hand",
+   "name": "Spear",
+   "file": "parts/lp-weapon-spear.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 64,
+   "bytes": 6740,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#c2c7cc",
+    "detail": "#8a6239"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-weapon-spear.glb"
+  },
+  {
+   "id": "lp-weapon-staff",
+   "slot": "main_hand",
+   "name": "Staff",
+   "file": "parts/lp-weapon-staff.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 144,
+   "bytes": 13044,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#7a5233",
+    "detail": "#58b7d6"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-weapon-staff.glb"
+  },
+  {
+   "id": "lp-weapon-bow",
+   "slot": "main_hand",
+   "name": "Bow",
+   "file": "parts/lp-weapon-bow.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 336,
+   "bytes": 28108,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8a6239",
+    "detail": "#e8e2d0"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-weapon-bow.glb"
+  },
+  {
+   "id": "lp-shield-round",
+   "slot": "off_hand",
+   "name": "Round shield",
+   "file": "parts/lp-shield-round.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 148,
+   "bytes": 13376,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8a5a32",
+    "detail": "#a6abb0"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-shield-round.glb"
+  },
+  {
+   "id": "lp-shield-kite",
+   "slot": "off_hand",
+   "name": "Kite shield",
+   "file": "parts/lp-shield-kite.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 40,
+   "bytes": 4848,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#b03a32",
+    "detail": "#d8c27a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-shield-kite.glb"
+  },
+  {
+   "id": "lp-shield-tower",
+   "slot": "off_hand",
+   "name": "Tower shield",
+   "file": "parts/lp-shield-tower.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 5484,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5a6e8c",
+    "detail": "#a6abb0"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-shield-tower.glb"
+  },
+  {
+   "id": "lp-back-cloak",
+   "slot": "back",
+   "name": "Cloak",
+   "file": "parts/lp-back-cloak.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 72,
+   "bytes": 7436,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8a2f2f",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-back-cloak.glb"
+  },
+  {
+   "id": "lp-back-quiver",
+   "slot": "back",
+   "name": "Quiver",
+   "file": "parts/lp-back-quiver.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 176,
+   "bytes": 15616,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6b4a2e",
+    "detail": "#d9d2bf"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-back-quiver.glb"
+  },
+  {
+   "id": "lp-back-wings",
+   "slot": "back",
+   "name": "Wings",
+   "file": "parts/lp-back-wings.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 144,
+   "bytes": 13096,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#4a4a52",
+    "detail": "#3a3a40"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-back-wings.glb"
+  },
+  {
+   "id": "lp-back-backpack",
+   "slot": "back",
+   "name": "Backpack",
+   "file": "parts/lp-back-backpack.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 68,
+   "bytes": 7800,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#7a5233",
+    "detail": "#5a3b22",
+    "accent": "#5a6e8c"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-back-backpack.glb"
+  },
+  {
+   "id": "lp-back-bedroll",
+   "slot": "back",
+   "name": "Bedroll",
+   "file": "parts/lp-back-bedroll.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 96,
+   "bytes": 9272,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6e7f5a",
+    "detail": "#5a3b22"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-back-bedroll.glb"
+  },
+  {
+   "id": "lp-armor-breastplate",
+   "slot": "armor",
+   "name": "Breastplate",
+   "file": "parts/lp-armor-breastplate.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 292,
+   "bytes": 24632,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#a6abb0",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-armor-breastplate.glb"
+  },
+  {
+   "id": "lp-armor-pauldrons",
+   "slot": "armor",
+   "name": "Shoulder guards",
+   "file": "parts/lp-armor-pauldrons.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 288,
+   "bytes": 24400,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#9aa0a6",
+    "detail": "#7d8389"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-armor-pauldrons.glb"
+  },
+  {
+   "id": "lp-armor-belt",
+   "slot": "armor",
+   "name": "Belt and pouches",
+   "file": "parts/lp-armor-belt.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 116,
+   "bytes": 11560,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5a3b22",
+    "detail": "#c9a548",
+    "accent": "#7a5233"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-armor-belt.glb"
+  },
+  {
+   "id": "lp-armor-mantle",
+   "slot": "armor",
+   "name": "Fur mantle",
+   "file": "parts/lp-armor-mantle.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 184,
+   "bytes": 16244,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8a7a64",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-armor-mantle.glb"
+  },
+  {
+   "id": "lp-effect-runes",
+   "slot": "extras",
+   "name": "Rune circle",
+   "file": "parts/lp-effect-runes.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 480,
+   "bytes": 39200,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#58b7d6",
+    "detail": "#9fe3f5"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-effect-runes.glb"
+  },
+  {
+   "id": "lp-effect-flames",
+   "slot": "extras",
+   "name": "Ring of flames",
+   "file": "parts/lp-effect-flames.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 576,
+   "bytes": 46752,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e0662e",
+    "detail": "#f6c548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/lp-effect-flames.glb"
+  },
+  {
+   "id": "pr-base-tiny",
+   "slot": "base",
+   "name": "Tiny base (20 mm)",
+   "file": "parts/pr-base-tiny.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 288,
+   "bytes": 8644,
+   "style": "print",
+   "materials": {
+    "main": "#4a4a46"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-base-tiny.glb",
+   "size": "tiny"
+  },
+  {
+   "id": "pr-base-small",
+   "slot": "base",
+   "name": "Small base (25 mm)",
+   "file": "parts/pr-base-small.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 288,
+   "bytes": 8644,
+   "style": "print",
+   "materials": {
+    "main": "#4a4a46"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-base-small.glb",
+   "size": "small"
+  },
+  {
+   "id": "pr-base-medium",
+   "slot": "base",
+   "name": "Medium base (25 mm)",
+   "file": "parts/pr-base-medium.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 288,
+   "bytes": 8648,
+   "style": "print",
+   "materials": {
+    "main": "#4a4a46"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-base-medium.glb",
+   "size": "medium"
+  },
+  {
+   "id": "pr-base-large",
+   "slot": "base",
+   "name": "Large base (50 mm)",
+   "file": "parts/pr-base-large.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 384,
+   "bytes": 11144,
+   "style": "print",
+   "materials": {
+    "main": "#4a4a46"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-base-large.glb",
+   "size": "large"
+  },
+  {
+   "id": "pr-base-huge",
+   "slot": "base",
+   "name": "Huge base (75 mm)",
+   "file": "parts/pr-base-huge.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 384,
+   "bytes": 11140,
+   "style": "print",
+   "materials": {
+    "main": "#4a4a46"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-base-huge.glb",
+   "size": "huge"
+  },
+  {
+   "id": "pr-base-gargantuan",
+   "slot": "base",
+   "name": "Gargantuan base (100 mm)",
+   "file": "parts/pr-base-gargantuan.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 384,
+   "bytes": 11160,
+   "style": "print",
+   "materials": {
+    "main": "#4a4a46"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-base-gargantuan.glb",
+   "size": "gargantuan"
+  },
+  {
+   "id": "pr-body-sturdy",
+   "slot": "body",
+   "name": "Sturdy build",
+   "file": "parts/pr-body-sturdy.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 3192,
+   "bytes": 76488,
+   "style": "print",
+   "materials": {
+    "main": "#5a6e8c",
+    "detail": "#6b4a2e",
+    "skin": "#d8a982"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-body-sturdy.glb",
+   "modesty": true
+  },
+  {
+   "id": "pr-body-robed",
+   "slot": "body",
+   "name": "Robed build",
+   "file": "parts/pr-body-robed.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 3228,
+   "bytes": 76740,
+   "style": "print",
+   "materials": {
+    "main": "#6a4f8a",
+    "detail": "#c9a548",
+    "skin": "#c48d68"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-body-robed.glb",
+   "modesty": true
+  },
+  {
+   "id": "pr-body-stout",
+   "slot": "body",
+   "name": "Short and stout",
+   "file": "parts/pr-body-stout.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 3144,
+   "bytes": 75616,
+   "style": "print",
+   "materials": {
+    "main": "#7a5a3a",
+    "detail": "#4b3424",
+    "skin": "#e0b494"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-body-stout.glb",
+   "modesty": true
+  },
+  {
+   "id": "pr-head-plain",
+   "slot": "head",
+   "name": "Plain head",
+   "file": "parts/pr-head-plain.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 816,
+   "bytes": 19492,
+   "style": "print",
+   "materials": {
+    "main": "#d8a982",
+    "detail": "#2b2b2b"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-head-plain.glb"
+  },
+  {
+   "id": "pr-head-ears",
+   "slot": "head",
+   "name": "Pointed ears",
+   "file": "parts/pr-head-ears.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 912,
+   "bytes": 22496,
+   "style": "print",
+   "materials": {
+    "main": "#e3bf9c",
+    "detail": "#2e4f3a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-head-ears.glb"
+  },
+  {
+   "id": "pr-head-beard",
+   "slot": "head",
+   "name": "Bearded",
+   "file": "parts/pr-head-beard.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 960,
+   "bytes": 23892,
+   "style": "print",
+   "materials": {
+    "main": "#e0b494",
+    "detail": "#8a4b26"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-head-beard.glb"
+  },
+  {
+   "id": "pr-head-tusks",
+   "slot": "head",
+   "name": "Tusked",
+   "file": "parts/pr-head-tusks.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 924,
+   "bytes": 23868,
+   "style": "print",
+   "materials": {
+    "main": "#7f9466",
+    "detail": "#1f1f1f",
+    "accent": "#efe6cf"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-head-tusks.glb"
+  },
+  {
+   "id": "pr-hat-wizard",
+   "slot": "hat",
+   "name": "Pointed hat",
+   "file": "parts/pr-hat-wizard.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1008,
+   "bytes": 25860,
+   "style": "print",
+   "materials": {
+    "main": "#3b3f8a",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-hat-wizard.glb"
+  },
+  {
+   "id": "pr-hat-helmet",
+   "slot": "hat",
+   "name": "Dome helmet",
+   "file": "parts/pr-hat-helmet.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 396,
+   "bytes": 11684,
+   "style": "print",
+   "materials": {
+    "main": "#9aa0a6",
+    "detail": "#6e7378"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-hat-helmet.glb"
+  },
+  {
+   "id": "pr-hat-horned",
+   "slot": "hat",
+   "name": "Horned helmet",
+   "file": "parts/pr-hat-horned.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1824,
+   "bytes": 44800,
+   "style": "print",
+   "materials": {
+    "main": "#8d9399",
+    "detail": "#6b4a2e",
+    "accent": "#efe6cf"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-hat-horned.glb"
+  },
+  {
+   "id": "pr-weapon-sword",
+   "slot": "main_hand",
+   "name": "Longsword",
+   "file": "parts/pr-weapon-sword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 652,
+   "bytes": 16804,
+   "style": "print",
+   "materials": {
+    "main": "#c2c7cc",
+    "detail": "#5a3b22"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-weapon-sword.glb"
+  },
+  {
+   "id": "pr-weapon-axe",
+   "slot": "main_hand",
+   "name": "Battle axe",
+   "file": "parts/pr-weapon-axe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 124,
+   "bytes": 6128,
+   "style": "print",
+   "materials": {
+    "main": "#b4b9bf",
+    "detail": "#7a5233"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-weapon-axe.glb"
+  },
+  {
+   "id": "pr-weapon-spear",
+   "slot": "main_hand",
+   "name": "Spear",
+   "file": "parts/pr-weapon-spear.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 192,
+   "bytes": 7588,
+   "style": "print",
+   "materials": {
+    "main": "#c2c7cc",
+    "detail": "#8a6239"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-weapon-spear.glb"
+  },
+  {
+   "id": "pr-weapon-staff",
+   "slot": "main_hand",
+   "name": "Staff",
+   "file": "parts/pr-weapon-staff.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 768,
+   "bytes": 19136,
+   "style": "print",
+   "materials": {
+    "main": "#7a5233",
+    "detail": "#58b7d6"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-weapon-staff.glb"
+  },
+  {
+   "id": "pr-weapon-bow",
+   "slot": "main_hand",
+   "name": "Bow",
+   "file": "parts/pr-weapon-bow.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 672,
+   "bytes": 22664,
+   "style": "print",
+   "materials": {
+    "main": "#8a6239",
+    "detail": "#e8e2d0"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-weapon-bow.glb"
+  },
+  {
+   "id": "pr-shield-round",
+   "slot": "off_hand",
+   "name": "Round shield",
+   "file": "parts/pr-shield-round.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 528,
+   "bytes": 14836,
+   "style": "print",
+   "materials": {
+    "main": "#8a5a32",
+    "detail": "#a6abb0"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-shield-round.glb"
+  },
+  {
+   "id": "pr-shield-kite",
+   "slot": "off_hand",
+   "name": "Kite shield",
+   "file": "parts/pr-shield-kite.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 40,
+   "bytes": 3872,
+   "style": "print",
+   "materials": {
+    "main": "#b03a32",
+    "detail": "#d8c27a"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-shield-kite.glb"
+  },
+  {
+   "id": "pr-shield-tower",
+   "slot": "off_hand",
+   "name": "Tower shield",
+   "file": "parts/pr-shield-tower.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 48,
+   "bytes": 4372,
+   "style": "print",
+   "materials": {
+    "main": "#5a6e8c",
+    "detail": "#a6abb0"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-shield-tower.glb"
+  },
+  {
+   "id": "pr-back-cloak",
+   "slot": "back",
+   "name": "Cloak",
+   "file": "parts/pr-back-cloak.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 180,
+   "bytes": 6692,
+   "style": "print",
+   "materials": {
+    "main": "#8a2f2f",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-back-cloak.glb"
+  },
+  {
+   "id": "pr-back-quiver",
+   "slot": "back",
+   "name": "Quiver",
+   "file": "parts/pr-back-quiver.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 336,
+   "bytes": 13360,
+   "style": "print",
+   "materials": {
+    "main": "#6b4a2e",
+    "detail": "#d9d2bf"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-back-quiver.glb"
+  },
+  {
+   "id": "pr-back-wings",
+   "slot": "back",
+   "name": "Wings",
+   "file": "parts/pr-back-wings.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 608,
+   "bytes": 16112,
+   "style": "print",
+   "materials": {
+    "main": "#4a4a52",
+    "detail": "#3a3a40"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-back-wings.glb"
+  },
+  {
+   "id": "pr-back-backpack",
+   "slot": "back",
+   "name": "Backpack",
+   "file": "parts/pr-back-backpack.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 132,
+   "bytes": 7372,
+   "style": "print",
+   "materials": {
+    "main": "#7a5233",
+    "detail": "#5a3b22",
+    "accent": "#5a6e8c"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-back-backpack.glb"
+  },
+  {
+   "id": "pr-back-bedroll",
+   "slot": "back",
+   "name": "Bedroll",
+   "file": "parts/pr-back-bedroll.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 288,
+   "bytes": 10568,
+   "style": "print",
+   "materials": {
+    "main": "#6e7f5a",
+    "detail": "#5a3b22"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-back-bedroll.glb"
+  },
+  {
+   "id": "pr-armor-breastplate",
+   "slot": "armor",
+   "name": "Breastplate",
+   "file": "parts/pr-armor-breastplate.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 684,
+   "bytes": 15704,
+   "style": "print",
+   "materials": {
+    "main": "#a6abb0",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-armor-breastplate.glb"
+  },
+  {
+   "id": "pr-armor-pauldrons",
+   "slot": "armor",
+   "name": "Shoulder guards",
+   "file": "parts/pr-armor-pauldrons.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1728,
+   "bytes": 40072,
+   "style": "print",
+   "materials": {
+    "main": "#9aa0a6",
+    "detail": "#7d8389"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-armor-pauldrons.glb"
+  },
+  {
+   "id": "pr-armor-belt",
+   "slot": "armor",
+   "name": "Belt and pouches",
+   "file": "parts/pr-armor-belt.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 228,
+   "bytes": 8468,
+   "style": "print",
+   "materials": {
+    "main": "#5a3b22",
+    "detail": "#c9a548",
+    "accent": "#7a5233"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-armor-belt.glb"
+  },
+  {
+   "id": "pr-armor-mantle",
+   "slot": "armor",
+   "name": "Fur mantle",
+   "file": "parts/pr-armor-mantle.glb",
+   "socket": "socket_armor",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1104,
+   "bytes": 23440,
+   "style": "print",
+   "materials": {
+    "main": "#8a7a64",
+    "detail": "#c9a548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-armor-mantle.glb"
+  },
+  {
+   "id": "pr-effect-runes",
+   "slot": "extras",
+   "name": "Rune circle",
+   "file": "parts/pr-effect-runes.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 864,
+   "bytes": 23072,
+   "style": "print",
+   "materials": {
+    "main": "#58b7d6",
+    "detail": "#9fe3f5"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-effect-runes.glb"
+  },
+  {
+   "id": "pr-effect-flames",
+   "slot": "extras",
+   "name": "Ring of flames",
+   "file": "parts/pr-effect-flames.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1728,
+   "bytes": 47036,
+   "style": "print",
+   "materials": {
+    "main": "#e0662e",
+    "detail": "#f6c548"
+   },
+   "license": "CC0 (Table Goblin original)",
+   "author": "Table Goblin",
+   "source_url": "https://tablegoblin.com/models/parts/pr-effect-flames.glb"
+  },
+  {
+   "id": "kn-body-barbarian",
+   "slot": "body",
+   "name": "Barbarian",
+   "file": "parts/kn-body-barbarian.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 214,
+   "bytes": 16800,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d27e56",
+    "main": "#717388",
+    "detail": "#c26246",
+    "accent": "#bdc6ee",
+    "trim": "#90605c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Dungeon",
+   "source_url": "https://kenney.nl/assets/mini-dungeon",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-rugged",
+   "slot": "head",
+   "name": "Rugged, stubbled",
+   "file": "parts/kn-head-rugged.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 251,
+   "bytes": 15888,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#cc7753",
+    "main": "#dc9f79",
+    "detail": "#414149",
+    "accent": "#dfdfeb"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Dungeon",
+   "source_url": "https://kenney.nl/assets/mini-dungeon"
+  },
+  {
+   "id": "kn-body-orc",
+   "slot": "body",
+   "name": "Orc warrior",
+   "file": "parts/kn-body-orc.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 198,
+   "bytes": 14456,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#e58c64",
+    "main": "#404048",
+    "detail": "#c06e4c",
+    "accent": "#349d75"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Dungeon",
+   "source_url": "https://kenney.nl/assets/mini-dungeon",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-orc",
+   "slot": "head",
+   "name": "Orc with topknot",
+   "file": "parts/kn-head-orc.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 176,
+   "bytes": 13248,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#329b74",
+    "detail": "#55be85",
+    "accent": "#42424a",
+    "trim": "#ffc658",
+    "extra": "#dcdce9"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Dungeon",
+   "source_url": "https://kenney.nl/assets/mini-dungeon"
+  },
+  {
+   "id": "kn-body-gladiator",
+   "slot": "body",
+   "name": "Gladiator",
+   "file": "parts/kn-body-gladiator.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 272,
+   "bytes": 20896,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#e49168",
+    "main": "#7b8199",
+    "detail": "#ef583e",
+    "accent": "#bb6a49",
+    "trim": "#9fa6c7",
+    "extra": "#e9b18b"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Arena",
+   "source_url": "https://kenney.nl/assets/mini-arena",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-crested-helm",
+   "slot": "head",
+   "name": "Crested helmet",
+   "file": "parts/kn-head-crested-helm.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 241,
+   "bytes": 17324,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#ea523f",
+    "main": "#9fa6c7",
+    "detail": "#d08d65",
+    "accent": "#bac2e9",
+    "trim": "#e3a982",
+    "extra": "#787d94"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Arena",
+   "source_url": "https://kenney.nl/assets/mini-arena"
+  },
+  {
+   "id": "kn-body-knight",
+   "slot": "body",
+   "name": "Armored knight",
+   "file": "parts/kn-body-knight.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 518,
+   "bytes": 32288,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d17c57",
+    "main": "#9492c1",
+    "detail": "#605e82",
+    "accent": "#7673a6",
+    "trim": "#b1afd8"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-visored-helm",
+   "slot": "head",
+   "name": "Visored helmet",
+   "file": "parts/kn-head-visored-helm.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 262,
+   "bytes": 20744,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#807eb2",
+    "detail": "#b0aed8",
+    "accent": "#9b99c7",
+    "trim": "#5f73ca",
+    "extra": "#3e3e44"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-body-rogue",
+   "slot": "body",
+   "name": "Rogue",
+   "file": "parts/kn-body-rogue.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 560,
+   "bytes": 34800,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#a15d42",
+    "main": "#369f76",
+    "detail": "#ce7b56",
+    "accent": "#e59b74",
+    "trim": "#56c085",
+    "extra": "#6578ca"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-ponytail",
+   "slot": "head",
+   "name": "Dark hair, ponytail",
+   "file": "parts/kn-head-ponytail.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 320,
+   "bytes": 18748,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d89871",
+    "main": "#3d3d44",
+    "detail": "#ecb690"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-body-scoundrel",
+   "slot": "body",
+   "name": "Scoundrel",
+   "file": "parts/kn-body-scoundrel.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 534,
+   "bytes": 36216,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#da8760",
+    "main": "#dfa37c",
+    "detail": "#9391c1",
+    "accent": "#bf6d4b",
+    "trim": "#6f6d9b",
+    "extra": "#afadd7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-eyepatch",
+   "slot": "head",
+   "name": "Eyepatch and beard",
+   "file": "parts/kn-head-eyepatch.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 330,
+   "bytes": 20968,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d79871",
+    "main": "#6c6995",
+    "detail": "#5b597a",
+    "accent": "#ecb690",
+    "trim": "#3e3e45",
+    "extra": "#9492c1"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-body-adventurer",
+   "slot": "body",
+   "name": "Adventurer (vest)",
+   "file": "parts/kn-body-adventurer.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 536,
+   "bytes": 34432,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#e09d76",
+    "main": "#c87552",
+    "detail": "#329b74",
+    "accent": "#52bc83",
+    "trim": "#626086",
+    "extra": "#3f3f46"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-short-hair",
+   "slot": "head",
+   "name": "Short dark hair",
+   "file": "parts/kn-head-short-hair.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 213,
+   "bytes": 12904,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d8825c",
+    "main": "#3e3e45",
+    "detail": "#b86747"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-body-commoner",
+   "slot": "body",
+   "name": "Commoner (dress)",
+   "file": "parts/kn-body-commoner.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 468,
+   "bytes": 31220,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#cd624d",
+    "main": "#5f75cb",
+    "detail": "#da8b64",
+    "accent": "#f66942",
+    "trim": "#696690",
+    "extra": "#d6d6e5"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-hair-bun",
+   "slot": "head",
+   "name": "Hair in a bun",
+   "file": "parts/kn-head-hair-bun.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 312,
+   "bytes": 20640,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d8825c",
+    "main": "#6d6a97",
+    "detail": "#5b597b",
+    "accent": "#b86747",
+    "trim": "#f06544",
+    "extra": "#41414a"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-body-traveler",
+   "slot": "body",
+   "name": "Traveler",
+   "file": "parts/kn-body-traveler.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 450,
+   "bytes": 28996,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#e6b576",
+    "main": "#8158cf",
+    "detail": "#3e3e45",
+    "accent": "#d5d5e4",
+    "trim": "#623ebb",
+    "extra": "#a072e3"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-auburn",
+   "slot": "head",
+   "name": "Auburn hair",
+   "file": "parts/kn-head-auburn.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 340,
+   "bytes": 21452,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#da8c64",
+    "main": "#c16f4d",
+    "detail": "#e8b287",
+    "accent": "#41414a"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-body-gravekeeper",
+   "slot": "body",
+   "name": "Gravekeeper",
+   "file": "parts/kn-body-gravekeeper.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 628,
+   "bytes": 37540,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d88761",
+    "main": "#46b07e",
+    "detail": "#2c9571",
+    "accent": "#3c3c42",
+    "trim": "#bd6c4a",
+    "extra": "#9da4c4"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-wide-hat",
+   "slot": "head",
+   "name": "Wide hat and mustache",
+   "file": "parts/kn-head-wide-hat.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 445,
+   "bytes": 27308,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#995a41",
+    "main": "#e6ae88",
+    "detail": "#6a708b",
+    "accent": "#45af7d",
+    "trim": "#d5956d",
+    "extra": "#575c72"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "kn-body-skeleton",
+   "slot": "body",
+   "name": "Skeleton",
+   "file": "parts/kn-body-skeleton.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 462,
+   "bytes": 23884,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#dda079",
+    "main": "#3c3c42"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-skull",
+   "slot": "head",
+   "name": "Skull",
+   "file": "parts/kn-head-skull.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 174,
+   "bytes": 10748,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#e6ae88",
+    "main": "#3d3d43"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "kn-body-vampire",
+   "slot": "body",
+   "name": "Caped noble",
+   "file": "parts/kn-body-vampire.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 709,
+   "bytes": 43304,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#c75f5b",
+    "main": "#3e3e46",
+    "detail": "#d98d66",
+    "accent": "#adb5d9",
+    "trim": "#8e94b2",
+    "extra": "#ebb58f"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-pale",
+   "slot": "head",
+   "name": "Pale, red eyes",
+   "file": "parts/kn-head-pale.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 326,
+   "bytes": 22456,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d79770",
+    "main": "#404048",
+    "detail": "#eab48e",
+    "accent": "#c7595d",
+    "trim": "#d7d7e6",
+    "extra": "#f2f2f7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "kn-body-zombie",
+   "slot": "body",
+   "name": "Zombie",
+   "file": "parts/kn-body-zombie.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 564,
+   "bytes": 34868,
+   "style": "lowpoly",
+   "materials": {
+    "skin": "#d17c57",
+    "main": "#3c3c43",
+    "detail": "#9da4c5",
+    "accent": "#39a378",
+    "trim": "#b9c2e9",
+    "extra": "#8287a2"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit",
+   "modesty": true
+  },
+  {
+   "id": "kn-head-zombie",
+   "slot": "head",
+   "name": "Zombie",
+   "file": "parts/kn-head-zombie.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 448,
+   "bytes": 28612,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#404048",
+    "detail": "#349e75",
+    "accent": "#57c186",
+    "trim": "#ffb147",
+    "extra": "#e1e1ec",
+    "glow": "#c5c5da"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "kn-weapon-shortsword",
+   "slot": "main_hand",
+   "name": "Short sword",
+   "file": "parts/kn-weapon-shortsword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 80,
+   "bytes": 7604,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#66638b",
+    "detail": "#8d8bbc",
+    "accent": "#d37d58",
+    "trim": "#aaa8d3"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-weapon-broadsword",
+   "slot": "main_hand",
+   "name": "Broad sword",
+   "file": "parts/kn-weapon-broadsword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 80,
+   "bytes": 7812,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#9097b4",
+    "detail": "#686e86",
+    "accent": "#a9b1d5",
+    "trim": "#d17c57"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Arena",
+   "source_url": "https://kenney.nl/assets/mini-arena"
+  },
+  {
+   "id": "kn-weapon-spear",
+   "slot": "main_hand",
+   "name": "Long spear",
+   "file": "parts/kn-weapon-spear.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 58,
+   "bytes": 5580,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#9391c1",
+    "detail": "#cd7955",
+    "accent": "#ea9168"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-weapon-bow",
+   "slot": "main_hand",
+   "name": "Short bow",
+   "file": "parts/kn-weapon-bow.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 80,
+   "bytes": 6500,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#c97652",
+    "detail": "#e0966f",
+    "accent": "#9492c1"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-weapon-shovel",
+   "slot": "main_hand",
+   "name": "Shovel",
+   "file": "parts/kn-weapon-shovel.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 148,
+   "bytes": 10704,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#a1a9ca",
+    "detail": "#868ca8",
+    "accent": "#d07b57",
+    "trim": "#bac2e9"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "kn-shield-square",
+   "slot": "off_hand",
+   "name": "Square shield",
+   "file": "parts/kn-shield-square.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 134,
+   "bytes": 11172,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#d07b57",
+    "detail": "#8987b9",
+    "accent": "#9e9cc9",
+    "trim": "#b3b1da"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-shield-buckler",
+   "slot": "off_hand",
+   "name": "Round buckler",
+   "file": "parts/kn-shield-buckler.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 160,
+   "bytes": 11820,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#595778",
+    "detail": "#ba6848",
+    "accent": "#7270a0",
+    "trim": "#d47e59",
+    "extra": "#9c9ac7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Characters 2.0",
+   "source_url": "https://kenney.nl/assets/mini-characters"
+  },
+  {
+   "id": "kn-offhand-lantern",
+   "slot": "off_hand",
+   "name": "Candle lantern",
+   "file": "parts/kn-offhand-lantern.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 224,
+   "bytes": 16976,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#45ae7d",
+    "detail": "#309a73",
+    "accent": "#e5ab84",
+    "trim": "#9da4c5",
+    "extra": "#878eaa",
+    "glow": "#b2bbe0"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "kn-offhand-potion",
+   "slot": "off_hand",
+   "name": "Potion",
+   "file": "parts/kn-offhand-potion.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 120,
+   "bytes": 9908,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#db624c",
+    "detail": "#b2b8d9",
+    "accent": "#9197b6",
+    "trim": "#e88f66"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Dungeon",
+   "source_url": "https://kenney.nl/assets/mini-dungeon"
+  },
+  {
+   "id": "kn-back-banner",
+   "slot": "back",
+   "name": "Back banner",
+   "file": "parts/kn-back-banner.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 217,
+   "bytes": 14608,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e54c3e",
+    "detail": "#ffb84d",
+    "accent": "#9da4c5",
+    "trim": "#c87551",
+    "extra": "#e58d64"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Arena",
+   "source_url": "https://kenney.nl/assets/mini-arena"
+  },
+  {
+   "id": "kn-extra-cat",
+   "slot": "extras",
+   "name": "Cat",
+   "file": "parts/kn-extra-cat.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 684,
+   "bytes": 36920,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#73758b",
+    "detail": "#4e515f",
+    "accent": "#ffc457",
+    "trim": "#8c92af"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Cube Pets 2.0",
+   "source_url": "https://kenney.nl/assets/cube-pets"
+  },
+  {
+   "id": "kn-extra-dog",
+   "slot": "extras",
+   "name": "Dog",
+   "file": "parts/kn-extra-dog.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 490,
+   "bytes": 28732,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#d7815b",
+    "detail": "#ba6948",
+    "accent": "#e9ba96",
+    "trim": "#4a4d5b",
+    "extra": "#eeeef4",
+    "glow": "#e792bd"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Cube Pets 2.0",
+   "source_url": "https://kenney.nl/assets/cube-pets"
+  },
+  {
+   "id": "kn-extra-fox",
+   "slot": "extras",
+   "name": "Fox",
+   "file": "parts/kn-extra-fox.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 566,
+   "bytes": 33180,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e68b47",
+    "detail": "#c6c6db",
+    "accent": "#a75e41",
+    "trim": "#e9b995",
+    "extra": "#ececf3",
+    "glow": "#4b4e5c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Cube Pets 2.0",
+   "source_url": "https://kenney.nl/assets/cube-pets"
+  },
+  {
+   "id": "kn-extra-parrot",
+   "slot": "extras",
+   "name": "Parrot",
+   "file": "parts/kn-extra-parrot.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 530,
+   "bytes": 30828,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e66048",
+    "detail": "#ffb147",
+    "accent": "#7264cc",
+    "trim": "#4d505e",
+    "extra": "#ededf4",
+    "glow": "#74778c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Cube Pets 2.0",
+   "source_url": "https://kenney.nl/assets/cube-pets"
+  },
+  {
+   "id": "kn-extra-rabbit",
+   "slot": "extras",
+   "name": "Rabbit",
+   "file": "parts/kn-extra-rabbit.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 575,
+   "bytes": 34360,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#d8825c",
+    "detail": "#b96848",
+    "accent": "#e7b691",
+    "trim": "#eeeef4",
+    "extra": "#4c505e",
+    "glow": "#e68fb8"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Cube Pets 2.0",
+   "source_url": "https://kenney.nl/assets/cube-pets"
+  },
+  {
+   "id": "kn-extra-chest",
+   "slot": "extras",
+   "name": "Treasure chest",
+   "file": "parts/kn-extra-chest.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 288,
+   "bytes": 17768,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#c7714e",
+    "detail": "#adb5d9",
+    "accent": "#8f95b3",
+    "trim": "#3f3f46"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Mini Dungeon",
+   "source_url": "https://kenney.nl/assets/mini-dungeon"
+  },
+  {
+   "id": "kn-extra-pumpkin",
+   "slot": "extras",
+   "name": "Carved pumpkin",
+   "file": "parts/kn-extra-pumpkin.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 486,
+   "bytes": 27328,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#de865d",
+    "detail": "#43ac7c",
+    "accent": "#ffb147"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "kn-extra-candles",
+   "slot": "extras",
+   "name": "Candles",
+   "file": "parts/kn-extra-candles.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 162,
+   "bytes": 10212,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e6ae88",
+    "detail": "#d37e58"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kenney",
+   "pack": "Graveyard Kit",
+   "source_url": "https://kenney.nl/assets/graveyard-kit"
+  },
+  {
+   "id": "ph-weapon-estoc",
+   "slot": "main_hand",
+   "name": "Estoc",
+   "file": "parts/ph-weapon-estoc.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2400,
+   "bytes": 99824,
+   "style": "print",
+   "materials": {
+    "main": "#aeaaa1",
+    "detail": "#282b21",
+    "accent": "#8e8a83"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "James Ray Cock and Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/antique_estoc"
+  },
+  {
+   "id": "ph-weapon-katana",
+   "slot": "main_hand",
+   "name": "Katana",
+   "file": "parts/ph-weapon-katana.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2542,
+   "bytes": 110456,
+   "style": "print",
+   "materials": {
+    "main": "#9f9d9b",
+    "detail": "#4c372a",
+    "accent": "#200b0a"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Tal Swicegood",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/antique_katana_01"
+  },
+  {
+   "id": "ph-weapon-saber",
+   "slot": "main_hand",
+   "name": "Saber",
+   "file": "parts/ph-weapon-saber.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2400,
+   "bytes": 57540,
+   "style": "print",
+   "materials": {
+    "main": "#cbcccc",
+    "detail": "#8d9398",
+    "accent": "#3e2c22"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/wooden_handle_saber"
+  },
+  {
+   "id": "ph-weapon-cleaver",
+   "slot": "main_hand",
+   "name": "Heavy cleaver",
+   "file": "parts/ph-weapon-cleaver.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2400,
+   "bytes": 73932,
+   "style": "print",
+   "materials": {
+    "main": "#39312d",
+    "detail": "#50443e",
+    "accent": "#655e5b"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/machete"
+  },
+  {
+   "id": "ph-weapon-dagger",
+   "slot": "main_hand",
+   "name": "Ornate dagger",
+   "file": "parts/ph-weapon-dagger.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2400,
+   "bytes": 54392,
+   "style": "print",
+   "materials": {
+    "main": "#a8abb0",
+    "detail": "#727272",
+    "accent": "#412a14"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Sofia Pahaoja",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/ornate_medieval_dagger"
+  },
+  {
+   "id": "ph-weapon-mace",
+   "slot": "main_hand",
+   "name": "Flanged mace",
+   "file": "parts/ph-weapon-mace.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2399,
+   "bytes": 66408,
+   "style": "print",
+   "materials": {
+    "main": "#5c6067",
+    "detail": "#7a8087",
+    "accent": "#373535"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/ornate_medieval_mace"
+  },
+  {
+   "id": "ph-weapon-warhammer",
+   "slot": "main_hand",
+   "name": "War hammer",
+   "file": "parts/ph-weapon-warhammer.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2399,
+   "bytes": 57528,
+   "style": "print",
+   "materials": {
+    "main": "#97928d",
+    "detail": "#311f12",
+    "accent": "#6f6556"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "James Ray Cock and Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/ornate_war_hammer"
+  },
+  {
+   "id": "ph-weapon-woodaxe",
+   "slot": "main_hand",
+   "name": "Woodcutter's axe",
+   "file": "parts/ph-weapon-woodaxe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2400,
+   "bytes": 63172,
+   "style": "print",
+   "materials": {
+    "main": "#3d3935",
+    "detail": "#a5845b",
+    "accent": "#866947"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/wooden_axe"
+  },
+  {
+   "id": "ph-weapon-hatchet",
+   "slot": "main_hand",
+   "name": "Hatchet",
+   "file": "parts/ph-weapon-hatchet.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2400,
+   "bytes": 54632,
+   "style": "print",
+   "materials": {
+    "main": "#5d5e5d",
+    "detail": "#33312b",
+    "accent": "#9a5c37"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "James Ray Cock and Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/hatchet"
+  },
+  {
+   "id": "ph-shield-kite",
+   "slot": "off_hand",
+   "name": "Steel-rimmed kite shield",
+   "file": "parts/ph-shield-kite.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 3599,
+   "bytes": 102144,
+   "style": "print",
+   "materials": {
+    "main": "#58453c",
+    "detail": "#7a645b",
+    "accent": "#a9a3a2"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Ulan Cabanilla",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/kite_shield"
+  },
+  {
+   "id": "ph-offhand-lantern",
+   "slot": "off_hand",
+   "name": "Brass lantern",
+   "file": "parts/ph-offhand-lantern.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2399,
+   "bytes": 58444,
+   "style": "print",
+   "materials": {
+    "main": "#524130",
+    "detail": "#1b1b1a",
+    "accent": "#745f44"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Rajil Jose Macatangay",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/Lantern_01"
+  },
+  {
+   "id": "ph-hat-brimmed",
+   "slot": "hat",
+   "name": "Brimmed rain hat",
+   "file": "parts/ph-hat-brimmed.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2399,
+   "bytes": 56364,
+   "style": "print",
+   "materials": {
+    "main": "#7c7667",
+    "detail": "#979386"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "PierreB3D",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/fishermans_hat"
+  },
+  {
+   "id": "ph-extra-lantern",
+   "slot": "extras",
+   "name": "Lantern on the ground",
+   "file": "parts/ph-extra-lantern.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2399,
+   "bytes": 70004,
+   "style": "print",
+   "materials": {
+    "main": "#71543b",
+    "detail": "#3a3530",
+    "accent": "#d8c29e"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "James Ray Cock",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/wooden_lantern_01"
+  },
+  {
+   "id": "ph-extra-rat",
+   "slot": "extras",
+   "name": "Rat",
+   "file": "parts/ph-extra-rat.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 3000,
+   "bytes": 68764,
+   "style": "print",
+   "materials": {
+    "main": "#32281f",
+    "detail": "#4e4138"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://polyhaven.com/license",
+   "author": "Sean Buckley",
+   "pack": "Poly Haven",
+   "source_url": "https://polyhaven.com/a/street_rat"
+  },
+  {
+   "id": "qu-body-athletic-m",
+   "slot": "body",
+   "name": "Athletic figure (male)",
+   "file": "parts/qu-body-athletic-m.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 5000,
+   "bytes": 130716,
+   "style": "print",
+   "materials": {
+    "skin": "#ac7853",
+    "clothing": "#999185",
+    "main": "#a76d4b",
+    "detail": "#af835a",
+    "accent": "#664c3c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html",
+   "modesty": true
+  },
+  {
+   "id": "qu-head-bare-m",
+   "slot": "head",
+   "name": "Bare head (male)",
+   "file": "parts/qu-head-bare-m.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 4282,
+   "bytes": 115860,
+   "style": "print",
+   "materials": {
+    "skin": "#a17454",
+    "main": "#956349",
+    "detail": "#ab8d6d",
+    "accent": "#82492e"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "qu-hair-parted",
+   "slot": "hat",
+   "name": "Hair: parted",
+   "file": "parts/qu-hair-parted.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1301,
+   "bytes": 36916,
+   "style": "print",
+   "materials": {
+    "main": "#858580",
+    "detail": "#989a97"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "qu-hair-buzzed",
+   "slot": "hat",
+   "name": "Hair: buzzed",
+   "file": "parts/qu-hair-buzzed.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 830,
+   "bytes": 23440,
+   "style": "print",
+   "materials": {
+    "main": "#8a8b8a",
+    "detail": "#a0a3a3"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "qu-hair-beard",
+   "slot": "hat",
+   "name": "Full beard",
+   "file": "parts/qu-hair-beard.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1034,
+   "bytes": 30388,
+   "style": "print",
+   "materials": {
+    "main": "#82817a",
+    "detail": "#96948e"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "qu-body-athletic-f",
+   "slot": "body",
+   "name": "Athletic figure (female)",
+   "file": "parts/qu-body-athletic-f.glb",
+   "socket": "socket_base",
+   "sockets": [
+    "socket_head",
+    "socket_hand_r",
+    "socket_hand_l",
+    "socket_back",
+    "socket_armor"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 5000,
+   "bytes": 133428,
+   "style": "print",
+   "materials": {
+    "skin": "#ac7853",
+    "clothing": "#999185",
+    "main": "#a86e4c",
+    "detail": "#af825a",
+    "accent": "#6d5b48"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html",
+   "modesty": true
+  },
+  {
+   "id": "qu-head-bare-f",
+   "slot": "head",
+   "name": "Bare head (female)",
+   "file": "parts/qu-head-bare-f.glb",
+   "socket": "socket_head",
+   "sockets": [
+    "socket_hat"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 4988,
+   "bytes": 122784,
+   "style": "print",
+   "materials": {
+    "skin": "#a26c4d",
+    "main": "#aa7f59",
+    "detail": "#96928f",
+    "accent": "#80533c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "qu-hair-long",
+   "slot": "hat",
+   "name": "Hair: long",
+   "file": "parts/qu-hair-long.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2906,
+   "bytes": 89440,
+   "style": "print",
+   "materials": {
+    "main": "#959796",
+    "detail": "#7f7e74"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "qu-hair-buns",
+   "slot": "hat",
+   "name": "Hair: buns",
+   "file": "parts/qu-hair-buns.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 3284,
+   "bytes": 95524,
+   "style": "print",
+   "materials": {
+    "main": "#868684",
+    "detail": "#9d9e9b"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "qu-hair-short",
+   "slot": "hat",
+   "name": "Hair: short crop",
+   "file": "parts/qu-hair-short.glb",
+   "socket": "socket_hat",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 830,
+   "bytes": 23484,
+   "style": "print",
+   "materials": {
+    "main": "#8a8b8a",
+    "detail": "#a0a3a3"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Universal Base Characters (Standard)",
+   "source_url": "https://quaternius.com/packs/universalbasecharacters.html"
+  },
+  {
+   "id": "kk-weapon-arming-sword",
+   "slot": "main_hand",
+   "name": "Arming sword",
+   "file": "parts/kk-weapon-arming-sword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 292,
+   "bytes": 20356,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#dfb787",
+    "detail": "#8c6650"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-longsword",
+   "slot": "main_hand",
+   "name": "Longsword (ridged)",
+   "file": "parts/kk-weapon-longsword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 460,
+   "bytes": 37636,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#83959f",
+    "detail": "#607482",
+    "accent": "#415766",
+    "trim": "#7b5848",
+    "extra": "#a2b1b9"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-rapier",
+   "slot": "main_hand",
+   "name": "Rapier",
+   "file": "parts/kk-weapon-rapier.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 349,
+   "bytes": 28232,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6f838f",
+    "detail": "#93a4ad",
+    "accent": "#a67f54",
+    "trim": "#556a78",
+    "extra": "#ba9367",
+    "glow": "#8e663e"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-broad-blade",
+   "slot": "main_hand",
+   "name": "Broad blade",
+   "file": "parts/kk-weapon-broad-blade.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 730,
+   "bytes": 52680,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6c808c",
+    "detail": "#94a5ad",
+    "accent": "#465c6b",
+    "trim": "#268cc8",
+    "extra": "#2261a4",
+    "glow": "#1e3982"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-greatsword",
+   "slot": "main_hand",
+   "name": "Greatsword",
+   "file": "parts/kk-weapon-greatsword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 616,
+   "bytes": 44504,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#687c89",
+    "detail": "#765445",
+    "accent": "#4d6372",
+    "trim": "#8c9da6"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-dagger",
+   "slot": "main_hand",
+   "name": "Dagger",
+   "file": "parts/kk-weapon-dagger.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 374,
+   "bytes": 29008,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6e828e",
+    "detail": "#4c6271",
+    "accent": "#8b7a69",
+    "trim": "#a69584",
+    "extra": "#746352"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-curved-dagger",
+   "slot": "main_hand",
+   "name": "Long dagger",
+   "file": "parts/kk-weapon-curved-dagger.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 502,
+   "bytes": 41648,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5b7f90",
+    "detail": "#83a4b3",
+    "accent": "#7b5847",
+    "trim": "#456375",
+    "extra": "#acc4ce",
+    "glow": "#cadae0"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-hand-axe",
+   "slot": "main_hand",
+   "name": "Hand axe",
+   "file": "parts/kk-weapon-hand-axe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 90316,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5c717f",
+    "detail": "#7d5b49",
+    "accent": "#465c6b",
+    "trim": "#c6b299",
+    "extra": "#778a95",
+    "glow": "#998573"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-double-axe",
+   "slot": "main_hand",
+   "name": "Double axe",
+   "file": "parts/kk-weapon-double-axe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 90916,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#516675",
+    "detail": "#6f838f",
+    "accent": "#7c5949",
+    "trim": "#c6b299",
+    "extra": "#9a8673",
+    "glow": "#889aa3"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-bearded-axe",
+   "slot": "main_hand",
+   "name": "Bearded axe",
+   "file": "parts/kk-weapon-bearded-axe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 890,
+   "bytes": 65016,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#445a69",
+    "detail": "#667a87",
+    "accent": "#7c5a49",
+    "trim": "#8597a1",
+    "extra": "#988573"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-hammer",
+   "slot": "main_hand",
+   "name": "Hammer",
+   "file": "parts/kk-weapon-hammer.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 524,
+   "bytes": 38484,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6a7e8a",
+    "detail": "#506674",
+    "accent": "#83959f",
+    "trim": "#805f4d",
+    "extra": "#907f6e"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-maul",
+   "slot": "main_hand",
+   "name": "Maul",
+   "file": "parts/kk-weapon-maul.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 712,
+   "bytes": 56104,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#465c6b",
+    "detail": "#6e828e",
+    "accent": "#847261",
+    "trim": "#978675"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-morningstar",
+   "slot": "main_hand",
+   "name": "Spiked club",
+   "file": "parts/kk-weapon-morningstar.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 840,
+   "bytes": 57248,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8799a3",
+    "detail": "#617582",
+    "accent": "#86614d",
+    "trim": "#694b3f",
+    "extra": "#978675"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-halberd",
+   "slot": "main_hand",
+   "name": "Halberd",
+   "file": "parts/kk-weapon-halberd.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 91300,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5e7380",
+    "detail": "#8a9ba3",
+    "accent": "#268bc7",
+    "trim": "#3e5566",
+    "extra": "#7b5949",
+    "glow": "#9a8978"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-winged-spear",
+   "slot": "main_hand",
+   "name": "Winged spear",
+   "file": "parts/kk-weapon-winged-spear.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 94524,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#765a4b",
+    "detail": "#667a87",
+    "accent": "#268dc9",
+    "trim": "#8e7d70",
+    "extra": "#4d6473",
+    "glow": "#7f929c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-quarterstaff",
+   "slot": "main_hand",
+   "name": "Quarterstaff",
+   "file": "parts/kk-weapon-quarterstaff.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 500,
+   "bytes": 38724,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#7c5948",
+    "detail": "#ccb8a0",
+    "accent": "#dbcbb6",
+    "trim": "#baa488",
+    "extra": "#9a7056"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-crystal-staff",
+   "slot": "main_hand",
+   "name": "Crystal staff",
+   "file": "parts/kk-weapon-crystal-staff.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 664,
+   "bytes": 54332,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#7c5948",
+    "detail": "#d09745",
+    "accent": "#268ac6",
+    "trim": "#205096",
+    "extra": "#d3c2ab",
+    "glow": "#bda78b"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-wand",
+   "slot": "main_hand",
+   "name": "Wand",
+   "file": "parts/kk-weapon-wand.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 442,
+   "bytes": 34820,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5e7380",
+    "detail": "#215399",
+    "accent": "#268eca",
+    "trim": "#816958",
+    "extra": "#a0907f",
+    "glow": "#8597a1"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-shortbow",
+   "slot": "main_hand",
+   "name": "Bow",
+   "file": "parts/kk-weapon-shortbow.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 700,
+   "bytes": 44536,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#736357",
+    "detail": "#cbb89f",
+    "accent": "#988776"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-weapon-recurve-bow",
+   "slot": "main_hand",
+   "name": "Recurve bow",
+   "file": "parts/kk-weapon-recurve-bow.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 98296,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#7a5949",
+    "detail": "#697d8a",
+    "accent": "#268dc9",
+    "trim": "#b9a791",
+    "extra": "#435a6a",
+    "glow": "#928173"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-shield-heater",
+   "slot": "off_hand",
+   "name": "Heater shield",
+   "file": "parts/kk-shield-heater.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 354,
+   "bytes": 27008,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#d9ad7b",
+    "detail": "#8a644f",
+    "accent": "#694a3f",
+    "trim": "#718490",
+    "extra": "#586d7b"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-shield-kite",
+   "slot": "off_hand",
+   "name": "Long kite shield",
+   "file": "parts/kk-shield-kite.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 364,
+   "bytes": 32064,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#766154",
+    "detail": "#70838f",
+    "accent": "#4e6577",
+    "trim": "#d5dcdf",
+    "extra": "#2583c1",
+    "glow": "#8698a2"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "kk-shield-spiked",
+   "slot": "off_hand",
+   "name": "Spiked round shield",
+   "file": "parts/kk-shield-spiked.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 584,
+   "bytes": 47428,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#627683",
+    "detail": "#495f6e",
+    "accent": "#5a4b41",
+    "trim": "#7b8e99",
+    "extra": "#836350"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Kay Lousberg, www.kaylousberg.com",
+   "pack": "KayKit Fantasy Weapons Bits 1.0",
+   "source_url": "https://kaylousberg.itch.io/fantasy-weapons-bits"
+  },
+  {
+   "id": "qf-weapon-bronze-sword",
+   "slot": "main_hand",
+   "name": "Bronze sword",
+   "file": "parts/qf-weapon-bronze-sword.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 98280,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#928b95",
+    "detail": "#664330",
+    "accent": "#a3a7b1",
+    "trim": "#b9c1cd",
+    "extra": "#887a7f",
+    "glow": "#d0d9e4"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-weapon-bronze-axe",
+   "slot": "main_hand",
+   "name": "Bronze axe",
+   "file": "parts/qf-weapon-bronze-axe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 826,
+   "bytes": 60264,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#714c32",
+    "detail": "#b9b4bf",
+    "accent": "#d5d0da",
+    "trim": "#9e97a2"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-weapon-pickaxe",
+   "slot": "main_hand",
+   "name": "Pickaxe",
+   "file": "parts/qf-weapon-pickaxe.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 776,
+   "bytes": 57432,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#6f4b32",
+    "detail": "#9f9aa5",
+    "accent": "#b8b6c3",
+    "trim": "#90878f",
+    "extra": "#e0dde7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-shield-wooden",
+   "slot": "off_hand",
+   "name": "Wooden round shield",
+   "file": "parts/qf-shield-wooden.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 83184,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#895932",
+    "detail": "#847e86",
+    "accent": "#69442e",
+    "trim": "#9c673a",
+    "extra": "#96949e"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-offhand-potion",
+   "slot": "off_hand",
+   "name": "Tall potion",
+   "file": "parts/qf-offhand-potion.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 472,
+   "bytes": 27972,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#bdbdc3",
+    "detail": "#9094b3",
+    "accent": "#747ba5"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-offhand-scroll",
+   "slot": "off_hand",
+   "name": "Scroll",
+   "file": "parts/qf-offhand-scroll.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 512,
+   "bytes": 41880,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#eaeaea",
+    "detail": "#c9c8c9",
+    "accent": "#9ea0b3",
+    "trim": "#8388ad",
+    "extra": "#757575"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-offhand-book",
+   "slot": "off_hand",
+   "name": "Book",
+   "file": "parts/qf-offhand-book.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 96,
+   "bytes": 7324,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#818187",
+    "detail": "#bca56b",
+    "accent": "#929698"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-offhand-chalice",
+   "slot": "off_hand",
+   "name": "Chalice",
+   "file": "parts/qf-offhand-chalice.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 458,
+   "bytes": 27060,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#847d85",
+    "detail": "#97959e"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-offhand-mug",
+   "slot": "off_hand",
+   "name": "Tankard",
+   "file": "parts/qf-offhand-mug.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 268,
+   "bytes": 18904,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8c5932",
+    "detail": "#847e86"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-offhand-key",
+   "slot": "off_hand",
+   "name": "Golden key",
+   "file": "parts/qf-offhand-key.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 92776,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#8a848d",
+    "detail": "#9c9ba5",
+    "accent": "#7e6f71"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-back-sack",
+   "slot": "back",
+   "name": "Sack",
+   "file": "parts/qf-back-sack.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 858,
+   "bytes": 69988,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#9f6c2f",
+    "detail": "#84521f",
+    "accent": "#6c5b3e",
+    "trim": "#613911"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-back-pouch",
+   "slot": "back",
+   "name": "Large pouch",
+   "file": "parts/qf-back-pouch.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 730,
+   "bytes": 51236,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#5d3e2f",
+    "detail": "#847e86",
+    "accent": "#9e9da8"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-back-rope",
+   "slot": "back",
+   "name": "Coiled rope",
+   "file": "parts/qf-back-rope.glb",
+   "socket": "socket_back",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 94384,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#716042",
+    "detail": "#54442c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-barrel",
+   "slot": "extras",
+   "name": "Barrel",
+   "file": "parts/qf-extra-barrel.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 824,
+   "bytes": 44964,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#875631",
+    "detail": "#857f87"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-chest",
+   "slot": "extras",
+   "name": "Wooden chest",
+   "file": "parts/qf-extra-chest.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1199,
+   "bytes": 90592,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#847d86",
+    "detail": "#885631",
+    "accent": "#9a99a3",
+    "trim": "#7a6562"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-coins",
+   "slot": "extras",
+   "name": "Pile of coins",
+   "file": "parts/qf-extra-coins.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 960,
+   "bytes": 43976,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#867f88"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-cauldron",
+   "slot": "extras",
+   "name": "Cauldron",
+   "file": "parts/qf-extra-cauldron.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1199,
+   "bytes": 84840,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#837c85",
+    "detail": "#9b99a4",
+    "accent": "#78615d"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-crate",
+   "slot": "extras",
+   "name": "Wooden crate",
+   "file": "parts/qf-extra-crate.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1200,
+   "bytes": 82616,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#875630",
+    "detail": "#868088",
+    "accent": "#97959e",
+    "trim": "#7c6765"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-books",
+   "slot": "extras",
+   "name": "Stack of books",
+   "file": "parts/qf-extra-books.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 208,
+   "bytes": 15904,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#838086",
+    "detail": "#bfa86e",
+    "accent": "#636789",
+    "trim": "#7d949c"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-candelabra",
+   "slot": "extras",
+   "name": "Candelabra",
+   "file": "parts/qf-extra-candelabra.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1199,
+   "bytes": 95736,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#857e85",
+    "detail": "#9c9aa3",
+    "accent": "#e0bf79",
+    "trim": "#e2ae54",
+    "extra": "#e7ce94",
+    "glow": "#7a6767"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qf-extra-anvil",
+   "slot": "extras",
+   "name": "Anvil",
+   "file": "parts/qf-extra-anvil.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 746,
+   "bytes": 46296,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#837d85"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Fantasy Props MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/fantasypropsmegakit.html"
+  },
+  {
+   "id": "qs-weapon-pistol",
+   "slot": "main_hand",
+   "name": "Laser pistol",
+   "file": "parts/qs-weapon-pistol.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 68232,
+   "style": "print",
+   "materials": {
+    "main": "#454545",
+    "detail": "#2c2c2c",
+    "accent": "#676666",
+    "trim": "#ba6c2b",
+    "extra": "#5b4520",
+    "glow": "#a56d08"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-weapon-revolver",
+   "slot": "main_hand",
+   "name": "Heavy revolver",
+   "file": "parts/qs-weapon-revolver.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 54876,
+   "style": "print",
+   "materials": {
+    "main": "#696969",
+    "detail": "#b2b2b2",
+    "accent": "#8a5a38",
+    "trim": "#969595"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-weapon-rifle",
+   "slot": "main_hand",
+   "name": "Pulse rifle",
+   "file": "parts/qs-weapon-rifle.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1999,
+   "bytes": 74664,
+   "style": "print",
+   "materials": {
+    "main": "#403f3f",
+    "detail": "#7b7b7b",
+    "accent": "#5d5d5d",
+    "trim": "#b3b3b3",
+    "extra": "#969696",
+    "glow": "#ab7406"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-weapon-longrifle",
+   "slot": "main_hand",
+   "name": "Long rifle",
+   "file": "parts/qs-weapon-longrifle.glb",
+   "socket": "socket_hand_r",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 60652,
+   "style": "print",
+   "materials": {
+    "main": "#676767",
+    "detail": "#b2b2b2",
+    "accent": "#4a4a4a",
+    "trim": "#9f958f",
+    "extra": "#000000",
+    "glow": "#ffaf00"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-offhand-grenade",
+   "slot": "off_hand",
+   "name": "Grenade",
+   "file": "parts/qs-offhand-grenade.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1712,
+   "bytes": 59148,
+   "style": "print",
+   "materials": {
+    "main": "#282421",
+    "detail": "#fbfbfb",
+    "accent": "#b6b2ad",
+    "trim": "#cfcacb",
+    "extra": "#9e8a6c",
+    "glow": "#5c5855"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-offhand-medkit",
+   "slot": "off_hand",
+   "name": "Medical tube",
+   "file": "parts/qs-offhand-medkit.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 340,
+   "bytes": 16984,
+   "style": "print",
+   "materials": {
+    "main": "#7dc90b",
+    "detail": "#bbb3b5",
+    "accent": "#dac4c6",
+    "trim": "#acf104",
+    "extra": "#80787e",
+    "glow": "#a89b9f"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-offhand-injector",
+   "slot": "off_hand",
+   "name": "Injector",
+   "file": "parts/qs-offhand-injector.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1118,
+   "bytes": 40848,
+   "style": "print",
+   "materials": {
+    "main": "#91908f",
+    "detail": "#4c4c4d",
+    "accent": "#6f6f72",
+    "trim": "#a2f501",
+    "extra": "#81d602",
+    "glow": "#e5d7ce"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-offhand-keycard",
+   "slot": "off_hand",
+   "name": "Key card",
+   "file": "parts/qs-offhand-keycard.glb",
+   "socket": "socket_hand_l",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 722,
+   "bytes": 27700,
+   "style": "print",
+   "materials": {
+    "main": "#8c8d8d",
+    "detail": "#555356",
+    "accent": "#6f6e71",
+    "trim": "#787c0a",
+    "extra": "#497114",
+    "glow": "#8b7738"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-extra-drone",
+   "slot": "extras",
+   "name": "Hovering drone",
+   "file": "parts/qs-extra-drone.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 62356,
+   "style": "print",
+   "materials": {
+    "main": "#b0b0b0",
+    "detail": "#272320",
+    "accent": "#635d61",
+    "trim": "#7c7174",
+    "extra": "#fdaf06",
+    "glow": "#c3c3c3"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-extra-crawler",
+   "slot": "extras",
+   "name": "Shell crawler",
+   "file": "parts/qs-extra-crawler.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1999,
+   "bytes": 60408,
+   "style": "print",
+   "materials": {
+    "main": "#5a565c",
+    "detail": "#292422",
+    "accent": "#b0b0b0",
+    "trim": "#ffaf00",
+    "extra": "#897a6f",
+    "glow": "#fdfdfd"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-extra-trilobite",
+   "slot": "extras",
+   "name": "Trilobite critter",
+   "file": "parts/qs-extra-trilobite.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 64648,
+   "style": "print",
+   "materials": {
+    "main": "#5b575c",
+    "detail": "#27221f",
+    "accent": "#afafaf",
+    "trim": "#443c3a",
+    "extra": "#7a7174",
+    "glow": "#e9e9e9"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-extra-crate",
+   "slot": "extras",
+   "name": "Cargo crate",
+   "file": "parts/qs-extra-crate.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 74768,
+   "style": "print",
+   "materials": {
+    "main": "#696a6b",
+    "detail": "#b5b5b5",
+    "accent": "#c8c8c8",
+    "trim": "#9a9c9d",
+    "extra": "#eaeaea",
+    "glow": "#4168a3"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qs-extra-ammo",
+   "slot": "extras",
+   "name": "Ammo case",
+   "file": "parts/qs-extra-ammo.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 1999,
+   "bytes": 62356,
+   "style": "print",
+   "materials": {
+    "main": "#837d84",
+    "detail": "#2a2623",
+    "accent": "#e8a400",
+    "trim": "#9c9398",
+    "extra": "#4d4848",
+    "glow": "#6f696d"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Sci-Fi Essentials Kit (Standard)",
+   "source_url": "https://quaternius.com/packs/scifiessentialskit.html"
+  },
+  {
+   "id": "qm-extra-cyclops-critter",
+   "slot": "extras",
+   "name": "One-eyed critter",
+   "file": "parts/qm-extra-cyclops-critter.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 38148,
+   "style": "print",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html"
+  },
+  {
+   "id": "qm-extra-eye-pod",
+   "slot": "extras",
+   "name": "Eye pod",
+   "file": "parts/qm-extra-eye-pod.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 38520,
+   "style": "print",
+   "materials": {
+    "main": "#e7e7e7",
+    "detail": "#030a0d"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html"
+  },
+  {
+   "id": "qm-extra-beetle",
+   "slot": "extras",
+   "name": "Alien beetle",
+   "file": "parts/qm-extra-beetle.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 2000,
+   "bytes": 40488,
+   "style": "print",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html"
+  },
+  {
+   "id": "qm-extra-canister",
+   "slot": "extras",
+   "name": "Fuel canister",
+   "file": "parts/qm-extra-canister.glb",
+   "socket": "socket_base",
+   "sockets": [],
+   "default_scale": 1.0,
+   "poly_count": 502,
+   "bytes": 26936,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html"
+  },
+  {
+   "id": "qm-base-deck-tiny",
+   "slot": "base",
+   "name": "Deck plate base, tiny (20 mm)",
+   "file": "parts/qm-base-deck-tiny.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 720,
+   "bytes": 30764,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html",
+   "size": "tiny"
+  },
+  {
+   "id": "qm-base-deck-small",
+   "slot": "base",
+   "name": "Deck plate base, small (25 mm)",
+   "file": "parts/qm-base-deck-small.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 720,
+   "bytes": 30772,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html",
+   "size": "small"
+  },
+  {
+   "id": "qm-base-deck-medium",
+   "slot": "base",
+   "name": "Deck plate base, medium (25 mm)",
+   "file": "parts/qm-base-deck-medium.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 720,
+   "bytes": 30776,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html",
+   "size": "medium"
+  },
+  {
+   "id": "qm-base-deck-large",
+   "slot": "base",
+   "name": "Deck plate base, large (50 mm)",
+   "file": "parts/qm-base-deck-large.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 720,
+   "bytes": 30764,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html",
+   "size": "large"
+  },
+  {
+   "id": "qm-base-deck-huge",
+   "slot": "base",
+   "name": "Deck plate base, huge (75 mm)",
+   "file": "parts/qm-base-deck-huge.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 720,
+   "bytes": 31156,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html",
+   "size": "huge"
+  },
+  {
+   "id": "qm-base-deck-gargantuan",
+   "slot": "base",
+   "name": "Deck plate base, gargantuan (100 mm)",
+   "file": "parts/qm-base-deck-gargantuan.glb",
+   "socket": "root",
+   "sockets": [
+    "socket_base"
+   ],
+   "default_scale": 1.0,
+   "poly_count": 720,
+   "bytes": 30872,
+   "style": "lowpoly",
+   "materials": {
+    "main": "#e7e7e7"
+   },
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "author": "Quaternius",
+   "pack": "Modular SciFi MegaKit (Standard)",
+   "source_url": "https://quaternius.com/packs/modularscifimegakit.html",
+   "size": "gargantuan"
+  }
+ ]
+}

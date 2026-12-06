@@ -104,6 +104,7 @@
         <a href="challenge-builder.html"><span>Challenge builder</span></a>
         <a href="map-prep.html"><span>Map prep</span></a>
         <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="model-assembler.html"><span>Model assembler</span></a>
         <a href="crit-cards.html"><span>Critical cards</span></a>
         <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
         <a href="monster-parts.html"><span>Monster Parts</span></a>
@@ -115,7 +116,7 @@
     <div class="wrap">
       <header class="hero">
         <h1>Your table has a goblin in it now.</h1>
-        <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="model-assembler.html">Model assembler</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
         <p class="lede">
           Table Goblin is a tabletop RPG Discord bot for running characters, combat and maps. It does the bookkeeping, from initiative
           and conditions to the multiple attack penalty, treasure and coin, so the table can spend its time on the game.
@@ -149,6 +150,35 @@
 
       <section id="recent" style="padding-top:34px">
         <h2 class="new-head">Recently added</h2>
+        <h3 class="new-date"><span class="new-ver">v0.3277</span> Dec 6, 2026 · 1:30 AM ET <span class="new-count">· 26 changes since v0.3251</span></h3>
+        <ul class="new-list">
+          <li><strong>🔒 Secret rolls.</strong>
+            <p>Add <code>| secret</code> to a check in chat to roll it in secret: <code>{skill: stealth | secret}</code>, <code>{skill | secret}</code> or <code>{action: Sense Motive | secret}</code>. The real result goes to the GM channel, the table sees only that you attempted the check, and you see no result. The <code>{skill}</code> dropdown has a 🔒 Secret button that does the same.</p>
+            <p>Actions with the secret trait, such as Sense Motive, Identify Magic and Lie, are now rolled in secret by themselves. A new <b>Secret checks</b> campaign rule (🎲 Table rules) lets the GM keep that, ask the player each time, or turn it off. Society play keeps it on Automatic.</p>
+            <p>A skill action's name works in <code>{skill}</code>: <code>{skill: sense motive}</code> or <code>{skill: gather information dc 20 | secret}</code> rolls it with your best skill for that action, counting feats like Schooled in Secrets. <code>{skill: recall knowledge}</code> lets you pick the skill. The dropdown's button now reads 🎲 Public or 🔒 Secret.</p>
+            <p>Without a GM channel, secret rolls (including Hide, Sneak and Seek) are made in public with the full result and a note saying so. The bot no longer sends them to a GM's direct messages.</p>
+            <p>No more direct messages in play at all: a level-up's files now come with a 📄 Get your level-up file button in the campaign channel that only that player can press, and Runic Correspondence is posted in the channel it was written in.</p>
+          </li>
+          <li><strong>📈 Levels 10 and 11.</strong>
+            <p>Most of what characters reach at 10th and 11th level now works in play rather than being shown as text: the 10th-rank spells, level 10 and 11 consumables, armor, weapons, shields and worn items, class and archetype feats, every level-11 class feature (Exalted Reaction's causes on the map, Divine Access, Mighty Rage with a new Quick-Tempered button, Reflow Elements, Deductive Improvisation), and Starfinder's level 10-11 feats, items and creature abilities.</p>
+            <p>A few to try: Reaper's Grasp stores the souls it reaps, the Lodestone Shield pulls shots onto itself, Countering Charm holds a spell to counter one aimed at you, the Locket of Love Left Behind can keep you alive, and the Holy Module and Memory Expansion work for Starfinder characters.</p>
+          </li>
+          <li><strong>⚖️ Rules rulings.</strong>
+            <p>Psyche abilities only work while your psyche is Unleashed and end when it isn't. Where a condition came from is now tracked, and when the bot can't tell, it asks the player and the GM. Material grades set an item's level (low 1-8, standard 8-15, high 15+). Your draconic benefactor is a stored pick that Draconic Salvation and Essence Overflow read. Several feats were adjusted to match, including Sanctified Beans, Instinct Crown, Flexible Ritualist, Constrictive Gravity and Stellar Mote.</p>
+          </li>
+          <li><strong>🔧 Fixes.</strong>
+            <p>Teleporting next to someone under Secrete Slime now applies its penalty, the Assured Ritualist button no longer times out, Legionnaire rolls work again, and A Home in Every Port is listed under Downtime.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver new-ver-site">Website</span> Dec 5, 2026 · 11:40 AM ET</h3>
+        <ul class="new-list">
+          <li><strong>🧩 Model assembler.</strong>
+            <p>A new tool, the <a href="model-assembler.html">Model assembler</a>, builds a miniature from parts in your browser: a base, a body, a head, a hat or helmet, something in each hand and something on the back. Turn it in 3D, scale, turn or mirror each part and color it, and pick a size from Tiny to Gargantuan. Download an STL to print, or a see-through PNG seen from above to frame in the Token creator. Parts come in a low-poly or a print-ready style, all free to use. Builds save to a small file you can open again later.</p>
+            <p>The parts library now has more than 120 parts: bodies from knights and rogues to skeletons, over 25 heads and hats, more than 35 weapons and shields, armor that fits itself to the body, and pets, props and effects that stand on the base. The new pieces come from free public-domain (CC0) packs by Kenney and Poly Haven, credited on the page.</p>
+            <p>Then it passed 200 parts: two athletic figures with six hair and beard pieces, more than 20 more weapons and shields, props for hands, backs and bases, and a Starfinder kit with pistols, rifles, gear, drones, critters and deck plate bases. These come from free public-domain (CC0) packs by Quaternius and Kay Lousberg, credited on the page.</p>
+            <p>Every body now wears at least plain underwear: the two athletic figures got simple briefs (and a full-coverage top on the female figure) built into the figure itself, in a color you can change, and it shows in every STL and picture. Armor still fits over it.</p>
+          </li>
+        </ul>
         <h3 class="new-date"><span class="new-ver">v0.3251</span> Dec 4, 2026 · 8:13 AM ET <span class="new-count">· 2 changes since v0.3249</span></h3>
         <ul class="new-list">
           <li><strong>⚡ Ability menu.</strong>

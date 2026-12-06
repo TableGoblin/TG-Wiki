@@ -101,6 +101,7 @@
         <a href="challenge-builder.html"><span>Challenge builder</span></a>
         <a href="map-prep.html"><span>Map prep</span></a>
         <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="model-assembler.html"><span>Model assembler</span></a>
         <a href="crit-cards.html"><span>Critical cards</span></a>
         <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
         <a href="monster-parts.html"><span>Monster Parts</span></a>
@@ -112,7 +113,7 @@
     <div class="wrap">
       <header class="hero">
         <h1>Chat triggers</h1>
-        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="model-assembler.html">Model assembler</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
         <p class="lede">Every {} trigger, what it does and how to type it. <a href="wiki.html">Back to the wiki</a></p>
       </header>
 
@@ -134,6 +135,7 @@
               <tr><td><code>&#123;feint&#125;</code></td><td>Feint a foe (Deception, with your multiple attack penalty).</td><td><code>pc::"sizes up an opening"&#123;feint&#125;</code></td></tr>
               <tr><td><code>&#123;step&#125;</code> &middot; <code>&#123;stride&#125;</code></td><td>Move your token on the encounter map. A Step is 5 feet, never into difficult terrain, and never draws a reaction; a Stride is up to your Speed and can. A feat's Steps and Strides are capped at what it grants (Elf Step: two Steps). With no map or token it is a narrative line only.</td><td><code>pc::&#123;stride&#125;</code> &middot; <code>pc::"slips behind the pillar"&#123;step&#125;</code></td></tr>
               <tr><td><code>&#123;roll: dice&#125;</code></td><td>Roll dice as your character. Your narration (if you wrote any) is posted first as your character's words, and the dice follow in a message of their own: it names the roll, mentions you and the GM, can't be changed with Edit post, and is copied to the campaign's dice channel. See <a href="wiki.html#dice">Dice Roller</a> for what you can type.</td><td><code>pc::&#123;roll: 4d6kh3&#125;</code> &middot; <code>pc::"swings for the fences"&#123;roll: 1d20+7 adv&#125;</code></td></tr>
+              <tr><td><code>&#123;skill&#125;</code></td><td>Roll a skill check, Perception or one of your Lores. With no name you get a dropdown; a name rolls it straight away, and a DC after it gives the result. A skill action's name works too (<code>sense motive</code>, <code>gather information</code>): it is rolled with your best skill for that action, counting feats that let you use another skill. <code>recall knowledge</code> with no DC gives you a dropdown of the skills you can use. Add <code>| secret</code> to roll it secretly (see below).</td><td><code>pc::&#123;skill&#125;</code> &middot; <code>pc::&#123;skill: athletics dc 20&#125;</code> &middot; <code>pc::&#123;skill: sense motive&#125;</code> &middot; <code>pc::&#123;skill: stealth | secret&#125;</code></td></tr>
               <tr><td><code>&#123;rk&#125;</code></td><td>Recall Knowledge about a creature. See below.</td><td><code>pc::&#123;rk&#125;</code> &middot; <code>pc::"remembers an old story"&#123;rk&#125;</code></td></tr>
             </tbody>
           </table>
@@ -146,6 +148,15 @@
           By default the result goes to the GM's channel with a <strong>Send to player</strong> button; the GM shares it when ready. Two <a href="wiki.html#gm">campaign rules</a> change that:
           <strong>Recall Knowledge to the GM</strong> (on by default) turns that hand-off on or off, and <strong>Recall Knowledge from the GM persona</strong> makes the shared answer come from the campaign's GM persona
           (the name and picture set with <code>/tgm persona</code>) instead of from Table Goblin. If the campaign has no GM persona yet, the answer still comes from the bot.
+        </p>
+
+        <h4 id="secret">Secret rolls</h4>
+        <p>
+          Add <code>| secret</code> to a check to roll it in secret, after the trigger or after its name: <code>&#123;skill | secret&#125;</code>, <code>&#123;skill: stealth | secret&#125;</code>,
+          <code>&#123;skill: perception dc 20 | secret&#125;</code> or <code>&#123;action: Sense Motive | secret&#125;</code>. The spaces are optional. The real roll goes to the GM channel; the table sees
+          <i>Tess attempts a secret Stealth check</i> and you see no result, as the rules say for secret checks. The <code>&#123;skill&#125;</code> dropdown has a button under it that reads <b>🎲 Public</b> or <b>🔒 Secret</b>: click it to switch before you pick. It starts on Secret for <code>&#123;skill | secret&#125;</code> and for an action with the secret trait.
+          If the campaign has no GM channel, a secret roll is made in public with its full result, marked <i>There is no GM private channel so this secret roll is made public</i>. The bot never sends a secret roll to a GM's direct messages. Triggers that aren't checks (a Strike, a spell, dice) say <code>| secret</code> isn't available and roll nothing.
+          Actions with the secret trait are rolled in secret without asking, unless the GM changed the <a href="guide-campaign-rules.html">Secret checks</a> campaign rule.
         </p>
 
         <h4>The named feat triggers</h4>
