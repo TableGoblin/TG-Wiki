@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Goblin — Creature Token Catalog</title>
+<link rel="icon" href="table-goblin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12px; }
+  @media (max-width: 760px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tiny-label { display: block; font-size: 13px; color: var(--text-2); margin-top: 2px; }
+  .controls .checks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 4px 0 4px; }
+  .controls .checks label { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 13.5px; color: var(--text); }
+  .pill .n { font: 500 11px "IBM Plex Mono", monospace; color: var(--text-3); margin-left: 4px; }
+  .tok-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  .tok { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 10px 6px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; font: inherit; color: var(--text); }
+  .tok:hover, .tok[aria-pressed="true"] { border-color: var(--accent); }
+  .tok img { width: 96px; height: 96px; object-fit: contain; }
+  .tok b { font: 600 13.5px "IBM Plex Sans", sans-serif; line-height: 1.25; }
+  .tok .ty { font-size: 11.5px; color: var(--text-3); line-height: 1.3; }
+  .tok .lv { font: 600 11.5px "IBM Plex Mono", monospace; color: var(--text-2); }
+  .sysb { font: 600 10px "IBM Plex Mono", monospace; border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 4px; margin-left: 4px; color: var(--text-2); }
+  #detail .dwrap { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  #detail img { width: 128px; height: 128px; object-fit: contain; flex: none; }
+  #detail h2 { margin: 0 0 4px; }
+  #detail ul { margin: 6px 0 10px; padding-left: 20px; font-size: 13.5px; }
+  #detail li { padding: 1px 0; }
+  .legacy-tag { color: var(--text-2); font-size: .9em; }
+  a.tbtn { display: inline-block; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); border-radius: 6px; padding: 7px 12px; font-size: 13.5px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+  .more { font-size: 12.5px; color: var(--text-3); margin-top: 8px; }
+  @media print { .rail, .topnav, .controls, .site-footer, #detail { display: none !important; } .tok { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="guide-building-a-character.html"><span>Building a character</span></a>
+        <a href="guide-campaign-rules.html"><span>Campaign rules</span></a>
+        <a href="guide-chat-triggers.html"><span>Chat triggers</span></a>
+        <a href="guide-character-commands.html"><span>More character commands</span></a>
+        <a href="guide-plan-an-encounter.html"><span>Plan an encounter</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="creature-tokens.html" aria-current="page"><span>Creature tokens</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+  <main class="tool-page">
+    <div class="wrap">
+      <header class="hero tool-hero">
+        <div class="eyebrow">GM tool</div>
+        <h1>Creature token catalog</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="creature-tokens.html" aria-current="page">Creature tokens</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Ready-made portrait tokens for monsters, animals and townsfolk. Each token is matched to the creatures it fits, with their type and level, so you can find art for tonight's fight in a few clicks. Filter by type, level or game, or search by name, then pick a token to see its creatures and download it.</p>
+      </header>
+
+      <div class="tool-body">
+        <div class="panel controls">
+          <div class="grid4">
+            <label>Search<input type="text" id="q" placeholder="owlbear, goblin, dragon..."></label>
+            <label>Game<select id="sys"><option value="both">Both</option><option value="pf2e">Pathfinder 2e</option><option value="sf2e">Starfinder 2e</option></select></label>
+            <label>Lowest level<input type="number" id="lvMin" min="-1" max="25" placeholder="any"></label>
+            <label>Highest level<input type="number" id="lvMax" min="-1" max="25" placeholder="any"></label>
+          </div>
+          <span class="tiny-label">Creature type</span>
+          <div class="pills" id="types" role="group" aria-label="Creature type"></div>
+          <div class="checks"><label><input type="checkbox" id="legacy"> Include legacy (OGL) creatures</label><button type="button" class="tbtn" id="reset">Clear filters</button></div>
+          <p class="hint" id="count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="panel" id="detail" hidden></div>
+        <div class="tok-grid" id="grid"></div>
+        <p class="hint">A token with a level range fits creatures of several levels (a weak or elite version uses the same token). Tokens with no creature match are under <strong>General NPCs &amp; animals</strong>; they have no level, so a level filter hides them. Creature names are Paizo's, used under the ORC License; legacy names under the Open Game License.</p>
+      </div>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="creature-tokens-data.js"></script>
+<script src="legacy-content.js"></script>
+<script>
+(function () {
+  "use strict";
+  // D3290 -- Creature token catalog: creature-tokens-data.js (tools/creature_token_map.py) lists each token with the creatures it was
+  // matched to: [image path, label, system for unmatched art, [[name, level, system, legacy, type traits, weak/elite]]].
+  var D = window.TG_TOKENS, GENERAL = "general", TOOL = "creature-tokens";
+  var TYPES = ["aberration", "animal", "astral", "beast", "celestial", "construct", "dragon", "dream", "elemental", "ethereal", "fey", "fiend",
+               "fungus", "giant", "humanoid", "monitor", "ooze", "plant", "spirit", "time", "undead", GENERAL];
+  var picked = {}, current = null, legacyOn = TGLegacy.on(TOOL), views = [];
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function typeName(t) { return t === GENERAL ? "General NPCs & animals" : t.charAt(0).toUpperCase() + t.slice(1); }
+  function sysName(s) { return s === "sf2e" ? "SF2e" : "PF2e"; }
+  function lvText(v) { return !v.lv ? "" : v.lv[0] === v.lv[1] ? "Level " + v.lv[0] : "Levels " + v.lv[0] + "\u2013" + v.lv[1]; }
+
+  // What each token shows with the legacy tick as it is: a token matched only to legacy creatures is hidden while the tick is off.
+  function build() {
+    views = [];
+    D.tokens.forEach(function (row) {
+      var all = row[3], cs = all.filter(function (c) { return legacyOn || !c[3]; });
+      if (all.length && !cs.length) return;
+      var types = {}, systems = {}, lv = null, base = cs.filter(function (c) { return !c[5]; });
+      cs.forEach(function (c) { c[4].forEach(function (t) { types[t] = 1; }); systems[c[2]] = 1; });
+      (base.length ? base : cs).forEach(function (c) { lv = lv ? [Math.min(lv[0], c[1]), Math.max(lv[1], c[1])] : [c[1], c[1]]; });
+      if (!cs.length) { types[GENERAL] = 1; systems[row[2]] = 1; }
+      var names = cs.map(function (c) { return c[0]; });
+      views.push({file: row[0], label: row[1], cs: cs, types: Object.keys(types), systems: Object.keys(systems), lv: lv,
+                  text: (row[1] + " " + names.join(" ")).toLowerCase()});
+    });
+  }
+  function filtered() {
+    var q = $("q").value.trim().toLowerCase(), sys = $("sys").value, lo = $("lvMin").value, hi = $("lvMax").value;
+    var want = Object.keys(picked).filter(function (t) { return picked[t]; });
+    lo = lo === "" ? null : Number(lo); hi = hi === "" ? null : Number(hi);
+    return views.filter(function (v) {
+      if (q && v.text.indexOf(q) < 0) return false;
+      if (sys !== "both" && v.systems.indexOf(sys) < 0) return false;
+      if (want.length && !want.some(function (t) { return v.types.indexOf(t) >= 0; })) return false;
+      if (lo !== null || hi !== null) {
+        if (!v.lv) return false;
+        if (lo !== null && v.lv[1] < lo) return false;
+        if (hi !== null && v.lv[0] > hi) return false;
+      }
+      return true;
+    });
+  }
+  function renderTypes() {
+    var counts = {};
+    views.forEach(function (v) { v.types.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+    $("types").innerHTML = TYPES.filter(function (t) { return counts[t]; }).map(function (t) {
+      return '<button type="button" class="pill" data-type="' + t + '" aria-pressed="' + (picked[t] ? "true" : "false") + '">' + esc(typeName(t)) +
+        '<span class="n">' + counts[t] + "</span></button>";
+    }).join("");
+  }
+  function card(v) {
+    var ty = v.types.map(typeName).join(", "), sys = $("sys").value === "both" && v.systems.length === 1 && v.systems[0] === "sf2e" ? '<span class="sysb">SF2e</span>' : "";
+    return '<button type="button" class="tok" data-file="' + esc(v.file) + '" aria-pressed="' + (current === v.file ? "true" : "false") + '">' +
+      '<img loading="lazy" width="96" height="96" src="' + esc(v.file) + '" alt="">' +
+      "<b>" + esc(v.label) + sys + '</b><span class="ty">' + esc(ty) + "</span>" + (v.lv ? '<span class="lv">' + lvText(v) + "</span>" : "") + "</button>";
+  }
+  function renderGrid() {
+    var list = filtered(), hidden = 0;
+    if (!legacyOn) D.tokens.forEach(function (r) { if (r[3].length && r[3].every(function (c) { return c[3]; })) hidden++; });
+    $("grid").innerHTML = list.map(card).join("");
+    $("count").textContent = list.length + " of " + views.length + " tokens" +
+      (hidden ? ". " + hidden + " more fit only legacy creatures: tick Include legacy (OGL) creatures to see them." : ".");
+  }
+  function showDetail(file) {
+    var v = views.filter(function (x) { return x.file === file; })[0], el = $("detail");
+    current = v ? file : null;
+    if (!v) { el.hidden = true; el.innerHTML = ""; return; }
+    var src = esc(v.file);
+    var items = v.cs.map(function (c) {
+      return "<li>" + esc(c[0]) + (c[3] ? '<span class="legacy-tag">' + TGLegacy.TAG + "</span>" : "") + " &middot; level " + c[1] + ' <span class="sysb">' + sysName(c[2]) + "</span></li>";
+    }).join("");
+    el.innerHTML = '<div class="dwrap"><img src="' + src + '" alt="' + esc(v.label) + ' token"><div><h2>' + esc(v.label) + "</h2>" +
+      '<div class="hint">' + esc(v.types.map(typeName).join(", ")) + (v.lv ? " &middot; " + lvText(v) : "") + "</div>" +
+      (items ? "<ul>" + items + "</ul>" : '<p class="hint">Not matched to a creature: use it for any NPC or animal it suits.</p>') +
+      '<div class="btns"><a class="tbtn primary" href="' + src + '" download="' + esc(v.file.split("/").pop()) + '">Download</a><button type="button" class="tbtn" id="closeDetail">Close</button></div></div></div>';
+    el.hidden = false;
+    $("closeDetail").addEventListener("click", function () { showDetail(null); renderGrid(); });
+  }
+  function refresh() { renderTypes(); renderGrid(); if (current) showDetail(current); }
+
+  $("legacy").checked = legacyOn;
+  $("legacy").addEventListener("change", function () { legacyOn = this.checked; TGLegacy.remember(TOOL, legacyOn); build(); refresh(); });
+  ["q", "lvMin", "lvMax"].forEach(function (id) { $(id).addEventListener("input", renderGrid); });
+  $("sys").addEventListener("change", renderGrid);
+  $("types").addEventListener("click", function (e) {
+    var b = e.target.closest(".pill"); if (!b) return;
+    picked[b.dataset.type] = !picked[b.dataset.type];
+    b.setAttribute("aria-pressed", picked[b.dataset.type] ? "true" : "false");
+    renderGrid();
+  });
+  $("grid").addEventListener("click", function (e) {
+    var b = e.target.closest(".tok"); if (!b) return;
+    showDetail(current === b.dataset.file ? null : b.dataset.file);
+    renderGrid();
+    if (current) $("detail").scrollIntoView({behavior: "smooth", block: "nearest"});
+  });
+  $("reset").addEventListener("click", function () {
+    picked = {}; $("q").value = ""; $("lvMin").value = ""; $("lvMax").value = ""; $("sys").value = "both"; refresh();
+  });
+  build();
+  refresh();
+})();
+</script>
+</body>
+</html>
