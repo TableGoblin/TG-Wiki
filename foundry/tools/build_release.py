@@ -129,14 +129,22 @@ def check(manifest: dict, files: list) -> list:
     return errors
 
 
-MANIFEST_URL = "https://tablegoblin.com/foundry-module/module.json"
+SITE = "https://tablegoblin.com/"
+MANIFEST_URL = SITE + "foundry-module/module.json"
+NOTES_URL = SITE + "changelog-foundry.html"         # Change Log Foundry: the module's readme and changelog link (owner 2026-12-13)
+BUGS_URL = "https://discord.gg/cHMex5xFsV"          # the Table Goblin Discord
 
 
 def stamp(manifest: dict, version: str, repo: str) -> dict:
+    """Every link in the released manifest points at tablegoblin.com (or the Discord), never at the GitHub repo (owner 2026-12-13).
+    The release workflow copies module.zip to foundry-module/<version>/ on the site; `repo` is kept for the CLI's compatibility."""
     m = dict(manifest)
     m["version"] = version
     m["manifest"] = MANIFEST_URL                     # the site's copy (foundry-module/module.json), updated by the release workflow
-    m["download"] = f"https://github.com/{repo}/releases/download/module-v{version}/module.zip"
+    m["download"] = f"{SITE}foundry-module/{version}/module.zip"
+    m["readme"] = NOTES_URL
+    m["changelog"] = NOTES_URL
+    m["bugs"] = BUGS_URL
     return m
 
 

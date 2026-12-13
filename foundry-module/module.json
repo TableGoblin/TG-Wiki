@@ -43,9 +43,9 @@
   },
   "url": "https://tablegoblin.com",
   "manifest": "https://tablegoblin.com/foundry-module/module.json",
-  "download": "https://github.com/TableGoblin/TG-Wiki/releases/download/module-v0.6.0/module.zip",
-  "readme": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/README.md",
-  "changelog": "https://github.com/TableGoblin/TG-Wiki/blob/main/foundry/CHANGELOG.md",
-  "bugs": "https://github.com/TableGoblin/TG-Wiki/issues",
+  "download": "https://tablegoblin.com/foundry-module/0.6.0/module.zip",
+  "readme": "https://tablegoblin.com/changelog-foundry.html",
+  "changelog": "https://tablegoblin.com/changelog-foundry.html",
+  "bugs": "https://discord.gg/cHMex5xFsV",
   "license": "LICENSE"
 }
