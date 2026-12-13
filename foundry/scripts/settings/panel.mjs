@@ -24,6 +24,7 @@ export class TGSettingsPanel extends ApplicationV2 {
       refreshData: TGSettingsPanel.#onRefresh,
       clearData: TGSettingsPanel.#onClear,
       openTool: TGSettingsPanel.#onOpenTool,
+      toolAction: TGSettingsPanel.#onToolAction,
     },
   };
 
@@ -109,6 +110,16 @@ export class TGSettingsPanel extends ApplicationV2 {
 
   static #onOpenTool(event, target) {
     getTool(target.dataset.tool)?.open?.();
+  }
+
+  /** A button inside a tool's tab: data-tool names the tool, data-tool-action what to do (the tool's onAction). */
+  static async #onToolAction(event, target) {
+    event.preventDefault();
+    try {
+      await getTool(target.dataset.tool)?.onAction?.(target.dataset.toolAction, target, this);
+    } catch (err) {
+      console.error(`${MODULE_ID} | ${target.dataset.tool} ${target.dataset.toolAction}`, err);
+    }
   }
 
   static async #onSubmit(event, form) {

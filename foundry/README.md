@@ -61,6 +61,21 @@ brings the web tools to your table. Questions, ideas, bugs: [join the Table Gobl
   - **Copy as text**, **Download for Table Goblin** (the site's plan file, which the Discord bot imports) and **Load a plan** (a
     file from the site or one the bot exported).
 
+- **Creature tokens** -- Table Goblin's creature token art for creatures that still show a default icon (Foundry's mystery man or
+  the game system's plain NPC icon). Art you chose, or art from another module or art pack, is never replaced. Free.
+  - **Automatic** (off by default; the tool's tab): when a GM places an NPC token whose image is a default icon, it gets its
+    creature's token; with **Also update the creature's actor** (on by default) the actor's portrait and prototype token get it too,
+    each only while still a default icon.
+  - **Apply Table Goblin tokens** (the tab): one pass over the world's NPC actors and the NPC tokens on its scenes that still show a
+    default icon. Asks first, then says how many changed.
+  - **The Creature tokens window**: search the art by name, game and level, and use one on the tokens selected on the canvas.
+  - Matching: the creature's compendium entry first, then its name within the world's game; Weak and Elite creatures use the base
+    creature's token. Only non-unique creatures have tokens, so named NPCs are left alone.
+  - Images come from tablegoblin.com and are saved the first time each is used in a folder of your user Data folder, so scenes keep
+    working offline. The folder is a setting on the tab with a folder picker; the default is **TableGoblinTokens** (Data/TableGoblinTokens,
+    outside any world, shared by every world and easy to clean up). It is made when missing; an image already there is never downloaded
+    again. Changing the folder doesn't move or delete files already saved. If saving fails, the image is used from the site.
+
 More tools follow (NPC import).
 
 ## Install
@@ -104,6 +119,9 @@ other world).
   and filters). Only the active GM's client adds items. Macros (GM client): `api.parts.forActor(actorOrToken, {mode})`,
   `api.trinkets.forActor(actorOrToken, {useChance})` (a macro draws a trinket without the chance roll unless `useChance: true`),
   `api.parts.setEncounter(combat, on)` / `api.parts.encounter(combat)` (the same for `api.trinkets`).
+- Creature tokens (GM client for anything that writes; only default icons are replaced): `api.tokens.find(actor)` (the matching
+  token or null), `api.tokens.applyToken(tokenDocument, {actor})`, `api.tokens.applyActor(actor)`, `api.tokens.applyWorld({ask})`
+  (resolves to `{actors, tokens, downloaded}`).
 - Folders: each tool that writes several documents makes its own top-level folder named **Table Goblin <Tool>** the first time it
   is used (Towns: **Table Goblin Towns** in the Journal and in Actors; Treasure Planner: **Table Goblin Treasure** in Actors, only for a list given to a new loot actor); a single document (the GM Screen journal) sits at the top
   level; Monster parts and Pocket trinkets make no folders (their items live on the creatures). Updating from 0.3.0 moves the module's own town journals out of the old **Table Goblin > Towns** folders once, on a GM's
@@ -113,7 +131,8 @@ other world).
 
 The module downloads public data files from `https://tablegoblin.com/api/v1/` and saves them in your browser (IndexedDB) so the
 tools work offline; a copy bundled with each release is the last fallback. It sends nothing about you, your world or your
-players, needs no login and runs no code from the network (the tools' code ships inside the module).
+players, needs no login and runs no code from the network (the tools' code ships inside the module). Creature token images are
+downloaded from `https://tablegoblin.com/creature-tokens/` only when a GM uses one, and saved in your Data folder (see Creature tokens).
 
 ## Credits
 
