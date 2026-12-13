@@ -513,6 +513,15 @@
           the slot or Focus Point is spent, the spell is heightened to that rank, and its roll or save posts at the table. If a spell needs
           a choice (a target, a weapon, a square on the map), it asks you privately. A mis-click can be taken back with <b>Uncast</b>.
         </p>
+        <p>
+          Items that change your next spell (Shadow Signet, Book of Lingering Blaze, the Amazing Pop-up Book) work like a spellshape feat:
+          activate the item, and your next cast carries its change. An item that gives a Focus Point for one kind of spell (Entertainer's
+          Cincture, Sanguine Pendant, Bracers of Devotion) spends that point first on a matching spell, and it is gone at the end of your turn.
+          An incarnate spell places a marker token on the map; the Combat tab's <b>Incarnation arrives</b> and <b>Incarnation departs</b> run
+          its two halves. After a pop-up book illusion in an encounter, the GM gets a <b>Disbelief save</b> button: each creature it picks rolls
+          its Will save, and one that succeeds (but not critically) takes mental damage equal to the spell's rank. Outside an encounter, the
+          Combat tab's <b>Pop-up Scene</b> deals that damage instead.
+        </p>
 
         <h4 id="sheet-gear">Gear</h4>
         <div class="shots one">
@@ -537,6 +546,13 @@
           Not a sheet tab: the GM's creatures use their own stat blocks. Their Strikes, special actions and reactions are on the GM's
           Combat menu for the creature (or <code>{action}</code>), and their passive abilities, such as auras and regeneration, work on
           their own.
+        </p>
+        <p>
+          The bot keeps track of each creature's Steps and Strides round by round, so abilities that care whether a creature stood still or
+          moved (an aura that wakes after a still round, a disguise that fails once it moves) work by themselves. A mythic creature's Mythic
+          Point actions are on its Combat menu with its point count. Grabs, swallows and carries follow the stat block: a creature
+          that carries its prey takes it along when it moves, a creature that can hold several at once does, and Regurgitate lets a
+          swallowed creature go.
         </p>
 
         <h3>Using, investing and giving gear</h3>
@@ -775,7 +791,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgnpc strike_add <b>alias</b> <b>name</b> <b>to_hit</b> <b>dice</b> <b>die</b> <b>damage_type</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Give a custom creature something to hit with.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc sheet <b>alias</b> · edit · skill_set · resist · list · remove</div><span class="badge b-gm">gm only</span>
-            <div class="desc">Inspect and adjust. <code>sheet</code> replies privately — the whole point of hiding creature HP from players would be lost otherwise. When the creature has a bonus that counts only in a situation the bot can't tell (Catch Rock, "while in darkness", "against the caster"), the sheet — and the creature's Combat menu from the turn post's <b>Action</b> button — carries a situational toggles menu for the GM: tick what's true now. A creature with heads, limbs or other parts its text counts (a hydra, a chimera, a jah-tohl's brain blisters) also gets a <b>🐍 Parts</b> menu once it has joined a fight: pick a part to sever or lose it, restore it, cauterize its stump or damage it; a chimera loses a head at random; and <b>Players see the parts</b> turns off the part choice on the players' Strike target step for a creature they haven't identified.</div></div>
+            <div class="desc">Inspect and adjust. <code>sheet</code> replies privately — the whole point of hiding creature HP from players would be lost otherwise. When the creature has a bonus that counts only in a situation the bot can't tell (Catch Rock, "while in darkness", "against the caster"), the sheet — and the creature's Combat menu from the turn post's <b>Action</b> button — carries a situational toggles menu for the GM: tick what's true now. A creature with heads, limbs or other parts its text counts (a hydra, a chimera, a jah-tohl's brain blisters) also gets a <b>🐍 Parts</b> menu once it has joined a fight: pick a part to sever or lose it, restore it, cauterize its stump or damage it; a chimera loses a head at random; and <b>Players see the parts</b> turns off the part choice on the players' Strike target step for a creature they haven't identified. The sheet and the Combat menu also carry the <b>➕ More (GM)</b> menu: link the creature to another one, or <b>🏷️ Edit traits</b> — add or remove its traits (a redeemed creature that becomes holy, a GM's own twist). Rules that care about a trait read the creature's traits at the moment they happen.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc tags <b>alias</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">What a creature <i>is</i> for the few feats that care beyond its traits: <b>bat</b>, <b>rat</b>, <b>wolf</b>, <b>reptile</b>, <b>non-sapient dragon</b>, <b>politician</b>, <b>alghollthu</b> (and their servants). Speak with Bats, Voice of the Night, Reptile Rider, Friend of the Family and Striking Retribution then apply against it. Works on any character in the campaign, not just creatures. When you add a creature whose name sounds like one (a Giant Bat, a Dire Wolf), <code>/tgnpc add</code> offers the tag with one click &mdash; it's never applied without you.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc set_avatar <b>alias</b> <span class="opt">[image] [image_url] [form] [kind]</span></div><span class="badge b-gm">gm only</span>
@@ -1044,6 +1060,11 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           other Strike or check keeps exactly what it rolled, and what depends on all of them (combined damage, resistance applied once, the
           multiple attack penalty) is worked out again. Boosted Reroll and a reroll feat's bonus apply to the roll you picked only. The turn
           message's <b>Hero Point</b> panel offers the same choice.
+        </p>
+        <p><b>An ally's reaction on an attack.</b> When an ally's reaction applies to someone else's attack (Intercept Attack, Get Behind
+          Me!, Shield of Reckoning, Redirecting Shot), the attack posts as usual and that player gets a button on it. Pressing it spends the
+          reaction and changes the result. A creature's hold reactions work the same way for the GM: Pin Prey leaves its target prone and grabbed,
+          and No Liberation makes an Escape harder.
         </p>
         <p><b>An ally's reaction on a save.</b> When a save against an auditory or visual effect is rolled inside an action, a bard on the
           saver's side who knows Counter Performance and has a Focus Point (within 60 feet on the map) gets a <b>Counter Performance</b>
@@ -1759,7 +1780,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         <h3>Coming</h3>
         <ul class="coming-list">
-          <li><strong>Every level, in order:</strong> Feats, spells, items and creatures keep getting their effects built one level at a time: level 8 and 9 next, then 10 through 20 and the levels beyond, each level finished before the next starts.</li>
+          <li><strong>Every level, in order:</strong> Feats, spells, items and creatures keep getting their effects built one level at a time: levels 1 through 10 are done and level 11 is one creature ability away, then 12 through 20 and the levels beyond, each level finished before the next starts.</li>
           <li><strong>More Challenges:</strong> Influence is in; Research, Chases, Infiltration, Reputation and Duels come next, each on the same Challenges panel and <code>/tgchallenge</code>.</li>
           <li><strong>Travel and organizations:</strong> Hexploration maps for overland travel (a day's activities, forced marches, encounter checks), organizations you can join and climb, and Starfinder's starship scenes.</li>
           <li><strong>Dice posts of their own:</strong> A roll posts separately from the roleplay text, naming what it was for, tagging the player and the GM, with the rules button attached.</li>
