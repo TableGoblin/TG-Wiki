@@ -40,11 +40,11 @@
       }
     ]
   },
-  "url": "https://tablegoblin.com/creature-tokens-module.html",
+  "url": "https://tablegoblin.com/creature-tokens.html#vtt-module",
   "manifest": "https://tablegoblin.com/creature-tokens-module/module.json",
   "download": "https://tablegoblin.com/creature-tokens-module/1.0.0/module.zip",
-  "readme": "https://tablegoblin.com/creature-tokens-module.html",
-  "changelog": "https://tablegoblin.com/creature-tokens-module.html",
+  "readme": "https://tablegoblin.com/creature-tokens.html#vtt-module",
+  "changelog": "https://tablegoblin.com/creature-tokens.html#vtt-module",
   "bugs": "https://discord.gg/cHMex5xFsV",
   "license": "LICENSE"
 }

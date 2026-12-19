@@ -35,7 +35,7 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" dist/module.json dist/module.zip \
             --title "Table Goblin Creature Tokens ${GITHUB_REF_NAME#table-goblin-creature-tokens-v}" \
-            --notes "Table Goblin Creature Tokens. Install in Foundry with the manifest URL https://tablegoblin.com/creature-tokens-module/module.json -- https://tablegoblin.com/creature-tokens-module.html"
+            --notes "Table Goblin Creature Tokens. Install in Foundry with the manifest URL https://tablegoblin.com/creature-tokens-module/module.json -- https://tablegoblin.com/creature-tokens.html#vtt-module"
 
       - name: Publish the manifest on the site
         run: |

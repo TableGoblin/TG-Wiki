@@ -136,7 +136,7 @@ def check(manifest: dict, files: list) -> list:
 
 SITE = "https://tablegoblin.com/"
 MANIFEST_URL = SITE + "creature-tokens-module/module.json"
-NOTES_URL = SITE + "creature-tokens-module.html"    # the module's page on the site: install link, readme and changes
+NOTES_URL = SITE + "creature-tokens.html#vtt-module"    # the module's page on the site: install link, readme and changes
 BUGS_URL = "https://discord.gg/cHMex5xFsV"          # the Table Goblin Discord
 
 
