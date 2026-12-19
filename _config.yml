@@ -2,4 +2,5 @@
 # The Foundry module source and CI live in this repo but are not part of the public site.
 exclude:
   - foundry/
+  - foundry-tokens/
   - .github

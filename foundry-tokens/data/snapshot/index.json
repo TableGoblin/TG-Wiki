@@ -1,0 +1,20 @@
+{
+ "api": 1,
+ "credit": "Rules text © Paizo Inc., used under the ORC License and the Open Game License 1.0a (tablegoblin.com/legal.html). Table Goblin is an independent product, not affiliated with Paizo Inc.",
+ "datasets": {
+  "creature-tokens": {
+   "bytes": 122836,
+   "file": "creature-tokens.json",
+   "format": "tablegoblin-creature-tokens",
+   "revision": "7da412587ab3",
+   "systems": [
+    "pf2e",
+    "sf2e"
+   ],
+   "version": 1
+  }
+ },
+ "format": "tablegoblin-api",
+ "generated": "2026-12-13",
+ "minModule": "0.1.0"
+}

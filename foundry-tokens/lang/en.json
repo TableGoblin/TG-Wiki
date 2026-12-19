@@ -1,0 +1,75 @@
+{
+  "TGCT": {
+    "Tokens": {
+      "Title": "Creature tokens",
+      "Unavailable": "The creature token list can't be loaded right now (tablegoblin.com unreachable and no saved copy).",
+      "Auto": "Give placed creatures their token art",
+      "AutoHint": "Off by default. When a GM places an NPC token whose image is a default icon, it gets the matching Table Goblin token.",
+      "Actor": "Also update the creature's actor",
+      "ActorHint": "The actor's portrait and prototype token get the art too, each only while it is still a default icon.",
+      "Folder": "Save token images in",
+      "Browse": "Choose a folder",
+      "FolderHint": "A folder in your user Data folder (default: TableGoblinTokens, shared by every world and easy to clean up). It is made when missing; images already there are not downloaded again. Changing it doesn't move or delete files already saved.",
+      "Apply": "Apply Table Goblin tokens",
+      "ApplyHint": "One pass over this world's NPC actors and the NPC tokens on its scenes: each one still showing a default icon gets its creature's token. Asks first.",
+      "ApplyTitle": "Apply Table Goblin tokens",
+      "ApplyAsk": "{actors} actors and {tokens} placed tokens still show a default icon and have a Table Goblin token. Give them the art? Images you or an art module chose are left alone.",
+      "Applied": "Table Goblin tokens: {actors} actors and {tokens} placed tokens updated ({downloaded} images downloaded).",
+      "NothingToDo": "No NPC with a default icon has a Table Goblin token in this world.",
+      "GmOnly": "Only a GM can apply creature tokens.",
+      "DefaultHint": "Matching: the creature's compendium entry first, then its name within this world's game; Weak and Elite creatures use the base creature's token. Named, unique NPCs have no token.",
+      "Search": "Search by name",
+      "Level": "Level",
+      "To": "to",
+      "Game": {
+        "pf2e": "Pathfinder",
+        "sf2e": "Starfinder"
+      },
+      "Showing": "Showing {shown} of {count}.",
+      "SelectHint": "Select tokens on the canvas, then click Use on selected.",
+      "ApplySelected": "Use on selected",
+      "SelectFirst": "Select one or more tokens on the canvas first.",
+      "AppliedSelected": "Token art given to {count} selected tokens.",
+      "More": "Show more",
+      "Options": "Options"
+    },
+    "Settings": {
+      "Role": "Who may open the Creature tokens window",
+      "RoleHint": "The lowest role that may browse the art. A GM always may; only GMs give art to tokens and actors.",
+      "Roles": {
+        "PLAYER": "Players and up",
+        "TRUSTED": "Trusted players and up",
+        "ASSISTANT": "Assistant GMs and up",
+        "GAMEMASTER": "Game Masters only"
+      },
+      "WindowName": "Creature tokens window",
+      "WindowLabel": "Open the window",
+      "WindowHint": "Browse Table Goblin's creature token art, use it on selected tokens, and give default-icon creatures their art in one pass."
+    },
+    "Fix": {
+      "MenuName": "Fix old token image paths",
+      "MenuLabel": "Open the path fix",
+      "MenuHint": "For worlds that used creature tokens from PF2e Table Goblin Tools 0.6.0: finds token images that point at the old module or at tablegoblin.com and points them at your saved copies. Check first; nothing changes until you click Fix.",
+      "Title": "Fix old token image paths",
+      "Intro": "Looks through this world's actors, the tokens on its scenes, and the actors and scenes in unlocked world compendiums for creature token images that point at PF2e Table Goblin Tools' module folder or at tablegoblin.com. Images already in your Data folder are fine and are not listed.",
+      "Check": "Check (changes nothing)",
+      "Run": "Fix these images",
+      "Found": "{count} images would change:",
+      "Nothing": "Nothing to fix: no creature token image in this world points at the old module or the site.",
+      "Done": "Fixed {changed} images ({downloaded} downloaded, {skipped} left as they were because they couldn't be saved)."
+    },
+    "Footer": {
+      "Site": "Table Goblin: tablegoblin.com",
+      "Discord": "Join the Table Goblin Discord"
+    },
+    "Data": {
+      "UpdateModule": "tablegoblin.com has newer data than this version of Table Goblin Creature Tokens understands. It keeps using the data this version knows; update the module when you can.",
+      "Offline": "Using saved Table Goblin data from {date}; tablegoblin.com could not be reached.",
+      "Bundled": "Using the Table Goblin data bundled with the module ({date})."
+    },
+    "Errors": {
+      "UnsupportedSystem": "Table Goblin Creature Tokens works in Pathfinder Second Edition and Starfinder Second Edition worlds only.",
+      "NoAccess": "The GM hasn't given your role access to the Creature tokens window."
+    }
+  }
+}

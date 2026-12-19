@@ -1,0 +1,26 @@
+/* Table Goblin Creature Tokens: the Creature tokens window and the path-fix window. */
+.tgct-app .hint { font-size: 0.9em; opacity: 0.8; margin: 2px 0 0; }
+.tgct-app .tgct-warn { color: var(--color-level-warning, #c45f24); }
+.tgct-app .tgct-ok { color: var(--color-level-success, #2f6b3a); }
+.tgct-tokens .window-content { display: flex; flex-direction: column; }
+.tgct-tokens .tgct-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.tgct-options { margin-bottom: 8px; padding: 4px 6px; border: 1px solid var(--color-border-light-tertiary, #999); border-radius: 6px; }
+.tgct-options summary { cursor: pointer; font-weight: bold; }
+.tgct-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 6px 0; }
+.tgct-check { display: flex; gap: 6px; align-items: center; }
+.tgct-row { display: flex; gap: 4px; align-items: center; }
+.tgct-row input { flex: 1 1 auto; }
+.tgct-row button { flex: 0 0 auto; width: auto; }
+.tgct-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.tgct-filters input[type="search"] { flex: 1 1 160px; }
+.tgct-filters input[type="number"] { width: 4em; }
+.tgct-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.tgct-card { margin: 0; padding: 6px; border: 1px solid var(--color-border-light-tertiary, #999); border-radius: 6px; display: flex;
+  flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.tgct-card img { border: none; width: 96px; height: 96px; object-fit: contain; }
+.tgct-card figcaption { display: flex; flex-direction: column; font-size: 0.85em; line-height: 1.2; }
+.tgct-card figcaption span { opacity: 0.8; }
+.tgct-card button { font-size: 0.85em; line-height: 1.6; }
+.tgct-footer { flex: 0 0 auto; border-top: 1px solid rgba(127, 127, 127, 0.45); padding-top: 4px; font-size: 0.85em; }
+.tgct-fix-list { max-height: 320px; overflow-y: auto; font-size: 0.85em; padding-left: 18px; }
+.tgct-fix-list code { word-break: break-all; }
