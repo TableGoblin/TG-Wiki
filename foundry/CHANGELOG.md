@@ -2,7 +2,15 @@
 
 ## 0.7.0
 
-- WORKING NOTE (owner to rewrite): the creature tokens were removed; the Creature tokens tab now explains where they went.
+- **Creature tokens have moved** to their own free module, **Table Goblin Creature Tokens**, so this module fits Foundry's listing
+  guidelines. The **Creature tokens** tab now shows where to get it. Install link: https://tablegoblin.com/creature-tokens.html#vtt-module
+- **Your token art stays.** Images already saved in your Data folder keep working. The tokens module brings over your token options
+  the first time a GM loads the world, and its **Fix old token image paths** setting repoints any image that still uses the old module.
+- The token macros (`api.tokens.*`) now live in the tokens module: `game.modules.get("table-goblin-creature-tokens").api`.
+
+## 0.6.0
+
+- Added creature tokens; withdrawn, see 0.7.0.
 
 ## 0.5.5
 
