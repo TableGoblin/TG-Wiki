@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Goblin Creature Tokens tests</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 16px; }
+  li { font-family: ui-monospace, monospace; white-space: pre-wrap; }
+  .pass { color: #2f6b3a; } .fail { color: #b00020; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Table Goblin Creature Tokens: browser tests</h1>
+<p id="summary">running...</p>
+<ol id="results"></ol>
+<script type="module">
+  import {installFoundry, installI18n} from "./foundry-stub.mjs";
+  import {run} from "./runner.mjs";
+  await installI18n();
+  installFoundry();
+  await import("./tokens.test.mjs");
+  window.TG_TEST_RESULT = await run();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+# Release Table Goblin Creature Tokens (the self-published Foundry VTT module in foundry-tokens/) when a tag
+# table-goblin-creature-tokens-vX.Y.Z is pushed. Never submitted to Foundry's package list.
+# Builds with foundry-tokens/tools/build_release.py (fresh creature-tokens snapshot from tablegoblin.com/api/v1, stamped module.json,
+# module.zip; no images ship), publishes module.json + module.zip as the GitHub Release's assets (a backup copy), then copies them to
+# creature-tokens-module/ on main, so the stable manifest URL
+#   https://tablegoblin.com/creature-tokens-module/module.json
+# always points at the newest release, and creature-tokens-module/X.Y.Z/ holds that version's manifest and zip.
+name: Creature tokens module release
+
+on:
+  push:
+    tags:
+      - "table-goblin-creature-tokens-v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the module
+        run: |
+          python3 foundry-tokens/tools/build_release.py \
+            --version "${GITHUB_REF_NAME#table-goblin-creature-tokens-v}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --require-fetch \
+            --out dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/module.json dist/module.zip \
+            --title "Table Goblin Creature Tokens ${GITHUB_REF_NAME#table-goblin-creature-tokens-v}" \
+            --notes "Table Goblin Creature Tokens. Install in Foundry with the manifest URL https://tablegoblin.com/creature-tokens-module/module.json -- https://tablegoblin.com/creature-tokens.html#vtt-module"
+
+      - name: Publish the manifest on the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          VERSION="${GITHUB_REF_NAME#table-goblin-creature-tokens-v}"
+          mkdir -p "creature-tokens-module/${VERSION}"
+          cp dist/module.json creature-tokens-module/module.json
+          cp dist/module.json "creature-tokens-module/${VERSION}/module.json"
+          cp dist/module.zip "creature-tokens-module/${VERSION}/module.zip"
+          git add creature-tokens-module/module.json "creature-tokens-module/${VERSION}/module.json" "creature-tokens-module/${VERSION}/module.zip"
+          if git diff --cached --quiet; then
+            echo "creature-tokens-module/ is already current"
+            exit 0
+          fi
+          git commit -m "Creature tokens module manifest: ${GITHUB_REF_NAME}"
+          git push origin main || { git pull --rebase origin main && git push origin main; }

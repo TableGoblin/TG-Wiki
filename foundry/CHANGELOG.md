@@ -1,22 +1,8 @@
 # Changelog
 
-## 0.6.0
+## 0.7.0
 
-- **Creature tokens (new, free).** Table Goblin's creature token art for creatures that still show a default icon: Foundry's mystery
-  man or the game system's plain NPC icon. Art you chose, or art from another module or art pack, is never replaced.
-  - **Automatic art on placing** (off by default; the new **Creature tokens** tab in the Table Goblin settings): when a GM places an
-    NPC token with a default icon, it gets its creature's token, and the actor's portrait and prototype token too while they are
-    still default icons.
-  - **Apply Table Goblin tokens**: a one-click pass over the world's NPC actors and placed NPC tokens with default icons. Asks
-    first, then says how many changed.
-  - **Creature tokens window**: search the art by name, game and level and use one on the selected tokens.
-  - Matching by the creature's compendium entry, then its name within the world's game; Weak and Elite creatures use the base
-    creature's token. Named, unique NPCs have none.
-  - Images are saved the first time each is used in **Data/TableGoblinTokens** (a setting with a folder picker on the tab; outside
-    any world, shared by every world), so scenes work offline and nothing is downloaded twice. Changing the folder doesn't move or
-    delete saved files.
-  - Macros: `api.tokens.find`, `api.tokens.applyToken`, `api.tokens.applyActor`, `api.tokens.applyWorld`.
-- The bundled data adds the creature token list (names and file names only; the images stay on tablegoblin.com).
+- WORKING NOTE (owner to rewrite): the creature tokens were removed; the Creature tokens tab now explains where they went.
 
 ## 0.5.5
 

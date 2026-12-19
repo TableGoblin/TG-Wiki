@@ -1,10 +1,10 @@
-// Creature tokens in Foundry (0.6.0, owner 2026-12-13): Table Goblin's token art on creatures that still show a DEFAULT icon -- never
+// Creature tokens in Foundry: Table Goblin's token art on creatures that still show a DEFAULT icon -- never
 // over art a GM chose or an art module supplied. Free. The rules are token-rules.mjs.
 //
 //   * placing (setting "auto", off by default): when a GM places an NPC token whose image is a default icon, the token gets the
 //     creature's art; with "actor" on, its world actor's portrait and prototype token too, each only while still default.
 //   * applyWorld(): a GM's one-click pass over the world's NPC actors and the NPC tokens on its scenes (default icons only).
-//   * images: fetched from tablegoblin.com once and saved in the user Data folder (the tab's folder, "TableGoblinTokens" by default,
+//   * images: fetched from tablegoblin.com once and saved in the user Data folder (the folder setting, "TableGoblinTokens" by default,
 //     shared by every world) through Foundry's file upload, so scenes work offline. A file already there is never fetched again; if
 //     the upload fails the image is used from the site instead.
 
@@ -12,10 +12,10 @@ import {MODULE_ID} from "../constants.mjs";
 import {services} from "../services.mjs";
 import {esc} from "../util/html.mjs";
 import {t} from "../util/i18n.mjs";
-import {DATASET, TOKENS_ID, fileName, findToken, isDefaultArt, normalizeTokensConfig, remoteUrl, tokenIndex} from "./token-rules.mjs";
+import {DATASET, fileName, findToken, isDefaultArt, normalizeTokensConfig, remoteUrl, tokenIndex} from "./token-rules.mjs";
 
 export function tokensConfig() {
-  return normalizeTokensConfig(services.getConfig()?.[TOKENS_ID]);
+  return normalizeTokensConfig(services.getConfig());
 }
 
 // ---------------------------------------------------------------------------------------------------- data

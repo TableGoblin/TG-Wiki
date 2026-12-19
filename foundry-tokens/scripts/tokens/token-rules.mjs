@@ -1,25 +1,33 @@
-// Creature tokens (0.6.0, owner 2026-12-13): the pure rules -- the tab's options, which images count as a DEFAULT icon (the only art
-// the module ever replaces), and the lookup from a creature to Table Goblin's token art. No Foundry globals at import time (the
-// browser harness tests this file directly).
+// Creature tokens: the pure rules -- the options, which images count as a DEFAULT icon (the only art the module ever replaces), and
+// the lookup from a creature to Table Goblin's token art. No Foundry globals at import time (the browser harness tests this file).
 //
 // The data is the site's creature-tokens dataset (names and file names only; the images stay on tablegoblin.com):
 //   data.tokens: [[file stem, label, [[creature name, level, system], ...]], ...]
 //   keys.creatures: parallel to each token's creature list -- "<system>:<pack hash>.<id>" of the creature's compendium document, or null
 //   images: {path: "creature-tokens/", ext: ".webp"} -- relative to the site root
-// Matching (owner): the compendium document first (exact), then the creature's name within the world's game; "Weak " / "Elite " in
-// front of a name matches the base creature. Only non-unique creatures are in the list, so a named NPC never gets one by accident.
+// Matching: the compendium document first (exact), then the creature's name within the world's game; "Weak " / "Elite " in front of
+// a name matches the base creature. Only non-unique creatures are in the list, so a named NPC never gets one by accident.
 
-import {packHash} from "../loot/loot-rules.mjs";
+import {ROLES} from "../constants.mjs";
 
-export const TOKENS_ID = "creature-tokens";
 export const DATASET = "creature-tokens";
 export const DEFAULT_FOLDER = "TableGoblinTokens";
 
 export const TOKENS_DEFAULTS = Object.freeze({
-  auto: false,               // owner: automations yes, off by default -- placing a creature token with a default icon gives it the art
+  auto: false,               // placing a creature token with a default icon gives it the art (off by default)
   actor: true,               // also give the creature's world actor the art (portrait and prototype token), each only when default
-  folder: DEFAULT_FOLDER,    // where downloaded images are saved, in the user Data folder (owner 2026-12-13: outside any world)
+  folder: DEFAULT_FOLDER,    // where downloaded images are saved, in the user Data folder (outside any world)
+  role: ROLES.GAMEMASTER,    // the lowest role that may open the token window (a GM always may; only GMs apply art)
 });
+
+const ROLE_VALUES = Object.values(ROLES);
+
+/** FNV-1a 32-bit hex of a pack name: the dataset's compendium keys use it. */
+export function packHash(text) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(String(text ?? ""))) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, "0");
+}
 
 const bool = (v, d) => (typeof v === "boolean" ? v : d);
 
@@ -30,15 +38,25 @@ export function normalizeFolder(v) {
   return parts.join("/");
 }
 
+export function normalizeRole(v) {
+  const n = Number(v);
+  return ROLE_VALUES.includes(n) ? n : TOKENS_DEFAULTS.role;
+}
+
 export function normalizeTokensConfig(c) {
   const s = c && typeof c === "object" ? c : {};
   return {
     auto: bool(s.auto, TOKENS_DEFAULTS.auto),
     actor: bool(s.actor, TOKENS_DEFAULTS.actor),
     folder: normalizeFolder(s.folder),
+    role: normalizeRole(s.role),
   };
 }
 
+/** May a user of `role` open the token window? A GM always may. */
+export function mayOpen(config, role) {
+  return Number(role) >= ROLES.GAMEMASTER || Number(role) >= normalizeRole(config?.role);
+}
 // ---------------------------------------------------------------------------------------------------- default icons
 
 /** Foundry's own placeholder and the Pathfinder / Starfinder systems' default actor and token icons. */

@@ -22,7 +22,6 @@ export const KNOWN_VERSIONS = Object.freeze({
   "tablegoblin-town-loot": 1,
   "tablegoblin-town-tables": 1,
   "tablegoblin-npc": 1,
-  "tablegoblin-creature-tokens": 1,
 });
 
 /** Foundry's user roles (CONST.USER_ROLES), named here so the pure code and the tests don't need Foundry. */

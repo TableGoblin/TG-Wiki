@@ -1,20 +1,25 @@
-// Creature tokens (0.6.0): the pure rules over the real bundled dataset (default icons, names, compendium keys, Weak/Elite, the
-// gallery filter), the settings tab, and in the fake world through the real main.mjs: art on a placed token only while its image is
-// a default icon (and the setting is on), the world actor's portrait / prototype token only while default, an art module's mapping
-// left alone, images saved once in the chosen Data folder (made when missing) with the site URL as the fallback, and the one-click
-// pass with its counts.
+// Table Goblin Creature Tokens: the pure rules over the real bundled dataset (default icons, names, compendium keys, Weak/Elite, the
+// gallery filter), the window's markup, and in the fake world through the real main.mjs: art on a placed token only while its image
+// is a default icon (and the setting is on), the world actor's portrait / prototype token only while default, an art module's mapping
+// left alone, images saved once in the chosen Data folder with the site URL as the fallback, the one-click pass, the one-time import
+// of the old module's options, and the path fix.
 
-import {TOKENS_TOOL, _resetTokensTab} from "../scripts/apps/tokens-tab.mjs";
-import {renderGallery} from "../scripts/apps/tokens-gallery.mjs";
+import {renderGallery, renderOptions} from "../scripts/apps/gallery.mjs";
+import {renderPathFix} from "../scripts/apps/path-fix.mjs";
 import {_resetTokenArt, applyToToken, imageFor, worldCandidates} from "../scripts/tokens/token-art.mjs";
+import * as M from "../scripts/tokens/migrate.mjs";
 import * as R from "../scripts/tokens/token-rules.mjs";
-import {packHash} from "../scripts/loot/loot-rules.mjs";
-import {migrateConfig} from "../scripts/settings/config.mjs";
-import {readForm} from "../scripts/settings/panel-views.mjs";
-import {W} from "./main.test.mjs";
+import {createFakeWorld} from "./fake-world.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
-const ID = "pf2e-table-goblin-tools";
+const ID = "table-goblin-creature-tokens";
+const OLD = "pf2e-table-goblin-tools";
+const stage = document.createElement("div");
+stage.hidden = true;
+document.body.append(stage);
+const W = await createFakeWorld({stage, stored: [[`${OLD}.config`, {schema: 1, access: {config: [4], "creature-tokens": [2, 3, 4]},
+  "creature-tokens": {auto: true, actor: false, folder: "old/art"}}]]});
+const packHash = R.packHash;
 const DS = await (await fetch(new URL("../data/snapshot/creature-tokens.json", import.meta.url))).json();
 const IDX = R.tokenIndex(DS);
 const row = stem => DS.data.tokens.find(r => r[0] === stem);
@@ -30,20 +35,43 @@ const asGM = () => {
 
 async function setTokens(patch) {
   asGM();
-  const c = migrateConfig(game.settings.get(ID, "config"));
-  c["creature-tokens"] = {...c["creature-tokens"], ...patch};
-  await game.settings.set(ID, "config", c);
+  for (const [k, v] of Object.entries(patch)) await game.settings.set(ID, k, v);
 }
+
+// ---------------------------------------------------------------------------------------------------- moving over
+
+test("tokens: the old module's options are imported once at ready (role = the lowest allowed), then the flag is set", async () => {
+  eq(game.settings.get(ID, "auto"), true);
+  eq(game.settings.get(ID, "actor"), false);
+  eq(game.settings.get(ID, "folder"), "old/art");
+  eq(game.settings.get(ID, "role"), 2);
+  eq(game.settings.get(ID, M.IMPORT_FLAG), true);
+  eq(await M.importOldSettings(), null, "only once");
+  eq(M.oldTokenOptions({}), null, "nothing stored: nothing imported");
+  eq(M.storedWorldSetting("nobody.config"), null);
+  await setTokens({auto: false, actor: true, folder: "TableGoblinTokens", role: 4});
+});
+
+test("tokens: init registers four world options, the import flag, two menus; the control button follows the role", () => {
+  eq([...W.settings.keys()].sort(), [`${ID}.actor`, `${ID}.auto`, `${ID}.folder`, `${ID}.${M.IMPORT_FLAG}`, `${ID}.role`]);
+  eq(W.settings.get(`${ID}.folder`).filePicker, "folder");
+  eq([...W.menus.keys()], [`${ID}.window`, `${ID}.pathFix`]);
+  asGM();
+  eq(W.controls().tokens.tools["tgct-tokens"].visible, true);
+  W.user.role = 1;
+  W.user.isGM = false;
+  eq(W.controls().tokens.tools["tgct-tokens"].visible, false, "a player: hidden while GM-only");
+  asGM();
+});
 
 // ---------------------------------------------------------------------------------------------------- pure rules
 
-test("tokens: defaults are free and off -- auto off, actor on, folder TableGoblinTokens; bad folders fall back", () => {
-  eq(R.normalizeTokensConfig(undefined), {auto: false, actor: true, folder: "TableGoblinTokens"});
-  eq(migrateConfig({})["creature-tokens"], {auto: false, actor: true, folder: "TableGoblinTokens"});
-  eq(migrateConfig({})["access"]["creature-tokens"], [4]);
+test("tokens: defaults are free and off -- auto off, actor on, folder TableGoblinTokens, GMs only; bad folders fall back", () => {
+  eq(R.normalizeTokensConfig(undefined), {auto: false, actor: true, folder: "TableGoblinTokens", role: 4});
   eq(R.normalizeFolder(" /art\\tokens/ "), "art/tokens");
   eq(R.normalizeFolder("../outside"), "TableGoblinTokens");
   eq(R.normalizeFolder(""), "TableGoblinTokens");
+  assert(R.mayOpen({role: 4}, 4) && !R.mayOpen({role: 4}, 3) && R.mayOpen({role: 2}, 2));
 });
 
 test("tokens: only default icons count as default (mystery man, the systems' default-icons, empty); anything else is art", () => {
@@ -97,26 +125,8 @@ test("tokens: the gallery filter -- text, game and level", () => {
   assert(R.filterTokens(IDX, {system: "sf2e"}).some(x => x.stem === SF[0]));
   const html = renderGallery({index: IDX, filter: {text: "", system: "pf2e", min: "", max: ""}, shown: 5, matches: all,
     apiBase: "https://tablegoblin.com/api/v1/", canApply: true});
-  eq((html.match(/tgt-token-card/g) ?? []).length, 5);
+  eq((html.match(/class="tgct-card"/g) ?? []).length, 5);
   assert(html.includes('data-action="moreTokens"') && html.includes('data-action="applyToken"'));
-});
-
-test("tokens: the settings tab -- options, folder picker button, apply button; read back", async () => {
-  _resetTokensTab();
-  asGM();
-  const ctx = {system: "pf2e", canSave: true};
-  await TOKENS_TOOL.prepareTab(ctx);
-  const html = TOKENS_TOOL.renderTab(migrateConfig({}), ctx);
-  assert(html.includes('name="creature-tokens.auto"') && !/name="creature-tokens.auto" checked/.test(html), "auto off");
-  assert(html.includes('value="TableGoblinTokens"'));
-  assert(html.includes('data-tool-action="pickFolder"') && html.includes('data-tool-action="applyWorld"'));
-  const form = document.createElement("form");
-  form.innerHTML = html;
-  form.querySelector('[name="creature-tokens.auto"]').checked = true;
-  form.querySelector('[name="creature-tokens.folder"]').value = "art/tg";
-  const c = migrateConfig({});
-  TOKENS_TOOL.readTab(readForm(form), c);
-  eq(c["creature-tokens"], {auto: true, actor: true, folder: "art/tg"});
 });
 
 // ---------------------------------------------------------------------------------------------------- in the fake world
@@ -175,8 +185,7 @@ function fakeFiles({uploadOk = true, existing = []} = {}) {
   return log;
 }
 
-test("tokens: the api lists the tool; placing a default-icon goblin with auto on gives the token and actor the saved art", async () => {
-  eq(W.api.tools(), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure", "creature-tokens"]);
+test("tokens: placing a default-icon goblin with auto on gives the token and actor the saved art", async () => {
   _resetTokenArt();
   const files = fakeFiles();
   try {
@@ -281,15 +290,67 @@ test("tokens: the one-click pass -- only default-icon NPCs with a token, counted
     const c = await worldCandidates();
     eq(c.actors.map(a => a.id), [a1.id]);
     eq(c.tokens.length, 1);
-    const r = await W.api.tokens.applyWorld({ask: false});
+    const r = await W.api.applyWorld({ask: false});
     eq(r, {actors: 1, tokens: 1, downloaded: 1});
     eq(a2.img, "worlds/w/my-goblin.webp", "the GM's art stays");
     eq(placed.texture.src, `TableGoblinTokens/${GOBLIN[0]}.webp`);
-    const again = await W.api.tokens.applyWorld({ask: false});
+    const again = await W.api.applyWorld({ask: false});
     eq(again, {actors: 0, tokens: 0, downloaded: 0});
     assert(W.notes.some(([, m]) => /1 actors and 1 placed tokens updated/.test(m)), "summary notice");
   } finally {
     files.restore();
     delete game.scenes;
+  }
+});
+
+test("tokens: the window's options and gallery markup", () => {
+  const html = renderOptions(R.normalizeTokensConfig({}));
+  assert(html.includes('name="auto"') && !/name="auto" checked/.test(html) && /name="actor" checked/.test(html));
+  assert(html.includes('value="TableGoblinTokens"') && html.includes('data-action="pickFolder"') && html.includes('data-action="applyWorld"'));
+  const all = R.filterTokens(IDX, {system: "pf2e"});
+  const g = renderGallery({index: IDX, filter: {text: "", system: "pf2e", min: "", max: ""}, shown: 5, matches: all,
+    apiBase: "https://tablegoblin.com/api/v1/", canApply: false});
+  eq((g.match(/class="tgct-card"/g) ?? []).length, 5);
+  assert(!g.includes('data-action="applyToken"'), "browsing only for non-GMs");
+});
+
+test("tokens: the path fix -- old module paths and site URLs found (dry run changes nothing), then saved and rewritten", async () => {
+  _resetTokenArt();
+  eq(M.oldStem(`modules/${OLD}/tokens/goblin_commando.webp`), "goblin_commando");
+  eq(M.oldStem("https://tablegoblin.com/creature-tokens/goblin_commando.webp?x=1"), "goblin_commando");
+  eq(M.oldStem("TableGoblinTokens/goblin_commando.webp"), null);
+  eq(M.oldStem("modules/other/goblin_commando.webp"), null);
+  const files = fakeFiles();
+  try {
+    W.actors.splice(0, W.actors.length);
+    const stem = GOBLIN[0];
+    const a1 = npcActor({name: "Goblin Commando", img: `modules/${OLD}/assets/${stem}.webp`, tokenImg: `https://tablegoblin.com/creature-tokens/${stem}.webp`});
+    const a2 = npcActor({name: "Goblin Commando", img: "worlds/w/mine.webp", tokenImg: "TableGoblinTokens/x.webp"});
+    const placed = tokenOf(a2, `https://tablegoblin.com/creature-tokens/${stem}.webp`);
+    placed.name = "Goblin";
+    const packActor = npcActor({name: "Packed", img: `modules/${OLD}/x/${stem}.webp`});
+    W.actors.splice(W.actors.indexOf(packActor), 1);
+    const lockedActor = npcActor({name: "Locked", img: `modules/${OLD}/x/${stem}.webp`});
+    W.actors.splice(W.actors.indexOf(lockedActor), 1);
+    W.packs.push({documentName: "Actor", locked: false, metadata: {label: "My Pack", packageType: "world"}, getDocuments: async () => [packActor]},
+      {documentName: "Actor", locked: true, metadata: {label: "Locked", packageType: "world"}, getDocuments: async () => [lockedActor]},
+      {documentName: "Actor", locked: false, metadata: {label: "System", packageType: "system"}, getDocuments: async () => [lockedActor]});
+    game.scenes = [{name: "Cave", tokens: [placed]}];
+    const found = await M.scanPaths({index: IDX});
+    eq(found.map(f => f.where), ["Goblin Commando", "Goblin Commando (prototype token)", "Cave: Goblin", "My Pack / Packed",
+      "My Pack / Packed (prototype token)"]);
+    eq(a1.updates.length, 0, "the dry run writes nothing");
+    const html = renderPathFix({found: found.map(f => ({where: f.where, from: f.from, to: M.newPath(IDX, f.stem)})), result: null, busy: false});
+    assert(html.includes(`TableGoblinTokens/${stem}.webp`) && html.includes('data-action="fix"') && !/data-action="fix" disabled/.test(html));
+    const r = await M.fixPaths({index: IDX, found});
+    eq(r, {changed: 5, skipped: 0, downloaded: 1});
+    const want = `TableGoblinTokens/${stem}.webp`;
+    eq([a1.img, a1.prototypeToken.texture.src, placed.texture.src, packActor.img], [want, want, want, want]);
+    eq(lockedActor.updates.length, 0, "locked and system packs are left alone");
+    eq((await M.scanPaths({index: IDX})).length, 0, "nothing left");
+  } finally {
+    files.restore();
+    delete game.scenes;
+    W.packs.splice(0);
   }
 });
