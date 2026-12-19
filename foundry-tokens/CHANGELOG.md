@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- **General NPCs & animals.** The Creature tokens window now has the site's general art too: tokens that aren't tied to one creature
+  (townsfolk, guards, animals, aliens and more). Pick **General NPCs & animals** in the creature type buttons, or search by name, and
+  use one on selected tokens. They have no level, so a level filter hides them, and they are never placed automatically.
+- The bundled token list is refreshed (more creatures).
+
 ## 1.1.0
 
 - **Filter by creature type.** The Creature tokens window has the site catalog's creature type buttons (Aberration through Undead,

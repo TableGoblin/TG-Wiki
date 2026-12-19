@@ -2,7 +2,8 @@
 // the lookup from a creature to Table Goblin's token art. No Foundry globals at import time (the browser harness tests this file).
 //
 // The data is the site's creature-tokens dataset (names and file names only; the images stay on tablegoblin.com):
-//   data.tokens: [[file stem, label, [[creature name, level, system], ...]], ...]
+//   data.tokens: [[file stem, label, [[creature name, level, system], ...], [creature type, ...], game], ...]
+//     General art (no creature match, type "general") has an empty creature list and its game ("pf2e"/"sf2e") as the 5th element.
 //   keys.creatures: parallel to each token's creature list -- "<system>:<pack hash>.<id>" of the creature's compendium document, or null
 //   images: {path: "creature-tokens/", ext: ".webp"} -- relative to the site root
 // Matching: the compendium document first (exact), then the creature's name within the world's game; "Weak " / "Elite " in front of
@@ -119,10 +120,16 @@ export function tokenIndex(ds) {
     if (!have || rank(stem, name) > rank(have, name)) map.set(k, stem);
   };
   rows.forEach((row, i) => {
-    const [stem, label, list, types] = Array.isArray(row) ? row : [];
+    const [stem, label, list, types, game] = Array.isArray(row) ? row : [];
     if (typeof stem !== "string" || !stem) return;
     const creatures = (Array.isArray(list) ? list : []).map(([name, level, system]) => ({name: String(name), level: Number(level), system}));
-    tokens.push({stem, label: String(label ?? stem), creatures, types: (Array.isArray(types) ? types : []).map(String)});
+    const tok = {stem, label: String(label ?? stem), creatures, types: (Array.isArray(types) ? types : []).map(String)};
+    if (!creatures.length) {                       // general art: never matched to a creature, only picked by hand in the gallery
+      tok.general = true;
+      tok.game = game === "sf2e" ? "sf2e" : "pf2e";
+      if (!tok.types.includes(GENERAL)) tok.types.push(GENERAL);
+    }
+    tokens.push(tok);
     creatures.forEach((c, j) => {
       claim(byName, `${c.system}|${normName(c.name)}`, stem, c.name);
       const k = keys[i]?.[j];
@@ -166,21 +173,31 @@ export function remoteUrl(index, stem, apiBase) {
   return siteRoot(apiBase) + (index?.images?.path ?? "creature-tokens/") + fileName(index, stem);
 }
 
+/** The type of general art (tokens with no creature match), last in the window like on the site. */
+export const GENERAL = "general";
+
 /** The creature types the window offers, in the site catalog's order. */
 export const TOKEN_TYPES = Object.freeze(["aberration", "animal", "astral", "beast", "celestial", "construct", "dragon", "dream", "elemental",
-  "ethereal", "fey", "fiend", "fungus", "giant", "humanoid", "monitor", "ooze", "plant", "spirit", "time", "undead"]);
+  "ethereal", "fey", "fiend", "fungus", "giant", "humanoid", "monitor", "ooze", "plant", "spirit", "time", "undead", GENERAL]);
+
+/** Whether a token belongs to a game (null = any): a creature in it, or general art drawn for it. */
+function inGame(tok, system) {
+  if (!system) return true;
+  return tok.general ? tok.game === system : tok.creatures.some(c => c.system === system);
+}
 
 /** {type: number of tokens} among the tokens with a creature in `system` (all games when null). */
 export function typeCounts(index, system = null) {
   const out = {};
   for (const tok of index?.tokens ?? []) {
-    if (system && !tok.creatures.some(c => c.system === system)) continue;
+    if (!inGame(tok, system)) continue;
     for (const ty of tok.types ?? []) out[ty] = (out[ty] ?? 0) + 1;
   }
   return out;
 }
 
-/** The gallery's filter: text (label or creature name), game, level range, creature types (any of them; none picked = all). */
+/** The gallery's filter: text (label or creature name), game, level range, creature types (any of them; none picked = all).
+ *  General art has no level, so a level filter hides it (as on the site). */
 export function filterTokens(index, {text = "", system = null, min = null, max = null, types = []} = {}) {
   if (!index) return [];
   const want = Array.isArray(types) ? types : [];
@@ -188,6 +205,11 @@ export function filterTokens(index, {text = "", system = null, min = null, max =
   const lo = min === null || min === "" || !Number.isFinite(Number(min)) ? -Infinity : Number(min);
   const hi = max === null || max === "" || !Number.isFinite(Number(max)) ? Infinity : Number(max);
   return index.tokens.filter(tok => {
+    if (tok.general) {
+      if (!inGame(tok, system) || lo !== -Infinity || hi !== Infinity) return false;
+      if (want.length && !want.includes(GENERAL)) return false;
+      return !q || normName(tok.label).includes(q);
+    }
     const cs = tok.creatures.filter(c => (!system || c.system === system) && c.level >= lo && c.level <= hi);
     if (!cs.length) return false;
     if (want.length && !want.some(ty => tok.types?.includes(ty))) return false;

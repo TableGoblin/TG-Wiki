@@ -55,7 +55,8 @@
         "plant": "Plant",
         "spirit": "Spirit",
         "time": "Time",
-        "undead": "Undead"
+        "undead": "Undead",
+        "general": "General NPCs & animals"
       }
     },
     "Settings": {

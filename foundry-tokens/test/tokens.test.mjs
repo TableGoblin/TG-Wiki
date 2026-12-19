@@ -117,7 +117,7 @@ test("tokens: the bundled list -- tokens, a key per creature, and lookup by key,
 
 test("tokens: the gallery filter -- text, game and level", () => {
   const all = R.filterTokens(IDX, {system: "pf2e"});
-  assert(all.length > 100 && all.every(x => x.creatures.some(c => c.system === "pf2e")));
+  assert(all.length > 100 && all.every(x => x.general ? x.game === "pf2e" : x.creatures.some(c => c.system === "pf2e")));
   const gob = R.filterTokens(IDX, {system: "pf2e", text: "goblin commando"});
   assert(gob.some(x => x.stem === GOBLIN[0]));
   const low = R.filterTokens(IDX, {system: "pf2e", min: 20, max: 25});
@@ -322,6 +322,32 @@ test("tokens: creature types -- read from the list, filter by any picked type, c
   assert(html.includes('class="tgct-kind"') && html.includes(">Creature type<"));
   // a row without types (an older list) still reads, with none
   eq(R.tokenIndex({data: {tokens: [["x", "X", [["X", 1, "pf2e"]]]]}}).tokens[0].types, []);
+});
+
+test("tokens: general art -- no creature, its own game, the General button, hidden by a level filter, never auto-matched", () => {
+  const ds = {data: {tokens: [["goblin_warrior", "Goblin warrior", [["Goblin Warrior", -1, "pf2e"]], ["humanoid"]],
+    ["acid_toad", "Acid toad", [], ["general"], "pf2e"], ["alien_trader", "Alien trader", [], ["general"], "sf2e"]]},
+    keys: {creatures: [["pf2e:aaaa0000.Goblin00000000000"], [], []]}};
+  const idx = R.tokenIndex(ds);
+  const toad = idx.byStem.get("acid_toad");
+  assert(toad.general && toad.game === "pf2e" && toad.creatures.length === 0 && toad.types.includes(R.GENERAL));
+  eq(R.TOKEN_TYPES[R.TOKEN_TYPES.length - 1], R.GENERAL);
+  eq(R.filterTokens(idx, {system: "pf2e"}).map(x => x.stem), ["goblin_warrior", "acid_toad"], "general art of the game shows with no filter");
+  eq(R.filterTokens(idx, {system: "sf2e"}).map(x => x.stem), ["alien_trader"]);
+  eq(R.filterTokens(idx, {system: null}).length, 3);
+  eq(R.filterTokens(idx, {system: "pf2e", min: 0}).map(x => x.stem), [], "a level filter hides general art (it has no level)");
+  eq(R.filterTokens(idx, {system: "pf2e", types: ["general"]}).map(x => x.stem), ["acid_toad"]);
+  eq(R.filterTokens(idx, {system: "pf2e", types: ["humanoid"]}).map(x => x.stem), ["goblin_warrior"]);
+  eq(R.filterTokens(idx, {system: "pf2e", text: "toad"}).map(x => x.stem), ["acid_toad"]);
+  eq(R.typeCounts(idx, "pf2e").general, 1);
+  eq(R.typeCounts(idx, "sf2e").general, 1);
+  eq(R.findToken(idx, {name: "Acid toad", system: "pf2e"}), null, "general art is never placed automatically");
+  const html = renderGallery({index: idx, filter: {text: "", system: "pf2e", min: "", max: "", types: []}, shown: 5,
+    matches: R.filterTokens(idx, {system: "pf2e"}), apiBase: "https://tablegoblin.com/api/v1/", canApply: true});
+  assert(/data-type="general" aria-pressed="false">General NPCs &amp; animals<span class="tgct-n">1<\/span>/.test(html), "the General button, last");
+  assert(html.includes('data-stem="acid_toad"'), "a general card can be used on selected tokens");
+  // the bundled list has general art
+  assert(IDX.tokens.some(x => x.general), "bundled general art");
 });
 
 test("tokens: the window's options and gallery markup", () => {

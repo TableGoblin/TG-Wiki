@@ -51,7 +51,7 @@ export function renderGallery(vm) {
     + `<div class="tgct-pills" role="group" aria-label="${esc(t("Tokens.Type"))}">${pills}</div></div>`;
   const cards = vm.matches.slice(0, vm.shown).map(tok => {
     const cs = tok.creatures.filter(c => c.system === f.system);
-    const who = cs.slice(0, 3).map(c => `${esc(c.name)} (${c.level})`).join(", ") + (cs.length > 3 ? ", …" : "");
+    const who = tok.general ? "" : cs.slice(0, 3).map(c => `${esc(c.name)} (${c.level})`).join(", ") + (cs.length > 3 ? ", …" : "");
     const kinds = (tok.types ?? []).map(ty => t(`Tokens.Types.${ty}`)).join(", ");
     return `<figure class="tgct-card"><img src="${esc(remoteUrl(vm.index, tok.stem, vm.apiBase))}" alt="" width="96" height="96" loading="lazy">`
       + `<figcaption><strong>${esc(tok.label)}</strong>${kinds ? `<em class="tgct-kind">${esc(kinds)}</em>` : ""}<span>${who}</span></figcaption>`
