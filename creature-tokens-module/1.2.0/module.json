@@ -1,0 +1,50 @@
+{
+  "id": "table-goblin-creature-tokens",
+  "title": "Table Goblin Creature Tokens",
+  "description": "Table Goblin's creature token art for Pathfinder Second Edition and Starfinder Second Edition creatures that still show a default icon. Browse and search the art, use it on selected tokens, give placed creatures their art automatically (off by default), or give every default-icon creature in a world its art in one pass. Art you or an art module chose is never replaced. Images come from tablegoblin.com and are saved in your Data folder the first time each one is used. Free; needs no other module.",
+  "version": "1.2.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Table Goblin",
+      "url": "https://tablegoblin.com"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/tokens.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {}
+      },
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  },
+  "url": "https://tablegoblin.com/creature-tokens.html#vtt-module",
+  "manifest": "https://tablegoblin.com/creature-tokens-module/module.json",
+  "download": "https://tablegoblin.com/creature-tokens-module/1.2.0/module.zip",
+  "readme": "https://tablegoblin.com/creature-tokens.html#vtt-module",
+  "changelog": "https://tablegoblin.com/creature-tokens.html#vtt-module",
+  "bugs": "https://discord.gg/cHMex5xFsV",
+  "license": "LICENSE"
+}
