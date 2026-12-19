@@ -101,7 +101,7 @@ const isAlt = stem => /-ROG$/.test(stem);
 const indexes = new WeakMap();
 
 /**
- * {tokens: [{stem, label, creatures: [{name, level, system}]}], byKey: Map(key -> stem), byName: Map("<system>|<name>" -> stem),
+ * {tokens: [{stem, label, creatures: [{name, level, system}], types: [creature type trait]}], byKey: Map(key -> stem), byName: Map("<system>|<name>" -> stem),
  *  images: {path, ext}} for a creature-tokens dataset (cached per dataset object).
  */
 export function tokenIndex(ds) {
@@ -119,10 +119,10 @@ export function tokenIndex(ds) {
     if (!have || rank(stem, name) > rank(have, name)) map.set(k, stem);
   };
   rows.forEach((row, i) => {
-    const [stem, label, list] = Array.isArray(row) ? row : [];
+    const [stem, label, list, types] = Array.isArray(row) ? row : [];
     if (typeof stem !== "string" || !stem) return;
     const creatures = (Array.isArray(list) ? list : []).map(([name, level, system]) => ({name: String(name), level: Number(level), system}));
-    tokens.push({stem, label: String(label ?? stem), creatures});
+    tokens.push({stem, label: String(label ?? stem), creatures, types: (Array.isArray(types) ? types : []).map(String)});
     creatures.forEach((c, j) => {
       claim(byName, `${c.system}|${normName(c.name)}`, stem, c.name);
       const k = keys[i]?.[j];
@@ -166,15 +166,31 @@ export function remoteUrl(index, stem, apiBase) {
   return siteRoot(apiBase) + (index?.images?.path ?? "creature-tokens/") + fileName(index, stem);
 }
 
-/** The gallery's filter: text (label or creature name), game, level range. */
-export function filterTokens(index, {text = "", system = null, min = null, max = null} = {}) {
+/** The creature types the window offers, in the site catalog's order. */
+export const TOKEN_TYPES = Object.freeze(["aberration", "animal", "astral", "beast", "celestial", "construct", "dragon", "dream", "elemental",
+  "ethereal", "fey", "fiend", "fungus", "giant", "humanoid", "monitor", "ooze", "plant", "spirit", "time", "undead"]);
+
+/** {type: number of tokens} among the tokens with a creature in `system` (all games when null). */
+export function typeCounts(index, system = null) {
+  const out = {};
+  for (const tok of index?.tokens ?? []) {
+    if (system && !tok.creatures.some(c => c.system === system)) continue;
+    for (const ty of tok.types ?? []) out[ty] = (out[ty] ?? 0) + 1;
+  }
+  return out;
+}
+
+/** The gallery's filter: text (label or creature name), game, level range, creature types (any of them; none picked = all). */
+export function filterTokens(index, {text = "", system = null, min = null, max = null, types = []} = {}) {
   if (!index) return [];
+  const want = Array.isArray(types) ? types : [];
   const q = normName(text);
   const lo = min === null || min === "" || !Number.isFinite(Number(min)) ? -Infinity : Number(min);
   const hi = max === null || max === "" || !Number.isFinite(Number(max)) ? Infinity : Number(max);
   return index.tokens.filter(tok => {
     const cs = tok.creatures.filter(c => (!system || c.system === system) && c.level >= lo && c.level <= hi);
     if (!cs.length) return false;
+    if (want.length && !want.some(ty => tok.types?.includes(ty))) return false;
     if (!q) return true;
     return normName(tok.label).includes(q) || cs.some(c => normName(c.name).includes(q));
   });

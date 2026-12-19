@@ -24,3 +24,10 @@
 .tgct-footer { flex: 0 0 auto; border-top: 1px solid rgba(127, 127, 127, 0.45); padding-top: 4px; font-size: 0.85em; }
 .tgct-fix-list { max-height: 320px; overflow-y: auto; font-size: 0.85em; padding-left: 18px; }
 .tgct-fix-list code { word-break: break-all; }
+.tgct-types { margin: 0 0 6px; }
+.tgct-types-label { display: block; font-size: 0.85em; opacity: 0.8; margin-bottom: 3px; }
+.tgct-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.tgct-pill { flex: none; width: auto; line-height: 1.6; padding: 0 8px; font-size: 0.85em; border-radius: 999px; }
+.tgct-pill[aria-pressed="true"] { background: var(--color-warm-2, #c9593f); color: #fff; border-color: transparent; }
+.tgct-pill .tgct-n { margin-left: 4px; opacity: 0.7; font-size: 0.9em; }
+.tgct-card .tgct-kind { font-style: normal; font-size: 0.9em; opacity: 0.75; }

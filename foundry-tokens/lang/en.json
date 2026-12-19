@@ -31,7 +31,32 @@
       "SelectFirst": "Select one or more tokens on the canvas first.",
       "AppliedSelected": "Token art given to {count} selected tokens.",
       "More": "Show more",
-      "Options": "Options"
+      "Options": "Options",
+      "Type": "Creature type",
+      "Clear": "Clear filters",
+      "Types": {
+        "aberration": "Aberration",
+        "animal": "Animal",
+        "astral": "Astral",
+        "beast": "Beast",
+        "celestial": "Celestial",
+        "construct": "Construct",
+        "dragon": "Dragon",
+        "dream": "Dream",
+        "elemental": "Elemental",
+        "ethereal": "Ethereal",
+        "fey": "Fey",
+        "fiend": "Fiend",
+        "fungus": "Fungus",
+        "giant": "Giant",
+        "humanoid": "Humanoid",
+        "monitor": "Monitor",
+        "ooze": "Ooze",
+        "plant": "Plant",
+        "spirit": "Spirit",
+        "time": "Time",
+        "undead": "Undead"
+      }
     },
     "Settings": {
       "Role": "Who may open the Creature tokens window",

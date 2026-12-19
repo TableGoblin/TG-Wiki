@@ -303,6 +303,27 @@ test("tokens: the one-click pass -- only default-icon NPCs with a token, counted
   }
 });
 
+test("tokens: creature types -- read from the list, filter by any picked type, counted per game, shown as buttons and on cards", () => {
+  eq(IDX.byStem.get(GOBLIN[0]).types, GOBLIN[3]);
+  assert(GOBLIN[3].includes("humanoid"), GOBLIN[3]);
+  const dragons = R.filterTokens(IDX, {system: "pf2e", types: ["dragon"]});
+  assert(dragons.length > 20 && dragons.every(x => x.types.includes("dragon")));
+  const either = R.filterTokens(IDX, {system: "pf2e", types: ["dragon", "undead"]});
+  assert(either.length > dragons.length && either.every(x => x.types.includes("dragon") || x.types.includes("undead")));
+  assert(R.filterTokens(IDX, {system: "pf2e", types: ["dragon"], text: "red"}).every(x => x.types.includes("dragon")));
+  eq(R.filterTokens(IDX, {system: "pf2e", types: []}).length, R.filterTokens(IDX, {system: "pf2e"}).length, "none picked = all");
+  const counts = R.typeCounts(IDX, "pf2e");
+  eq(counts.dragon, R.filterTokens(IDX, {system: "pf2e", types: ["dragon"]}).length);
+  assert(Object.keys(counts).every(ty => R.TOKEN_TYPES.includes(ty)), Object.keys(counts));
+  const html = renderGallery({index: IDX, filter: {text: "", system: "pf2e", min: "", max: "", types: ["dragon"]}, shown: 3, matches: dragons,
+    apiBase: "https://tablegoblin.com/api/v1/", canApply: true});
+  assert(/data-type="dragon" aria-pressed="true">Dragon<span class="tgct-n">\d+<\/span>/.test(html), "the picked type is pressed, with a count");
+  assert(/data-type="undead" aria-pressed="false">/.test(html) && html.includes('data-action="clearFilters"') && html.includes('role="group"'));
+  assert(html.includes('class="tgct-kind"') && html.includes(">Creature type<"));
+  // a row without types (an older list) still reads, with none
+  eq(R.tokenIndex({data: {tokens: [["x", "X", [["X", 1, "pf2e"]]]]}}).tokens[0].types, []);
+});
+
 test("tokens: the window's options and gallery markup", () => {
   const html = renderOptions(R.normalizeTokensConfig({}));
   assert(html.includes('name="auto"') && !/name="auto" checked/.test(html) && /name="actor" checked/.test(html));

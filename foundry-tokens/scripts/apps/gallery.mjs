@@ -1,12 +1,12 @@
 // The Creature tokens window: the options (automatic art on placing, also update the actor, the image folder with a folder picker,
-// the one-click pass over the world) and the art itself, searchable by name, game and level. A GM gives a token's art to the tokens
+// the one-click pass over the world) and the art itself, searchable by name, game, level and creature type. A GM gives a token's art to the tokens
 // selected on the canvas (they take it because the GM picked it; their actors are not changed). Thumbnails show from
 // tablegoblin.com; an applied image is saved in the folder first, like the automatic art.
 
 import {DISCORD_INVITE_URL, MODULE_ID, SITE_URL} from "../constants.mjs";
 import {services} from "../services.mjs";
 import {applyWorld, imageFor, tokenData, tokensConfig} from "../tokens/token-art.mjs";
-import {DEFAULT_FOLDER, filterTokens, mayOpen, normalizeFolder, remoteUrl} from "../tokens/token-rules.mjs";
+import {DEFAULT_FOLDER, TOKEN_TYPES, filterTokens, mayOpen, normalizeFolder, remoteUrl, typeCounts} from "../tokens/token-rules.mjs";
 import {esc} from "../util/html.mjs";
 import {t} from "../util/i18n.mjs";
 
@@ -40,20 +40,28 @@ export function renderGallery(vm) {
     + `<input type="search" name="text" value="${esc(f.text)}" placeholder="${esc(t("Tokens.Search"))}">`
     + `<select name="system">${game}</select>`
     + `<label>${esc(t("Tokens.Level"))} <input type="number" name="min" value="${esc(f.min)}" min="-1" max="25" step="1"></label>`
-    + `<label>${esc(t("Tokens.To"))} <input type="number" name="max" value="${esc(f.max)}" min="-1" max="25" step="1"></label></div>`;
+    + `<label>${esc(t("Tokens.To"))} <input type="number" name="max" value="${esc(f.max)}" min="-1" max="25" step="1"></label>`
+    + `<button type="button" data-action="clearFilters">${esc(t("Tokens.Clear"))}</button></div>`;
   if (!vm.index) return filters + `<p class="hint tgct-warn">${esc(t("Tokens.Unavailable"))}</p>`;
+  const counts = typeCounts(vm.index, f.system);
+  const picked = new Set(f.types ?? []);
+  const pills = TOKEN_TYPES.filter(ty => counts[ty]).map(ty => `<button type="button" class="tgct-pill" data-action="toggleType" data-type="${ty}"`
+    + ` aria-pressed="${picked.has(ty)}">${esc(t(`Tokens.Types.${ty}`))}<span class="tgct-n">${counts[ty]}</span></button>`).join("");
+  const types = `<div class="tgct-types"><span class="tgct-types-label">${esc(t("Tokens.Type"))}</span>`
+    + `<div class="tgct-pills" role="group" aria-label="${esc(t("Tokens.Type"))}">${pills}</div></div>`;
   const cards = vm.matches.slice(0, vm.shown).map(tok => {
     const cs = tok.creatures.filter(c => c.system === f.system);
     const who = cs.slice(0, 3).map(c => `${esc(c.name)} (${c.level})`).join(", ") + (cs.length > 3 ? ", …" : "");
+    const kinds = (tok.types ?? []).map(ty => t(`Tokens.Types.${ty}`)).join(", ");
     return `<figure class="tgct-card"><img src="${esc(remoteUrl(vm.index, tok.stem, vm.apiBase))}" alt="" width="96" height="96" loading="lazy">`
-      + `<figcaption><strong>${esc(tok.label)}</strong><span>${who}</span></figcaption>`
+      + `<figcaption><strong>${esc(tok.label)}</strong>${kinds ? `<em class="tgct-kind">${esc(kinds)}</em>` : ""}<span>${who}</span></figcaption>`
       + (vm.canApply ? `<button type="button" data-action="applyToken" data-stem="${esc(tok.stem)}">${esc(t("Tokens.ApplySelected"))}</button>` : "")
       + `</figure>`;
   }).join("");
   const count = `<p class="hint">${esc(t("Tokens.Showing", {shown: Math.min(vm.shown, vm.matches.length), count: vm.matches.length}))}`
     + (vm.canApply ? ` ${esc(t("Tokens.SelectHint"))}` : "") + `</p>`;
   const more = vm.matches.length > vm.shown ? `<button type="button" data-action="moreTokens">${esc(t("Tokens.More"))}</button>` : "";
-  return filters + count + `<div class="tgct-cards">${cards}</div>${more}`;
+  return filters + types + count + `<div class="tgct-cards">${cards}</div>${more}`;
 }
 
 export function footerHTML() {
@@ -80,10 +88,12 @@ export class TGCTokenWindow extends ApplicationV2 {
       moreTokens: TGCTokenWindow.#onMore,
       applyWorld: () => applyWorld(),
       pickFolder: TGCTokenWindow.#onPickFolder,
+      toggleType: TGCTokenWindow.#onToggleType,
+      clearFilters: TGCTokenWindow.#onClear,
     },
   };
 
-  filter = {text: "", system: null, min: "", max: ""};
+  filter = {text: "", system: null, min: "", max: "", types: []};
   shown = PAGE;
 
   _canRender(options) {
@@ -131,6 +141,22 @@ export class TGCTokenWindow extends ApplicationV2 {
         if (el.name === "folder") el.value = value;
       });
     }
+  }
+
+  static #onToggleType(event, target) {
+    const ty = target.dataset.type;
+    const types = new Set(this.filter.types);
+    if (types.has(ty)) types.delete(ty);
+    else types.add(ty);
+    this.filter.types = TOKEN_TYPES.filter(x => types.has(x));
+    this.shown = PAGE;
+    this.render();
+  }
+
+  static #onClear() {
+    this.filter = {text: "", system: services.system, min: "", max: "", types: []};
+    this.shown = PAGE;
+    this.render();
   }
 
   static #onMore() {

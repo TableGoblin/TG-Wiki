@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- **Filter by creature type.** The Creature tokens window has the site catalog's creature type buttons (Aberration through Undead,
+  each with its count in your game). Pick one or more to see tokens for any of them, combined with the name, game and level filters;
+  **Clear filters** resets them all. Each card shows its token's creature types.
+- The bundled token list is refreshed (more creatures).
+
 ## 1.0.0
 
 - First release. The creature tokens from PF2e Table Goblin Tools 0.6.0, now a module of their own: the Creature tokens window
