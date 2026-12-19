@@ -12,7 +12,6 @@ import {openTowns, rollAndWriteTown, worldTowns} from "./apps/towns.mjs";
 import {TOWNS_TOOL} from "./apps/towns-tab.mjs";
 import {openTreasure, rollAndSavePlan} from "./apps/treasure.mjs";
 import {TREASURE_TOOL} from "./apps/treasure-tab.mjs";
-import {openTokenGallery} from "./apps/tokens-gallery.mjs";
 import {TOKENS_TOOL} from "./apps/tokens-tab.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
@@ -28,8 +27,6 @@ import {ACTIVE_SETTING, MIGRATION_SETTING, activateTown, activeTown, deactivateT
   restockTown} from "./towns/town-state.mjs";
 import {budget} from "./treasure/treasure-model.mjs";
 import {PLANS_SETTING, allPlans, getPlan, giveList, loadTreasureData, markList, partyDefaults, removePlan} from "./treasure/treasure-state.mjs";
-import {applyToActor, applyToToken, applyWorld, installTokenHooks, tokenData, tokenFor} from "./tokens/token-art.mjs";
-import {TOKENS_ID} from "./tokens/token-rules.mjs";
 import {t} from "./util/i18n.mjs";
 
 /** IndexedDB opens lazily, the first time data is asked for. */
@@ -86,13 +83,6 @@ function townsApi(fn) {
 function treasureApi(fn) {
   return (...args) => {
     if (!canAccess(getConfig(), "treasure", services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t("Treasure.Title")});
-    return fn(...args);
-  };
-}
-
-function tokensApi(fn) {
-  return (...args) => {
-    if (!canAccess(getConfig(), TOKENS_ID, services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t("Tokens.Title")});
     return fn(...args);
   };
 }
@@ -190,8 +180,7 @@ Hooks.once("init", () => {
     registerTool({...TOWNS_TOOL, open: openTowns});
     installTownHooks();                         // Restock / Activate buttons on merchant and town journal sheets (GMs)
     registerTool({...TREASURE_TOOL, open: openTreasure});
-    registerTool({...TOKENS_TOOL, open: openTokenGallery});
-    installTokenHooks();                        // creature art on placed tokens (the tab's "auto" option, off by default)
+    registerTool(TOKENS_TOOL);                  // a notice-only tab (0.7.0)
   }
 });
 
@@ -211,7 +200,7 @@ Hooks.once("setup", () => {
     /** The data client: api.data.get("gm-screen-pf2e") resolves to the dataset. */
     get data() { return services.data; },
     /** The tools this world offers, in tab order. */
-    tools: () => orderedTools(services.system).map(x => x.id),
+    tools: () => orderedTools(services.system).filter(x => !x.notice).map(x => x.id),
     /** Crit / fumble cards: draw for an attack-roll chat message by id (as the "Draw a card" button does). For macros. */
     critCards: {draw: messageId => drawForMessage(game.messages?.get(messageId), {manual: true})},
     /** Towns & Shops (GM client for anything that writes). roll(opts): opts all optional {seed, size, theme, biome, people, region};
@@ -247,15 +236,6 @@ Hooks.once("setup", () => {
     /** Pocket trinkets (GM client): forActor(actorOrToken, {useChance: false}) draws one trinket now (a humanoid or ancestry creature;
      *  useChance: true rolls the tab's percent first); setEncounter(combat, on) / encounter(combat). */
     trinkets: lootApi(TRINKETS_ID),
-    /** Creature tokens (GM client for anything that writes; only DEFAULT icons are ever replaced). find(actor): the matching token
-     *  {stem, label, creatures} or null; applyToken(tokenDocument, {actor}) / applyActor(actor): give it the art; applyWorld({ask}):
-     *  the tab's one-click pass, resolves to {actors, tokens, downloaded}. */
-    tokens: {
-      find: async actor => tokenFor(await tokenData(), actor),
-      applyToken: tokensApi((token, opts) => applyToToken(token, opts ?? {})),
-      applyActor: tokensApi(actor => applyToActor(actor)),
-      applyWorld: tokensApi(opts => applyWorld(opts ?? {})),
-    },
     /** "pf2e" | "sf2e" | null */
     get system() { return services.system; },
     version: services.moduleVersion,

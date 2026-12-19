@@ -21,7 +21,7 @@ test("init registers the hidden world config, active town, treasure plans and mi
 });
 
 test("the api: tools, system, data, open", async () => {
-  eq(W.api.tools(), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure", "creature-tokens"]);
+  eq(W.api.tools(), ["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure"]);
   eq(W.api.system, "pf2e");
   eq((await W.api.data.get("gm-screen-pf2e")).system, "pf2e");
 });

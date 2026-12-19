@@ -27,6 +27,7 @@ MODULE = Path(__file__).resolve().parent.parent
 REQUIRED = ("id", "title", "description", "version", "compatibility", "esmodules", "manifest", "download")
 SHIP = ("module.json", "README.md", "LICENSE", "ORC-NOTICE.md", "CHANGELOG.md", "scripts", "styles", "lang", "data", "assets")
 DEFAULT_API = "https://tablegoblin.com/api/v1/"
+SKIP_DATASETS = {"creature-tokens"}                  # 0.7.0: not part of this module (never bundled)
 _IMPORT = re.compile(r"""^\s*(?:import|export)\s[^'"]*?from\s+["'](\.[^"']+)["']|^\s*import\s+["'](\.[^"']+)["']""", re.M)
 
 
@@ -55,6 +56,8 @@ def refresh(read) -> list:
     index = json.loads(index_bytes)
     if index.get("format") != "tablegoblin-api":
         raise SystemExit("the API index is not a tablegoblin-api index")
+    index["datasets"] = {k: v for k, v in index["datasets"].items() if k not in SKIP_DATASETS}
+    index_bytes = (json.dumps(index, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
     files = {"data/snapshot/index.json": index_bytes}
     for name, entry in sorted(index["datasets"].items()):
         data = read(entry["file"])

@@ -41,7 +41,7 @@ export function launchTool(id) {
 /** The entries the group and the launcher show: every tool this world offers that the role may use, then the settings window. */
 export function quickEntries(role = services.userRole()) {
   const config = services.getConfig();
-  const tools = orderedTools(services.system).filter(tool => canAccess(config, tool.id, role))
+  const tools = orderedTools(services.system).filter(tool => !tool.notice && canAccess(config, tool.id, role))
     .map(tool => ({id: tool.id, label: tool.label, icon: tool.icon}));
   if (canAccess(config, "config", role)) tools.push({id: "settings", label: "Quick.Settings", icon: "fa-solid fa-gear"});
   return tools;

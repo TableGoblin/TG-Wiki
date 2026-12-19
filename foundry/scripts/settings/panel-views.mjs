@@ -60,7 +60,7 @@ export function renderGeneral(vm, t) {
 }
 
 export function renderAccess(vm, t) {
-  const rows = [{key: "config", label: t("Settings.Access.Config")}, ...vm.tools.map(tool => ({key: tool.id, label: t(tool.label)}))];
+  const rows = [{key: "config", label: t("Settings.Access.Config")}, ...vm.tools.filter(tool => !tool.notice).map(tool => ({key: tool.id, label: t(tool.label)}))];
   const head = ROLE_LIST.map(r => `<th>${esc(t(`Settings.Roles.${r.key}`))}</th>`).join("");
   const body = rows.map(row => {
     const allowed = vm.config.access[row.key] ?? [ROLES.GAMEMASTER];

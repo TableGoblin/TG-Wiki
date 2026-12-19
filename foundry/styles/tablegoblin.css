@@ -158,19 +158,3 @@
   vertical-align: middle;
 }
 
-/* Creature tokens (0.6.0): the tab's folder field and the gallery window. */
-.tgt-tokens-folder .tgt-row { display: flex; gap: 4px; align-items: center; }
-.tgt-tokens-folder .tgt-row input { flex: 1 1 auto; }
-.tgt-tokens-folder .tgt-row button { flex: 0 0 auto; width: auto; }
-.tgt-tokens .window-content { display: flex; flex-direction: column; }
-.tgt-tokens .tgt-token-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
-.tgt-token-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
-.tgt-token-filters input[type="search"] { flex: 1 1 160px; }
-.tgt-token-filters input[type="number"] { width: 4em; }
-.tgt-token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
-.tgt-token-card { margin: 0; padding: 6px; border: 1px solid var(--color-border-light-tertiary, #999); border-radius: 6px; display: flex;
-  flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-.tgt-token-card img { border: none; width: 96px; height: 96px; object-fit: contain; }
-.tgt-token-card figcaption { display: flex; flex-direction: column; font-size: 0.85em; line-height: 1.2; }
-.tgt-token-card figcaption span { opacity: 0.8; }
-.tgt-token-card button { font-size: 0.85em; line-height: 1.6; }
