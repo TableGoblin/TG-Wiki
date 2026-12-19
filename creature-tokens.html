@@ -37,6 +37,14 @@
   a.tbtn { display: inline-block; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); border-radius: 6px; padding: 7px 12px; font-size: 13.5px; font-weight: 600; line-height: 1.3; text-decoration: none; }
   .more { font-size: 12.5px; color: var(--text-3); margin-top: 8px; }
   @media print { .rail, .topnav, .controls, .site-footer, #detail { display: none !important; } .tok { break-inside: avoid; } }
+  .vtt-module h2 { margin: 0 0 6px; }
+  .vtt-module p { margin: 0 0 10px; }
+  .copyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 4px 0 2px; }
+  .copyrow input { flex: 1 1 280px; min-width: 0; font: 500 13px "IBM Plex Mono", monospace; }
+  .copyrow button { flex: none; }
+  .vtt-module ol { margin: 10px 0 8px; padding-left: 22px; font-size: 14px; }
+  .vtt-module li { padding: 2px 0; }
+  @media print { .vtt-module { display: none !important; } }
 </style>
 </head>
 <body>
@@ -120,6 +128,23 @@
       </header>
 
       <div class="tool-body">
+        <section class="panel vtt-module" id="vtt-module" aria-labelledby="vttHead">
+          <h2 id="vttHead">Use these tokens in Foundry VTT</h2>
+          <p>The free Table Goblin Creature Tokens module brings this catalog into Foundry VTT. Creatures that still show a default icon get their token, and a tokens window lets you search the art by name, game and level. Install it with the link below.</p>
+          <label for="manifestUrl">Manifest URL</label>
+          <div class="copyrow">
+            <input type="text" id="manifestUrl" value="https://tablegoblin.com/creature-tokens-module/module.json" readonly spellcheck="false" aria-describedby="copyStatus">
+            <button type="button" class="tbtn primary" id="copyManifest">Copy install link</button>
+          </div>
+          <p class="hint" id="copyStatus" role="status" aria-live="polite"></p>
+          <ol>
+            <li>In Foundry VTT, open <strong>Add-on Modules</strong> and click <strong>Install Module</strong>.</li>
+            <li>Paste the link into <strong>Manifest URL</strong> at the bottom and click <strong>Install</strong>.</li>
+            <li>In your world, open <strong>Manage Modules</strong>, tick <strong>Table Goblin Creature Tokens</strong> and save.</li>
+            <li>Click the pawn button in the Token controls to open the tokens window.</li>
+          </ol>
+          <p class="hint">Had creature tokens in PF2e Table Goblin Tools 0.6.0? Your saved token art stays where it is, and the new module brings over your token options the first time a GM loads the world.</p>
+        </section>
         <div class="panel controls">
           <div class="grid4">
             <label>Search<input type="text" id="q" placeholder="owlbear, goblin, dragon..."></label>
@@ -253,6 +278,24 @@
   });
   build();
   refresh();
+})();
+</script>
+<script>
+(function () {
+  var input = document.getElementById("manifestUrl"), button = document.getElementById("copyManifest"), status = document.getElementById("copyStatus");
+  var timer;
+  function say(text) { status.textContent = text; clearTimeout(timer); timer = setTimeout(function () { status.textContent = ""; }, 4000); }
+  function fallback() {
+    input.focus(); input.select(); input.setSelectionRange(0, input.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    say(ok ? "Copied" : "Press Ctrl+C (or \u2318C) to copy the selected link");
+  }
+  button.addEventListener("click", function () {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(input.value).then(function () { say("Copied"); }, fallback);
+    else fallback();
+  });
+  input.addEventListener("focus", function () { input.select(); });
 })();
 </script>
 </body>
