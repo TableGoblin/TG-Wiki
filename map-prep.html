@@ -148,6 +148,18 @@
           <h3 style="margin-top:10px">Squares</h3>
           <div class="palette" id="palette"></div>
           <p class="hint" id="terrainHint"></p>
+          <h3 style="margin-top:10px">Height</h3>
+          <div class="palette" id="heightPalette">
+            <button type="button" class="tbtn" id="heightBrush" aria-pressed="false">⛰️ Height</button>
+            <button type="button" class="tbtn" id="pitBrush" aria-pressed="false">🕳️ Pit</button>
+          </div>
+          <div class="row2">
+            <label>Ground height (ft)<input type="number" id="groundFt" step="5" min="-500" max="500" value="10"></label>
+            <label>Water depth (ft)<input type="number" id="depthFt" step="5" min="0" max="500" placeholder="10"></label>
+          </div>
+          <label class="hint">Edge's Climb DC (Grab an Edge; blank: the party's level-based DC) <input type="number" id="climbDc" min="0" max="99" style="width:5em"></label>
+          <label class="hint">Wall height for new walls (ft; blank: full height) <input type="number" id="wallFt" min="5" max="500" step="5" style="width:5em"></label>
+          <p class="hint" id="heightHint">Height brush or rectangle: the squares' ground goes to the height above (5-foot steps; 0 is flat). A pit is negative ground. A water square also takes its depth (blank: 10 feet). Right-click (or Alt) a square to flatten it. Paint 🪜 Stairs / slope on squares that ramp: going up them is difficult terrain, going down is normal. A low wall (a height) gives no cover to someone above it and can be flown over.</p>
           <div class="btns" style="margin-top:10px">
             <button class="tbtn" id="undo" type="button" disabled>Undo</button>
             <button class="tbtn" id="redo" type="button" disabled>Redo</button>
@@ -242,7 +254,7 @@
 
   var state = {
     img: null, mode: "gridless", cols: 20, rows: 15, cell: 70, offx: 0, offy: 0,
-    cells: {}, segs: {}, ambient: DATA.defaultAmbient, key: "edge:wall", tool: "brush", zoom: 1, undo: [], redo: [], blank: false
+    cells: {}, segs: {}, heights: {}, depths: {}, dcs: {}, ambient: DATA.defaultAmbient, key: "edge:wall", tool: "brush", zoom: 1, undo: [], redo: [], blank: false
   };
   /* map edges plan step 14: wall pieces {"x1,y1,x2,y2": {kind, dc, link}} in half-square units (docs/map-walls.js, map_edges.py) */
   var EDGE = {}; (DATA.edgeTypes || []).forEach(function (e) { EDGE[e.key] = e; });
@@ -396,6 +408,7 @@
       drawLayers(g, list, x, y, cs);
       if (list.some(function (key) { return BY_KEY[key] && BY_KEY[key].hidden; })) { g.strokeStyle = "rgba(255,255,255,.8)"; g.setLineDash([3, 3]); g.strokeRect(x + 1, y + 1, cs - 2, cs - 2); g.setLineDash([]); }
     });
+    drawHeights(g, ox, oy, cs);
     g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 1; g.beginPath();
     for (var c = 0; c <= state.cols; c++) { var gx = Math.round(ox + c * cs) + .5; g.moveTo(gx, oy); g.lineTo(gx, oy + state.rows * cs); }
     for (var r = 0; r <= state.rows; r++) { var gy = Math.round(oy + r * cs) + .5; g.moveTo(ox, gy); g.lineTo(ox + state.cols * cs, gy); }
@@ -418,6 +431,27 @@
     for (var rr = 1; rr <= state.rows; rr += every) g.fillText(String(rr), MARGIN / 2, MARGIN + oy + (rr - .5) * cs);
   }
 
+  /* D3705 (owner Q9: numbers): a raised or sunken square's height in its corner, a heavier line where the ground steps more than 5 feet */
+  function hAt(c, r) { return state.heights[c + "," + r] || 0; }
+  function drawHeights(g, ox, oy, cs) {
+    var ids = Object.keys(state.heights).concat(Object.keys(state.depths));
+    if (!ids.length) return;
+    g.save(); g.font = "bold " + Math.max(9, Math.round(cs / 4)) + "px 'IBM Plex Mono', monospace"; g.textAlign = "left"; g.textBaseline = "top";
+    Object.keys(state.heights).forEach(function (id) {
+      var p = id.split(","), x = ox + (p[0] - 1) * cs, y = oy + (p[1] - 1) * cs, v = state.heights[id], t = (v > 0 ? "+" : "") + v;
+      g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.8)"; g.strokeText(t, x + 2, y + 1); g.fillStyle = v > 0 ? "#ffe08a" : "#9fd3ff"; g.fillText(t, x + 2, y + 1);
+    });
+    Object.keys(state.depths).forEach(function (id) {
+      var p = id.split(","), x = ox + p[0] * cs - 2, y = oy + p[1] * cs - 2, t = "~" + state.depths[id];
+      g.textAlign = "right"; g.textBaseline = "bottom"; g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.8)"; g.strokeText(t, x, y); g.fillStyle = "#9fd3ff"; g.fillText(t, x, y);
+    });
+    g.strokeStyle = "rgba(20,10,0,.95)"; g.lineWidth = Math.max(3, cs / 10); g.beginPath();
+    for (var c = 1; c <= state.cols; c++) for (var r = 1; r <= state.rows; r++) {
+      if (c < state.cols && Math.abs(hAt(c, r) - hAt(c + 1, r)) > 5) { g.moveTo(ox + c * cs, oy + (r - 1) * cs); g.lineTo(ox + c * cs, oy + r * cs); }
+      if (r < state.rows && Math.abs(hAt(c, r) - hAt(c, r + 1)) > 5) { g.moveTo(ox + (c - 1) * cs, oy + r * cs); g.lineTo(ox + c * cs, oy + r * cs); }
+    }
+    g.stroke(); g.restore();
+  }
   /* map edges plan 2.8 (the bot's map_render.draw_walls, simplified): a piece as a stroke between its snap points */
   function drawSegs(g, ox, oy, cs, players) {
     Object.keys(state.segs).forEach(function (id) {
@@ -532,16 +566,28 @@
   }
   /* W4B, as map_repo.paint_layer: floor clears the cell; otherwise a stroke ADDS the terrain as a layer, or -- when it starts on a cell
      that already has it (a rectangle: when every cell in it has it) -- takes just that layer off. */
-  function hasLayer(c, r, key) { var list = state.cells[c + "," + r]; return !!list && list.indexOf(key) >= 0; }
+  function hasLayer(c, r, key) { if (isHeight(key)) return false; var list = state.cells[c + "," + r]; return !!list && list.indexOf(key) >= 0; }
+  /* D3705 (map elevation E5): the Height brush -- a square's ground height, a water square's depth, an edge's Climb DC */
+  function isHeight(key) { return String(key || "").indexOf("height:") === 0; }
+  function num(id, lo, hi, step) { var v = $(id).value; if (v === "") return null; v = Math.round((parseFloat(v) || 0) / step) * step; return Math.max(lo, Math.min(hi, v)); }
+  function setHeight(c, r, erase) {
+    var id = c + "," + r;
+    if (erase) { delete state.heights[id]; delete state.depths[id]; delete state.dcs[id]; return; }
+    var g = num("groundFt", -500, 500, 5) || 0, d = num("depthFt", 0, 500, 5), x = num("climbDc", 0, 99, 1);
+    if (g) state.heights[id] = g; else delete state.heights[id];
+    if (d != null) state.depths[id] = d;
+    if (x != null) state.dcs[id] = x; else delete state.dcs[id];
+  }
   function setCell(c, r, key, remove) {
     var id = c + "," + r;
+    if (isHeight(key)) { setHeight(c, r, key === "height:erase"); return; }
     if (key === DATA.floor) { delete state.cells[id]; return; }
     var list = state.cells[id] || [];
     if (remove) list = list.filter(function (k2) { return k2 !== key; });
     else list = addLayer(list, key) || list;
     if (list.length) state.cells[id] = list; else delete state.cells[id];
   }
-  function stateJson() { return JSON.stringify({ c: state.cells, s: state.segs }); }
+  function stateJson() { return JSON.stringify({ c: state.cells, s: state.segs, h: state.heights, d: state.depths, x: state.dcs }); }
   function snapshot() { state.undo.push(stateJson()); if (state.undo.length > 100) state.undo.shift(); state.redo = []; syncButtons(); }
   function line(c0, r0, c1, r1, fn) {
     var dc = Math.abs(c1 - c0), dr = -Math.abs(r1 - r0), sc = c0 < c1 ? 1 : -1, sr = r0 < r1 ? 1 : -1, err = dc + dr;
@@ -560,7 +606,8 @@
       var id = p.join(",");
       if (toggle && all) { delete state.segs[id]; return; }
       var dc = $("wallDc").value === "" ? null : Math.max(0, Math.min(99, parseInt($("wallDc").value, 10) || 0));
-      state.segs[id] = { kind: kind, dc: kind === "door-secret" ? dc : null, link: 0 };
+      var ft = num("wallFt", 5, 500, 5);                                     /* D3705: a low wall's height */
+      state.segs[id] = { kind: kind, dc: kind === "door-secret" ? dc : null, link: 0, height: ft };
     });
   }
   function wallClick(ev, cell) {
@@ -645,7 +692,7 @@
     }
     if (enc && (enc.pick || tokenAt(cell.c, cell.r))) { placeAt(cell.c, cell.r); return; }
     mapEl.setPointerCapture(ev.pointerId); snapshot();
-    var erase = ev.button === 2 || ev.altKey, key = erase ? DATA.floor : state.key;
+    var erase = ev.button === 2 || ev.altKey, key = erase ? (isHeight(state.key) ? "height:erase" : DATA.floor) : state.key;
     if (state.tool === "rect" || (isEdge(key) && state.tool === "line")) drag = { rect: { c0: cell.c, r0: cell.r, c1: cell.c, r1: cell.r }, key: key };
     else { drag = { last: cell, key: key, remove: hasLayer(cell.c, cell.r, key) }; setCell(cell.c, cell.r, key, drag.remove); }
     draw(); counts();
@@ -678,10 +725,10 @@
   mapEl.addEventListener("pointercancel", finish);
   mapEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
-  function restore(json) { var d = JSON.parse(json); state.cells = d.c || {}; state.segs = d.s || {}; draw(); counts(); syncButtons(); }
+  function restore(json) { var d = JSON.parse(json); state.cells = d.c || {}; state.segs = d.s || {}; state.heights = d.h || {}; state.depths = d.d || {}; state.dcs = d.x || {}; draw(); counts(); syncButtons(); }
   $("undo").addEventListener("click", function () { if (!state.undo.length) return; state.redo.push(stateJson()); restore(state.undo.pop()); });
   $("redo").addEventListener("click", function () { if (!state.redo.length) return; state.undo.push(stateJson()); restore(state.redo.pop()); });
-  $("clear").addEventListener("click", function () { if (!Object.keys(state.cells).length && !Object.keys(state.segs).length) return; snapshot(); state.cells = {}; state.segs = {}; draw(); counts(); });
+  $("clear").addEventListener("click", function () { if (!Object.keys(state.cells).length && !Object.keys(state.segs).length) return; snapshot(); state.cells = {}; state.segs = {}; state.heights = {}; state.depths = {}; state.dcs = {}; draw(); counts(); });
   function syncButtons() { $("undo").disabled = !state.undo.length; $("redo").disabled = !state.redo.length; }
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); $(e.shiftKey ? "redo" : "undo").click(); }
@@ -776,6 +823,9 @@
     if (isEnv(state.key) && $("envKind")) $("envKind").value = state.key;
     if (isCurrent(state.key) && $("curDir")) { var p = state.key.slice(CURRENT.length).split("-"); $("curDir").value = p[0]; $("curFt").value = p[1]; }
     Array.prototype.forEach.call($("wallPalette").children, function (b) { b.setAttribute("aria-pressed", b.dataset.key === state.key ? "true" : "false"); });
+    var h = isHeight(state.key), pit = h && num("groundFt", -500, 500, 5) < 0;
+    $("heightBrush").setAttribute("aria-pressed", h && !pit ? "true" : "false"); $("pitBrush").setAttribute("aria-pressed", pit ? "true" : "false");
+    if (h) { $("terrainHint").textContent = "Height brush: squares go to " + (num("groundFt", -500, 500, 5) || 0) + " ft. Right-click flattens."; return; }
     if (isEdge(state.key)) { var e = EDGE[edgeKind(state.key)] || {}; $("terrainHint").textContent = (e.label || "") + (e.point ? ": click a dot to place it, again to take it off." : ". Right-click or hold Alt on a dot to take off the pieces ending there."); return; }
     $("terrainHint").textContent = describe(BY_KEY[state.key]) + ". A cell holds up to " + MAX_LAYERS + " terrains: painting one it already has takes just that one off. Right-click or hold Alt to erase the cell.";
   }
@@ -815,6 +865,13 @@
   function setTool(t) { state.tool = t; chain.clear(); hoverPt = null; syncDraw(); $("toolBrush").setAttribute("aria-pressed", t === "brush"); $("toolRect").setAttribute("aria-pressed", t === "rect"); $("toolLine").setAttribute("aria-pressed", t === "line"); draw(); }
   $("toolLine").addEventListener("click", function () { setTool("line"); });
   $("toolBrush").addEventListener("click", function () { setTool("brush"); });
+  function heightKey(pit) {                                                   /* D3705: the Height and Pit brushes */
+    if (pit && !(num("groundFt", -500, 500, 5) < 0)) $("groundFt").value = -10;
+    if (!pit && !(num("groundFt", -500, 500, 5) > 0)) $("groundFt").value = 10;
+    state.key = "height:"; markPalette();
+  }
+  $("heightBrush").addEventListener("click", function () { heightKey(false); });
+  $("pitBrush").addEventListener("click", function () { heightKey(true); });
   $("toolRect").addEventListener("click", function () { setTool("rect"); });
   $("zoom").addEventListener("input", function () { state.zoom = $("zoom").value / 100; $("zoomText").textContent = $("zoom").value + "%"; draw(); });
   window.addEventListener("resize", draw);
@@ -886,10 +943,16 @@
     body.segments = {}; var links = {};                               /* map edges plan step 11: version 2, as map_terrain_file.build */
     Object.keys(state.segs).sort().forEach(function (id) {
       var k2 = id.split(",").map(Number), seg = state.segs[id];
-      (body.segments[seg.kind] = body.segments[seg.kind] || []).push(seg.kind === "door-secret" && seg.dc != null ? { at: k2, dc: seg.dc } : k2);
+      var entry = { at: k2 }; if (seg.kind === "door-secret" && seg.dc != null) entry.dc = seg.dc; if (seg.height != null) entry.height = seg.height;
+      (body.segments[seg.kind] = body.segments[seg.kind] || []).push(Object.keys(entry).length > 1 ? entry : k2);
       if (seg.link) (links[seg.link] = links[seg.link] || []).push(k2);
     });
     if (Object.keys(links).length) body.links = Object.keys(links).map(function (lk) { return links[lk]; });
+    [["heights", state.heights], ["depths", state.depths], ["climb_dcs", state.dcs]].forEach(function (f) {      /* D3705, as map_terrain_file.build */
+      var ids = Object.keys(f[1]).sort(function (a, b) { var pa = a.split(","), pb = b.split(","); return (pa[1] - pb[1]) || (pa[0] - pb[0]); });
+      if (!ids.length) return; body[f[0]] = {};
+      ids.forEach(function (id) { var p = id.split(","); body[f[0]][cellLabel(+p[0], +p[1])] = f[1][id]; });
+    });
     var text = JSON.stringify(body, null, 1);
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
     a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
@@ -934,8 +997,9 @@
           if (!EDGE[kind]) throw new Error("The file has wall pieces of kind `" + kind + "`.");
           (d.segments[kind] || []).forEach(function (it) {
             var at = Array.isArray(it) ? it : (it && it.at), dc = Array.isArray(it) ? null : (it && it.dc != null ? it.dc : null);
+            var ht = Array.isArray(it) ? null : (it && it.height != null ? it.height : null);
             if (!Array.isArray(at) || at.length !== 4) throw new Error("A `" + kind + "` piece isn't four numbers.");
-            W.splitSides(W.key(at.slice(0, 2), at.slice(2))).forEach(function (p) { segs[p.join(",")] = { kind: kind, dc: dc, link: 0 }; });
+            W.splitSides(W.key(at.slice(0, 2), at.slice(2))).forEach(function (p) { segs[p.join(",")] = { kind: kind, dc: dc, link: 0, height: ht }; });
           });
         });
         (d.links || []).forEach(function (grp, n) { (grp || []).forEach(function (at) { W.splitSides(W.key(at.slice(0, 2), at.slice(2))).forEach(function (p) { if (segs[p.join(",")]) segs[p.join(",")].link = n + 1; }); }); });
@@ -944,6 +1008,13 @@
       $("cols").value = d.columns; $("rows").value = d.rows; state.cols = d.columns; state.rows = d.rows;
       state.segs = segs; $("uvttNote").textContent = note;
       state.cells = cells; if (DATA.ambients.some(function (a) { return a.level === d.ambient; })) state.ambient = d.ambient;
+      [["heights", "heights"], ["depths", "depths"], ["climb_dcs", "dcs"]].forEach(function (f) {          /* D3705 */
+        state[f[1]] = {};
+        Object.keys(d[f[0]] || {}).forEach(function (label) {
+          var m = /^([A-Za-z]+)(\d+)$/.exec(String(label)); if (!m) throw new Error(label + " isn't a cell like D7.");
+          state[f[1]][colIndex(m[1].toUpperCase()) + "," + parseInt(m[2], 10)] = +d[f[0]][label];
+        });
+      });
       $("sunlight").checked = d.sunlight === true;
       if (!state.img) state.blank = true;
       markAmbient(); readGrid(); $("fileError").textContent = "";
@@ -956,6 +1027,7 @@
     snapshot();
     state.cols = result.columns; state.rows = result.rows; $("cols").value = result.columns; $("rows").value = result.rows;
     state.cells = {}; Object.keys(result.cells).forEach(function (id) { state.cells[id] = String(result.cells[id]).split("+"); });
+    state.heights = {}; state.depths = {}; state.dcs = {};                  /* D3705: the format carries no ground heights */
     state.segs = {}; result.segments.forEach(function (sg) { state.segs[sg.slice(0, 4).join(",")] = { kind: sg[4], dc: sg[5] != null ? sg[5] : null, link: 0 }; });
     if (result.ambient) { state.ambient = result.ambient; markAmbient(); }
     var img = new Image();
@@ -963,7 +1035,7 @@
     img.src = imgUrl;
     var r = result.report || {};
     $("uvttNote").textContent = (note ? note + " " : "") + result.segments.length + " wall pieces, " + result.segments.filter(function (sg) { return String(sg[4]).indexOf("door") === 0; }).length +
-      " door pieces (click the windows with the Window brush)" +
+      " door pieces (click the windows with the Window brush; the format carries no ground heights, paint them with ⛰️ Height)" +
       (r.moved_max ? "; the furthest a wall end moved was " + r.moved_max + " of a square" : "") + ".";
     $("cropRow").hidden = true;
   }

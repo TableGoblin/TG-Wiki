@@ -976,6 +976,34 @@ window.TG_TERRAIN = {
    "blocksSight": false,
    "costExtra": 0,
    "crosses": null,
+   "emoji": "\ud83e\ude9c",
+   "forcesSwim": false,
+   "hidden": false,
+   "key": "stairs",
+   "label": "Stairs / slope",
+   "shapes": null,
+   "tint": [
+    170,
+    140,
+    90,
+    90
+   ],
+   "waves": [
+    [
+     120,
+     90,
+     50,
+     150
+    ],
+    3
+   ]
+  },
+  {
+   "badge": null,
+   "blocksMove": false,
+   "blocksSight": false,
+   "costExtra": 0,
+   "crosses": null,
    "emoji": "\u2b06\ufe0f",
    "forcesSwim": false,
    "hidden": false,
