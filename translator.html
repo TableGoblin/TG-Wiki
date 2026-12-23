@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Goblin — Translator</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="table-goblin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>
+  .tr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .tr-grid { grid-template-columns: 1fr; } }
+  .tr-grid label { display: block; font-size: 13px; color: var(--text-2); }
+  .tr-grid textarea { width: 100%; min-height: 160px; box-sizing: border-box; font: 15px/1.5 "IBM Plex Sans", sans-serif; padding: 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--ground); color: var(--text); resize: vertical; }
+  .tr-out { min-height: 160px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--ground); }
+  .tr-out .line { font: 600 17px Fraunces, Georgia, serif; white-space: pre-wrap; }
+  .tr-out .say { font: 14px "IBM Plex Mono", monospace; color: var(--text-2); white-space: pre-wrap; margin-top: 6px; }
+  .tr-out .say b { font: 600 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); margin-right: 6px; }
+  .tr-out .missing { margin-top: 10px; font-size: 13.5px; color: var(--text-2); }
+  .tr-out mark { background: rgba(220, 70, 50, .18); color: inherit; border-bottom: 2px solid rgba(220, 70, 50, .7); padding: 0 2px; border-radius: 3px; }
+  .tr-out .note { font-size: 13px; color: var(--text-3); margin-top: 8px; }
+  .tr-bar { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin: 0 0 12px; }
+  .tr-bar select { min-width: 200px; }
+  .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
+  .tr-count { font: 12px "IBM Plex Mono", monospace; color: var(--text-3); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="guide-building-a-character.html"><span>Building a character</span></a>
+        <a href="guide-campaign-rules.html"><span>Campaign rules</span></a>
+        <a href="guide-chat-triggers.html"><span>Chat triggers</span></a>
+        <a href="guide-character-commands.html"><span>More character commands</span></a>
+        <a href="guide-plan-an-encounter.html"><span>Plan an encounter</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="creature-tokens.html"><span>Creature tokens</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+    <main class="tool-page">
+    <div class="wrap">
+      <header class="hero tool-hero">
+        <div class="eyebrow">Player tool</div>
+        <h1>Translator</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="creature-tokens.html">Creature tokens</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Type in English and get it back in one of Table Goblin's constructed languages, with a pronunciation guide so you can say it at the table. The languages are the bot's own inventions, not official translations. A word that isn't in the word list yet shows as <mark>[?]</mark>; it is noted (just the word, never your message) so it can be added.</p>
+      </header>
+
+      <div class="tool-body">
+        <div class="panel">
+          <div class="tr-bar">
+            <label>Language<select id="target" aria-label="Target language"><option value="">Loading…</option></select></label>
+            <button type="button" class="tbtn primary" id="go">Translate</button>
+            <span class="tr-count" id="count"></span>
+          </div>
+          <div class="tr-grid">
+            <label>English<textarea id="source" maxlength="1000" placeholder="The dwarf drinks ale."></textarea></label>
+            <div><span class="tiny-label">Translation</span>
+              <div class="tr-out" id="out" role="status" aria-live="polite" aria-readonly="true"><span class="note">Nothing translated yet.</span></div></div>
+          </div>
+        </div>
+        <p class="hint">Short, plain sentences work best: the grammar knows simple statements and questions. When a sentence is beyond it, the words are translated one by one. Pronunciations are approximate; the capital syllable is stressed.</p>
+      </div>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // D4104 -- the translator page (unlisted): English -> a built constructed language through the translator service (translator_service/).
+  var SERVICE_URL = "https://tablegoblin-translator-80200350949.us-east1.run.app";   // set to the Cloud Run URL after tools/translator_service_deploy.sh
+  var STORE = "tg-translator-v1", MAX = 1000;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function marks(s) { return esc(s).replace(/\[\?\]/g, "<mark>[?]</mark>"); }
+  function note(text) { $("out").innerHTML = '<span class="note">' + esc(text) + "</span>"; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({target: $("target").value})); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; } }
+  function count() { $("count").textContent = $("source").value.length + " / " + MAX; }
+  function show(r) {
+    var html = '<div class="line">' + marks(r.translation || "") + "</div>";
+    html += '<div class="say"><b>Say it</b>' + marks(r.pronunciation || "") + "</div>";
+    if (r.untranslated && r.untranslated.length) {
+      html += '<div class="missing">Not in the word list yet: ' + r.untranslated.map(function (w) { return "<mark>" + esc(w) + "</mark>"; }).join(", ") + ". They have been noted for the word list.</div>";
+    }
+    if (r.mode && r.mode !== "grammar") html += '<div class="note">Some of this was translated word by word, so the word order may be off.</div>';
+    if (r.pronunciation_approximate) html += '<div class="note">Pronunciation is approximate.</div>';
+    $("out").innerHTML = html;
+  }
+  function translate() {
+    var text = $("source").value.trim(), target = $("target").value;
+    if (!text) { note("Type some English first."); return; }
+    if (!target) { note("Pick a language."); return; }
+    $("go").disabled = true;
+    note("Translating…");
+    fetch(SERVICE_URL + "/translate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: text.slice(0, MAX), target: target})})
+      .then(function (resp) { return resp.json().then(function (body) { return {ok: resp.ok, body: body}; }); })
+      .then(function (r) { if (r.ok) show(r.body); else note(r.body.error || "The translator couldn't handle that."); })
+      .catch(function () { note("The translator isn't reachable right now. Try again in a moment."); })
+      .then(function () { $("go").disabled = false; });
+  }
+  function fillLanguages(list) {
+    var st = load(), sel = $("target");
+    sel.innerHTML = list.map(function (l) { return '<option value="' + esc(l.id) + '">' + esc(l.name) + "</option>"; }).join("");
+    if (st.target && list.some(function (l) { return l.id === st.target; })) sel.value = st.target;
+  }
+  fetch(SERVICE_URL + "/languages").then(function (r) { return r.json(); })
+    .then(function (body) { fillLanguages(body.languages || []); })
+    .catch(function () { $("target").innerHTML = '<option value="">Unavailable</option>'; note("The translator isn't reachable right now."); });
+  $("target").addEventListener("change", save);
+  $("source").addEventListener("input", count);
+  $("source").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) translate(); });
+  $("go").addEventListener("click", translate);
+  count();
+})();
+</script>
+</body>
+</html>
