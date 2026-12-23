@@ -29,6 +29,15 @@
   .tr-bar { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin: 0 0 12px; }
   .tr-bar select { min-width: 200px; }
   .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
+  .tr-check { min-height: 65px; }
+  .kw-head { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin: 0 0 8px; }
+  .kw-head h2 { margin: 0; font: 600 20px Fraunces, Georgia, serif; }
+  .kw details { border: 1px solid var(--line-strong); border-radius: 8px; background: var(--ground); margin: 0 0 6px; }
+  .kw summary { cursor: pointer; padding: 8px 12px; font-weight: 600; color: var(--text); list-style-position: inside; }
+  .kw summary .n { font: 12px "IBM Plex Mono", monospace; color: var(--text-3); margin-left: 6px; }
+  .kw details[open] summary { border-bottom: 1px solid var(--line-strong); }
+  .kw .words { padding: 8px 12px 10px; font-size: 14px; line-height: 1.7; color: var(--text-2); }
+  .kw .redacted { font-style: italic; color: var(--text-3); }
   .tr-count { font: 12px "IBM Plex Mono", monospace; color: var(--text-3); }
 </style>
 </head>
@@ -116,7 +125,8 @@
         <div class="panel">
           <div class="tr-bar">
             <label>Language<select id="target" aria-label="Target language"><option value="">Loading…</option></select></label>
-            <button type="button" class="tbtn primary" id="go">Translate</button>
+            <div class="tr-check" id="turnstile" aria-label="Verification"></div>
+            <button type="button" class="tbtn primary" id="go" disabled>Translate</button>
             <span class="tr-count" id="count"></span>
           </div>
           <div class="tr-grid">
@@ -125,7 +135,12 @@
               <div class="tr-out" id="out" role="status" aria-live="polite" aria-readonly="true"><span class="note">Nothing translated yet.</span></div></div>
           </div>
         </div>
-        <p class="hint">Short, plain sentences work best: the grammar knows simple statements and questions. When a sentence is beyond it, the words are translated one by one. Pronunciations are approximate; the capital syllable is stressed.</p>
+        <section class="panel" id="known" aria-labelledby="known-title">
+          <div class="kw-head"><h2 id="known-title">Known words</h2><button type="button" class="tbtn" id="kw-toggle">Expand all</button></div>
+          <p class="hint">English words the translator knows for <span id="kw-lang">this language</span>. Type these to avoid a <mark>[?]</mark>; plurals and verb endings (-s, -ed, -ing) work too.</p>
+          <div class="kw" id="words"><span class="note">Loading…</span></div>
+        </section>
+        <p class="hint">Short, plain sentences work best: the grammar knows simple statements and questions. When a sentence is beyond it, the words are translated one by one. Pronunciations are approximate; the capital syllable is stressed. Proper nouns, words that start with a capital letter such as names like Bob, pass through unchanged and aren't reported as missing words. A capitalized word the translator knows (like the first word of a sentence) is still translated; only an unknown one is kept as typed.</p>
       </div>
 
       <footer class="site-footer">
@@ -143,12 +158,29 @@
   // D4104 -- the translator page (unlisted): English -> a built constructed language through the translator service (translator_service/).
   var SERVICE_URL = "https://tablegoblin-translator-80200350949.us-east1.run.app";   // set to the Cloud Run URL after tools/translator_service_deploy.sh
   var STORE = "tg-translator-v1", MAX = 1000;
+  // D4210 -- Cloudflare Turnstile (managed widget). Tokens are single-use: the widget resets after every request.
+  var TURNSTILE_SITE_KEY = "0x4AAAAAAG-Tf1rtz6eSdh4u";
+  var token = "", widget = null, busy = false;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function marks(s) { return esc(s).replace(/\[\?\]/g, "<mark>[?]</mark>"); }
   function note(text) { $("out").innerHTML = '<span class="note">' + esc(text) + "</span>"; }
   function save() { try { localStorage.setItem(STORE, JSON.stringify({target: $("target").value})); } catch (e) {} }
   function load() { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; } }
+  function ready() { $("go").disabled = busy || !token; }
+  function resetCheck() {
+    token = "";
+    ready();
+    if (widget !== null && window.turnstile) { try { window.turnstile.reset(widget); } catch (e) {} }
+  }
+  window.tgTurnstileReady = function () {
+    widget = window.turnstile.render("#turnstile", {
+      sitekey: TURNSTILE_SITE_KEY, theme: "auto", action: "translate",
+      callback: function (t) { token = t; ready(); },
+      "expired-callback": function () { token = ""; ready(); note("The verification expired. It will refresh on its own; then press Translate again."); },
+      "error-callback": function () { token = ""; ready(); note("The verification check couldn't load. Reload the page and try again."); }
+    });
+  };
   function count() { $("count").textContent = $("source").value.length + " / " + MAX; }
   function show(r) {
     var html = '<div class="line">' + marks(r.translation || "") + "</div>";
@@ -164,28 +196,64 @@
     var text = $("source").value.trim(), target = $("target").value;
     if (!text) { note("Type some English first."); return; }
     if (!target) { note("Pick a language."); return; }
-    $("go").disabled = true;
+    if (!token) { note("Wait for the verification check to finish, then press Translate."); return; }
+    var sent = token;
+    busy = true;
+    resetCheck();
     note("Translating…");
-    fetch(SERVICE_URL + "/translate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: text.slice(0, MAX), target: target})})
+    fetch(SERVICE_URL + "/translate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text: text.slice(0, MAX), target: target, turnstile: sent})})
       .then(function (resp) { return resp.json().then(function (body) { return {ok: resp.ok, body: body}; }); })
-      .then(function (r) { if (r.ok) show(r.body); else note(r.body.error || "The translator couldn't handle that."); })
+      .then(function (r) {
+        if (r.ok) show(r.body);
+        else if (r.body.error === "verification failed") note("The verification check didn't pass. Wait for it to refresh, then press Translate again.");
+        else note(r.body.error || "The translator couldn't handle that.");
+      })
       .catch(function () { note("The translator isn't reachable right now. Try again in a moment."); })
-      .then(function () { $("go").disabled = false; });
+      .then(function () { busy = false; ready(); });
+  }
+  // D4210 -- Known words for the selected language: English only, collapsible categories (start collapsed); swears are never sent.
+  var SWEARS = '<details><summary>Swears and Curses</summary><div class="words redacted">redacted</div></details>';
+  var wordsFor = "";
+  function renderWords(body) {
+    var html = (body.categories || []).map(function (c) {
+      return "<details><summary>" + esc(c.title) + '<span class="n">' + c.words.length + "</span></summary><div class=\"words\">" + c.words.map(esc).join(", ") + "</div></details>";
+    }).join("");
+    $("words").innerHTML = html + SWEARS;
+    $("kw-toggle").textContent = "Expand all";
+  }
+  function loadWords() {
+    var target = $("target").value, sel = $("target");
+    if (!target || target === wordsFor) return;
+    wordsFor = target;
+    $("kw-lang").textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : target;
+    $("words").innerHTML = '<span class="note">Loading…</span>';
+    fetch(SERVICE_URL + "/words?target=" + encodeURIComponent(target)).then(function (r) { return r.json(); })
+      .then(function (body) { if (body.target === $("target").value) renderWords(body); })
+      .catch(function () { wordsFor = ""; $("words").innerHTML = '<span class="note">The word list isn\'t reachable right now.</span>' + SWEARS; });
+  }
+  function toggleWords() {
+    var open = $("kw-toggle").textContent === "Expand all";
+    Array.prototype.forEach.call($("words").querySelectorAll("details"), function (d) { d.open = open; });
+    $("kw-toggle").textContent = open ? "Collapse all" : "Expand all";
   }
   function fillLanguages(list) {
     var st = load(), sel = $("target");
     sel.innerHTML = list.map(function (l) { return '<option value="' + esc(l.id) + '">' + esc(l.name) + "</option>"; }).join("");
     if (st.target && list.some(function (l) { return l.id === st.target; })) sel.value = st.target;
+    loadWords();
   }
   fetch(SERVICE_URL + "/languages").then(function (r) { return r.json(); })
     .then(function (body) { fillLanguages(body.languages || []); })
-    .catch(function () { $("target").innerHTML = '<option value="">Unavailable</option>'; note("The translator isn't reachable right now."); });
-  $("target").addEventListener("change", save);
+    .catch(function () { $("target").innerHTML = '<option value="">Unavailable</option>'; note("The translator isn't reachable right now."); $("words").innerHTML = SWEARS; });
+  $("target").addEventListener("change", function () { save(); loadWords(); });
+  $("kw-toggle").addEventListener("click", toggleWords);
   $("source").addEventListener("input", count);
   $("source").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) translate(); });
   $("go").addEventListener("click", translate);
   count();
 })();
 </script>
+<!-- D4210: loaded after the script above so tgTurnstileReady exists when it calls back -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tgTurnstileReady" async defer></script>
 </body>
 </html>
