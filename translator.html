@@ -30,6 +30,14 @@
   .tr-bar select { min-width: 200px; }
   .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
   .tr-check { min-height: 65px; }
+  .kw-outer > summary { cursor: pointer; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; list-style: none; }
+  .kw-outer > summary::-webkit-details-marker { display: none; }
+  .kw-outer > summary::before { content: "\25B8"; color: var(--text-3); }
+  .kw-outer[open] > summary::before { content: "\25BE"; }
+  .kw-outer > summary h2 { margin: 0; font: 600 20px Fraunces, Georgia, serif; }
+  .kw-sub { font-size: 13px; color: var(--text-3); }
+  .kw-outer[open] .kw-sub { display: none; }
+  .kw-outer[open] > summary { margin-bottom: 8px; }
   .kw-head { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin: 0 0 8px; }
   .kw-head h2 { margin: 0; font: 600 20px Fraunces, Georgia, serif; }
   .kw details { border: 1px solid var(--line-strong); border-radius: 8px; background: var(--ground); margin: 0 0 6px; }
@@ -136,9 +144,12 @@
           </div>
         </div>
         <section class="panel" id="known" aria-labelledby="known-title">
-          <div class="kw-head"><h2 id="known-title">Known words</h2><button type="button" class="tbtn" id="kw-toggle">Expand all</button></div>
+          <details class="kw-outer" id="kw-outer">
+          <summary><h2 id="known-title">Known words</h2><span class="kw-sub">English words you can type: tap to show</span></summary>
+          <div class="kw-head"><span></span><button type="button" class="tbtn" id="kw-toggle">Expand all</button></div>
           <p class="hint">English words the translator knows for <span id="kw-lang">this language</span>. Type these to avoid a <mark>[?]</mark>; plurals and verb endings (-s, -ed, -ing) work too.</p>
           <div class="kw" id="words"><span class="note">Loading…</span></div>
+          </details>
         </section>
         <p class="hint">Short, plain sentences work best: the grammar knows simple statements and questions. When a sentence is beyond it, the words are translated one by one. Pronunciations are approximate; the capital syllable is stressed. Proper nouns, words that start with a capital letter such as names like Bob, pass through unchanged and aren't reported as missing words. A capitalized word the translator knows (like the first word of a sentence) is still translated; only an unknown one is kept as typed.</p>
       </div>
