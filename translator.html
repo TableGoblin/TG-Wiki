@@ -13,6 +13,7 @@
 <script data-goatcounter="https://tablegoblin.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script src="events.js"></script>
+<script src="translator-speech.js"></script>
 <style>
   .tr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 760px) { .tr-grid { grid-template-columns: 1fr; } }
@@ -25,6 +26,8 @@
   .tr-out .missing { margin-top: 10px; font-size: 13.5px; color: var(--text-2); }
   .tr-out mark { background: rgba(220, 70, 50, .18); color: inherit; border-bottom: 2px solid rgba(220, 70, 50, .7); padding: 0 2px; border-radius: 3px; }
   .tr-out .note { font-size: 13px; color: var(--text-3); margin-top: 8px; }
+  .tr-out .play { margin-top: 10px; }
+  .tr-out .play button { font: 600 13px "IBM Plex Mono", monospace; padding: 4px 12px; cursor: pointer; }
   .tr-bar { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin: 0 0 12px; }
   .tr-bar select { min-width: 200px; }
   .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
@@ -201,7 +204,17 @@
     }
     if (r.mode && r.mode !== "grammar") html += '<div class="note">Some of this was translated word by word, so the word order may be off.</div>';
     if (r.pronunciation_approximate) html += '<div class="note">Pronunciation is approximate.</div>';
+    if (window.tgSpeech && window.tgSpeech.supported() && r.translation) {
+      html += '<div class="play"><button type="button" id="play">&#9654; Play</button> <span class="note" id="playnote"></span></div>';
+    }
     $("out").innerHTML = html;
+    var play = $("play");
+    if (play) {
+      var lang = r.target || $("target").value;
+      play.addEventListener("click", function () {
+        window.tgSpeech.speak(lang, r.translation, r.pronunciation, function (msg) { var n = $("playnote"); if (n) n.textContent = msg; });
+      });
+    }
   }
   function translate() {
     var text = $("source").value.trim(), target = $("target").value;
