@@ -255,7 +255,7 @@
     $("kw-lang").textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : target;
     $("words").innerHTML = '<span class="note">Loading…</span>';
     $("kw-count").textContent = "";
-    var WORDS_VERSION = "5";   // bump when the word list changes, so browsers drop a cached copy (the service caches /words for an hour)
+    var WORDS_VERSION = "6";   // bump when the word list changes, so browsers drop a cached copy (the service caches /words for an hour)
     fetch(SERVICE_URL + "/words?target=" + encodeURIComponent(target) + "&v=" + WORDS_VERSION).then(function (r) { return r.json(); })
       .then(function (body) { if (body.target === $("target").value) renderWords(body); })
       .catch(function () { wordsFor = ""; $("words").innerHTML = '<span class="note">The word list isn\'t reachable right now.</span>' + SWEARS; });
