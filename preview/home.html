@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Table Goblin: a Pathfinder and Starfinder Discord bot (homepage preview)</title>
+<meta name="description" content="Table Goblin is a Discord bot for Pathfinder and Starfinder that runs characters, combat and maps, plus free tools to prepare your campaign.">
+<link rel="icon" href="../table-goblin.png">
+<script>
+  // Theme before first paint: the visitor's saved pick, else the system setting (no attribute).
+  try { var t = localStorage.getItem('tg-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="M12 8v8M8.5 11.5h7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 10l-6 1.8-2.3 6.2z"/><path d="m12.6 11.9 5.4 5.6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5 16.5 15h-9z"/><path d="M3.5 7.3 7.5 15M20.5 7.3 16.5 15M12 21.5 7.5 15M12 21.5l4.5-6.5M12 2.5v5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z"/><path d="M8.5 4v13.5M15.5 6.5V20"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c.7-4 3.5-6.5 7-6.5 1.6 0 3 .5 4.2 1.4"/><path d="M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-horns" viewBox="0 0 24 24"><path d="M5 4c0 3 1 4.5 2.5 5.5M19 4c0 3-1 4.5-2.5 5.5"/><path d="M6 13a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0z"/><path d="M9.5 13.5h.01M14.5 13.5h.01M10 17.5h4"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5H20.5V9.5L9.5 20.5 3.5 14.5z"/><path d="M6 12l6 6M3 21l2.5-2.5"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 21h8l-1-4H9z"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.5 10a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v9.5h-17z"/><path d="M3.5 11.5h17M10.5 10h3v4h-3z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M2.5 6 8 4.5v15L2.5 18zM21.5 6 16 4.5v15l5.5-1.5zM8 4.5h8v15H8z"/><path d="M10.5 9h3M10.5 12h3"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M10 11h.01M14 11h.01M10.5 13.8c.9.6 2.1.6 3 0"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.8" r="1.8"/><circle cx="15.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="10.5" r="1.8"/><path d="M8.5 17.5c0-3 2-5.5 4.5-5.5s4 2.2 4 4.5-1.6 3.5-3.5 3.5c-1.4 0-2-.6-3-.6s-2 .6-2 .6"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="15" rx="2" transform="rotate(8 13.5 11)"/><path d="M6.5 6.5 4 7.2l3 13.5 7.3-1.6"/><path d="m13.7 8.7 1 2.6 2.6.4-2 1.8.5 2.7-2.4-1.4-2.4 1.3.6-2.7-2-1.8 2.7-.3z"/></symbol>
+  <symbol id="i-pebble" viewBox="0 0 24 24"><path d="M5 14c0-4.5 3.5-8 8-8 3.5 0 6 2.4 6 6 0 4-3.3 7-7.5 7S5 17.5 5 14z"/><path d="M10 11.5c1-1.5 2.5-2 4-1.6"/></symbol>
+  <symbol id="i-speech" viewBox="0 0 24 24"><path d="M3.5 5h11v8H8l-4.5 3.5z"/><path d="M14.5 9h6v8.5L17 15h-6.5v-2"/><path d="M6.5 8h5M6.5 10.5h3"/></symbol>
+  <symbol id="i-claw" viewBox="0 0 24 24"><path d="M6 20c-1-5 0-10 4-15-.5 4 0 7 2 9"/><path d="M11 20c0-4 1.5-8 5.5-11.5-1 3.5-.8 6 .5 8"/><path d="M15.5 20c.5-2 1.5-3.5 4-5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+  <symbol id="i-reddit" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><circle cx="18.5" cy="5" r="1.5"/><path d="M12 7l1.3-4 5.2 2M9 13h.01M15 13h.01M9.5 16.5c1.5 1 3.5 1 5 0"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- header -->
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="home.html"><img src="../table-goblin.png" width="44" height="44" alt=""><span>Table Goblin</span></a>
+    <nav class="nav" id="site-nav" aria-label="Site">
+      <a href="../wiki.html"><svg class="icon"><use href="#i-book"/></svg>Handbook</a>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-guides">Learn<svg class="icon caret"><use href="#i-caret"/></svg></button>
+        <div class="drop-panel" id="drop-guides">
+          <h3>Start here</h3>
+          <a href="../wiki.html#start">Getting started</a>
+          <a href="../guide-building-a-character.html">Building a character</a>
+          <a href="../guide-campaign-rules.html">Campaign rules</a>
+          <a href="../guide-plan-an-encounter.html">Plan an encounter</a>
+          <a href="../guide-chat-triggers.html">Chat triggers</a>
+          <a href="../guide-character-commands.html">More character commands</a>
+          <h3>Reference</h3>
+          <a href="commands.html">Commands</a>
+          <a href="../class-commands.html">Class Commands</a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-tools">Tools<svg class="icon caret"><use href="#i-caret"/></svg></button>
+        <div class="drop-panel wide" id="drop-tools">
+          <div>
+            <h3><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>Free tools</h3>
+            <a href="../gm-screen.html">GM Screen</a>
+            <a href="../town-builder.html">Town builder</a>
+            <a href="../treasure.html">Treasure planner</a>
+            <a href="../token-creator.html">Token creator</a>
+            <a href="../creature-tokens.html">Creature tokens</a>
+            <a href="../crit-cards.html">Critical cards</a>
+            <a href="../pocket-trinkets.html">Pocket trinkets</a>
+            <a href="../monster-parts.html">Monster Parts</a>
+            <a href="../translator.html">Translator</a>
+          </div>
+          <div>
+            <h3><svg class="icon" style="width:14px;height:14px"><use href="#i-gem"/></svg>Premium tools</h3>
+            <a href="../builder.html">Character builder</a>
+            <a href="../npc-builder.html">NPC builder</a>
+            <a href="../item-builder.html">Item builder</a>
+            <a href="../encounter-builder.html">Encounter builder</a>
+            <a href="../challenge-builder.html">Challenge builder</a>
+            <a href="../map-prep.html">Map prep</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-logs">What's new<svg class="icon caret"><use href="#i-caret"/></svg></button>
+        <div class="drop-panel" id="drop-logs">
+          <a href="../changelog.html">Bot change log</a>
+          <a href="../changelog-foundry.html">VTT module change log</a>
+        </div>
+      </div>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-go btn-sm" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg class="icon"><use href="#i-discord"/></svg>Add to Discord</a>
+      <button class="theme-btn" type="button" aria-label="Switch color theme"><svg class="icon moon"><use href="#i-moon"/></svg><svg class="icon sun"><use href="#i-sun"/></svg></button>
+      <button class="round-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /header -->
+
+<main id="main">
+
+<!-- hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">Your table has a goblin in it now.</h1>
+      <p class="lede">A Discord bot for Pathfinder and Starfinder. It keeps the sheets, rolls the dice and runs the fight, so your table can play.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-go btn-lg" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg class="icon"><use href="#i-discord"/></svg>Add Table Goblin to Discord</a>
+        <a class="btn btn-line btn-lg" href="#start">Start here<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-meta">
+        <a href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener"><svg class="icon"><use href="#i-discord"/></svg>Join the community server</a>
+        <a href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-reddit"/></svg>r/TableGoblin</a>
+        <a href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg class="icon"><use href="#i-cube"/></svg>Get the VTT module</a>
+      </div>
+      <p class="usage hero-meta" id="usage" hidden></p>
+    </div>
+    <figure class="hero-art">
+      <img src="../tg-homepage-hero2.jpeg" width="1200" height="896" fetchpriority="high"
+        alt="A grinning hooded goblin at a wooden table holds up a purple d20, with dice, coins, books and a tankard, a castle behind">
+      <figcaption><span class="dot" aria-hidden="true"></span>Free while we test</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- start here -->
+<section class="sec start" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="start-title">Start here</h2>
+      <p>Three steps from an empty server to your first roll. The handbook walks through each one.</p>
+    </div>
+    <ol class="trail">
+      <li class="step">
+        <div class="pip"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 3 61 18.5v31L34 65 7 49.5v-31z" fill="#E3AA3E" stroke="#F6D38E" stroke-width="2"/></svg><b>1</b></div>
+        <h3>Add the bot</h3>
+        <p>Invite Table Goblin to a server you manage. It brings its own slash commands and buttons.</p>
+        <a class="more" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Add to Discord<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li class="step">
+        <div class="pip"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 3 61 18.5v31L34 65 7 49.5v-31z" fill="#E3AA3E" stroke="#F6D38E" stroke-width="2"/></svg><b>2</b></div>
+        <h3>Create a campaign</h3>
+        <p>A server admin names the game. The bot builds its channels and opens the rules panel for the GM.</p>
+        <span class="cmd">/tgm campaign_create</span><br>
+        <a class="more" href="../guide-campaign-rules.html">Campaign rules guide<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </li>
+      <li class="step">
+        <div class="pip"><svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 3 61 18.5v31L34 65 7 49.5v-31z" fill="#E3AA3E" stroke="#F6D38E" stroke-width="2"/></svg><b>3</b></div>
+        <h3>Make a character</h3>
+        <p>Build one step by step, or bring a Pathbuilder sheet. Then roll from your sheet or type in character.</p>
+        <span class="cmd">/tgchar create build</span><br>
+        <a class="more" href="../guide-building-a-character.html">Building a character<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </li>
+    </ol>
+    <div class="handbook">
+      <a class="hb main" href="../wiki.html"><strong><svg class="icon"><use href="#i-book"/></svg>Open the handbook</strong><span>Every screen and command, explained for players and GMs.</span></a>
+      <a class="hb" href="commands.html"><strong><svg class="icon"><use href="#i-terminal"/></svg>Commands</strong><span>The full list, with worked examples.</span></a>
+      <a class="hb" href="../class-commands.html"><strong><svg class="icon"><use href="#i-shield"/></svg>Class Commands</strong><span>Class and archetype abilities.</span></a>
+      <a class="hb" href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener"><strong><svg class="icon"><use href="#i-chat"/></svg>Ask for help</strong><span>Questions and bug reports on Discord.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- why -->
+<section class="sec" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="why-title">Why choose Table Goblin?</h2>
+      <p>It does the bookkeeping, from initiative and conditions to the multiple attack penalty, treasure and coin.</p>
+    </div>
+    <div class="why-row">
+      <div class="why-text">
+        <div class="why-badge"><svg class="icon"><use href="#i-pointer"/></svg></div>
+        <h3>Buttons and menus, not homework</h3>
+        <p>The GM dashboard sits in your GM channel. Start a fight, hand out loot or open the GM Screen with one click. Prefer typing? Every slash command still works.</p>
+        <a class="more" href="../wiki.html#gm">GM tools in the handbook<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <figure class="shot"><img src="../gm_dashboard.png" width="1002" height="918" loading="lazy"
+        alt="The GM dashboard in Discord: party hit points, the current fight, XP and treasure, and rows of buttons such as GM Screen, Give, Loot and Treasure, Next turn and End fight"></figure>
+    </div>
+    <div class="why-row">
+      <div class="why-text">
+        <div class="why-badge"><svg class="icon"><use href="#i-dice"/></svg></div>
+        <h3>Rolls that do the math</h3>
+        <p>Pick the Strike and the target. The bot rolls it, counts flanking, spots the critical hit and offers the damage, ready to apply.</p>
+        <a class="more" href="../wiki.html#combat">Encounters in the handbook<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <figure class="shot"><img src="../combat_strike_withoutput.png" width="710" height="585" loading="lazy"
+        alt="A Strike in Discord: dropdowns for the target, flanking and the weapon, then the result, a critical hit with doubled slashing damage and an Apply damage button"></figure>
+    </div>
+    <div class="why-row">
+      <div class="why-text">
+        <div class="why-badge"><svg class="icon"><use href="#i-map"/></svg></div>
+        <h3>Battle maps that know the rules</h3>
+        <p>Walls, terrain, light and fog of war, with cover, flanking and forced movement worked out for you. Players see only what their characters can.</p>
+        <a class="more" href="../wiki.html#maps">Battle maps in the handbook<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <figure class="shot"><img src="../map-creatures-players.png" width="1300" height="784" loading="lazy"
+        alt="A grid battle map with lettered columns and numbered rows, two heroes and two goblin warriors, one marked down, and a creature list with each position"></figure>
+    </div>
+    <div class="why-row">
+      <div class="why-text">
+        <div class="why-badge"><svg class="icon"><use href="#i-user"/></svg></div>
+        <h3>Characters built one choice at a time</h3>
+        <p>Ancestry, class, feats and spells, one dropdown per step, following your campaign's rules. Then a live sheet with tabs for combat, spells and gear.</p>
+        <a class="more" href="../guide-building-a-character.html">Building a character<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="shot-pair">
+        <figure class="shot"><img src="../char-build-final.png" width="843" height="703" loading="lazy"
+          alt="The character builder's review step listing ancestry, heritage, background, class, attributes and skills, with a Create character button"></figure>
+        <figure class="shot"><img src="../tgchar_sheet_overview.png" width="832" height="1031" loading="lazy"
+          alt="A character sheet in Discord with hit points, stats, skills and feats, and tabs for Overview, Combat, Spellbook, Gear and Companions"></figure>
+      </div>
+    </div>
+    <div class="why-row">
+      <div class="why-text">
+        <div class="why-badge"><svg class="icon"><use href="#i-house"/></svg></div>
+        <h3>Towns, shops and loot between fights</h3>
+        <p>Generate a town with its shopkeepers, let players buy and sell, and hand out treasure that fits the party's level.</p>
+        <a class="more" href="../wiki.html#towns">Towns and shops in the handbook<svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <figure class="shot"><img src="../towns_and_shops_menu.png" width="916" height="535" loading="lazy"
+        alt="The Towns and Shops menu listing three towns with their level and shop count, a town picker, and buttons to generate, add or import a town"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- tools -->
+<section class="sec tools-sec" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="tools-title">Tools for your campaign</h2>
+      <p>Prepare in your browser, then bring the result to Discord. Every page here is free to open and use.</p>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head">
+        <h3>Free tools <span class="tag tag-free"><svg class="icon"><use href="#i-check"/></svg>Free</span></h3>
+        <p>Free on the site and in Discord.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool" href="../gm-screen.html"><span class="tool-ico"><svg class="icon"><use href="#i-screen"/></svg></span><strong>GM Screen</strong><span>The rules you reach for mid-session, on one page.</span></a>
+        <a class="tool" href="../town-builder.html"><span class="tool-ico"><svg class="icon"><use href="#i-house"/></svg></span><strong>Town builder</strong><span>Roll up a settlement, its shops and their shelves.</span></a>
+        <a class="tool" href="../treasure.html"><span class="tool-ico"><svg class="icon"><use href="#i-chest"/></svg></span><strong>Treasure planner</strong><span>A whole level's treasure for your party, planned ahead.</span></a>
+        <a class="tool" href="../token-creator.html"><span class="tool-ico"><svg class="icon"><use href="#i-ring"/></svg></span><strong>Token creator</strong><span>Turn any picture into a ringed map token.</span></a>
+        <a class="tool" href="../creature-tokens.html"><span class="tool-ico"><svg class="icon"><use href="#i-paw"/></svg></span><strong>Creature tokens</strong><span>Ready-made token art, matched to creatures.</span></a>
+        <a class="tool" href="../crit-cards.html"><span class="tool-ico"><svg class="icon"><use href="#i-cards"/></svg></span><strong>Critical cards</strong><span>Draw a scene for a critical hit or a fumble.</span></a>
+        <a class="tool" href="../pocket-trinkets.html"><span class="tool-ico"><svg class="icon"><use href="#i-pebble"/></svg></span><strong>Pocket trinkets</strong><span>Little things a defeated foe might carry.</span></a>
+        <a class="tool" href="../monster-parts.html"><span class="tool-ico"><svg class="icon"><use href="#i-claw"/></svg></span><strong>Monster Parts</strong><span>What you can salvage from a creature, and the DCs.</span></a>
+        <a class="tool" href="../translator.html"><span class="tool-ico"><svg class="icon"><use href="#i-speech"/></svg></span><strong>Translator</strong><span>Say it in one of the bot's invented languages.</span></a>
+      </div>
+    </div>
+
+    <div class="tier prem">
+      <div class="tier-head">
+        <h3>Premium tools <span class="tag tag-prem"><svg class="icon"><use href="#i-gem"/></svg>Premium</span></h3>
+        <p>Use them here for free. Bringing their file into Discord will need a campaign subscription.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool" href="../builder.html"><span class="tool-ico"><svg class="icon"><use href="#i-user"/></svg></span><strong>Character builder</strong><span>Plan every level and the starting gear.</span></a>
+        <a class="tool" href="../npc-builder.html"><span class="tool-ico"><svg class="icon"><use href="#i-horns"/></svg></span><strong>NPC builder</strong><span>Build creatures at the power level you mean.</span></a>
+        <a class="tool" href="../item-builder.html"><span class="tool-ico"><svg class="icon"><use href="#i-sword"/></svg></span><strong>Item builder</strong><span>Homebrew weapons, armor, shields and gear.</span></a>
+        <a class="tool" href="../encounter-builder.html"><span class="tool-ico"><svg class="icon"><use href="#i-swords"/></svg></span><strong>Encounter builder</strong><span>Plan a fight and check its difficulty.</span></a>
+        <a class="tool" href="../challenge-builder.html"><span class="tool-ico"><svg class="icon"><use href="#i-trophy"/></svg></span><strong>Challenge builder</strong><span>Victory Points, Influence, Research, Chases and more.</span></a>
+        <a class="tool" href="../map-prep.html"><span class="tool-ico"><svg class="icon"><use href="#i-map"/></svg></span><strong>Map prep</strong><span>Paint walls, doors, water and light onto a map.</span></a>
+      </div>
+      <p class="prem-note"><svg class="icon"><use href="#i-gem"/></svg><span>Subscriptions haven't started, so everything is free while we test. A player or the GM can subscribe a campaign, and nothing you made is ever deleted or hidden.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- commands -->
+<section class="sec" id="commands" aria-labelledby="cmd-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="cmd-title">Commands, with examples</h2>
+      <p>Most actions are a button away. When you'd rather type, here is how the busiest commands read.
+        Commands marked <span class="menu-tag"><svg class="icon"><use href="#i-pointer"/></svg>Button</span> on the list also have a button or menu.</p>
+    </div>
+    <div class="cmd-grid">
+      <article class="ex">
+        <h3>/tgchar update</h3>
+        <p>Change one value on a sheet. Write <code>expression</code> as field, operator, value.</p>
+        <ul class="ex-list">
+          <li><code>/tgchar update expression:hp-=5</code><span>Takes 5 Hit Points off your active character.</span></li>
+          <li><code>/tgchar update expression:fortitude=expert</code><span>Rank words work: untrained to legendary, and mythic.</span></li>
+          <li><code>/tgchar update expression:slot3-=1</code><span>Spends a 3rd-rank spell slot.</span></li>
+        </ul>
+      </article>
+      <article class="ex">
+        <h3>/tgm campaign_create</h3>
+        <p>A server admin starts a game. Only <code>name</code> is required.</p>
+        <ul class="ex-list">
+          <li><code>/tgm campaign_create name:Abomination Vaults</code><span>A Pathfinder 2e game, standard channels built at once.</span></li>
+          <li><code>/tgm campaign_create name:Starfall system:Starfinder 2e include_voice:True</code><span>A Starfinder game with a voice channel too.</span></li>
+          <li><code>/tgm campaign_create name:Tuesday PFS is_society:True gm:@Rowan</code><span>A society game in forums, run by another GM.</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="cmd-cta">
+      <a class="btn btn-go" href="commands.html"><svg class="icon"><use href="#i-terminal"/></svg>See every command</a>
+      <a class="btn btn-line" href="../class-commands.html">Class Commands</a>
+    </div>
+  </div>
+</section>
+
+<!-- updates -->
+<section class="sec" id="updates" aria-labelledby="up-title" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="up-title">Latest updates</h2>
+      <p>The newest entries from both change logs.</p>
+    </div>
+    <div class="logs">
+      <div class="log">
+        <div class="log-head"><h3><img src="../table-goblin.png" width="28" height="28" alt="" style="border-radius:50%">Table Goblin bot</h3><a href="../changelog.html">Full change log</a></div>
+        <ul class="entries" data-log="../changelog.html"><li class="entry">Loading the latest updates&hellip;</li></ul>
+      </div>
+      <div class="log">
+        <div class="log-head"><h3><svg class="icon" style="width:26px;height:26px;color:var(--goblin)"><use href="#i-cube"/></svg>Table Goblin Tools (VTT module)</h3><a href="../changelog-foundry.html">Full change log</a></div>
+        <ul class="entries" data-log="../changelog-foundry.html"><li class="entry">Loading the latest updates&hellip;</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- footer -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../banner-transparent.png" width="1024" height="576" alt="Table Goblin" loading="lazy">
+        <p>A Discord bot for Pathfinder and Starfinder, with site tools to prepare your campaign.</p>
+      </div>
+      <div><h3>Handbook</h3><ul>
+        <li><a href="../wiki.html">Handbook</a></li><li><a href="../wiki.html#start">Getting started</a></li>
+        <li><a href="commands.html">Commands</a></li><li><a href="../class-commands.html">Class Commands</a></li></ul></div>
+      <div><h3>What's new</h3><ul>
+        <li><a href="../changelog.html">Bot change log</a></li><li><a href="../changelog-foundry.html">VTT module change log</a></li>
+        <li><a href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener">Get the VTT module</a></li>
+        <li><a href="../creature-tokens.html#vtt-module">Creature Tokens module</a></li></ul></div>
+      <div><h3>Community</h3><ul>
+        <li><a href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Add to Discord</a></li>
+        <li><a href="https://discord.gg/cHMex5xFsV" target="_blank" rel="noopener">Community server</a></li>
+        <li><a href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">r/TableGoblin</a></li></ul></div>
+    </div>
+    <div class="legal">
+      A reference, not a rules substitute: when in doubt, check Archives of Nethys.
+      <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+      <a href="../legal.html">Legal</a> &middot; <a href="../terms.html">Terms of Service</a> &middot; <a href="../privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<!-- /footer -->
+<script src="preview.js"></script>
+</body>
+</html>
