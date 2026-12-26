@@ -1,0 +1,139 @@
+/* Table Goblin handbook (preview, D6850). Loaded after preview.css and commands.css, only by wiki.html.
+   commands.css gives the bands, the collapsible topics, the quick navigation / sticky sidebar / Jump to button and the worked-example
+   call-outs; this file styles the handbook's own blocks (command rows, notes, tables, screenshots, swatches) in the preview's theme. */
+
+/* ---------- page top ---------- */
+.wiki-start { padding: 40px 0 46px; }
+.wiki-trail { grid-template-columns: repeat(4, 1fr); }
+.wiki-trail .pip { width: 68px; height: 68px; border-radius: 50%; background: var(--brass-fill); box-shadow: 0 0 0 6px var(--hood); }
+.wiki-trail .step p { max-width: 28ch; }
+.wiki-trail .more { color: var(--on-hood); }
+@media (max-width: 1020px) { .wiki-trail { grid-template-columns: repeat(2, 1fr); } .wiki-trail::before { display: none; } }
+@media (max-width: 860px) { .wiki-trail { grid-template-columns: 1fr; } .wiki-trail::before { display: block; } }
+
+/* ---------- layout tweaks (no filter bar above the content here) ---------- */
+.cmd-main { min-width: 0; }
+@media (min-width: 1180px) {
+  .cmd-side { top: 96px; max-height: calc(100vh - 112px); }
+}
+.root, .cmd-group, .root-body [id] { scroll-margin-top: 92px; }
+.qn-links a { font: 600 14px/1.25 var(--body); }
+.qn-row { grid-template-columns: 200px 1fr; }
+@media (max-width: 700px) { .qn-row { grid-template-columns: 1fr; } }
+
+/* ---------- a topic ---------- */
+.topic .root-title h3 { font: 700 21px/1.2 var(--display); }
+.who { display: inline-flex; font: 700 12.5px/1 var(--body); padding: 5px 9px; border-radius: 999px; background: var(--acc-wash); color: var(--ink); }
+.who.gm { background: var(--gm-wash); color: var(--gm); border: 1px solid currentColor; padding: 4px 8px; }
+.root-body { font-size: 16.5px; }
+.root-body > p, .root-body > ul, .root-body > ol, .root-body .worked > ul:not(.ex-list):not(.rules) { margin: 0 0 14px; max-width: 80ch; }
+.root-body ul, .root-body ol { padding-left: 22px; }
+.root-body li { margin-bottom: 6px; }
+.root-body > h4 { font-size: 21px; margin: 30px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink); }
+.root-body > h4:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.root-body > h5 { font: 700 17px/1.3 var(--display); margin: 20px 0 8px; color: var(--ink); }
+.root-body code { overflow-wrap: anywhere; }
+.root-body p code, .root-body li code, .root-body td code, .cmd-row .desc code {
+  padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font-size: .9em; }
+.root-body a { font-weight: 600; }
+.lead { font-size: 18px; color: var(--ink); }
+.cmd-more { display: flex; gap: 10px; align-items: center; margin: 22px 0 0; padding-top: 14px; border-top: 1px dashed var(--line-2);
+  color: var(--ink-2); font-size: 15.5px; }
+.cmd-more .icon { color: var(--acc); }
+.cmd-more a code { color: var(--goblin); border-color: var(--line-2) !important; }
+
+/* numbered steps in the worked examples and the first session */
+.steps { list-style: none; counter-reset: st; padding: 0 !important; margin: 0 0 14px; display: grid; gap: 10px; }
+.steps > li { counter-increment: st; position: relative; padding-left: 40px; margin: 0; color: var(--ink-2); }
+.steps > li b:first-child { color: var(--ink); }
+.steps > li::before { content: counter(st); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 14px/1 var(--display); background: var(--acc); color: var(--card); }
+.steps.big > li { padding: 12px 14px 12px 54px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m); }
+.steps.big > li::before { left: 14px; top: 12px; }
+.root .worked .steps code { background: var(--card); }
+
+/* ---------- command rows ---------- */
+.cmds { display: grid; gap: 8px; margin: 12px 0 18px; }
+.cmd-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; padding: 12px 14px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m); }
+.cmd { font: 600 15.5px/1.4 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.cmd b { color: var(--acc); font-weight: 700; }
+.cmd .opt { color: var(--ink-3); font-weight: 500; }
+.cmd-row .desc { grid-column: 1 / -1; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+.badge { font: 700 12px/1 var(--body); padding: 5px 9px; border-radius: 999px; white-space: nowrap; text-transform: capitalize; }
+.b-gm { background: var(--gm-wash); color: var(--gm); border: 1px solid currentColor; padding: 4px 8px; }
+.b-self { background: var(--paper-2); color: var(--ink-2); }
+.b-player { background: var(--goblin-wash); color: var(--goblin); }
+
+/* ---------- notes, hints, warnings ---------- */
+.note, .warn, .hint { margin: 14px 0 18px; padding: 12px 16px; border-radius: var(--radius-s); border-left: 4px solid var(--acc);
+  background: var(--acc-wash); color: var(--ink-2); max-width: 86ch; }
+.note p, .warn p { margin: 0 0 8px; }
+.note p:last-child, .warn p:last-child { margin-bottom: 0; }
+.note strong, .warn strong { color: var(--ink); }
+.warn { border-left-color: var(--acc-fight); background: var(--acc-fight-wash); }
+.hint { border-left: 0; border: 1px dashed var(--line-2); background: var(--card); }
+
+/* ---------- tables, code, channels, the ladder ---------- */
+.t-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--card); }
+.t-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.t-wrap th, .t-wrap td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.t-wrap th { background: var(--paper-2); color: var(--ink); font-weight: 700; }
+.t-wrap tr:last-child td { border-bottom: 0; }
+.t-wrap td { color: var(--ink-2); }
+.t-wrap td b { color: var(--ink); }
+.root-body pre { overflow-x: auto; margin: 12px 0 16px; padding: 12px 14px; border-radius: var(--radius-s); background: var(--paper);
+  border: 1px solid var(--line); font: 500 15px/1.6 var(--mono); color: var(--ink); }
+pre .c { color: var(--ink-3); }
+pre .k { color: var(--acc); font-weight: 600; }
+.chan-list { display: grid; gap: 0; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--card); }
+.chan { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.chan:last-child { border-bottom: 0; }
+.chan .nm { font: 600 15px/1.3 var(--mono); color: var(--ink); }
+.chan .nm em { color: var(--ink-3); font-style: normal; font-weight: 500; }
+.chan .ty { font: 700 12px/1 var(--body); padding: 4px 8px; border-radius: 999px; background: var(--acc-wash); color: var(--ink); align-self: start; }
+.chan .why { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 18px; }
+.rung { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--paper); border: 1px solid var(--line);
+  border-top: 4px solid var(--line-2); }
+.rung.crit-s, .rung.succ { border-top-color: var(--goblin); }
+.rung.crit-f { border-top-color: var(--acc-fight); }
+.rung b { color: var(--ink); }
+.rung span { color: var(--ink-2); font-size: 14px; }
+@media (max-width: 700px) { .ladder { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- screenshots ---------- */
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px 18px; margin: 12px 0 22px; align-items: start; }
+.shots.one { grid-template-columns: minmax(0, 560px); }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; border-radius: var(--radius-s); border: 1px solid var(--line); background: #313338; }
+.shots figcaption { margin-top: 7px; font-size: 14.5px; line-height: 1.45; color: var(--ink-3); }
+.dm-caption { margin: 18px 0 4px !important; font: 700 13px/1.2 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.guide-link { margin: 6px 0 16px; }
+.coming-list { padding-left: 22px; }
+.coming-list li { margin-bottom: 8px; color: var(--ink-2); }
+.coming-list strong { color: var(--ink); }
+
+/* ---------- the install buttons on Add the bot ---------- */
+.install-callout { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: var(--radius-m);
+  background: var(--goblin-wash); color: var(--ink-2); }
+.install-callout .btn { background: var(--goblin-fill); color: var(--on-goblin); padding: 10px 16px; font-size: 15.5px; }
+.install-callout .btn:hover { color: var(--on-goblin); filter: brightness(1.08); }
+.install-callout .btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.install-callout .btn svg g { fill: none; }
+
+/* ---------- terrain swatches (the map's own colors, always on the map's light ground) ---------- */
+.tswatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px 14px; margin: 6px 0 18px; }
+.tswatch { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); }
+.tswatch-box { flex: none; width: 46px; height: 46px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, .35); overflow: hidden; }
+.tswatch-box svg { display: block; }
+.tswatch-text { display: flex; flex-direction: column; line-height: 1.3; font-size: 14.5px; color: var(--ink); }
+.tswatch-text b { font-weight: 700; }
+.tswatch-text span { color: var(--ink-2); font-size: 13.5px; }
+
+@media (max-width: 560px) {
+  .cmd-row { grid-template-columns: 1fr; }
+  .badge { justify-self: start; }
+  .root-body { font-size: 16px; }
+  .root-body { padding: 14px 14px 16px; }
+}
