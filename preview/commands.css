@@ -1,0 +1,122 @@
+/* Table Goblin commands page (preview, D6653). Loaded after preview.css, only by commands.html.
+   Six bands of command groups, each with its own accent; the quick navigation becomes a sticky sidebar once scrolled past
+   (a "Jump to" button on narrow screens). */
+:root {
+  --acc-setup: #3B7420; --acc-setup-wash: #E2EFD6;
+  --acc-rolls: #6A3CC4; --acc-rolls-wash: #ECE4FB;
+  --acc-fight: #A3381F; --acc-fight-wash: #F8E3DC;
+  --acc-world: #8A5A0B; --acc-world-wash: #F6EBD3;
+  --acc-extras: #1D6A70; --acc-extras-wash: #DCF0F1;
+  --acc-about: #5F6585; --acc-about-wash: #E6E9F2;
+  --gm: #8A5A0B; --gm-wash: #F6EBD3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --acc-setup: #9AD46A; --acc-setup-wash: #1F2F1B; --acc-rolls: #BFA5FF; --acc-rolls-wash: #2A2150;
+    --acc-fight: #F2967C; --acc-fight-wash: #3A1E18; --acc-world: #EBC06A; --acc-world-wash: #352914;
+    --acc-extras: #7CD3D8; --acc-extras-wash: #14302F; --acc-about: #B6BBD6; --acc-about-wash: #24283F;
+    --gm: #EBC06A; --gm-wash: #352914;
+  }
+}
+:root[data-theme="dark"] {
+  --acc-setup: #9AD46A; --acc-setup-wash: #1F2F1B; --acc-rolls: #BFA5FF; --acc-rolls-wash: #2A2150;
+  --acc-fight: #F2967C; --acc-fight-wash: #3A1E18; --acc-world: #EBC06A; --acc-world-wash: #352914;
+  --acc-extras: #7CD3D8; --acc-extras-wash: #14302F; --acc-about: #B6BBD6; --acc-about-wash: #24283F;
+  --gm: #EBC06A; --gm-wash: #352914;
+}
+[data-group="setup"] { --acc: var(--acc-setup); --acc-wash: var(--acc-setup-wash); }
+[data-group="rolls"] { --acc: var(--acc-rolls); --acc-wash: var(--acc-rolls-wash); }
+[data-group="fight"] { --acc: var(--acc-fight); --acc-wash: var(--acc-fight-wash); }
+[data-group="world"] { --acc: var(--acc-world); --acc-wash: var(--acc-world-wash); }
+[data-group="extras"] { --acc: var(--acc-extras); --acc-wash: var(--acc-extras-wash); }
+[data-group="about"] { --acc: var(--acc-about); --acc-wash: var(--acc-about-wash); }
+
+/* ---------- tags ---------- */
+.gm-tag { display: inline-flex; align-items: center; gap: 5px; font: 700 12.5px/1 var(--body); padding: 4px 8px; border-radius: 999px;
+  background: var(--gm-wash); color: var(--gm); border: 1px solid currentColor; vertical-align: middle; }
+.gm-tag .icon { width: 13px; height: 13px; }
+.tag-key { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; color: var(--ink-2); font-size: 16px; }
+.tag-key li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cmd-item.is-gm { border-left: 4px solid var(--gm); }
+
+/* ---------- quick navigation: one row per band ---------- */
+.quick-nav { display: grid; gap: 8px; margin: 22px 0 10px; }
+.qn-row { display: grid; grid-template-columns: 250px 1fr; gap: 6px 14px; align-items: center; padding: 10px 14px; border-radius: var(--radius-m);
+  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--acc); }
+.qn-head { display: inline-flex; align-items: center; gap: 8px; font: 700 15px/1.2 var(--display); color: var(--acc); }
+.qn-head .icon { width: 18px; height: 18px; }
+.qn-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.qn-links a { font: 500 14px/1 var(--mono); padding: 7px 10px; border-radius: 7px; background: var(--acc-wash); color: var(--ink); text-decoration: none;
+  border: 1px solid transparent; }
+.qn-links a:hover, .qn-links a[aria-current="true"] { border-color: var(--acc); }
+
+/* ---------- layout + the sticky sidebar ---------- */
+.cmd-layout { display: grid; grid-template-columns: 1fr; gap: 28px; }
+.cmd-side { display: none; }
+@media (min-width: 1180px) {
+  .cmd-layout { grid-template-columns: 230px minmax(0, 1fr); }
+  .cmd-side { display: block; position: sticky; top: 150px; align-self: start; max-height: calc(100vh - 170px); overflow-y: auto;
+    opacity: 0; visibility: hidden; transition: opacity .2s; padding: 4px 2px 20px; }
+  body.qn-past .cmd-side { opacity: 1; visibility: visible; }
+  .cmd-side .qn-row { grid-template-columns: 1fr; padding: 8px 10px; margin-bottom: 8px; }
+  .cmd-side .qn-links a { font-size: 13px; padding: 5px 7px; }
+}
+.cmd-jump { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: none; }
+.cmd-jump > summary { list-style: none; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; font: 700 15px/1 var(--body);
+  padding: 12px 16px; border-radius: 999px; background: var(--goblin-fill); color: var(--on-goblin); box-shadow: var(--shadow); }
+.cmd-jump > summary::-webkit-details-marker { display: none; }
+.cmd-jump .icon { width: 18px; height: 18px; }
+.cmd-jump nav { position: absolute; right: 0; bottom: 56px; width: min(92vw, 360px); max-height: 70vh; overflow-y: auto; display: grid; gap: 8px;
+  padding: 10px; background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius-m); box-shadow: var(--shadow); }
+.cmd-jump .qn-row { grid-template-columns: 1fr; }
+@media (max-width: 1179px) { body.qn-past .cmd-jump { display: block; } }
+@media (max-width: 700px) { .qn-row { grid-template-columns: 1fr; } }
+
+/* ---------- bands ---------- */
+.cmd-group { margin: 34px 0 10px; }
+.group-head { display: flex; gap: 16px; align-items: center; padding: 18px 22px; border-radius: var(--radius-l);
+  background: linear-gradient(100deg, var(--acc-wash), transparent 85%); border: 1px solid var(--line); margin-bottom: 14px; }
+.group-ico { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--acc); color: var(--card); }
+.group-ico .icon { width: 28px; height: 28px; }
+.group-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.01em; }
+.group-head p { color: var(--ink-2); margin: 4px 0 0; }
+
+/* ---------- a command group: collapsible ---------- */
+.root { padding: 0; margin: 0 0 12px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--acc);
+  border-radius: var(--radius-m); }
+.root[hidden], .cmd-group[hidden] { display: none; }
+.root > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto auto; gap: 14px; align-items: center;
+  padding: 14px 18px; border-radius: var(--radius-m); }
+.root > summary::-webkit-details-marker { display: none; }
+.root > summary:hover { background: color-mix(in srgb, var(--acc-wash) 55%, transparent); }
+.root-ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--acc-wash); color: var(--acc); }
+.root-ico .icon { width: 22px; height: 22px; }
+.root-title { display: grid; gap: 2px; min-width: 0; }
+.root-title h3 { font: 600 22px/1.15 var(--mono); }
+.root-desc { color: var(--ink-2); font-size: 15.5px; }
+.root-meta { color: var(--ink-3); font-size: 14px; text-align: right; }
+.root-caret { width: 20px; height: 20px; color: var(--ink-3); transition: transform .2s; }
+.root[open] > summary .root-caret { transform: rotate(180deg); }
+.root[open] > summary { border-bottom: 1px dashed var(--line); border-radius: var(--radius-m) var(--radius-m) 0 0; }
+.root-body { padding: 16px 18px 18px; }
+.root .cmd-list { gap: 8px; }
+.root .cmd-item { background: var(--paper); }
+@media (max-width: 700px) {
+  .root > summary { grid-template-columns: auto 1fr auto; }
+  .root-meta { grid-column: 2 / 4; text-align: left; }
+}
+
+/* ---------- worked examples: call-out boxes in the group's accent ---------- */
+.root .worked { background: var(--acc-wash); border: 0; border-radius: var(--radius-m); padding: 18px 20px; margin: 0 0 16px; position: relative; }
+.root .cmd-list + .worked { margin: 16px 0 0; }
+.root .worked h4 { font-size: 19px; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; color: var(--ink); }
+.root .worked h4::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); transform: rotate(45deg); flex: none; }
+.root .worked h4 + p, .root .worked > p { color: var(--ink-2); margin: 0 0 12px; max-width: 78ch; }
+.root .worked h5 { font: 700 15px/1.2 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--acc); margin: 0 0 8px; }
+.root .worked .ex-list code { background: var(--card); border-color: transparent; border-left: 3px solid var(--acc); }
+.root .worked .rules { margin-bottom: 12px; }
+.root .worked h4:not(:first-child) { margin-top: 20px; }
+.ex-list span code, .worked p code, .rules code { display: inline; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--card); font-size: .92em; }
+.root .worked .ex-list span code { border-left: 1px solid var(--line); }
+.root, .cmd-group, .worked h4[id], .worked[id] { scroll-margin-top: 150px; }
