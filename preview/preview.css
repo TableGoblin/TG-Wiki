@@ -1,29 +1,30 @@
 /* Table Goblin homepage preview (owner 2026-12-25/26). Unlisted; not linked from the site.
-   Palette taken from the hero art: the goblin's indigo hood, his green skin, the brass of the tankard and coins, the purple d20.
+   Palette from the hero art, kept away from the goblin's blue hood (owner 2026-12-26): green-grey neutrals, his green skin,
+   a deep forest green for the Start-here band, the brass of the tankard and coins, the purple d20 for premium.
    Every color is a token so explicit light, explicit dark and "follow the system" all resolve. */
 :root {
   color-scheme: light;
-  --paper: #F1F3F8;
-  --paper-2: #E6E9F2;
+  --paper: #F2F4F0;
+  --paper-2: #E6EAE2;
   --card: #FFFFFF;
-  --ink: #1B1F3D;
-  --ink-2: #474D6E;
-  --ink-3: #5F6585;
-  --line: #D6DAE8;
-  --line-2: #BCC2D8;
+  --ink: #1A1F19;
+  --ink-2: #485045;
+  --ink-3: #5C6558;
+  --line: #D5DBD0;
+  --line-2: #B9C2B3;
   --goblin: #3B7420;        /* text-safe green on white (5.6:1) */
   --goblin-fill: #3B7420;
   --on-goblin: #FFFFFF;
   --goblin-wash: #E2EFD6;
-  --hood: #262B63;          /* the Start-here band */
-  --hood-2: #323879;
-  --on-hood: #F1F3FF;
-  --on-hood-2: #C9CDF2;
+  --hood: #1F3A24;          /* the Start-here band: deep forest green */
+  --hood-2: #2A4C30;
+  --on-hood: #F1F5EC;
+  --on-hood-2: #C6D5C0;
   --brass: #8A5A0B;
   --brass-fill: #E3AA3E;
   --d20: #6A3CC4;           /* premium */
   --d20-wash: #ECE4FB;
-  --shadow: 0 1px 2px rgba(27,31,61,.06), 0 8px 24px rgba(27,31,61,.07);
+  --shadow: 0 1px 2px rgba(26,31,25,.06), 0 8px 24px rgba(26,31,25,.07);
   --radius-s: 8px;
   --radius-m: 14px;
   --radius-l: 22px;
@@ -35,18 +36,18 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #11132A; --paper-2: #0C0E20; --card: #1A1D3A; --ink: #ECEEF9; --ink-2: #B6BBD6; --ink-3: #9CA1C0;
-    --line: #2E3359; --line-2: #424874; --goblin: #9AD46A; --goblin-fill: #8DCB5B; --on-goblin: #10141F; --goblin-wash: #1F2F1B;
-    --hood: #1F2352; --hood-2: #2A2F66; --on-hood: #F1F3FF; --on-hood-2: #C3C8EE; --brass: #EBC06A; --brass-fill: #E3AA3E;
-    --d20: #BFA5FF; --d20-wash: #2A2150; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+    --paper: #141714; --paper-2: #0F110F; --card: #1D211D; --ink: #ECEFE8; --ink-2: #B5BCAF; --ink-3: #9BA394;
+    --line: #2D332C; --line-2: #434B41; --goblin: #9AD46A; --goblin-fill: #8DCB5B; --on-goblin: #111511; --goblin-wash: #1F2C1A;
+    --hood: #1E3322; --hood-2: #29452E; --on-hood: #F1F5EC; --on-hood-2: #C2CFBC; --brass: #EBC06A; --brass-fill: #E3AA3E;
+    --d20: #C2A8FF; --d20-wash: #2A2337; --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.4);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #11132A; --paper-2: #0C0E20; --card: #1A1D3A; --ink: #ECEEF9; --ink-2: #B6BBD6; --ink-3: #9CA1C0;
-  --line: #2E3359; --line-2: #424874; --goblin: #9AD46A; --goblin-fill: #8DCB5B; --on-goblin: #10141F; --goblin-wash: #1F2F1B;
-  --hood: #1F2352; --hood-2: #2A2F66; --on-hood: #F1F3FF; --on-hood-2: #C3C8EE; --brass: #EBC06A; --brass-fill: #E3AA3E;
-  --d20: #BFA5FF; --d20-wash: #2A2150; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+  --paper: #141714; --paper-2: #0F110F; --card: #1D211D; --ink: #ECEFE8; --ink-2: #B5BCAF; --ink-3: #9BA394;
+  --line: #2D332C; --line-2: #434B41; --goblin: #9AD46A; --goblin-fill: #8DCB5B; --on-goblin: #111511; --goblin-wash: #1F2C1A;
+  --hood: #1E3322; --hood-2: #29452E; --on-hood: #F1F5EC; --on-hood-2: #C2CFBC; --brass: #EBC06A; --brass-fill: #E3AA3E;
+  --d20: #C2A8FF; --d20-wash: #2A2337; --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.4);
 }
 
 * { box-sizing: border-box; }
@@ -72,8 +73,7 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .head-row { display: flex; align-items: center; gap: 18px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
-.brand img { width: 44px; height: 44px; border-radius: 50%; }
-.brand span { font: 800 21px/1 var(--display); letter-spacing: -.01em; }
+.brand img { height: 58px; width: auto; }
 .nav { display: flex; align-items: center; gap: 2px; margin-left: 8px; }
 .nav > a, .nav-drop > button { display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: var(--radius-s);
   border: 0; background: none; color: var(--ink); font: 700 15.5px/1 var(--body); text-decoration: none; cursor: pointer; }
@@ -120,7 +120,7 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
 .hero-meta a:hover { color: var(--ink); }
 .hero-art { margin: 0; position: relative; }
 .hero-art img { border-radius: var(--radius-l); aspect-ratio: 1200 / 896; object-fit: cover; width: 100%;
-  box-shadow: 0 30px 60px -20px rgba(27,31,61,.45); }
+  box-shadow: 0 30px 60px -20px rgba(20,26,18,.5); }
 .hero-art figcaption { position: absolute; left: 18px; bottom: 18px; background: var(--card); color: var(--ink); border-radius: 999px;
   padding: 8px 14px 8px 10px; font-size: 14.5px; box-shadow: var(--shadow); display: flex; gap: 8px; align-items: center; }
 .hero-art figcaption .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--goblin-fill); }
@@ -144,7 +144,7 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
 .step { position: relative; }
 .pip { width: 68px; height: 68px; display: grid; place-items: center; margin-bottom: 18px; position: relative; }
 .pip svg { position: absolute; inset: 0; width: 68px; height: 68px; }
-.pip b { position: relative; font: 800 26px/1 var(--display); color: #1B1F3D; }
+.pip b { position: relative; font: 800 26px/1 var(--display); color: #1A1F19; }
 .step h3 { font-size: 24px; margin-bottom: 8px; }
 .step p { color: var(--on-hood-2); max-width: 32ch; }
 .step .cmd { display: inline-block; margin-top: 12px; font-family: var(--mono); font-size: 14.5px; background: rgba(255,255,255,.1);
@@ -156,9 +156,9 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
 .hb:hover { background: rgba(255,255,255,.13); color: var(--on-hood); }
 .hb strong { font: 700 19px/1.2 var(--display); display: flex; align-items: center; gap: 8px; }
 .hb span { color: var(--on-hood-2); font-size: 15.5px; }
-.hb.main { background: var(--brass-fill); border-color: var(--brass-fill); color: #1B1F3D; }
+.hb.main { background: var(--brass-fill); border-color: var(--brass-fill); color: #1A1F19; }
 .hb.main span { color: #3A2C0E; }
-.hb.main:hover { background: #EDBA55; color: #1B1F3D; }
+.hb.main:hover { background: #EDBA55; color: #1A1F19; }
 
 /* ---------- why ---------- */
 .why-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; padding: 34px 0; }
@@ -285,7 +285,7 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
   .handbook { grid-template-columns: 1fr 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {                    /* the header collapses to the menu before its long CTA can crowd the links */
   .menu-btn { display: grid; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 2px;
     background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; margin: 0; box-shadow: var(--shadow);
@@ -295,6 +295,8 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
   .nav > a, .nav-drop > button { width: 100%; padding: 12px; font-size: 16.5px; }
   .drop-panel, .drop-panel.wide { position: static; box-shadow: none; border: 0; min-width: 0; padding: 0 0 6px 10px; grid-template-columns: 1fr; }
   .head-actions .btn { display: none; }
+}
+@media (max-width: 860px) {
   .hero { padding: 30px 0 46px; }
   .hero-grid, .why-row, .cmd-grid, .logs, .worked .grid2 { grid-template-columns: 1fr; }
   .hero-grid { gap: 30px; }
@@ -311,7 +313,7 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
 @media (max-width: 560px) {
   body { font-size: 16.5px; }
   .wrap { padding: 0 18px; }
-  .brand span { font-size: 19px; }
+  .brand img { height: 40px; }
   .tool-grid, .handbook, .foot-grid, .shot-pair { grid-template-columns: 1fr; }
   .hero-ctas .btn { width: 100%; }
   .hero-art figcaption { display: none; }
