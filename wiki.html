@@ -909,6 +909,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <div class="desc">Casts a summon spell and places what it calls. The creature list is filtered by the spell's own trait — <em>undead</em> for Summon Undead, <em>animal</em> for Summon Animal — read from the spell's text rather than a hand-kept table, so a homebrew summon spell works without teaching the bot about it.</div></div>
         </div>
         <div class="note">
+          <p><strong>Companions act when you command them.</strong> In a fight your animal companion, familiar or eidolon has no turn of its own: it acts on your turn, after you spend the action that lets it -- <b>Command an Animal</b> (or Command a Construct, Command Your Mount), <b>Command a Minion</b> for a familiar (both on the Combat tab under Support), and an eidolon uses the actions you share. Until then its own Strike and action buttons say so.</p>
+        </div>
+        <div class="note">
           <p><strong>Some creatures share a multiple attack penalty.</strong> A thrall's strikes count toward its Necromancer's, and an eidolon's toward its summoner's. A companion that is <em>mounted</em> shares its rider's, in both directions, because you and your mount fight as a unit; one that isn't mounted keeps its own. The bot keeps those shared counters for you. The rank you cast at sets the creature level ceiling: rank 1 calls level &minus;1, rank 5 calls level 5, rank 9 calls level 13.</p>
         </div>
 
