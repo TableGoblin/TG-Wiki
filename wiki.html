@@ -697,6 +697,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <p><strong>Your trigger message is tidied away</strong> once the character's post goes up, so the channel reads as fiction rather than as commands. A rejected attempt is left alone so you can see and fix it.</p>
         </div>
         <div class="note">
+          <p><strong>Area spells on a map.</strong> With your token on the encounter's map, an area spell asks where it goes: center it on a creature or target a space. A burst also lets you pick which corner of the square (or the creature's space) it starts from, so you can shift it. When the spell's text lets you leave creatures out, you get the list of who's inside and untick anyone it shouldn't affect before it lands.</p>
+        </div>
+        <div class="note">
           <p><strong>Typo in what you said?</strong> Right-click your post, choose <em>Apps &rarr; Edit post</em>, fix the text and save &mdash; any time in the 90 days after posting, and only the person who typed it can. Your speech and narration lines are editable; roll results never are, so a strike's outcome and damage stay exactly as rolled. Discord marks the post &ldquo;(edited)&rdquo;.</p>
         </div>
         <div class="warn">
@@ -909,7 +912,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <div class="desc">Casts a summon spell and places what it calls. The creature list is filtered by the spell's own trait — <em>undead</em> for Summon Undead, <em>animal</em> for Summon Animal — read from the spell's text rather than a hand-kept table, so a homebrew summon spell works without teaching the bot about it.</div></div>
         </div>
         <div class="note">
-          <p><strong>Companions act when you command them.</strong> In a fight your animal companion, familiar or eidolon has no turn of its own: it acts on your turn, after you spend the action that lets it -- <b>Command an Animal</b> (or Command a Construct, Command Your Mount), <b>Command a Minion</b> for a familiar (both on the Combat tab under Support), and an eidolon uses the actions you share. Until then its own Strike and action buttons say so.</p>
+          <p><strong>Companions act when you command them.</strong> In a fight your animal companion, familiar or eidolon has no turn of its own: it acts on your turn, after you spend the action that lets it -- <b>Command an Animal</b> (or Command a Construct, Command Your Mount), <b>Command a Minion</b> for a familiar (both on the Combat tab under Support), and an eidolon uses the actions you share. Until then its own Strike and action buttons say so. A mature companion (or an Independent familiar) gets either its one free action or a Command for 2 actions each turn; if you Command it after its free action, that Command gives it just 1 more. Quickened on you or your eidolon adds one action to the actions you share.</p>
         </div>
         <div class="note">
           <p><strong>Some creatures share a multiple attack penalty.</strong> A thrall's strikes count toward its Necromancer's, and an eidolon's toward its summoner's. A companion that is <em>mounted</em> shares its rider's, in both directions, because you and your mount fight as a unit; one that isn't mounted keeps its own. The bot keeps those shared counters for you. The rank you cast at sets the creature level ceiling: rank 1 calls level &minus;1, rank 5 calls level 5, rank 9 calls level 13.</p>
@@ -1298,6 +1301,12 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <div class="note">
           <p><strong>Flanking detection is deliberately conservative.</strong> It won't invent a flank it can't prove. With no map, the Strike's flanking toggle declares it.</p>
         </div>
+        <p>
+          <strong>Ground heights.</strong> Paint them on the Map prep page with the <b>Height</b> and <b>Pit</b> brushes (5-foot steps), with a water depth (default 10 feet), an edge's Climb DC and low walls. The map shows each raised or sunken square's height in its corner and a heavier line at a cliff edge. Stepping up or down 5 feet is difficult terrain (10 feet for a Large or bigger creature); a higher edge needs the planner's <b>Climb</b> toggle, a Climb Speed, a jump or flight, and stepping off one is a fall. Painted <b>Stairs / slope</b> squares are difficult going up and normal going down. Flying higher is difficult terrain, and a swimmer in deep water can dive with Up / Down. Distances count the height from the nearest part of each creature's space. A flyer above or below an enemy doesn't flank it unless a feat like Gang Up says otherwise. Raised ground between two creatures can give cover, and a flyer above a low wall isn't behind it. The GM's <b>Height</b> button on the move planner sets a token's height.
+        </p>
+        <p>
+          <strong>Falling.</strong> Every fall works the same way: ending a move on a ledge, being pushed or pulled over one, a platform vanishing, a flyer knocked prone or unconscious in the air, and a Fly effect running out while aloft. Damage goes to Hit Points with Cat Fall, soft landings and the like counted. Going over a ledge, the faller can use its reaction to <b>Grab an Edge</b> (the better of Acrobatics and Reflex against the party level's DC; caught, the fall counts 20 or 30 feet shorter and they aren't Prone). A flyer knocked out of the air can <b>Arrest a Fall</b> (DC 15). A creature landed on rolls a DC 15 Reflex save: no damage on a critical success, a quarter of the faller's damage on a success, half on a failure, all of it on a critical failure; the faller then ends in the nearest open space. A GM lowering a token's height with <code>/tgmap place</code> just places it, with no fall. At the end of its turn, a creature above the ground that didn't Fly that turn falls. A Fly move or a hover counts (Commit in the planner without moving is Fly 0 feet), and so do a mount, a platform, Smooth Hover or a rider's Guided Hover. A flyer that moved without flying falls right away. When the bot can't tell (a creature the GM placed in the air, or one with no Fly Speed that may be standing on something), the GM privately gets <b>Falls</b> / <b>Stays up</b> buttons, and Stays up is remembered at that height. A flyer in the air moves with its fly Speed and a burrowed creature (below 0 feet) with its burrow Speed.
+        </p>
 
         <h3>Large+ creatures and squeezing</h3>
         <p>
@@ -1786,25 +1795,28 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <p class="sec-sub">What we are working on, and the gaps people have reported to us.</p>
         </div>
         <p>When something here ships it comes off this list and appears under <em>Recently added</em> on the home page. Found a problem that isn't listed? Tell us in the Discord.</p>
+        <p><strong>Recently finished:</strong> every feat, spell, item, creature ability and hazard from level 1 through 20 in both games; every Challenge kind and duels (<a href="#challenges">Challenges</a>); the GM screen (<code>/tgm screen</code>); roll posts of their own; every class action in the one Combat menu; area spells placed on the map; and heights and falling (<a href="#maps">Maps</a>).</p>
 
         <h3>Coming</h3>
         <ul class="coming-list">
-          <li><strong>Every level, in order:</strong> Feats, spells, items and creatures keep getting their effects built one level at a time: levels 1 through 10 are done and level 11 is one creature ability away, then 12 through 20 and the levels beyond, each level finished before the next starts.</li>
-          <li><strong>More Challenges:</strong> Influence is in; Research, Chases, Infiltration, Reputation and Duels come next, each on the same Challenges panel and <code>/tgchallenge</code>.</li>
-          <li><strong>Travel and organizations:</strong> Hexploration maps for overland travel (a day's activities, forced marches, encounter checks), organizations you can join and climb, and Starfinder's starship scenes.</li>
-          <li><strong>Dice posts of their own:</strong> A roll posts separately from the roleplay text, naming what it was for, tagging the player and the GM, with the rules button attached.</li>
+          <li><strong>Above level 20:</strong> The creatures, items and hazards above level 20 get their effects built next, one level at a time.</li>
+          <li><strong>Overland travel:</strong> Hexploration, with a hex-by-hex day counter and the Reconnoiter, Map the Area and Fortify Camp activities.</li>
+          <li><strong>Organizations:</strong> Groups your characters can join, lead and rise in.</li>
+          <li><strong>Starfinder scenes:</strong> Hacking and cinematic starship encounters, with their pages on the GM screen.</li>
           <li><strong>Variant rules:</strong> Proficiency Without Level and Stamina as campaign rules, both off unless the GM turns them on.</li>
-          <li><strong>The rest of the runes:</strong> Activations still left to build: Animated, Spell Reservoir, Extending, Advancing, Impossible and the mythic runes (behind the Mythic rule), among others.</li>
-          <li><strong>Homebrew that does things:</strong> Homebrew items with their own activations, Starfinder grades and homebrew consumables.</li>
-          <li><strong>A GM screen and one action menu:</strong> The rules-reference GM screen in the bot, and every class action reachable from one Combat menu.</li>
+          <li><strong>Homebrew that does more:</strong> Homebrew items that cast a spell, Starfinder grades on homebrew weapons and armor, and homebrew consumables.</li>
+          <li><strong>Vehicles and downtime:</strong> Board, Stop, Take Control and Disengage as vehicle actions, Retrain and Craft straight from the downtime menu, and downtime events.</li>
+          <li><strong>Character portraits:</strong> A portrait for roleplay posts, separate from the map token.</li>
+          <li><strong>Shop hours:</strong> Optional opening hours and shifts for a town's shops; a shop with no hours set stays always open.</li>
+          <li><strong>Nudges for quiet players:</strong> An optional ping for a player who hasn't posted in a while, off unless the GM sets how often.</li>
+          <li><strong>More in the VTT module:</strong> The in-character languages, item and NPC builders, and keeping your campaign and your VTT world in sync both ways.</li>
           <li><strong>Real screenshots:</strong> The wiki's mockups replaced with screenshots of the bot in use.</li>
         </ul>
 
         <h3>Known gaps</h3>
         <ul class="coming-list">
-          <li><strong>Society play</strong> refuses purchases above a character's level and checks the starting level and the free rebuild; starting wealth and Access for uncommon items are still the GM's to check.</li>
-          <li><strong>Elevation</strong> is tracked and counted in distances. Every fall works the same way: ending a move on a ledge, being pushed or pulled over one, a platform vanishing, a flyer knocked prone or unconscious in the air, and a Fly effect running out while aloft. Damage goes to Hit Points with Cat Fall, soft landings and the like counted. Going over a ledge, the faller can use its reaction to <b>Grab an Edge</b> (the better of Acrobatics and Reflex against the party level's DC; caught, the fall counts 20 or 30 feet shorter and they aren't Prone). A flyer knocked out of the air can <b>Arrest a Fall</b> (DC 15). A creature landed on rolls a DC 15 Reflex save: no damage on a critical success, a quarter of the faller's damage on a success, half on a failure, all of it on a critical failure. The faller then ends in the nearest open space. A GM lowering a token's height with <code>/tgmap place</code> just places it, with no fall. At the end of its turn, a creature above the ground that didn't Fly that turn falls. A Fly move or a hover counts (Commit in the planner without moving is Fly 0 feet), and so do a mount, a platform, Smooth Hover or a rider's Guided Hover. A flyer that moved without flying falls right away. When the bot can't tell (a creature the GM placed in the air, or one with no Fly Speed that may be standing on something), the GM privately gets <b>Falls</b> / <b>Stays up</b> buttons. Stays up is remembered at that height. A flyer in the air moves with its fly Speed and a burrowed creature (below 0 feet) with its burrow Speed.</li>
-          <li><strong>Ground heights.</strong> Paint them on the Map prep page with the <b>Height</b> and <b>Pit</b> brushes (5-foot steps), with a water depth (default 10 feet), an edge's Climb DC and low walls. The map shows each raised or sunken square's height in its corner and a heavier line at a cliff edge. Stepping up or down 5 feet is difficult terrain (10 feet for a Large or bigger creature); a higher edge needs the planner's <b>Climb</b> toggle, a Climb Speed, a jump or flight, and stepping off one is a fall. Painted <b>Stairs / slope</b> squares are difficult going up and normal going down. Flying higher is difficult terrain. A swimmer in deep water can dive with Up / Down. Distances count the height from the nearest part of each creature's space. A flyer above or below an enemy doesn't flank it unless a feat like Gang Up says otherwise. Raised ground between two creatures can give cover, and a flyer above a low wall isn't behind it. The GM's <b>Height</b> button on the move planner sets a token's height.</li>
+          <li><strong>Society play</strong> refuses purchases above a character's level and checks the free rebuild; starting wealth and Access for uncommon items are still the GM's to check.</li>
+          <li><strong>A few height effects</strong> still leave the height to the GM: Gravity Inverter's float and the fall after it, the ramp of a Stepping Stone Shot, a snare's Propeller Attachment, and Tap Planar Gate's fall when it doesn't end on solid ground.</li>
         </ul>
       </section>
 
