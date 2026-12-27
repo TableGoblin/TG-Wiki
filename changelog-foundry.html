@@ -121,6 +121,25 @@
       </header>
 
             <section id="releases" style="padding-top:34px">
+        <h3 class="new-date" id="v0-9-0"><span class="new-ver">0.9.0</span> unreleased</h3>
+        <ul class="new-list">
+          <li><p>Language tags work with the VTT v14 rich-text chat box (the line arrives as HTML); a refused line goes back into the editor.</p></li>
+          <li><p><strong>Language tags in chat.</strong> In a linked world, end a chat line with a language tag, the same way as in Discord: <code>Ready your axes! | dwarven</code> (also <code>| lang dwarvish</code> or <code>| language: elven</code>). The line posts in that language, in character, with "Spoken in Dwarven" under it. Old names like Undercommon and Sylvan still work. <code>| common</code> posts plain English. Free for any linked campaign.</p></li>
+          <li><p><strong>Who reads the English.</strong> The English (and how it's said aloud) is whispered to the GMs and to each player who owns a character that speaks the language. It is never in the public message.</p></li>
+          <li><p><strong>The speaker must know it.</strong> A player's token or assigned character must speak the language; if not, the line isn't posted. A GM may speak any language, also as an NPC.</p></li>
+          <li><p><strong>Missing words.</strong> If the word list lacks a word, nothing is posted. Only you see a preview, with [?] for each missing word, and a <strong>Post anyway</strong> button that posts it with each missing word in stand-in letters.</p></li>
+          <li><p><strong>No link, no line.</strong> Without a linked campaign, or when the translator can't be reached, a tagged line is refused with one short line and your text goes back into the chat box. The language list comes from the translator and is read once per session.</p></li>
+        </ul>
+        <h3 class="new-date" id="v0-8-0"><span class="new-ver">0.8.0</span> unreleased</h3>
+        <ul class="new-list">
+          <li><p><strong>Campaign link.</strong> A GM can link the world to their Table Goblin campaign in Discord. Get the key from your GM dashboard (<strong>Rules</strong>, then <strong>VTT link key</strong>) and paste it on the new <strong>Campaign link</strong> part of the <strong>General</strong> tab. Linking is free.</p></li>
+          <li><p><strong>The key stays in your browser.</strong> It is never saved in the world, so players can't see it. To use another computer, paste the same key there too. <strong>Unlink this browser</strong> forgets it.</p></li>
+          <li><p><strong>Plain status.</strong> The tab says whether you are linked, which premium features are available, or that the service can't be reached. The link is checked when the world loads and when the settings window opens; <strong>Check now</strong> asks again. If the service can't be reached, the last answer counts for 3 days.</p></li>
+          <li><p><strong>One campaign, one world.</strong> If the key was used in another world, the link moves here and the tab tells you.</p></li>
+          <li><p><strong>Privacy.</strong> Nothing is sent unless a campaign is linked. When one is, the GM's browser sends the link key's check and the world's id to Table Goblin's translator service.</p></li>
+          <li><p>For later tools: a tool can need the link or a premium feature. Until it's met, the tool shows locked with a short reason.</p></li>
+          <li><p>The <strong>Developer</strong> section of the <strong>General</strong> tab is hidden. It's only for testing unpublished data.</p></li>
+        </ul>
         <h3 class="new-date" id="v0-7-0"><span class="new-ver">0.7.0</span> Dec 18, 2026</h3>
         <ul class="new-list">
           <li><p><strong>Creature tokens have moved</strong> to their own free module, <strong>Table Goblin Creature Tokens</strong>, so this module fits Foundry's listing guidelines. The <strong>Creature tokens</strong> tab now shows where to get it. Install link: https://tablegoblin.com/creature-tokens.html#vtt-module</p></li>
