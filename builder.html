@@ -149,6 +149,7 @@
           <div id="heritageBox" hidden>
             <h3>Heritage</h3>
             <div class="picker"><input type="text" id="heritageFilter" placeholder="Search heritages…"><div class="plist" id="heritageList"></div></div>
+            <div id="heritageAsk" class="lorepick" hidden></div>
             <div id="heritageDetail" hidden></div>
           </div>
           <div id="arrayBox" hidden>
@@ -276,7 +277,7 @@
     rules: { free_archetype: false, ancestry_paragon: false, dual_class: false, skill_paragon: false, automatic_bonus_progression: false, gradual_ability_boosts: false, voluntary_flaws: false, mythic: false },
     vf: { flaws: [], boost: "" },                                             /* D1471: the legacy Voluntary Flaws rule's two flaws and extra boost */
     allowUncommon: false, allowRare: false, exceptions: {}, levelCap: null, code: "",
-    name: "", ancestry: "", heritage: "", arrayKey: "", ancestryFree: [], background: "", bgBoosts: {}, cls: "", keyAttr: "", groups: {},
+    name: "", ancestry: "", heritage: "", heritageAns: [], arrayKey: "", ancestryFree: [], background: "", bgBoosts: {}, cls: "", keyAttr: "", groups: {},
     free: [], skills: [], feats: {}, gear: [], spells: {}, bgAttr: "", buildLevel: 1, lvlTouched: false, levels: {}, open: {},
     books: []                                                                 /* D988: the family ids of the books the reader owns; empty = every book */
   };
@@ -566,8 +567,8 @@
   function afterSystems() {
     mergeData(); FEATS = null; FEAT_BY = {}; featsLoading = false; ALL_NAMES = null;
     var dropped = false;                                                      /* a choice the ticked systems don't offer goes, with what hangs on it */
-    if (S.ancestry && !curAncestry()) { S.ancestry = ""; S.heritage = ""; S.arrayKey = ""; S.ancestryFree = []; dropped = true; }
-    if (S.heritage && curAncestry() && !byName(curAncestry().heritages, S.heritage)) S.heritage = "";          /* a legacy heritage with the tick off */
+    if (S.ancestry && !curAncestry()) { S.ancestry = ""; S.heritage = ""; S.heritageAns = []; S.arrayKey = ""; S.ancestryFree = []; dropped = true; }
+    if (S.heritage && curAncestry() && !byName(curAncestry().heritages, S.heritage)) { S.heritage = ""; S.heritageAns = []; }          /* a legacy heritage with the tick off */
     if (S.background && !curBackground()) { S.background = ""; S.bgBoosts = {}; dropped = true; }
     if (S.cls && !curClass()) { S.cls = ""; S.keyAttr = ""; S.groups = {}; S.free = []; S.skills = []; S.spells = {}; dropped = true; }
     if (dropped) { S.feats = {}; S.levels = {}; }
@@ -671,7 +672,7 @@
 
   function renderAncestry() {
     renderPicker($("ancestryList"), $("ancestryFilter"), ancestryEntries(), S.ancestry, function (n) {
-      if (n !== S.ancestry) { S.ancestry = n; S.heritage = ""; S.arrayKey = ""; S.ancestryFree = []; S.vf = { flaws: [], boost: "" }; S.feats.ancestry = ""; S.feats.ancestry2 = ""; S.levels = {}; }
+      if (n !== S.ancestry) { S.ancestry = n; S.heritage = ""; S.heritageAns = []; S.arrayKey = ""; S.ancestryFree = []; S.vf = { flaws: [], boost: "" }; S.feats.ancestry = ""; S.feats.ancestry2 = ""; S.levels = {}; }
       refresh();
     });
     var a = curAncestry();
@@ -679,7 +680,8 @@
     if (a) { $("ancestryChosen").firstChild.textContent = a.name; $("ancestryChosen").appendChild(document.createTextNode(notOwnedTag(a.b))); var hh = byName(a.heritages, S.heritage); if (hh && notOwnedTag(hh.b)) $("ancestryChosen").appendChild(document.createTextNode(" · heritage " + hh.name + notOwnedTag(hh.b))); }
     showDetail($("ancestryDetail"), a ? a.name : "", "origins", function (t) { return t.ancestry[a.name]; }, "");
     $("heritageBox").hidden = !a;
-    if (a) renderPicker($("heritageList"), $("heritageFilter"), heritageEntries(), S.heritage, function (n) { S.heritage = n; dropStaleAncestryFeats(); refresh(); });
+    if (a) renderPicker($("heritageList"), $("heritageFilter"), heritageEntries(), S.heritage, function (n) { if (n !== S.heritage) S.heritageAns = []; S.heritage = n; dropStaleAncestryFeats(); refresh(); });
+    renderHeritageAsk();
     showDetail($("heritageDetail"), a && S.heritage ? S.heritage : "", "origins", function (t) { return t.heritage[a.name + "|" + S.heritage]; }, "");
     $("arrayBox").hidden = !a;
     if (!a) return;
@@ -790,10 +792,56 @@
   function featSlots() {
     var slots = [], c = curClass();
     if (curAncestry()) { slots.push({ key: "ancestry", label: "Ancestry feat", cat: "ancestry" }); if (S.rules.ancestry_paragon) slots.push({ key: "ancestry2", label: "Second ancestry feat (Ancestry Paragon)", cat: "ancestry" }); }
-    if (c && c.classFeat) slots.push({ key: "class", label: "Class feat", cat: "class" });
+    if (c && c.classFeat) slots.push({ key: "class", label: c.classFeatLabel || "Class feat", cat: "class" });          /* D7422: a Summoner's Evolution Feat */
     if (c && c.skillFeat) slots.push({ key: "skill", label: "Skill feat", cat: "skill" });
     if (c && S.rules.mythic) slots.push({ key: "calling", label: "Mythic calling", cat: "calling" });          /* D1628: the Mythic rule's calling */
     return slots;
+  }
+  /* D7420: what the heritage asks (Dragonblood's dragon, Skilled Human's skill, Versatile Human's feat...): the bot's own questions, in its order, one answer each */
+  function heritageSteps() {                                                 /* [{node, answer}] down the question tree, as far as it is answered (plus the next open question) */
+    var out = [], node = S.heritage && (D.heritageQuestions || {})[S.heritage], i = 0;
+    while (node) {
+      var ans = S.heritageAns[i] || ""; out.push({ node: node, answer: ans });
+      if (!ans || !node.next) break;
+      node = node.next[node.text ? "" : ans]; i++;
+    }
+    return out;
+  }
+  function heritageOptions(node) {
+    var opts = node.cantrips ? (((D.spells || {})[node.cantrips] || {})["0"] || []).filter(function (p) { return bookOk(p[2]); }).map(function (p) { return [p[0], p[0]]; }) : node.options;
+    var own = S.cls ? S.cls + " Dedication" : "";                            /* Ancient Elf: a multiclass dedication for a class other than your own */
+    return opts.filter(function (o) { return o[1] !== own; });
+  }
+  function heritageAnswersByKey() {                                          /* {heritage_chain: [...], heritage_chain_spell: [...], heritage_chain_choice: [...]} -- where the bot keeps each answer */
+    var out = {};
+    heritageSteps().forEach(function (st) { if (st.answer) (out[st.node.key] = out[st.node.key] || []).push(st.answer); });
+    return out;
+  }
+  function heritageOpen() { var steps = heritageSteps(); return steps.length && !steps[steps.length - 1].answer ? steps[steps.length - 1].node : null; }
+  function renderHeritageAsk() {
+    var box = $("heritageAsk"), steps = heritageSteps(); box.textContent = ""; box.hidden = !steps.length;
+    steps.forEach(function (st, i) {
+      var lab = document.createElement("label"); lab.textContent = st.node.prompt + ": ";
+      var set = function (v) { S.heritageAns = S.heritageAns.slice(0, i); if (v) S.heritageAns.push(v); refresh(); };   /* changing an answer re-asks what follows it */
+      if (st.node.text) {
+        var input = document.createElement("input"); input.type = "text"; input.maxLength = 40; input.placeholder = "Type the Lore skill's name"; input.value = st.answer;
+        input.addEventListener("change", function () { var v = String(input.value || "").trim(); if (v && !/ lore$/i.test(v)) v += " Lore"; set(v.replace(/\b\w/g, function (c) { return c.toUpperCase(); })); });
+        lab.appendChild(input);
+      } else {
+        var sel = document.createElement("select"), blank = document.createElement("option"); blank.value = ""; blank.textContent = "Choose…"; sel.appendChild(blank);
+        heritageOptions(st.node).forEach(function (o) { var op = document.createElement("option"); op.value = o[1]; op.textContent = o[0]; if (o[1] === st.answer) op.selected = true; sel.appendChild(op); });
+        sel.addEventListener("change", function () { set(sel.value); });
+        lab.appendChild(sel);
+      }
+      box.appendChild(lab);
+    });
+  }
+  function loadHeritageAnswers(st) {                                         /* a file's per-key answers back into the one ordered list */
+    var used = {}, node = S.heritage && (D.heritageQuestions || {})[S.heritage]; S.heritageAns = [];
+    while (node) {
+      var list = st[node.key] || [], k = used[node.key] || 0, ans = list[k]; if (!ans) break;
+      used[node.key] = k + 1; S.heritageAns.push(String(ans)); node = node.next ? node.next[node.text ? "" : ans] : null;
+    }
   }
   function dropStaleAncestryFeats() {                                        /* changing the heritage takes its feats with it */
     var keep = ancTraits(), stale = function (n) { var f = n && featInfo(n); return !!f && !f.traits.some(function (t) { return keep.indexOf(t) >= 0; }); };
@@ -838,7 +886,7 @@
         var hit = f.traits.some(function (t) { return traits.indexOf(t) >= 0; }); if (!hit) return false;
         if (f.traits.indexOf("lineage") >= 0 && other && (featInfo(other) || { traits: [] }).traits.indexOf("lineage") >= 0) return false;      /* a character has one lineage feat */
       }
-      if (slot.cat === "class") { if (!c || f.traits.indexOf(c.name.toLowerCase()) < 0) return false; }
+      if (slot.cat === "class") { if (!c || f.traits.indexOf(c.name.toLowerCase()) < 0 || (c.classFeatTraits || []).some(function (t) { return f.traits.indexOf(t) < 0; })) return false; }
       if (other && f.name === other && !f.repeatable) return false;
       return true;
     }).map(function (f) { return { name: f.name, label: f.display || f.name, rarity: f.rarity, note: (f.prereq ? "Needs " + f.prereq + " — " : "") + f.summary }; });
@@ -976,7 +1024,7 @@
     function finish() {
       featsLoading = false;
       if (failed) { $("levelsBox").textContent = "Couldn't load the feat list. Reload the page to try again."; return; }
-      files.forEach(function (f) { (window[f[1]] || []).forEach(function (r) { rows.push({ name: r[0], display: r[1] || r[0], level: r[2], cat: r[3], rarity: r[4], traits: r[5], arch: r[6], ded: !!r[7], prereq: r[8], summary: r[9], rep: !!r[10], trains: r[11] || [], lore: r[12] || "", first: !!r[13], b: r[14], sys: f[2] === "legacy" ? "pf2e" : f[2] }); if (f[2] === "legacy") LEG[r[0]] = 1; }); });
+      files.forEach(function (f) { (window[f[1]] || []).forEach(function (r) { rows.push({ name: r[0], display: r[1] || r[0], level: r[2], cat: r[3], rarity: r[4], traits: r[5], arch: r[6], ded: !!r[7], prereq: r[8], summary: r[9], rep: !!r[10], trains: r[11] || [], lore: r[12] || "", first: !!r[13], b: r[14], extra: r[15] || [], sys: f[2] === "legacy" ? "pf2e" : f[2] }); if (f[2] === "legacy") LEG[r[0]] = 1; }); });
       FEATS = mergeNamed([rows], function (f) { return f.name; });
       FEATS.forEach(function (f) { FEAT_BY[f.name] = f; });
       ALL_NAMES = null; done();
@@ -1042,9 +1090,10 @@
       else if (k === "skill") { if (f.cat !== "skill") return; }
       else if (k === "general") { if (f.cat !== "general") return; }
       else {                                                                /* a class slot, or the free archetype slot */
-        if (f.cat !== "class") return;
+        var extraOk = source === "arch" && f.extra.some(function (e) { return arches.indexOf(e[0]) >= 0 && e[1] <= L; });   /* D7411: a held archetype's Additional Feats, from the level each counts as */
+        if (f.cat !== "class" && !extraOk) return;
         if (source === "class") { if (k === "archetype" || f.arch || f.traits.indexOf(cname) < 0) return; }
-        else if (source === "arch") { if (!f.arch || f.ded || arches.indexOf(f.arch) < 0) return; }
+        else if (source === "arch") { if (!extraOk && (!f.arch || f.ded || arches.indexOf(f.arch) < 0)) return; }
         else if (source === "new") { if (!f.ded) return; }
       }
       out.push(f);
@@ -1256,7 +1305,7 @@
   function problems() {
     var p = [], c = curClass(), a = curAncestry(), array = curArray();
     if (!S.name.trim()) p.push("Name your character.");
-    if (!a) p.push("Choose an ancestry."); else { if (!S.heritage) p.push("Choose a heritage."); if (array && S.ancestryFree.length < freeSlots(array)) p.push("Spend your ancestry's free boost."); }
+    if (!a) p.push("Choose an ancestry."); else { if (!S.heritage) p.push("Choose a heritage."); else if (heritageOpen()) p.push("Answer your heritage's question (" + heritageOpen().prompt + ")."); if (array && S.ancestryFree.length < freeSlots(array)) p.push("Spend your ancestry's free boost."); }
     var bg = curBackground(); if (!bg) p.push("Choose a background."); else bg.groups.forEach(function (g) { if ((S.bgBoosts[g.subkey] || []).length < g.count) p.push("Spend your background boost."); });
     if (!c) p.push("Choose a class."); else { if (c.keys.length > 1 && !S.keyAttr) p.push("Choose a key attribute."); c.groups.forEach(function (g) { if (!S.groups[g.feature] && g.feature.indexOf("Class Archetype") < 0) p.push("Choose your " + g.feature + "."); }); }
     if (S.free.length < D.freeBoosts) p.push("Spend your " + D.freeBoosts + " free boosts.");
@@ -1365,7 +1414,7 @@
     var focus = focusSpells(); if (focus.length) l1.appendChild(line("Focus spells", focus.join(", ") + (focusPoints() ? " (focus pool " + focusPoints() + ")" : "")));
     var trained = fixedSkills().concat(S.skills);
     if (trained.length) { var sc = trained.map(function (s) { return skillLine(s, 1); }); var wrapSk = el("span", "chips"); sc.forEach(function (n) { wrapSk.appendChild(n); }); l1.appendChild(line("Trained", [wrapSk])); }
-    [["ancestry", "Ancestry feat"], ["ancestry2", "Ancestry feat (paragon)"], ["class", "Class feat"], ["skill", "Skill feat"], ["calling", "Mythic calling"]].forEach(function (p) { if (S.feats[p[0]]) l1.appendChild(line(p[1], S.feats[p[0]])); });
+    [["ancestry", "Ancestry feat"], ["ancestry2", "Ancestry feat (paragon)"], ["class", (curClass() || {}).classFeatLabel || "Class feat"], ["skill", "Skill feat"], ["calling", "Mythic calling"]].forEach(function (p) { if (S.feats[p[0]]) l1.appendChild(line(p[1], S.feats[p[0]])); });
     var plan = spellPlan();
     if (plan && !plan.waiting) spellRanks(plan).forEach(function (r) { if ((S.spells[r] || []).length) l1.appendChild(line(r === "0" ? "Cantrips" : "Rank " + r + " spells", S.spells[r].join(", "))); });
     if (S.gear.length) l1.appendChild(line("Gear", S.gear.map(function (g) { return (g.qty > 1 ? g.qty + "× " : "") + g.name; }).join(", ")));
@@ -1474,6 +1523,7 @@
       var vf = vfApplied(array, fixedAncestry(array).concat(S.ancestryFree));
       st.voluntary_flaws = vf.flaws.length === 2 && vf.boost.length ? { flaws: vf.flaws, boost: vf.boost[0] } : { flaws: [], boost: "" };
     }
+    var hq = heritageAnswersByKey(); Object.keys(hq).forEach(function (k) { st[k] = hq[k]; });          /* D7420 */
     if (S.keyAttr) st.key_attribute = S.keyAttr;
     if (Object.keys(S.groups).length) st.subclass = JSON.parse(JSON.stringify(S.groups));
     if (S.feats.ancestry) st.ancestry_feat = S.feats.ancestry;
@@ -1510,6 +1560,7 @@
     var build = doc.blocks[0].payload, st = build.state || {}, boosts = st.boosts || {}, skipped = [];
     S.name = build.name && build.name !== "Unnamed" ? build.name : "";
     S.ancestry = st.ancestry || ""; S.heritage = st.heritage || ""; S.background = st.background || ""; S.cls = st["class"] || "";
+    loadHeritageAnswers(st);                                                  /* D7420 */
     S.arrayKey = st.boost_array || ""; S.keyAttr = st.key_attribute || ""; S.groups = JSON.parse(JSON.stringify(st.subclass || {}));
     S.free = (boosts.free || []).slice(); S.ancestryFree = (boosts.ancestry_free || []).slice();
     var vfs = st.voluntary_flaws || {};                                       /* D1471 */

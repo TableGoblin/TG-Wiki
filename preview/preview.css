@@ -1,5 +1,5 @@
 /* Table Goblin homepage preview (owner 2026-12-25/26). Unlisted; not linked from the site.
-   Palette from the hero art, kept away from the goblin's blue hood (owner 2026-12-26): green-grey neutrals, his green skin,
+   Palette from the hero art, kept away from the goblin's blue hood (owner 2026-12-26): green-gray neutrals, his green skin,
    a deep forest green for the Start-here band, the brass of the tankard and coins, the purple d20 for premium.
    Every color is a token so explicit light, explicit dark and "follow the system" all resolve. */
 :root {
@@ -320,3 +320,18 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
   .hero-ctas .btn { width: 100%; }
   .hero-art figcaption { display: none; }
 }
+
+/* ---------- real screenshots in steps, examples and tool tiles ---------- */
+.step-shots { display: flex; gap: 10px; margin: 16px 0 2px; max-width: 320px; }
+.step-shots figure { margin: 0; flex: 1; min-width: 0; }
+.step-shots img { display: block; width: 100%; height: auto; border-radius: var(--radius-s); border: 1px solid rgba(255,255,255,.18);
+  background: #313338; }
+.step-shots.tall img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+.step-shots a:hover img, .ex-shot a:hover img { border-color: var(--line-2); box-shadow: var(--shadow); }
+.ex-shot { margin: 16px 0 0; }
+.ex-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-s); border: 1px solid var(--line); background: #313338; }
+.ex-shot.crop img { max-height: 360px; object-fit: cover; object-position: top; }
+.ex-shot figcaption { font-size: 14px; color: var(--ink-3); margin-top: 6px; }
+.tool-shot { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top;
+  border-radius: var(--radius-s); border: 1px solid var(--line); background: #313338; margin-bottom: 12px; }
+.tool { align-content: start; }
