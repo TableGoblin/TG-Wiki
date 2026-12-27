@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.9.0
+- Language tags work with the VTT v14 rich-text chat box (the line arrives as HTML); a refused line goes back into the editor.
 
 - **Language tags in chat.** In a linked world, end a chat line with a language tag, the same way as in Discord:
   `Ready your axes! | dwarven` (also `| lang dwarvish` or `| language: elven`). The line posts in that language, in character, with

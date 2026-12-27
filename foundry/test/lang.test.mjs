@@ -3,7 +3,7 @@
 // end in the fake world against a fake translator service (post + whisper, the missing-word preview and Post anyway, no link,
 // can't reach).
 
-import {ALIASES, MAX_ENGLISH, buildTable, chatBody, displayName, edges, inService, knows, looksTagged, readerIds, requestTranslate,
+import {ALIASES, MAX_ENGLISH, buildTable, chatBody, plainChat, displayName, edges, inService, knows, looksTagged, readerIds, requestTranslate,
   resolve, segments, splitTail, translateLine} from "../scripts/lang/lang-core.mjs";
 import {_resetLang, handleTagged, langDeps, onChatMessage, onRenderMessage, postAnyway} from "../scripts/lang/lang-chat.mjs";
 import {LINK_KEYS_SETTING, LINK_STATUS_SETTING, TABLE_LINK_SETTING, linkDeps} from "../scripts/link/link-state.mjs";
@@ -378,5 +378,24 @@ test("the hook: a tagged line is stopped before it posts (returns false) and han
     eq(onChatMessage(null, "/ic Ready! | lang dwarvish", {speaker: {actor: golin.id}}), false);
     await wait(40);
     eq(W.chat.length, 4);
+  });
+});
+
+test("v14's rich-text chat box: the hook gets HTML (<p>...</p>) and still finds the tag; a plain line is unchanged", async () => {
+  eq(plainChat("<p>test | goblin</p>"), "test | goblin");
+  eq(plainChat("<p>Well met, friend &amp; ally | lang goblin</p>"), "Well met, friend & ally | lang goblin");
+  eq(plainChat("<p>one</p><p>two | dwarven</p>"), "one\ntwo | dwarven");
+  eq(plainChat("<p>a<br>b&nbsp;c</p>"), "a\nb c");
+  eq(plainChat("<p><strong>Halt!</strong> | dwarven</p>"), "<strong>Halt!</strong> | dwarven", "other markup kept as typed");
+  eq(plainChat("plain | dwarven"), "plain | dwarven");
+  eq(plainChat("/ic Ready! | dwarven"), "/ic Ready! | dwarven");
+  await withTable(async ({reposted, golin, asUser}) => {
+    langDeps.fetchFn = fakeService().fetchFn;
+    asUser("p1");
+    eq(onChatMessage(null, "<p>Ready! | dwarven</p>", {speaker: {actor: golin.id}}), false, "HTML with a tag is stopped");
+    await wait(20);
+    eq(W.chat.length, 2, "the tagged HTML line was translated and posted (line + the English whisper)");
+    assert(!W.chat.some(m => /&lt;p&gt;|<p>Ready!/.test(String(m.content ?? ""))), "no editor markup leaks into the post");
+    eq(onChatMessage(null, "<p>I'll go left | right</p>", {}), undefined, "list loaded: HTML, not a language -> untouched");
   });
 });

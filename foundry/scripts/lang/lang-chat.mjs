@@ -14,7 +14,7 @@
 
 import {MODULE_ID, TRANSLATOR_SERVICE_URL} from "../constants.mjs";
 import {clientKey, currentLink, worldId, worldLink} from "../link/link-state.mjs";
-import {MAX_ENGLISH, REFUSALS, buildTable, chatBody, displayName, escapeHtml, fetchLanguages, inService, knows, looksTagged,
+import {MAX_ENGLISH, REFUSALS, buildTable, chatBody, plainChat, displayName, escapeHtml, fetchLanguages, inService, knows, looksTagged,
   readerIds, splitTail, translateLine} from "./lang-core.mjs";
 import {services} from "../services.mjs";
 import {t} from "../util/i18n.mjs";
@@ -43,9 +43,18 @@ export function _resetLang() {
 }
 
 export function restoreChatInput(text) {
-  const box = document.querySelector("#chat-message") ?? ui.chat?.element?.querySelector?.("textarea");
-  if (!box || box.value) return false;
-  box.value = text;
+  const box = document.querySelector("#chat-message") ?? ui.chat?.element?.querySelector?.("textarea, prose-mirror, [contenteditable='true']");
+  if (!box) return false;
+  const plainBox = box instanceof HTMLTextAreaElement || box instanceof HTMLInputElement;
+  // v14: the chat box is a rich-text editor whose value is HTML; older versions use a textarea.
+  const current = plainBox ? box.value : String(box.value ?? box.innerHTML ?? "");
+  if (current.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim()) return false;
+  const html = String(text).split("\n").map(line => `<p>${escapeHtml(line)}</p>`).join("");
+  if (plainBox) box.value = text;
+  else if ("value" in box) box.value = html;
+  else if (box.isContentEditable) box.innerHTML = html;
+  else return false;
+  box.dispatchEvent?.(new Event("input", {bubbles: true}));
   box.focus?.();
   return true;
 }
@@ -115,32 +124,34 @@ export function onChatMessage(_chatLog, message, chatData) {
     bypass.delete(message);
     return undefined;
   }
-  const parts = chatBody(message);
+  const text = plainChat(message);                       // v14 sends the editor's HTML
+  const parts = chatBody(text);
   if (!parts || !looksTagged(parts.body)) return undefined;
   const {tag} = splitTail(parts.body, languageTable());
   // Untagged by the names known now: let it through, unless the service's list isn't here yet and the link could add the name.
   if (!tag && (serviceLanguages || !services.link().linked)) return undefined;
-  handleTagged(message, chatData ?? {}).catch(err => {
+  handleTagged(text, chatData ?? {}, message).catch(err => {
     console.error(`${MODULE_ID} | language tag`, err);
-    refuse("unreachable", message);
+    refuse("unreachable", text);
   });
   return false;
 }
 
 /** The tagged line, end to end. Resolves to what happened: {kind} ("posted", "preview", "sent_on", or a refusal kind). */
-export async function handleTagged(message, chatData = {}) {
+export async function handleTagged(message, chatData = {}, raw = message) {
+  // message: the plain line; raw: as the chat box sent it (HTML on v14), what a line that isn't a tag is sent on as.
   const parts = chatBody(message);
   if (!parts) return {kind: "ignored"};
   if (!services.link().linked) {
     const {tag} = splitTail(parts.body, languageTable());
     if (tag?.common) { sendOn(parts.prefix + splitTail(parts.body, languageTable()).head.trimEnd()); return {kind: "sent_on"}; }
-    if (!tag) { sendOn(message); return {kind: "sent_on"}; }
+    if (!tag) { sendOn(raw); return {kind: "sent_on"}; }
     return refuse("needs_link", message);
   }
   if (!(await loadLanguages())) return refuse("unreachable", message);
   const table = languageTable();
   const {head, tag} = splitTail(parts.body, table);
-  if (!tag) { sendOn(message); return {kind: "sent_on"}; }
+  if (!tag) { sendOn(raw); return {kind: "sent_on"}; }
   if (tag.common) {
     if (!commonHinted) { commonHinted = true; services.notify("info", "Lang.CommonHint"); }
     sendOn(parts.prefix + head.trimEnd());
@@ -151,7 +162,7 @@ export async function handleTagged(message, chatData = {}) {
   const name = displayName(table, language);
   if (!inService(table, language)) return refuse("unknown_language", message, {name});
   const english = head.trim();
-  if (!english) { sendOn(message); return {kind: "sent_on"}; }
+  if (!english) { sendOn(raw); return {kind: "sent_on"}; }
   if (english.length > MAX_ENGLISH) return refuse("too_long", message, {limit: MAX_ENGLISH});
   const speaker = chatData.speaker ?? globalThis.ChatMessage?.getSpeaker?.() ?? {};
   const actor = speakerActor(speaker);
@@ -163,7 +174,7 @@ export async function handleTagged(message, chatData = {}) {
   if (!key || !worldId()) return refuse("needs_link", message);
   const out = await translateLine({text: english, language, key, worldId: worldId(), fetchFn: langDeps.fetchFn,
     baseUrl: langDeps.baseUrl});
-  if (out.kind === "empty") { sendOn(message); return {kind: "sent_on"}; }
+  if (out.kind === "empty") { sendOn(raw); return {kind: "sent_on"}; }
   if (out.kind !== "ok") return refuse(out.kind, message, {name, limit: MAX_ENGLISH});
   if (out.missing.length) {
     await postPreview({english, language, name, speaker, out});

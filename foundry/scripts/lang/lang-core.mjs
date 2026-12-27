@@ -121,6 +121,23 @@ export function looksTagged(text) {
   return LANG_TAIL_RE.test(String(text ?? ""));
 }
 
+/**
+ * The chat box's line as plain text. VTT v14's chat box is a rich-text editor, so the hook gets HTML ("<p>Hi | goblin</p>"); older
+ * versions give the typed text. Paragraphs and <br> become line breaks, the common entities are decoded, and any other markup (bold,
+ * links) is kept as typed. A line that isn't wrapped in <p> is returned unchanged.
+ */
+export function plainChat(message) {
+  const s = String(message ?? "");
+  if (!/^\s*<p[\s>]/i.test(s)) return s;
+  return s.trim()
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>\s*<p[^>]*>/gi, "\n")
+    .replace(/^<p[^>]*>/i, "")
+    .replace(/<\/p>$/i, "")
+    .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
 /** A chat line the hook may take: plain text, or `/ic text`. {prefix, body} or null for any other chat command. */
 export function chatBody(message) {
   const s = String(message ?? "");
