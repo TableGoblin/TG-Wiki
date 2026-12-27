@@ -13,7 +13,7 @@ import {TOWNS_TOOL} from "./apps/towns-tab.mjs";
 import {openTreasure, rollAndSavePlan} from "./apps/treasure.mjs";
 import {TREASURE_TOOL} from "./apps/treasure-tab.mjs";
 import {TOKENS_TOOL} from "./apps/tokens-tab.mjs";
-import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
+import {DEFAULT_API_BASE, MODULE_ID, SHOW_DEVELOPER_SETTING, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
@@ -136,6 +136,13 @@ Hooks.once("init", () => {
     type: Object,
     default: {},
   });
+  game.settings.register(MODULE_ID, SHOW_DEVELOPER_SETTING, {
+    scope: scopes.CLIENT ?? "client",        // this browser only: shows the General tab's Developer section (README, Development)
+    config: false,
+    type: Boolean,
+    default: false,
+    onChange: () => foundry.applications?.instances?.get?.("tgt-settings")?.render?.(),
+  });
   registerLinkSettings({onWorldChange: () => ui.controls?.render(), onClientChange: () => ui.controls?.render()});
   game.settings.registerMenu(MODULE_ID, PANEL_MENU_KEY, {
     name: "TGT.Settings.MenuName",
@@ -174,6 +181,7 @@ Hooks.once("init", () => {
     },
     notify,
     link: () => currentLink(),
+    showDeveloper: () => !!game.settings.get(MODULE_ID, SHOW_DEVELOPER_SETTING),
   });
   if (system) {
     registerTool({...GM_SCREEN_TOOL, open: openGmScreen});

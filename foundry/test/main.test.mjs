@@ -11,14 +11,25 @@ export const W = await createFakeWorld({system: "pf2e", role: 4, stage});
 const ID = "pf2e-table-goblin-tools";
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-test("init registers the hidden world config, active town, treasure plans, migrations and table link, one per-user view state, the link's two client settings, ONE settings button and a keybinding", () => {
-  eq([...W.settings.keys()].sort(), [`${ID}.activeTown`, `${ID}.config`, `${ID}.linkKeys`, `${ID}.linkStatus`, `${ID}.migrations`, `${ID}.tableLink`,
-    `${ID}.treasurePlans`, `${ID}.viewState`]);
+test("init registers the hidden world config, active town, treasure plans, migrations and table link, one per-user view state, the link's two client settings, the hidden showDeveloper client setting, ONE settings button and a keybinding", () => {
+  eq([...W.settings.keys()].sort(), [`${ID}.activeTown`, `${ID}.config`, `${ID}.linkKeys`, `${ID}.linkStatus`, `${ID}.migrations`, `${ID}.showDeveloper`,
+    `${ID}.tableLink`, `${ID}.treasurePlans`, `${ID}.viewState`]);
   for (const cfg of W.settings.values()) eq(cfg.config, false, "no loose settings in the list");
   eq(W.settings.get(`${ID}.config`).scope, "world");
   eq(W.settings.get(`${ID}.viewState`).scope, "user");
+  eq(W.settings.get(`${ID}.showDeveloper`).scope, "client");
+  eq(W.settings.get(`${ID}.showDeveloper`).default, false);
   eq([...W.menus.keys()], [`${ID}.panel`]);
   assert(W.keybindings.has(`${ID}.openGmScreen`));
+});
+
+test("the hidden showDeveloper setting: off by default, on from the console (game.settings.set)", async () => {
+  const {services} = await import("../scripts/services.mjs");
+  eq(services.showDeveloper(), false);
+  await game.settings.set(ID, "showDeveloper", true);
+  eq(services.showDeveloper(), true);
+  await game.settings.set(ID, "showDeveloper", false);
+  eq(services.showDeveloper(), false);
 });
 
 test("the api: tools, system, data, open", async () => {

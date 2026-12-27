@@ -3,15 +3,15 @@
 import {GM_SCREEN_TOOL} from "../scripts/apps/gm-screen-tab.mjs";
 import {ROLES} from "../scripts/constants.mjs";
 import {defaultConfig, migrateConfig} from "../scripts/settings/config.mjs";
-import {applyCoreForm, panelTabs, readForm, renderPanel} from "../scripts/settings/panel-views.mjs";
+import {applyCoreForm, panelTabs, readForm, renderPanel, showDeveloperSection} from "../scripts/settings/panel-views.mjs";
 import {_resetRegistry, orderedTools, registerTool} from "../scripts/settings/registry.mjs";
 import {services, setServices} from "../scripts/services.mjs";
 import {t} from "../scripts/util/i18n.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
-function vm(config = defaultConfig(), canSave = true) {
+function vm(config = defaultConfig(), canSave = true, showDeveloper = false) {
   const tools = [GM_SCREEN_TOOL];
-  return {config, tools, canSave, active: "general", tabs: panelTabs(tools, t), dataRows: [], siteIndex: null, system: "pf2e",
+  return {config, tools, canSave, showDeveloper, active: "general", tabs: panelTabs(tools, t), dataRows: [], siteIndex: null, system: "pf2e",
     systemTitle: "Pathfinder Second Edition", storageKind: "indexeddb",
     toolPanels: {"gm-screen": GM_SCREEN_TOOL.renderTab(config, {canSave})}};
 }
@@ -41,7 +41,7 @@ test("Permissions grid: a row for the window and each tool, the GM column fixed 
 });
 
 test("reading the form back: roles, developer address, the GM Screen's post mode", () => {
-  const f = form(renderPanel(vm(), t));
+  const f = form(renderPanel(vm(defaultConfig(), true, true), t));
   f.querySelector('input[name="access.gm-screen.1"]').checked = true;
   f.querySelector('input[name="access.config.3"]').checked = true;
   f.querySelector('input[name="general.developer"]').checked = true;
@@ -56,6 +56,27 @@ test("reading the form back: roles, developer address, the GM Screen's post mode
   eq(saved.access.config, [3, 4]);
   eq(saved.general, {developer: true, apiBase: "http://127.0.0.1:8765/api/v1/", hotbarMacro: false}, "the hotbar macro can be turned off");
   eq(saved["gm-screen"].postMode, "public");
+});
+
+test("the Developer section is hidden unless the showDeveloper setting is on or developer mode already is", () => {
+  const hidden = form(renderPanel(vm(), t));
+  assert(!hidden.querySelector('input[name="general.developer"]') && !hidden.querySelector('input[name="general.apiBase"]'), "hidden by default");
+  assert(!hidden.querySelector(".tgt-developer") && ![...hidden.querySelectorAll("legend")].some(l => l.textContent === t("Settings.Developer.Legend")));
+  const shown = form(renderPanel(vm(defaultConfig(), true, true), t));
+  assert(shown.querySelector(".tgt-developer") && shown.querySelector('input[name="general.developer"]'), "shown with the setting on");
+  eq(showDeveloperSection(defaultConfig(), false), false);
+  eq(showDeveloperSection(defaultConfig(), true), true);
+  const on = migrateConfig({general: {developer: true, apiBase: "http://127.0.0.1:8765/api/v1/"}});
+  eq(showDeveloperSection(on, false), true, "developer mode already on: still shown, so it can be turned off");
+  eq(showDeveloperSection(null, undefined), false);
+});
+
+test("saving with the Developer section hidden keeps developer mode and the address as they were", () => {
+  const before = migrateConfig({general: {developer: false, apiBase: "http://127.0.0.1:8765/api/v1/", hotbarMacro: true}});
+  const f = form(renderPanel(vm(before), t));
+  f.querySelector('input[name="general.hotbarMacro"]').checked = false;
+  const saved = migrateConfig(applyCoreForm(before, readForm(f), [GM_SCREEN_TOOL]));
+  eq(saved.general, {developer: false, apiBase: "http://127.0.0.1:8765/api/v1/", hotbarMacro: false});
 });
 
 test("read-only for a user who can't save: no Save button, inputs disabled", () => {
@@ -98,7 +119,12 @@ test("the window through the stub: opens for allowed roles only, tabs switch, Sa
   config.access.config = [3, 4];
   const ok = await new TGSettingsPanel().render({force: true});
   assert(ok.element, "allowed now");
+  assert(!ok.element.querySelector('input[name="general.developer"]'), "no Developer section without the setting");
   await ok.close();
+  setServices({showDeveloper: () => true});
+  const dev = await new TGSettingsPanel().render({force: true});
+  assert(dev.element.querySelector('input[name="general.developer"]'), "the hidden setting shows it");
+  await dev.close();
   _resetRegistry();
   for (const tool of kept) registerTool(tool);
   setServices(savedServices);

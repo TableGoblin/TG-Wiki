@@ -10,6 +10,10 @@ export const SYSTEMS = Object.freeze(["pf2e", "sf2e"]);
 export const TOOL_TABS = Object.freeze(["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure", "creature-tokens", "npc"]);
 
 /** The site data API. A world setting may point it at a local dev server (developer mode). */
+/** Hidden client setting: shows the General tab's Developer section (developer mode + site data address). Off by default; turned on
+ *  from the browser console only (README, Development). The section also shows while developer mode is already on. */
+export const SHOW_DEVELOPER_SETTING = "showDeveloper";
+
 export const DEFAULT_API_BASE = "https://tablegoblin.com/api/v1/";
 
 /** Table Goblin's translator service (Cloud Run `tablegoblin-translator`, the same address docs/translator.html calls). The campaign

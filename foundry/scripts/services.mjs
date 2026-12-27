@@ -11,6 +11,7 @@
 //   getViewState(kind)       per-user view state object (e.g. "gm-screen:pf2e")
 //   setViewState(kind, s)    Promise
 //   notify(level, key, data) a ui notification (level: info | warn | error)
+//   showDeveloper() boolean: the hidden client setting that shows the General tab's Developer section
 //   link()          the campaign link the gates use: {linked, premium: {character_builder, item_builder, npc_builder}, checkedAt, expired}
 
 export const services = {
@@ -25,6 +26,7 @@ export const services = {
   getViewState: () => ({}),
   setViewState: async () => {},
   notify: () => {},
+  showDeveloper: () => false,
   link: () => ({linked: false, premium: {}, checkedAt: null, expired: false}),
 };
 

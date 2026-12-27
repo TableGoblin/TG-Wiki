@@ -8,7 +8,7 @@ import {checkLink, clientCache, clientKey, currentLink, linkDeps, saveKey, unlin
 import {services} from "../services.mjs";
 import {t} from "../util/i18n.mjs";
 import {canAccess, migrateConfig} from "./config.mjs";
-import {applyCoreForm, panelTabs, readForm, renderPanel} from "./panel-views.mjs";
+import {applyCoreForm, panelTabs, readForm, renderPanel, showDeveloperSection} from "./panel-views.mjs";
 import {getTool, orderedTools} from "./registry.mjs";
 
 const {ApplicationV2} = foundry.applications.api;
@@ -80,6 +80,7 @@ export class TGSettingsPanel extends ApplicationV2 {
       systemTitle: services.systemTitle ?? services.system,
       storageKind: services.data?.storageKind ?? "memory",
       apiHost: hostOf(services.data?.apiBase),
+      showDeveloper: showDeveloperSection(config, services.showDeveloper?.()),
     };
   }
 

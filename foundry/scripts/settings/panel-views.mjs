@@ -59,6 +59,12 @@ export function renderLocked(reason, t) {
     + `<div class="tgt-buttons"><button type="button" data-action="tgTab" data-tab="general">${esc(t("Link.OpenGeneral"))}</button></div>`;
 }
 
+/** The Developer section shows only with the hidden showDeveloper client setting on, or while developer mode is already on (so nobody
+ *  is stuck on another address with no way to turn it off). Pure. */
+export function showDeveloperSection(config, setting) {
+  return !!setting || !!config?.general?.developer;
+}
+
 const SOURCE_KEYS = {site: "Settings.Data.FromSite", saved: "Settings.Data.FromSaved", bundled: "Settings.Data.FromBundled"};
 
 export function renderGeneral(vm, t) {
@@ -86,7 +92,11 @@ export function renderGeneral(vm, t) {
     + `<label class="tgt-check"><input type="checkbox" name="general.hotbarMacro"${vm.config.general.hotbarMacro !== false ? " checked" : ""}${vm.canSave ? "" : " disabled"}> ${esc(t("Settings.Quick.Hotbar"))}</label>`
     + `<p class="hint">${esc(t("Settings.Quick.HotbarHint"))}</p>`
     + `</fieldset>`
-    + `<fieldset><legend>${esc(t("Settings.Developer.Legend"))}</legend>`
+    + (vm.showDeveloper ? renderDeveloper(vm, t) : "");
+}
+
+function renderDeveloper(vm, t) {
+  return `<fieldset class="tgt-developer"><legend>${esc(t("Settings.Developer.Legend"))}</legend>`
     + `<label class="tgt-check"><input type="checkbox" name="general.developer"${vm.config.general.developer ? " checked" : ""}${vm.canSave ? "" : " disabled"}> ${esc(t("Settings.Developer.Enable"))}</label>`
     + `<div class="form-group tgt-dev${vm.config.general.developer ? "" : " tgt-hidden"}"><label>${esc(t("Settings.Developer.ApiBase"))}</label>`
     + `<input type="url" name="general.apiBase" value="${esc(vm.config.general.apiBase)}"${vm.canSave ? "" : " disabled"}>`

@@ -145,5 +145,8 @@ endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starf
 
 No build step: plain ES modules, loaded by Foundry as they are. Tests run in a browser: serve this folder over http (the bot
 repo's `tools/site_api_serve.py --directory <this folder> --port 8994` sends the right types and CORS) and open `test/index.html`;
-`test/preview.html` renders the windows with the bundled data outside Foundry. Releases: push a tag `module-vX.Y.Z`; the workflow
+`test/preview.html` renders the windows with the bundled data outside Foundry. The General tab's Developer section (developer mode
+and the site data address, for testing unpublished data) is hidden; to show it in one browser, run
+`game.settings.set("pf2e-table-goblin-tools", "showDeveloper", true)` in the console (`false` hides it again). It also shows while
+developer mode is already on. Releases: push a tag `module-vX.Y.Z`; the workflow
 runs `tools/build_release.py` and publishes `module.json` + `module.zip` on a GitHub Release.

@@ -13,6 +13,7 @@
 - **Privacy.** Nothing is sent unless a campaign is linked. When one is, the GM's browser sends the link key's check and the
   world's id to Table Goblin's translator service.
 - For later tools: a tool can need the link or a premium feature. Until it's met, the tool shows locked with a short reason.
+- The **Developer** section of the **General** tab is hidden. It's only for testing unpublished data.
 
 ## 0.7.0
 
