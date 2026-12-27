@@ -12,6 +12,13 @@ export const TOOL_TABS = Object.freeze(["gm-screen", "crit-cards", "trinkets", "
 /** The site data API. A world setting may point it at a local dev server (developer mode). */
 export const DEFAULT_API_BASE = "https://tablegoblin.com/api/v1/";
 
+/** Table Goblin's translator service (Cloud Run `tablegoblin-translator`, the same address docs/translator.html calls). The campaign
+ *  link's status check (/module/status) and, later, translation (/module/translate) go here, and only while a campaign is linked. */
+export const TRANSLATOR_SERVICE_URL = "https://tablegoblin-translator-80200350949.us-east1.run.app";
+
+/** How long the last link answer is trusted when the service can't be reached (owner answer 10: 3 days). */
+export const LINK_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
+
 /** Dataset schema versions this module's code understands (by dataset format). A newer one falls back to the bundled snapshot. */
 export const KNOWN_VERSIONS = Object.freeze({
   "tablegoblin-api": 1,

@@ -30,6 +30,13 @@
 .tgt-settings .tgt-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--tgt-line); flex: 0 0 auto; }
 .tgt-settings .tgt-tabs .item { padding: 4px 10px; border-radius: 6px 6px 0 0; cursor: pointer; text-decoration: none; }
 .tgt-settings .tgt-tabs .item.active { background: var(--tgt-panel); font-weight: bold; box-shadow: inset 0 -2px 0 var(--tgt-accent); }
+.tgt-settings .tgt-tabs .item.tgt-locked { opacity: 0.6; }
+.tgt-settings .tgt-link-status { margin: 4px 0; padding-left: 18px; }
+.tgt-settings .tgt-link-status li { margin: 2px 0; }
+.tgt-settings .tgt-link-status[data-link-state="linked"] li:first-child,
+.tgt-settings .tgt-link-status[data-link-state="premium"] li:first-child,
+.tgt-settings .tgt-link-status[data-link-state="world"] li:first-child { font-weight: bold; }
+.tgt-launcher .tgt-launcher-list button[disabled] { opacity: 0.6; cursor: not-allowed; }
 .tgt-settings .tgt-panels { flex: 1 1 auto; overflow-y: auto; padding: 2px 4px; }
 .tgt-settings .tgt-tab { display: none; }
 .tgt-settings .tgt-tab.active { display: block; }

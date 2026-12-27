@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0
+
+- **Campaign link.** A GM can link the world to their Table Goblin campaign in Discord. Get the key from your GM dashboard
+  (**Rules**, then **VTT link key**) and paste it on the new **Campaign link** part of the **General** tab. Linking is free.
+- **The key stays in your browser.** It is never saved in the world, so players can't see it. To use another computer, paste the
+  same key there too. **Unlink this browser** forgets it.
+- **Plain status.** The tab says whether you are linked, which premium features are available, or that the service can't be
+  reached. The link is checked when the world loads and when the settings window opens; **Check now** asks again. If the service
+  can't be reached, the last answer counts for 3 days.
+- **One campaign, one world.** If the key was used in another world, the link moves here and the tab tells you.
+- **Privacy.** Nothing is sent unless a campaign is linked. When one is, the GM's browser sends the link key's check and the
+  world's id to Table Goblin's translator service.
+- For later tools: a tool can need the link or a premium feature. Until it's met, the tool shows locked with a short reason.
+
 ## 0.7.0
 
 - **Creature tokens have moved** to their own free module, **Table Goblin Creature Tokens**, so this module fits Foundry's listing

@@ -3,6 +3,8 @@
 
 import {MODULE_ID} from "../constants.mjs";
 import {footerHTML} from "../foundry/docs.mjs";
+import {maskKey, statusLines} from "../link/link-core.mjs";
+import {checkLink, clientCache, clientKey, currentLink, linkDeps, saveKey, unlink} from "../link/link-state.mjs";
 import {services} from "../services.mjs";
 import {t} from "../util/i18n.mjs";
 import {canAccess, migrateConfig} from "./config.mjs";
@@ -25,11 +27,17 @@ export class TGSettingsPanel extends ApplicationV2 {
       clearData: TGSettingsPanel.#onClear,
       openTool: TGSettingsPanel.#onOpenTool,
       toolAction: TGSettingsPanel.#onToolAction,
+      linkSave: TGSettingsPanel.#onLinkSave,
+      linkCheck: TGSettingsPanel.#onLinkCheck,
+      linkUnlink: TGSettingsPanel.#onLinkUnlink,
     },
   };
 
   /** The tab shown; kept across re-renders. */
   activeTab = "general";
+
+  /** The link check made when the window opens (once per window). */
+  #openCheck = null;
 
   _canRender(options) {
     if (!canAccess(services.getConfig(), "config", services.userRole())) {
@@ -55,6 +63,9 @@ export class TGSettingsPanel extends ApplicationV2 {
       return {name, revision: l?.revision ?? s?.revision ?? siteIndex?.datasets?.[name]?.revision ?? null,
         source: l?.source ?? (s ? "saved" : null), date: l?.date ?? s?.date ?? null};
     });
+    if (!this.#openCheck && services.isGM() && clientKey()) {
+      this.#openCheck = checkLink().then(result => { if (result && this.element) this.render(); }).catch(err => console.warn(`${MODULE_ID} | link check`, err));
+    }
     const ctx = {config, tools, canSave: services.canSaveConfig(), system: services.system};
     const toolPanels = {};
     for (const tool of tools) {
@@ -63,7 +74,8 @@ export class TGSettingsPanel extends ApplicationV2 {
     }
     return {
       ...ctx, toolPanels, dataRows, siteIndex,
-      tabs: panelTabs(tools, t),
+      tabs: panelTabs(tools, t, services.link()),
+      link: linkView(),
       active: this.activeTab,
       systemTitle: services.systemTitle ?? services.system,
       storageKind: services.data?.storageKind ?? "memory",
@@ -81,6 +93,11 @@ export class TGSettingsPanel extends ApplicationV2 {
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    this.element.querySelector("[data-link-key]")?.addEventListener("keydown", ev => {
+      if (ev.key !== "Enter") return;
+      ev.preventDefault();                                  // Enter links the key; it never submits the settings form
+      this.element.querySelector('[data-action="linkSave"]')?.click();
+    });
     const dev = this.element.querySelector('input[name="general.developer"]');
     dev?.addEventListener("change", () => this.element.querySelector(".tgt-dev")?.classList.toggle("tgt-hidden", !dev.checked));
   }
@@ -122,6 +139,30 @@ export class TGSettingsPanel extends ApplicationV2 {
     }
   }
 
+  static async #onLinkSave(event) {
+    event?.preventDefault?.();
+    const input = this.element?.querySelector("[data-link-key]");
+    const out = await saveKey(input?.value ?? "");
+    if (!out.ok) return services.notify("warn", out.reason);
+    if (input) input.value = "";
+    services.notify("info", "Link.Saved");
+    if (out.result?.kind === "linked" && out.result.worldChanged) services.notify("info", "Link.Moved");
+    this.render();
+  }
+
+  static async #onLinkCheck(event) {
+    event?.preventDefault?.();
+    await checkLink({force: true});
+    this.render();
+  }
+
+  static async #onLinkUnlink(event) {
+    event?.preventDefault?.();
+    await unlink();
+    services.notify("info", "Link.Unlinked");
+    this.render();
+  }
+
   static async #onSubmit(event, form) {
     if (!services.canSaveConfig()) return services.notify("warn", "Settings.ReadOnly");
     const values = readForm(form);
@@ -133,6 +174,26 @@ export class TGSettingsPanel extends ApplicationV2 {
     services.notify("info", "Settings.Saved");
     this.render();
   }
+}
+
+/** The General tab's link fieldset: this browser's key and answer (GMs), or the world's link (everyone else). */
+export function linkView() {
+  const isGM = services.isGM();
+  const key = clientKey();
+  const now = linkDeps.now();
+  let state;
+  let lines;
+  if (isGM && key) {
+    const view = statusLines(clientCache(), now, ms => new Date(ms).toLocaleString(), f => t(`Link.Feature.${f}`));
+    state = view.state;
+    lines = view.lines.map(l => t(l.key, l.data));
+  } else {
+    const world = currentLink(now);
+    state = world.linked ? "world" : "none";
+    lines = [t(isGM ? "Link.State.None" : world.linked ? "Link.WorldLinked" : "Link.WorldNotLinked")];
+    if (isGM && world.linked) lines.push(t("Link.LinkedElsewhere"));
+  }
+  return {isGM, hasKey: !!key, masked: maskKey(key), state, lines};
 }
 
 function hostOf(url) {

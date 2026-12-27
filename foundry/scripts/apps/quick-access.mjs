@@ -7,7 +7,7 @@ import {MODULE_ID} from "../constants.mjs";
 import {footerHTML} from "../foundry/docs.mjs";
 import {canAccess} from "../settings/config.mjs";
 import {TGSettingsPanel} from "../settings/panel.mjs";
-import {getTool, orderedTools} from "../settings/registry.mjs";
+import {getTool, orderedTools, toolGate} from "../settings/registry.mjs";
 import {services} from "../services.mjs";
 import {esc} from "../util/html.mjs";
 import {t} from "../util/i18n.mjs";
@@ -31,18 +31,25 @@ export function openSettings(tab = null) {
   return app.render({force: true});
 }
 
-/** Open a tool: its window, or (a tool without one) its settings tab. */
+/** Open a tool: its window, or (a tool without one) its settings tab. A tool whose link need isn't met says why instead. */
 export function launchTool(id) {
   const tool = getTool(id);
   if (!tool) return null;
+  const gate = toolGate(tool, services.link());
+  if (gate) {
+    services.notify("warn", gate.reason);
+    return null;
+  }
   return tool.open ? tool.open() : openSettings(id);
 }
 
-/** The entries the group and the launcher show: every tool this world offers that the role may use, then the settings window. */
+/** The entries the group and the launcher show: every tool this world offers that the role may use, then the settings window.
+ *  locked: the i18n key of why a tool can't be used yet (its link need isn't met); it still shows, disabled. */
 export function quickEntries(role = services.userRole()) {
   const config = services.getConfig();
+  const link = services.link();
   const tools = orderedTools(services.system).filter(tool => !tool.notice && canAccess(config, tool.id, role))
-    .map(tool => ({id: tool.id, label: tool.label, icon: tool.icon}));
+    .map(tool => ({id: tool.id, label: tool.label, icon: tool.icon, locked: toolGate(tool, link)?.reason ?? null}));
   if (canAccess(config, "config", role)) tools.push({id: "settings", label: "Quick.Settings", icon: "fa-solid fa-gear"});
   return tools;
 }
@@ -59,7 +66,7 @@ export function addControlGroup(controls) {
     tools[`tgt-q-${e.id}`] = {
       name: `tgt-q-${e.id}`,
       title: `TGT.${e.label}`,
-      icon: e.icon,
+      icon: e.locked ? "fa-solid fa-lock" : e.icon,
       order: i,
       button: true,
       onChange: () => runEntry(e.id),
@@ -107,7 +114,10 @@ export class TGLauncher extends ApplicationV2 {
 export function renderLauncher(entries) {
   if (!entries.length) return `<p class="tgt-hint">${esc(t("Quick.Nothing"))}</p>`;
   return `<div class="tgt-launcher-list">`
-    + entries.map(e => `<button type="button" data-action="launch" data-tool="${esc(e.id)}"><i class="${esc(e.icon)}" inert></i> ${esc(t(e.label))}</button>`).join("")
+    + entries.map(e => (e.locked
+      ? `<button type="button" disabled data-tool="${esc(e.id)}" title="${esc(t(e.locked))}"><i class="fa-solid fa-lock" inert></i> ${esc(t(e.label))}`
+        + ` <span class="tgt-hint">${esc(t(e.locked))}</span></button>`
+      : `<button type="button" data-action="launch" data-tool="${esc(e.id)}"><i class="${esc(e.icon)}" inert></i> ${esc(t(e.label))}</button>`)).join("")
     + `</div>`;
 }
 
