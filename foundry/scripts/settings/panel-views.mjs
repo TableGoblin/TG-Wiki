@@ -3,6 +3,7 @@
 
 import {ROLE_LIST, ROLES} from "../constants.mjs";
 import {esc} from "../util/html.mjs";
+import {toolGate} from "./registry.mjs";
 
 /** Flat {name: value} of a form's named controls (checkboxes -> boolean). Works on any HTMLFormElement. */
 export function readForm(form) {
@@ -16,13 +17,46 @@ export function readForm(form) {
   return out;
 }
 
-/** The tabs: [{id, label, icon}] -- general and permissions first, then the tools (already ordered and system-filtered). */
-export function panelTabs(tools, t) {
+/** The tabs: [{id, label, icon, locked?}] -- general and permissions first, then the tools (already ordered and system-filtered).
+ *  `link` (the current campaign link) locks a tool whose `needs` isn't met: locked = the reason's text. */
+export function panelTabs(tools, t, link = null) {
   return [
     {id: "general", label: t("Settings.Tabs.General"), icon: "fa-solid fa-gear"},
     {id: "access", label: t("Settings.Tabs.Access"), icon: "fa-solid fa-user-lock"},
-    ...tools.map(tool => ({id: tool.id, label: t(tool.label), icon: tool.icon})),
+    ...tools.map(tool => {
+      const gate = toolGate(tool, link);
+      return {id: tool.id, label: t(tool.label), icon: tool.icon, ...(gate ? {locked: t(gate.reason)} : {})};
+    }),
   ];
+}
+
+/** The campaign link fieldset. vm.link: {isGM, hasKey, masked, state, lines: [text]} (panel.mjs builds it). */
+export function renderLink(link, t) {
+  if (!link) return "";
+  const lines = link.lines.map(text => `<li>${esc(text)}</li>`).join("");
+  let body = `<p class="tgt-hint">${esc(t("Link.Intro"))}</p>`
+    + `<ul class="tgt-link-status" data-link-state="${esc(link.state)}">${lines}</ul>`;
+  if (link.isGM) {
+    body += (link.hasKey ? `<p class="tgt-hint tgt-link-key-shown">${esc(t("Link.KeyShown", {masked: link.masked}))}</p>` : "")
+      + `<div class="form-group"><label for="tgt-link-key">${esc(t(link.hasKey ? "Link.KeyLabelNew" : "Link.KeyLabel"))}</label>`
+      + `<input type="password" id="tgt-link-key" data-link-key autocomplete="off" spellcheck="false" placeholder="TGK-..."></div>`
+      + `<p class="hint">${esc(t("Link.Where"))}</p>`
+      + `<p class="hint">${esc(t("Link.KeyHint"))}</p>`
+      + `<div class="tgt-buttons"><button type="button" data-action="linkSave"><i class="fa-solid fa-link" inert></i> ${esc(t("Link.Save"))}</button>`
+      + (link.hasKey
+        ? `<button type="button" data-action="linkCheck"><i class="fa-solid fa-rotate" inert></i> ${esc(t("Link.Check"))}</button>`
+          + `<button type="button" data-action="linkUnlink"><i class="fa-solid fa-link-slash" inert></i> ${esc(t("Link.Unlink"))}</button>`
+        : "")
+      + `</div>`;
+  }
+  body += `<p class="tgt-hint">${esc(t("Link.Privacy"))}</p>`;
+  return `<fieldset class="tgt-link"><legend>${esc(t("Link.Legend"))}</legend>${body}</fieldset>`;
+}
+
+/** A locked tool's tab: the reason and a way to the link. */
+export function renderLocked(reason, t) {
+  return `<p class="tgt-lede tgt-locked-reason"><i class="fa-solid fa-lock" inert></i> ${esc(reason)}</p>`
+    + `<div class="tgt-buttons"><button type="button" data-action="tgTab" data-tab="general">${esc(t("Link.OpenGeneral"))}</button></div>`;
 }
 
 const SOURCE_KEYS = {site: "Settings.Data.FromSite", saved: "Settings.Data.FromSaved", bundled: "Settings.Data.FromBundled"};
@@ -38,6 +72,7 @@ export function renderGeneral(vm, t) {
     : t("Settings.Data.SiteDown", {host});
   return `<p class="tgt-lede">${esc(t("Settings.General.Intro"))}</p>`
     + `<p class="tgt-system">${vm.system ? esc(t("Settings.General.System", {system: vm.systemTitle})) : esc(t("Settings.General.NoSystem"))}</p>`
+    + renderLink(vm.link, t)
     + `<fieldset><legend>${esc(t("Settings.Data.Legend"))}</legend>`
     + `<p class="tgt-hint">${esc(siteLine)} ${esc(t("Settings.Data.Privacy"))}</p>`
     + `<table class="tgt-table"><thead><tr><th>${esc(t("Settings.Data.Dataset"))}</th><th>${esc(t("Settings.Data.Revision"))}</th>`
@@ -78,15 +113,18 @@ export function renderAccess(vm, t) {
     + `<p class="tgt-hint">${esc(t("Settings.Access.SaveNeeds"))}</p>`;
 }
 
-/** The whole window body. vm: {tabs, active, config, tools, toolPanels: {id: html}, dataRows, siteIndex, system, systemTitle, canSave, storageKind} */
+/** The whole window body. vm: {tabs, active, config, tools, toolPanels: {id: html}, dataRows, siteIndex, system, systemTitle, canSave, storageKind,
+ *  link} */
 export function renderPanel(vm, t, footer = "") {
-  const nav = vm.tabs.map(tab => `<a class="item${tab.id === vm.active ? " active" : ""}" data-action="tgTab" data-tab="${esc(tab.id)}">`
-    + `<i class="${esc(tab.icon)}" inert></i> ${esc(tab.label)}</a>`).join("");
+  const nav = vm.tabs.map(tab => `<a class="item${tab.id === vm.active ? " active" : ""}${tab.locked ? " tgt-locked" : ""}" data-action="tgTab" data-tab="${esc(tab.id)}"`
+    + `${tab.locked ? ` title="${esc(tab.locked)}" aria-disabled="true"` : ""}>`
+    + `<i class="${esc(tab.locked ? "fa-solid fa-lock" : tab.icon)}" inert></i> ${esc(tab.label)}</a>`).join("");
+  const locked = Object.fromEntries(vm.tabs.filter(tab => tab.locked).map(tab => [tab.id, tab.locked]));
   const panel = (id, html) => `<section class="tab tgt-tab${id === vm.active ? " active" : ""}" data-tab="${esc(id)}">${html}</section>`;
   const panels = [
     panel("general", renderGeneral(vm, t)),
     panel("access", renderAccess(vm, t)),
-    ...vm.tools.map(tool => panel(tool.id, vm.toolPanels[tool.id] ?? "")),
+    ...vm.tools.map(tool => panel(tool.id, locked[tool.id] ? renderLocked(locked[tool.id], t) : vm.toolPanels[tool.id] ?? "")),
   ].join("");
   const save = vm.canSave
     ? `<button type="submit" class="tgt-save"><i class="fa-solid fa-floppy-disk" inert></i> ${esc(t("Settings.Save"))}</button>`

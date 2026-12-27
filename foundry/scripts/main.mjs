@@ -1,5 +1,5 @@
 // PF2e Table Goblin Tools -- entry point. Registers the settings (one world `config`, one per-user `viewState`, the world's active
-// town and the one-time migrations), the single settings window, the tools, a keybinding, the scene-control buttons (the "Table
+// town and the one-time migrations, the campaign link's client key / status and world table key), the single settings window, the tools, a keybinding, the scene-control buttons (the "Table
 // Goblin" group for GMs) and the hotbar macro, and exposes game.modules.get("pf2e-table-goblin-tools").api. Targets Foundry v14
 // (works on v13: only APIs common to both are used -- ApplicationV2, the record-shaped scene controls, "user" scoped settings).
 
@@ -17,11 +17,12 @@ import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
+import {currentLink, linkOnReady, registerLinkSettings} from "./link/link-state.mjs";
 import {encounterOn, forActor, installLootHooks, toggleEncounter} from "./loot/loot-drops.mjs";
 import {PARTS_ID, TRINKETS_ID} from "./loot/loot-rules.mjs";
 import {canAccess, effectiveApiBase, migrateConfig} from "./settings/config.mjs";
 import {PANEL_MENU_ID, PANEL_MENU_KEY, TGSettingsPanel} from "./settings/panel.mjs";
-import {getTool, orderedTools, registerTool} from "./settings/registry.mjs";
+import {getTool, orderedTools, registerTool, toolGate} from "./settings/registry.mjs";
 import {services, setServices} from "./services.mjs";
 import {ACTIVE_SETTING, MIGRATION_SETTING, activateTown, activeTown, deactivateTown, installTownHooks, migrateWorld, restockMerchant,
   restockTown} from "./towns/town-state.mjs";
@@ -66,6 +67,8 @@ function openTool(id) {
   if (id === "settings") return openSettings();
   const tool = getTool(id);
   if (!tool) return notify("warn", "Errors.UnknownTool", {tool: id});
+  const gate = toolGate(tool, services.link());
+  if (gate) return notify("warn", gate.reason);         // a tool that needs the campaign link (or a premium flag) says why
   if (!tool.open) {                                     // a tool with no window (crit cards): its settings tab
     if (!canAccess(getConfig(), id, services.userRole())) return notify("warn", "Errors.NoToolAccess", {tool: t(tool.label)});
     return openSettings(id);
@@ -133,6 +136,7 @@ Hooks.once("init", () => {
     type: Object,
     default: {},
   });
+  registerLinkSettings({onWorldChange: () => ui.controls?.render(), onClientChange: () => ui.controls?.render()});
   game.settings.registerMenu(MODULE_ID, PANEL_MENU_KEY, {
     name: "TGT.Settings.MenuName",
     label: "TGT.Settings.MenuLabel",
@@ -169,6 +173,7 @@ Hooks.once("init", () => {
       return game.settings.set(MODULE_ID, "viewState", all);
     },
     notify,
+    link: () => currentLink(),
   });
   if (system) {
     registerTool({...GM_SCREEN_TOOL, open: openGmScreen});
@@ -256,6 +261,8 @@ Hooks.once("ready", async () => {
   } catch (err) {
     console.error(`${MODULE_ID} | hotbar macro`, err);
   }
+  // The campaign link: a GM's browser with a key asks the translator service (nothing is sent without a key).
+  linkOnReady(notify).then(() => ui.controls?.render()).catch(err => console.error(`${MODULE_ID} | link check`, err));
 });
 
 // The "Table Goblin" control group (GMs): a button per tool and the settings window.
@@ -266,13 +273,15 @@ Hooks.on("getSceneControlButtons", controls => {
   if (!services.system || !controls?.tokens?.tools || Array.isArray(controls)) return;
   const config = getConfig();
   const role = services.userRole();
+  const link = services.link();
   let order = Object.keys(controls.tokens.tools).length;
   for (const tool of orderedTools(services.system)) {
     if (!tool.open) continue;
+    const locked = !!toolGate(tool, link);                // shown with a lock; a click says why (openTool)
     controls.tokens.tools[`tgt-${tool.id}`] = {
       name: `tgt-${tool.id}`,
       title: `TGT.${tool.label}`,
-      icon: tool.icon,
+      icon: locked ? "fa-solid fa-lock" : tool.icon,
       order: order++,
       button: true,
       visible: canAccess(config, tool.id, role),

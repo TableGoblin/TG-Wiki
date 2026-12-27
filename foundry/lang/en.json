@@ -10,7 +10,7 @@
         "Access": "Permissions"
       },
       "General": {
-        "Intro": "Table Goblin's free tools, inside Foundry. The rules data comes from tablegoblin.com and is saved in this browser, so the tools keep working offline.",
+        "Intro": "Table Goblin's tools, inside your VTT. The rules data comes from tablegoblin.com and is saved in this browser, so the tools keep working offline.",
         "System": "This world runs {system}; every tool follows it.",
         "NoSystem": "This world's game system isn't supported. Table Goblin Tools work in Pathfinder Second Edition and Starfinder Second Edition worlds."
       },
@@ -18,7 +18,7 @@
         "Legend": "Table Goblin data",
         "SiteOk": "{host} is reachable (data of {date}, {count} datasets).",
         "SiteDown": "{host} can't be reached right now; the tools use the saved or bundled data.",
-        "Privacy": "The module only downloads public files. It sends nothing about you, your world or your players, and needs no login.",
+        "Privacy": "The module downloads public files. It sends nothing about you or your players and needs no login. Only a linked campaign sends anything: see the campaign link above.",
         "Dataset": "Dataset",
         "Revision": "Revision",
         "Source": "Loaded from",
@@ -429,6 +429,51 @@
     "Tokens": {
       "Title": "Creature tokens",
       "Moved": "Looking for creature tokens? They've moved to a separate Table Goblin module so this module fits Foundry's listing guidelines. Grab it from the Table Goblin site!"
+    },
+    "Link": {
+      "Legend": "Table Goblin campaign link",
+      "Intro": "Link this world to your Table Goblin campaign in Discord. Linking is free. Premium tools need a premium campaign.",
+      "Where": "Get the key in Discord: open your GM dashboard, then Rules, then VTT link key.",
+      "KeyLabel": "Link key",
+      "KeyLabelNew": "New link key",
+      "KeyHint": "The key stays in this browser only. It is never saved in the world, so players can't see it. To use another computer, paste the same key there too.",
+      "KeyShown": "This browser has the key {masked}.",
+      "Save": "Link this browser",
+      "Check": "Check now",
+      "Unlink": "Unlink this browser",
+      "Saved": "Link key saved in this browser.",
+      "Unlinked": "This browser is unlinked. Its key is gone.",
+      "BadKey": "That isn't a link key. A link key starts with TGK- and has 26 more letters and numbers.",
+      "GmOnly": "Only a GM can link a campaign.",
+      "NoWorld": "Open a world first.",
+      "State": {
+        "None": "Not linked. This browser has no link key.",
+        "Checking": "Checking the link...",
+        "NoAnswer": "Not linked yet. The Table Goblin service hasn't answered.",
+        "NotLinked": "Not linked. Table Goblin doesn't know this key. It may have been replaced or removed. Make a new key on your GM dashboard.",
+        "Linked": "Linked to your Table Goblin campaign. No premium features yet.",
+        "Premium": "Linked. Premium features available: {list}.",
+        "Expired": "Not linked right now. The Table Goblin service hasn't answered for more than 3 days."
+      },
+      "Feature": {
+        "character_builder": "Character builder",
+        "item_builder": "Item builder",
+        "npc_builder": "NPC builder"
+      },
+      "Unreachable": "Can't reach the Table Goblin service. Using the last answer, from {date}.",
+      "UnreachableNoAnswer": "Can't reach the Table Goblin service. Try again later.",
+      "Busy": "Too many tries from this network. Wait ten minutes, then check again.",
+      "Moved": "This link moved here from another world. The other world is no longer linked.",
+      "NotLinkedNotice": "Table Goblin doesn't know this browser's link key anymore. Make a new key on your GM dashboard.",
+      "WorldLinked": "This world is linked to a Table Goblin campaign.",
+      "WorldNotLinked": "This world isn't linked to a Table Goblin campaign.",
+      "LinkedElsewhere": "This world is linked from another GM's browser. Paste the key here to manage the link from this browser too.",
+      "Privacy": "When a campaign is linked, a GM's browser sends the link key's check and this world's id to Table Goblin's translator service. Nothing is sent when no campaign is linked.",
+      "Needs": {
+        "Link": "Link your Discord campaign to use this.",
+        "Premium": "This is a premium feature and requires a subscription."
+      },
+      "OpenGeneral": "Go to the campaign link"
     }
   }
 }

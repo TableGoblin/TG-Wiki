@@ -63,6 +63,22 @@ brings the web tools to your table. Questions, ideas, bugs: [join the Table Gobl
 
 More tools follow (NPC import).
 
+## Campaign link
+
+A GM can link the world to their Table Goblin campaign in Discord. Linking is free; premium tools (coming later) will need a
+premium campaign, and a tool that needs the link shows locked with a short reason until then.
+
+- Get the key in Discord: open your GM dashboard, then **Rules**, then **VTT link key**. The bot shows it once.
+- Paste it on the **General** tab of the Table Goblin settings window and click **Link this browser**. The key stays in that browser
+  only. It is never saved in the world, so players can't see it. To use another computer, paste the same key there too.
+- The tab shows the link in plain words: not linked, linked, premium features available, or the service can't be reached (with the
+  date of the last answer). **Check now** asks again; **Unlink this browser** forgets the key.
+- The GM's browser checks the link when the world loads and when the settings window opens. If the service can't be reached, the
+  last answer counts for 3 days.
+- One campaign links to one world. Using the key in a second world moves the link there, and the tab says so.
+- A shorter table key, made from the link key, goes into the world so players' browsers can use linked features later. It can't
+  check the link or change anything.
+
 ## Install
 
 In Foundry's setup screen: **Add-on Modules -> Install Module**, paste this manifest URL and click Install:
@@ -112,8 +128,12 @@ other world).
 ## Data and privacy
 
 The module downloads public data files from `https://tablegoblin.com/api/v1/` and saves them in your browser (IndexedDB) so the
-tools work offline; a copy bundled with each release is the last fallback. It sends nothing about you, your world or your
-players, needs no login and runs no code from the network (the tools' code ships inside the module).
+tools work offline; a copy bundled with each release is the last fallback. It needs no login and runs no code from the network
+(the tools' code ships inside the module).
+
+Nothing is sent unless a campaign is linked. When a GM links one (see **Campaign link**), that GM's browser sends the link key's
+check and the world's id to Table Goblin's translator service (`tablegoblin-translator`), at world load, when the settings window
+opens and on **Check now**. Nothing else about you, your world or your players is sent.
 
 ## Credits
 
