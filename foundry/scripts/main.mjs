@@ -17,6 +17,7 @@ import {DEFAULT_API_BASE, MODULE_ID, SHOW_DEVELOPER_SETTING, detectSystem} from 
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
+import {installLanguageTag, loadLanguages} from "./lang/lang-chat.mjs";
 import {currentLink, linkOnReady, registerLinkSettings} from "./link/link-state.mjs";
 import {encounterOn, forActor, installLootHooks, toggleEncounter} from "./loot/loot-drops.mjs";
 import {PARTS_ID, TRINKETS_ID} from "./loot/loot-rules.mjs";
@@ -194,6 +195,7 @@ Hooks.once("init", () => {
     installTownHooks();                         // Restock / Activate buttons on merchant and town journal sheets (GMs)
     registerTool({...TREASURE_TOOL, open: openTreasure});
     registerTool(TOKENS_TOOL);                  // a notice-only tab (0.7.0)
+    installLanguageTag();                       // `| dwarven` chat tags (0.9.0): free, needs the campaign link
   }
 });
 
@@ -257,6 +259,8 @@ Hooks.once("setup", () => {
 
 Hooks.once("ready", async () => {
   services.data.setApiBase(effectiveApiBase(getConfig()));
+  // Language tags: the translator's language list, read once per session, and only while the world is linked.
+  if (services.system && currentLink().linked) loadLanguages().catch(() => null);
   if (!services.system && game.user.isGM) notify("info", "Errors.UnsupportedSystemReady", {system: game.system?.title ?? game.system?.id});
   if (!services.system || !game.user.isGM) return;
   try {

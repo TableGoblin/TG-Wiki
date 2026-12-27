@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.0
+
+- **Language tags in chat.** In a linked world, end a chat line with a language tag, the same way as in Discord:
+  `Ready your axes! | dwarven` (also `| lang dwarvish` or `| language: elven`). The line posts in that language, in character, with
+  "Spoken in Dwarven" under it. Old names like Undercommon and Sylvan still work. `| common` posts plain English. Free for any
+  linked campaign.
+- **Who reads the English.** The English (and how it's said aloud) is whispered to the GMs and to each player who owns a character
+  that speaks the language. It is never in the public message.
+- **The speaker must know it.** A player's token or assigned character must speak the language; if not, the line isn't posted. A GM
+  may speak any language, also as an NPC.
+- **Missing words.** If the word list lacks a word, nothing is posted. Only you see a preview, with [?] for each missing word, and a
+  **Post anyway** button that posts it with each missing word in stand-in letters.
+- **No link, no line.** Without a linked campaign, or when the translator can't be reached, a tagged line is refused with one short
+  line and your text goes back into the chat box. The language list comes from the translator and is read once per session.
+
 ## 0.8.0
 
 - **Campaign link.** A GM can link the world to their Table Goblin campaign in Discord. Get the key from your GM dashboard

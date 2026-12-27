@@ -165,3 +165,9 @@
   vertical-align: middle;
 }
 
+
+/* Chat language tags (0.9.0) */
+.tgt-lang-line { margin: 0; }
+.tgt-lang-footer, .tgt-lang-note, .tgt-lang-said { font-size: 0.85em; opacity: 0.8; margin: 2px 0 0; }
+.tgt-lang-reveal p, .tgt-lang-preview p { margin: 2px 0; }
+.tgt-lang-preview button { margin-top: 4px; }

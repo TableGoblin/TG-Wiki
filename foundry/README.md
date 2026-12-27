@@ -76,8 +76,28 @@ premium campaign, and a tool that needs the link shows locked with a short reaso
 - The GM's browser checks the link when the world loads and when the settings window opens. If the service can't be reached, the
   last answer counts for 3 days.
 - One campaign links to one world. Using the key in a second world moves the link there, and the tab says so.
-- A shorter table key, made from the link key, goes into the world so players' browsers can use linked features later. It can't
-  check the link or change anything.
+- A shorter table key, made from the link key, goes into the world so players' browsers can use linked features (language tags). It
+  can't check the link or change anything.
+
+## Language tags
+
+In a linked world (free), end a chat line with a language tag, the same way as in Discord: `Ready your axes! | dwarven`. The long
+forms `| lang dwarvish` and `| language: elven` work too, and so do old names (Undercommon, Sylvan, Giant). `/ic` lines count; other
+chat commands are left alone.
+
+- The line posts in the language, in character as the speaker, with "Spoken in Dwarven" under it. `*Stage directions*`, links,
+  inline rolls and HTML stay as typed.
+- The English, and how it's said aloud, is whispered to the GMs and to each player who owns a character that speaks the language. It
+  is never in the public message.
+- The speaker is your selected token, else your assigned character. A player's speaker must know the language (its sheet's
+  languages). A GM may speak any language, also as an NPC.
+- Missing words: nothing is posted. Only you see a preview with [?] for each missing word and a **Post anyway** button, which posts
+  it with each missing word in stand-in letters. The preview's button works once, in the browser that made it.
+- `| common` posts the line in plain English. A short tag that isn't a language (`left | right`) is just text.
+- No link, or the translator can't be reached: the line is refused with one short line, and your text goes back into the chat box.
+  A language the translator doesn't list is refused the same way.
+- The language list comes from the translator service, read once per session. The GM's browser translates with its link key; other
+  browsers use the world's table key.
 
 ## Install
 
@@ -133,7 +153,9 @@ tools work offline; a copy bundled with each release is the last fallback. It ne
 
 Nothing is sent unless a campaign is linked. When a GM links one (see **Campaign link**), that GM's browser sends the link key's
 check and the world's id to Table Goblin's translator service (`tablegoblin-translator`), at world load, when the settings window
-opens and on **Check now**. Nothing else about you, your world or your players is sent.
+opens and on **Check now**. In a linked world, each browser also reads the translator's language list once per session, and a
+chat line with a language tag sends its text, the language, the world's id and the table key (or the GM's link key) to the same
+service to be translated. Nothing else about you, your world or your players is sent.
 
 ## Credits
 

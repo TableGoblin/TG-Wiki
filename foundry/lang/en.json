@@ -474,6 +474,32 @@
         "Premium": "This is a premium feature and requires a subscription."
       },
       "OpenGeneral": "Go to the campaign link"
+    },
+    "Lang": {
+      "NeedsLink": "Language tags need a linked campaign. Your line wasn't posted.",
+      "Unreachable": "The translator can't be reached; your line wasn't posted.",
+      "OtherWorld": "This world isn't the one linked to the campaign. Your line wasn't posted.",
+      "NoWorld": "The link isn't finished: a GM with the link key needs to load this world. Your line wasn't posted.",
+      "Busy": "Too many language lines right now. Wait a minute, then send it again.",
+      "Unknown": "{name} isn't a language the translator knows. Nothing was posted. Fix the tag and send it again.",
+      "TooLong": "That's too long for a language line ({limit} characters at most). Nothing was posted.",
+      "NoSpeaker": "Select your token (or get a character assigned) to speak {language}. Nothing was posted.",
+      "NotKnown": "{name} doesn't speak {language}. Nothing was posted. Change the tag (or drop it) and send it again.",
+      "CommonHint": "| common needs no tag: the line posts in plain English.",
+      "Footer": "Spoken in {language}",
+      "RevealHead": "{speaker}, in {language}:",
+      "SaidAloud": "Said aloud: {text}",
+      "Approximate": "(approximate)",
+      "RevealNote": "Only the GMs and players whose character speaks {language} see this.",
+      "MissingOne": "Only you can see this. Nothing was posted: a word in that line isn't in the {language} word list yet:",
+      "MissingSome": "Only you can see this. Nothing was posted: some words in that line aren't in the {language} word list yet:",
+      "Preview": "Preview:",
+      "RewordOne": "Reword it without that word and send it again. Your line is back in the chat box. The missing word was reported so it can be added.",
+      "RewordSome": "Reword it without those words and send it again. Your line is back in the chat box. The missing words were reported so they can be added.",
+      "AnywayHint": "Post anyway posts it now, with each missing word written in stand-in letters.",
+      "PostAnyway": "Post anyway",
+      "Posted": "Posted.",
+      "PreviewGone": "This preview can't be posted anymore. Send the line again."
     }
   }
 }

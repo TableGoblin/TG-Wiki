@@ -1,0 +1,382 @@
+// Chat language tags (0.9.0, VTT plan step V5): tag parsing with the bot's forms and aliases, the language table from the
+// translator's list, the speaker check, who gets the English, the service's answers -> one-line refusals, and the chat flow end to
+// end in the fake world against a fake translator service (post + whisper, the missing-word preview and Post anyway, no link,
+// can't reach).
+
+import {ALIASES, MAX_ENGLISH, buildTable, chatBody, displayName, edges, inService, knows, looksTagged, readerIds, requestTranslate,
+  resolve, segments, splitTail, translateLine} from "../scripts/lang/lang-core.mjs";
+import {_resetLang, handleTagged, langDeps, onChatMessage, onRenderMessage, postAnyway} from "../scripts/lang/lang-chat.mjs";
+import {LINK_KEYS_SETTING, LINK_STATUS_SETTING, TABLE_LINK_SETTING, linkDeps} from "../scripts/link/link-state.mjs";
+import {t} from "../scripts/util/i18n.mjs";
+import {W} from "./main.test.mjs";
+import {assert, eq, test} from "./runner.mjs";
+
+const ID = "pf2e-table-goblin-tools";
+const KEY = "TGK-ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const KEY_HASH1 = "4417db924426ba897efd2813bce4150844360cec0ee75b3a600362da29272c03";
+const NOW = 90_000_000;
+const ALL_OFF = {character_builder: false, item_builder: false, npc_builder: false};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// The translator's GET /languages (a few rows, shaped exactly as engine.language_list()).
+const SERVICE = [
+  {id: "dwarven", name: "Dwarven", setting: "Golarion / Pathfinder"},
+  {id: "elven", name: "Elven", setting: "Golarion / Pathfinder"},
+  {id: "sylvan", name: "Sylvan / Fey", setting: "Golarion / Pathfinder"},
+  {id: "sakvroth", name: "Sakvroth", setting: "Golarion / Pathfinder"},
+  {id: "goblin", name: "Goblin", setting: "Golarion / Pathfinder"},
+  {id: "jotun", name: "Jotun", setting: "Golarion / Pathfinder"},
+];
+// The game system's list (PF2e CONFIG.PF2E.languages: slug -> label); kelish isn't on the service.
+const SYSTEM = {common: "Common", dwarven: "Dwarven", elven: "Elven", fey: "Fey", sakvroth: "Sakvroth", goblin: "Goblin", jotun: "Jotun",
+  kelish: "Kelish"};
+const TABLE = buildTable(SERVICE, SYSTEM);
+
+/**
+ * A fake translator service. translate(body) -> [status, body] | "down"; languages: [status, body] | "down". Records each call
+ * (the translate bodies parsed).
+ */
+function fakeService({translate = () => [200, ok("Khazad!", "KHA-zad")], languages = [200, {languages: SERVICE}]} = {}) {
+  const calls = [];
+  const fetchFn = async (url, init = {}) => {
+    const path = new URL(url).pathname;
+    const body = init.body ? JSON.parse(init.body) : null;
+    calls.push({path, method: init.method, body});
+    const answer = path === "/languages" ? languages : translate(body);
+    if (answer === "down") throw new TypeError("Failed to fetch");
+    const [status, json] = answer;
+    return new Response(json === undefined ? "" : JSON.stringify(json), {status, headers: {"Content-Type": "application/json"}});
+  };
+  return {calls, fetchFn, translations: () => calls.filter(c => c.path === "/module/translate")};
+}
+function ok(translation, pronunciation = "", missing = []) {
+  return {target: "dwarven", translation, pronunciation, pronunciation_approximate: false, untranslated: missing, mode: "grammar",
+    missing};
+}
+
+test("tag forms (the bot's): `| dwarven`, `| lang Dwarvish`, `| language: elvish`; aliases and both halves of a service name", () => {
+  eq(splitTail("Ready your axes! | dwarven", TABLE), {head: "Ready your axes!", tag: {language: "dwarven"}});
+  eq(splitTail("Ready! | lang Dwarvish", TABLE).tag, {language: "dwarven"});
+  eq(splitTail("Ready! |language: elvish", TABLE).tag, {language: "elven"});
+  eq(splitTail("Ready! | Undercommon", TABLE).tag, {language: "sakvroth"}, "a legacy name");
+  eq(splitTail("Ready! | sylvan", TABLE).tag, {language: "sylvan"});
+  eq(splitTail("Ready! | Fey", TABLE).tag, {language: "sylvan"}, "\"Sylvan / Fey\" answers to both");
+  eq(splitTail("Ready! | giant", TABLE).tag, {language: "jotun"});
+  eq(displayName(TABLE, "sylvan"), "Fey", "the current name shows");
+  eq(splitTail("Hello | common", TABLE), {head: "Hello", tag: {common: true}});
+  eq(splitTail("Hello | Taldane", TABLE).tag, {common: true});
+  eq(splitTail("Hello | lang xyzzy", TABLE), {head: "Hello", tag: {unknown: "xyzzy"}}, "the long form with an unknown name is an error");
+  eq(splitTail("I'll take the left | right", TABLE), {head: "I'll take the left | right", tag: null}, "a short form that names no language is just text");
+  eq(splitTail("no tag here", TABLE).tag, null);
+  eq(splitTail("Hail | kelish", TABLE).tag, {language: "kelish"}, "a system language is a tag...");
+  assert(!inService(TABLE, "kelish"), "...but the translator doesn't list it (refused)");
+  assert(inService(TABLE, "dwarven"));
+  assert(looksTagged("x | y") && !looksTagged("x y"));
+  for (const [alias, target] of Object.entries(ALIASES)) {
+    if (resolve(TABLE, target)) eq(resolve(TABLE, alias), resolve(TABLE, target), alias);
+  }
+});
+
+test("chat lines the hook takes: plain text and /ic; other commands (/ooc, /w, /r) are left alone", () => {
+  eq(chatBody("Hi | elven"), {prefix: "", body: "Hi | elven"});
+  eq(chatBody("/ic Hi | elven"), {prefix: "/ic ", body: "Hi | elven"});
+  eq(chatBody("/ooc Hi | elven"), null);
+  eq(chatBody("/w Bob Hi | elven"), null);
+  eq(chatBody("/r 1d20"), null);
+});
+
+test("speaker check: the actor's language slugs (system.details.languages.value) through the same names and aliases", () => {
+  const fey = {system: {details: {languages: {value: ["common", "fey"]}}}};
+  const old = {system: {details: {languages: {value: ["undercommon"]}}}};
+  assert(knows(TABLE, fey, "sylvan"), "fey on the sheet = the service's sylvan");
+  assert(!knows(TABLE, fey, "dwarven"));
+  assert(knows(TABLE, old, "sakvroth"), "a legacy slug still counts");
+  assert(!knows(TABLE, null, "dwarven"));
+  assert(!knows(TABLE, {system: {}}, "dwarven"), "no language list");
+});
+
+test("who reads the English: every GM, and each player who owns a character that knows it -- each user once", () => {
+  const users = [{id: "gm1", isGM: true}, {id: "p1"}, {id: "p2"}, {id: "p3"}, {id: "gm2", isGM: true}];
+  const pc = (owner, langs, type = "character") => ({type, ownership: {[owner]: 3}, system: {details: {languages: {value: langs}}}});
+  const actors = [pc("p1", ["dwarven"]), pc("p1", ["dwarvish"]), pc("p2", ["elven"]), pc("p3", ["dwarven"], "npc"),
+    {type: "character", ownership: {default: 2}, system: {details: {languages: {value: ["dwarven"]}}}},
+    pc("gm1", ["dwarven"])];
+  eq(readerIds({table: TABLE, users, actors, id: "dwarven"}), ["gm1", "p1", "gm2"],
+    "p2 doesn't know it, p3's knower is an NPC, an observer isn't an owner; p1 once though two characters know it");
+  const viaTest = [{type: "character", testUserPermission: (u, lvl) => u.id === "p2" && lvl === "OWNER", system: {details: {languages: {value: ["elven"]}}}}];
+  eq(readerIds({table: TABLE, users, actors: viaTest, id: "elven"}), ["gm1", "p2", "gm2"], "Foundry's own ownership test when present");
+});
+
+test("segments: URLs, *stage directions*, `code`, @links, [[rolls]] and HTML stay as typed; the speech is what goes out", () => {
+  const segs = segments("*grins* Hello friend, see https://x.example/a and [[/r 1d6]]");
+  eq(segs.map(s => [s.speech, s.text]), [[false, "*grins*"], [true, " Hello friend, see "], [false, "https://x.example/a"],
+    [true, " and "], [false, "[[/r 1d6]]"]]);
+  eq(edges(" Hello friend, see "), [" ", "Hello friend, see", " "]);
+});
+
+test("the service's answers -> one kind each: ok, not linked, another world / not claimed yet, busy, unknown, too long, can't reach", async () => {
+  const kinds = [];
+  const answers = [[200, ok("Khazad!")], [404, {linked: false}], [403, {linked: false, reason: "linked to another world"}],
+    [403, {linked: false, reason: "not linked to a world yet"}], [409, {linked: false, reason: "linked to another world"}],
+    [429, {error: "too many requests; wait a minute"}], [400, {error: "unknown language"}], [413, {error: "text is limited"}],
+    [503, {error: "the VTT link isn't available on this server"}], [500, {error: "the translator hit an error"}], "down"];
+  for (const a of answers) {
+    const svc = fakeService({translate: () => a});
+    kinds.push((await requestTranslate({key: KEY_HASH1, worldId: "w", language: "dwarven", text: "Hi", fetchFn: svc.fetchFn,
+      baseUrl: "http://fake-service"})).kind);
+  }
+  eq(kinds, ["ok", "not_linked", "other_world", "no_world", "other_world", "busy", "unknown_language", "too_long", "unreachable",
+    "unreachable", "unreachable"]);
+  const svc = fakeService();
+  await requestTranslate({key: ` ${KEY_HASH1} `, worldId: "world-a", language: "dwarven", text: "Hi", anyway: true,
+    fetchFn: svc.fetchFn, baseUrl: "http://fake-service/"});
+  eq(svc.calls[0].path, "/module/translate");
+  eq(svc.calls[0].body, {key: KEY_HASH1, world_id: "world-a", language: "dwarven", text: "Hi", anyway: true},
+    "module_api's body exactly (language, not target)");
+});
+
+test("a line with stage directions: one call per speech part, the protected parts kept, the missing words gathered once", async () => {
+  const svc = fakeService({translate: b => [200, b.text === "Run" ? ok("Kor", "kor", ["run"]) : b.text === "now" ? ok("Nu", "nu") : ok("Khaz [?]", "khaz", ["run", "axes"])]});
+  const out = await translateLine({text: "*waves* Run <b>now</b> axes run", language: "dwarven", key: KEY_HASH1, worldId: "w",
+    fetchFn: svc.fetchFn, baseUrl: "http://fake-service"});
+  eq(svc.translations().map(c => c.body.text), ["Run", "now", "axes run"], "speech inside HTML tags is still speech");
+  eq(out.kind, "ok");
+  eq(out.html, "*waves* Kor <b>Nu</b> Khaz [?]");
+  eq(out.missing, ["run", "axes"]);
+  const esc = await translateLine({text: "Hi", language: "dwarven", key: "k", worldId: "w", baseUrl: "http://fake-service",
+    fetchFn: fakeService({translate: () => [200, ok("<img src=x>")]}).fetchFn});
+  eq(esc.html, "&lt;img src=x&gt;", "the service's text is escaped");
+});
+
+// ------------------------------------------------------------------------------------------------------------------------- the flow
+/** The fake world set up for language lines: a linked world (table key in the world setting), players and their characters. */
+async function withTable(fn, {gmKey = false, linked = true} = {}) {
+  const savedLink = {...linkDeps};
+  const savedLang = {...langDeps};
+  const savedWorld = game.world;
+  const savedSpeakerActor = ChatMessage.getSpeakerActor;
+  const savedConfig = globalThis.CONFIG;
+  const usersBefore = game.users.length;
+  const actorsBefore = game.actors.length;
+  const restored = [];
+  const reposted = [];
+  _resetLang();
+  Object.assign(linkDeps, {now: () => NOW});
+  Object.assign(langDeps, {restore: text => restored.push(text), repost: text => reposted.push(text), baseUrl: "http://fake-service"});
+  game.world = {id: "world-a"};
+  globalThis.CONFIG = {PF2E: {languages: SYSTEM}};
+  W.chat.length = 0;
+  W.notes.length = 0;
+  const players = [{id: "p1", name: "Pat", role: 1, isGM: false}, {id: "p2", name: "Quinn", role: 1, isGM: false},
+    {id: "gm2", name: "Assistant", role: 3, isGM: true}];
+  game.users.push(...players);
+  const mk = (id, name, owner, langs, type = "character") => {
+    const a = {id, name, type, ownership: {[owner]: 3}, system: {details: {languages: {value: langs}}}};
+    game.actors.push(a);
+    return a;
+  };
+  const golin = mk("golin", "Golin", "p1", ["common", "dwarven"]);
+  const vex = mk("vex", "Vex", "p2", ["common", "elven"]);
+  const ogre = mk("ogre", "Ogre", "user1", ["jotun"], "npc");
+  ChatMessage.getSpeakerActor = s => game.actors.get(s?.actor) ?? null;
+  if (linked) {
+    await game.settings.set(ID, TABLE_LINK_SETTING, {tableKey: KEY_HASH1, linked: true, premium: ALL_OFF, checkedAt: NOW});
+  }
+  if (gmKey) {
+    await game.settings.set(ID, LINK_KEYS_SETTING, {"world-a": KEY});
+    await game.settings.set(ID, LINK_STATUS_SETTING, {"world-a": {tableKey: KEY_HASH1, checkedAt: NOW,
+      answer: {linked: true, premium: ALL_OFF, worldChanged: false, reason: null}, lastTry: {kind: "linked", status: null, at: NOW}}});
+  }
+  const asUser = id => {
+    const u = game.users.get(id) ?? W.user;
+    game.user = u;
+    game.userId = u.id;
+  };
+  try {
+    await fn({restored, reposted, golin, vex, ogre, asUser});
+  } finally {
+    game.user = W.user;
+    game.userId = W.user.id;
+    game.users.splice(usersBefore);
+    game.actors.splice(actorsBefore);
+    ChatMessage.getSpeakerActor = savedSpeakerActor;
+    globalThis.CONFIG = savedConfig;
+    game.world = savedWorld;
+    Object.assign(linkDeps, savedLink);
+    Object.assign(langDeps, savedLang);
+    await game.settings.set(ID, TABLE_LINK_SETTING, {});
+    await game.settings.set(ID, LINK_KEYS_SETTING, {});
+    await game.settings.set(ID, LINK_STATUS_SETTING, {});
+    _resetLang();
+  }
+}
+
+const warned = () => W.notes.filter(([lvl]) => lvl === "warn").map(([, m]) => m);
+const noSecrets = () => {
+  for (const m of W.chat) {
+    const s = JSON.stringify(m);
+    assert(!s.includes(KEY) && !s.includes(KEY_HASH1), "no key in any message");
+  }
+};
+
+test("a player's tagged line: posted in character in the language, the English whispered to the GMs and the knowers only", async () => {
+  await withTable(async ({restored, golin, asUser}) => {
+    const svc = fakeService({translate: () => [200, ok("Khazad tur!", "KHA-zad TOOR")]});
+    langDeps.fetchFn = svc.fetchFn;
+    asUser("p1");
+    const speaker = {actor: golin.id, alias: "Golin"};
+    eq(await handleTagged("Ready your axes! | dwarven", {speaker}), {kind: "posted"});
+    eq(svc.calls[0].path, "/languages", "the list first (then cached)");
+    eq(svc.translations()[0].body, {key: KEY_HASH1, world_id: "world-a", language: "dwarven", text: "Ready your axes!"},
+      "a player's browser uses the world's table key");
+    const [line, reveal] = W.chat;
+    eq(W.chat.length, 2);
+    assert(line.content.includes("Khazad tur!") && line.content.includes("Spoken in Dwarven"), line.content);
+    assert(!JSON.stringify(line).includes("Ready your axes"), "the English is never in the public message, not even a flag");
+    eq(line.speaker, speaker, "in character as the speaker");
+    assert(!line.whisper?.length, "public");
+    eq(reveal.whisper, ["user1", "p1", "gm2"], "the GMs and Golin's player (Vex's player doesn't speak Dwarven)");
+    assert(reveal.content.includes("Ready your axes!") && reveal.content.includes("Said aloud: KHA-zad TOOR"), reveal.content);
+    eq(restored, [], "nothing to restore");
+    noSecrets();
+    await handleTagged("Again | dwarven", {speaker});
+    eq(svc.calls.filter(c => c.path === "/languages").length, 1, "the language list is cached for the session");
+  });
+});
+
+test("the speaker must know the language (a player); a GM may speak any, as an NPC too; no speaker -> refused", async () => {
+  await withTable(async ({restored, vex, ogre, asUser}) => {
+    const svc = fakeService();
+    langDeps.fetchFn = svc.fetchFn;
+    asUser("p2");
+    eq((await handleTagged("Ready your axes! | dwarven", {speaker: {actor: vex.id, alias: "Vex"}})).kind, "not_known");
+    eq(warned(), ["Vex doesn't speak Dwarven. Nothing was posted. Change the tag (or drop it) and send it again."]);
+    eq(restored, ["Ready your axes! | dwarven"], "the text goes back in the chat box");
+    eq(W.chat.length, 0);
+    eq(svc.translations().length, 0, "nothing sent for a line that's refused");
+    eq((await handleTagged("Hi | dwarven", {speaker: {alias: "Quinn"}})).kind, "no_speaker");
+    asUser("user1");
+    eq((await handleTagged("Me smash | dwarven", {speaker: {actor: ogre.id, alias: "Ogre"}})).kind, "posted",
+      "the GM speaks as an Ogre that doesn't know Dwarven");
+    eq((await handleTagged("Me smash | elven", {speaker: {alias: "Gamemaster"}})).kind, "posted", "a GM with no token");
+  });
+});
+
+test("a GM's browser with a link key translates with the GM key; neither key nor link -> 'Language tags need a linked campaign'", async () => {
+  await withTable(async ({ogre}) => {
+    const svc = fakeService();
+    langDeps.fetchFn = svc.fetchFn;
+    await handleTagged("Me smash | jotun", {speaker: {actor: ogre.id}});
+    eq(svc.translations()[0].body.key, KEY, "this browser's own GM key");
+    noSecrets();
+  }, {gmKey: true});
+  await withTable(async ({restored, golin, asUser}) => {
+    const svc = fakeService();
+    langDeps.fetchFn = svc.fetchFn;
+    asUser("p1");
+    eq((await handleTagged("Ready! | dwarven", {speaker: {actor: golin.id}})).kind, "needs_link");
+    eq(warned(), ["Language tags need a linked campaign. Your line wasn't posted."]);
+    eq(restored, ["Ready! | dwarven"]);
+    eq(svc.calls.length, 0, "nothing is sent without a link");
+    eq(onChatMessage(null, "I'll go left | right", {}), undefined, "an untagged line goes through untouched");
+    eq(onChatMessage(null, "Ready! | dwarven", {speaker: {actor: golin.id}}), false, "a tag is stopped (and refused)");
+    await wait(20);
+    eq(W.chat.length, 0);
+  }, {linked: false});
+});
+
+test("refusals: translator down, service errors, unknown and unlisted languages, too long -- each one line, the text kept", async () => {
+  await withTable(async ({restored, golin, asUser}) => {
+    asUser("p1");
+    const speaker = {actor: golin.id};
+    langDeps.fetchFn = fakeService({languages: "down"}).fetchFn;
+    eq((await handleTagged("Ready! | dwarven", {speaker})).kind, "unreachable");
+    eq(warned().at(-1), "The translator can't be reached; your line wasn't posted.");
+    const cases = [[503, {error: "x"}, "unreachable"], [404, {linked: false}, "not_linked"], [403, {linked: false, reason: "linked to another world"}, "other_world"],
+      [403, {linked: false, reason: "not linked to a world yet"}, "no_world"], [429, {error: "x"}, "busy"], ["down", null, "unreachable"]];
+    for (const [status, body, kind] of cases) {
+      langDeps.fetchFn = fakeService({translate: () => (status === "down" ? "down" : [status, body])}).fetchFn;
+      eq((await handleTagged("Ready! | dwarven", {speaker})).kind, kind, `${status}`);
+    }
+    eq(warned().slice(-6), [t("Lang.Unreachable"), t("Lang.NeedsLink"), t("Lang.OtherWorld"), t("Lang.NoWorld"), t("Lang.Busy"),
+      t("Lang.Unreachable")]);
+    langDeps.fetchFn = fakeService().fetchFn;
+    eq((await handleTagged("Ready! | lang xyzzy", {speaker})).kind, "unknown_language");
+    eq(warned().at(-1), "xyzzy isn't a language the translator knows. Nothing was posted. Fix the tag and send it again.");
+    eq((await handleTagged("Ready! | kelish", {speaker})).kind, "unknown_language", "a system language the translator doesn't list");
+    eq(warned().at(-1), "Kelish isn't a language the translator knows. Nothing was posted. Fix the tag and send it again.");
+    eq((await handleTagged(`${"a".repeat(MAX_ENGLISH + 1)} | dwarven`, {speaker})).kind, "too_long");
+    eq(W.chat.length, 0, "nothing posted by any refusal");
+    eq(restored.length, 10, "every refusal puts the text back");
+    assert(warned().every(m => !/foundry/i.test(m)), "user text never says Foundry");
+  });
+});
+
+test("`| common` posts plain English (hint once); a short form that isn't a language is sent on as typed", async () => {
+  await withTable(async ({reposted, golin, asUser}) => {
+    langDeps.fetchFn = fakeService().fetchFn;
+    asUser("p1");
+    eq((await handleTagged("Hello there | common", {speaker: {actor: golin.id}})).kind, "sent_on");
+    eq((await handleTagged("/ic Hi | taldane", {speaker: {actor: golin.id}})).kind, "sent_on");
+    eq(reposted, ["Hello there", "/ic Hi"]);
+    eq(W.notes.filter(([l]) => l === "info").length, 1, "the hint shows once");
+    eq(onChatMessage(null, "Hello there", {}), undefined, "the line sent on passes the hook");
+    eq(onChatMessage(null, "left | right", {}), undefined, "list loaded: not a language -> untouched");
+    eq(onChatMessage(null, "/ooc hi | dwarven", {}), undefined, "other commands are left alone");
+  });
+});
+
+test("missing words: nothing posted, a private preview with [?] and Post anyway (anyway: true, once, by the typist)", async () => {
+  await withTable(async ({restored, golin, asUser}) => {
+    const svc = fakeService({translate: b => [200, b.anyway ? ok("Khazad \u16a0\u16a2!", "KHA-zad axes", ["axes"])
+      : ok("Khazad [?]!", "KHA-zad", ["axes"])]});
+    langDeps.fetchFn = svc.fetchFn;
+    asUser("p1");
+    const speaker = {actor: golin.id, alias: "Golin"};
+    eq((await handleTagged("Ready your axes! | dwarven", {speaker})).kind, "preview");
+    eq(W.chat.length, 1);
+    const preview = W.chat[0];
+    eq(preview.whisper, ["p1"], "whispered to the typist only");
+    assert(preview.content.includes("Khazad [?]!") && preview.content.includes("<strong>axes</strong>"), preview.content);
+    assert(!JSON.stringify(preview).includes("Ready your axes"), "the English isn't stored in the message");
+    eq(restored, ["Ready your axes! | dwarven"], "the line is back in the chat box");
+    const holder = document.createElement("div");
+    holder.innerHTML = preview.content;
+    onRenderMessage(preview, holder);
+    const button = holder.querySelector("[data-tgt-lang-anyway]");
+    assert(button && !button.disabled, "live for the typist");
+    asUser("p2");
+    const other = document.createElement("div");
+    other.innerHTML = preview.content;
+    onRenderMessage(preview, other);
+    assert(other.querySelector("[data-tgt-lang-anyway]").disabled, "nobody else can press it");
+    asUser("p1");
+    button.click();
+    await wait(40);
+    const last = svc.translations().at(-1).body;
+    eq(last.anyway, true);
+    eq(last.text, "Ready your axes!");
+    const [, line, reveal] = W.chat;
+    assert(line.content.includes("Khazad \u16a0\u16a2!") && !line.whisper?.length, "posted with the stand-in letters");
+    eq(reveal.whisper, ["user1", "p1", "gm2"]);
+    assert(reveal.content.includes("Said aloud: KHA-zad axes"));
+    eq(preview.flags[ID].status, "done");
+    assert(preview.content.includes("Posted."));
+    eq((await postAnyway(preview)).kind, "gone", "once");
+    eq(W.chat.length, 3);
+    noSecrets();
+  });
+});
+
+test("the hook: a tagged line is stopped before it posts (returns false) and handled; the handled line posts", async () => {
+  await withTable(async ({golin, asUser}) => {
+    langDeps.fetchFn = fakeService().fetchFn;
+    asUser("p1");
+    eq(onChatMessage(null, "Ready! | dwarven", {speaker: {actor: golin.id}}), false);
+    await wait(40);
+    eq(W.chat.length, 2, "the line and its whisper");
+    eq(onChatMessage(null, "/ic Ready! | lang dwarvish", {speaker: {actor: golin.id}}), false);
+    await wait(40);
+    eq(W.chat.length, 4);
+  });
+});
