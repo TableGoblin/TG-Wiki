@@ -4,15 +4,15 @@
 // (language_tag.py). The tag is the LAST thing in the line. The short form `| elven` counts only for a name that is a language; the
 // long form `| lang xyz` with an unknown name is refused. `| common` posts the line in plain English.
 //
-// Languages come from the translator service (GET /languages -> {languages: [{id, name, setting, description, typed_as}], disclaimer}),
-// never from the bot. Each is one of Table Goblin's own languages: `name` is our name for it (Eliren, Sloggak ...); `typed_as` (generic
-// names) is empty while the service's built-in-names switch is off (owner 2026-12-28: "Keep them off").
+// Languages come from the translator service (GET /languages -> {languages: [{id, name, setting, description}], disclaimer}), never
+// from the bot. Each is one of Table Goblin's own languages: `name` is our name for it (Eliren, Sloggak ...). The module carries no
+// language names of its own (owner 2026-12-28: "Delete the old Paizo language names"): no legacy alias list, no built-in names.
 //
 // Owner 2026-12-28 -- aliases: the GM gives any of our languages aliases, the names their game uses (goblin, tengu), on the Languages tab
 // (a world setting: {service id: [alias, ...]}). A TYPED tag takes our name or a GM alias only (and Common); a language the translator
 // doesn't list keeps the game system's own names, so it is refused as unlisted. An actor's language slugs (`system.details.languages.value`,
-// read live from the installed system -- the module ships no list of setting language names) still match by the system's names, the
-// service's ids and the bot's legacy aliases, and a GM alias counts there too.
+// read live from the installed system) match a service language by its id (dashes ignored) or by a GM alias; a system language whose
+// slug differs from every id (the tab names them) needs an alias.
 //
 // POST <service>/module/translate {key, world_id, language, text, anyway?}   (key = the GM key, else the world's table key)
 //   200 {target, translation, pronunciation, pronunciation_approximate, untranslated, mode, missing}
@@ -24,15 +24,7 @@ import {TRANSLATOR_SERVICE_URL} from "../constants.mjs";
 
 export const MAX_ENGLISH = 1000;                      // the service's MAX_TEXT
 export const COMMON_ID = "common";
-const COMMON_NAMES = ["common", "taldane", "pact common"];
-
-// The bot's aliases (language_tag.ALIASES): a name a player may type -> the language it means. Legacy names stay readable.
-export const ALIASES = Object.freeze({
-  "dwarvish": "dwarven", "elvish": "elven", "elf": "elven", "dwarf": "dwarven", "giant": "jotun", "undercommon": "sakvroth",
-  "sylvan": "fey", "gnome": "gnomish", "orc": "orcish", "kasathan": "kasatha", "terran": "petran", "aquan": "thalassic",
-  "auran": "sussuran", "ignan": "pyric", "celestial": "empyrean", "infernal": "diabolic", "abyssal": "chthonian",
-  "draconian": "draconic", "halfling's": "halfling",
-});
+const COMMON_NAMES = ["common"];
 
 export const ANOTHER_WORLD = "linked to another world";     // module_api.ANOTHER_WORLD
 export const NO_WORLD = "not linked to a world yet";         // module_api.NO_WORLD
@@ -106,16 +98,12 @@ export function buildTable(service = [], systemNames = {}, aliases = {}) {
     rows.set(id, {id, name: parts.at(-1) ?? id, service: true, setting: String(row.setting ?? ""),
       description: String(row.description ?? "")});
     for (const p of parts) add(p, id, true);                                          // our name
-    for (const p of Array.isArray(row.typed_as) ? row.typed_as : []) add(p, id, true); // built-in names (only while the service sends them)
     add(id, id);
+    add(id.replace(/-/g, ""), id);                                                    // a sheet's first-one = the service's firstone
   }
   const table = {lookup, typed, rows};
-  for (const [alias, target] of Object.entries(ALIASES)) {
-    const id = resolve(table, target);
-    if (id) add(alias, id);
-  }
   for (const [slug, label] of Object.entries(systemNames ?? {})) {
-    const known = resolve(table, slug) ?? resolve(table, label);
+    const known = resolve(table, slug) ?? resolve(table, label) ?? resolve(table, norm(slug).replace(/[ -]/g, ""));
     if (known) {                                                                      // one half matched: the other means it too (a sheet)
       add(slug, known);
       add(label, known);
@@ -127,10 +115,6 @@ export function buildTable(service = [], systemNames = {}, aliases = {}) {
     add(slug, id, true);                                                              // a system-only language: typed, then refused as unlisted
     add(label, id, true);
   }
-  for (const [alias, target] of Object.entries(ALIASES)) {     // an alias of a system-only language
-    const id = resolve(table, target);
-    if (id) add(alias, id);
-  }
   return table;
 }
 
@@ -139,10 +123,7 @@ export function resolve(table, name, {typed = false} = {}) {
   const k = norm(name);
   if (!k) return null;
   if (typed) return table.typed?.get(k) ?? table.typed?.get(k.replace(/'/g, "")) ?? null;
-  const hit = table.lookup.get(k) ?? table.lookup.get(k.replace(/'/g, ""));
-  if (hit) return hit;
-  const alias = ALIASES[k];
-  return alias ? table.lookup.get(norm(alias)) ?? null : null;
+  return table.lookup.get(k) ?? table.lookup.get(k.replace(/'/g, "")) ?? null;
 }
 
 /** Why `list` can't be the aliases of `id` -- {alias, owner} (owner = the language that has it, or whose name it is) -- or null. Pure. */
@@ -300,7 +281,7 @@ async function postJson(url, body, fetchFn, timeoutMs) {
   }
 }
 
-/** GET /languages -> {languages: [{id, name, setting, description, typed_as}], disclaimer}, or null when it can't be read. */
+/** GET /languages -> {languages: [{id, name, setting, description}], disclaimer}, or null when it can't be read. */
 export async function fetchLanguageInfo({fetchFn = globalThis.fetch, baseUrl = TRANSLATOR_SERVICE_URL, timeoutMs = 8000} = {}) {
   const ctrl = typeof AbortController === "function" ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;

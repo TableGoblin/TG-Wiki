@@ -8,13 +8,16 @@
   aliases, and a character with an aliased language on their sheet can read it. An alias belongs to one language. The tab also
   names your game's languages that aren't an alias yet, and shows a short note that these are original Table Goblin languages.
   Saved for the world.
+- **No built-in or old language names.** The module no longer carries its own list of language names (old names like the ones
+  0.9.0 accepted, and the generic built-in names): a tag takes our name or a GM's alias, and a sheet's language matches by the
+  game system's id or a GM's alias. `| common` still posts plain English.
 
 ## 0.9.0
 - Language tags work with the VTT v14 rich-text chat box (the line arrives as HTML); a refused line goes back into the editor.
 
 - **Language tags in chat.** In a linked world, end a chat line with a language tag, the same way as in Discord:
-  `Ready your axes! | dwarven` (also `| lang dwarvish` or `| language: elven`). The line posts in that language, in character, with
-  "Spoken in Dwarven" under it. Old names like Undercommon and Sylvan still work. `| common` posts plain English. Free for any
+  `Ready your axes! | dwarven` (also the long forms `| lang ...` and `| language: ...`). The line posts in that language, in
+  character, with "Spoken in Dwarven" under it. `| common` posts plain English. Free for any
   linked campaign.
 - **Who reads the English.** The English (and how it's said aloud) is whispered to the GMs and to each player who owns a character
   that speaks the language. It is never in the public message.

@@ -81,11 +81,11 @@ premium campaign, and a tool that needs the link shows locked with a short reaso
 
 ## Language tags
 
-In a linked world (free), end a chat line with a language tag, the same way as in Discord: `Ready your axes! | dwarven`. The long
-forms `| lang dwarvish` and `| language: elven` work too, and so do old names (Undercommon, Sylvan, Giant). `/ic` lines count; other
-chat commands are left alone.
+In a linked world (free), end a chat line with a language tag, the same way as in Discord: `Ready your axes! | kharmald`. The long
+forms `| lang kharmald` and `| language: kharmald` work too. A tag takes Table Goblin's own name for the language, or an alias the GM
+set on the Languages tab (for example dwarven). `/ic` lines count; other chat commands are left alone.
 
-- The line posts in the language, in character as the speaker, with "Spoken in Dwarven" under it. `*Stage directions*`, links,
+- The line posts in the language, in character as the speaker, with "Spoken in Kharmald" under it. `*Stage directions*`, links,
   inline rolls and HTML stay as typed.
 - The English, and how it's said aloud, is whispered to the GMs and to each player who owns a character that speaks the language. It
   is never in the public message.
