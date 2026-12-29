@@ -94,9 +94,9 @@ test("api.open() opens the launcher (the macro's command); its buttons open each
 });
 
 test("footer: the Discord server join link replaced the bot-install link", async () => {
-  eq(DISCORD_INVITE_URL, "https://discord.gg/cHMex5xFsV");
+  eq(DISCORD_INVITE_URL, "https://discord.gg/ppUXmVJdTV");
   const html = footerHTML();
-  assert(html.includes('href="https://discord.gg/cHMex5xFsV"') && html.includes("Join the Table Goblin Discord"), html);
+  assert(html.includes('href="https://discord.gg/ppUXmVJdTV"') && html.includes("Join the Table Goblin Discord"), html);
   assert(html.includes("tablegoblin.com"), "the website link stays");
   for (const file of ["../README.md", "../lang/en.json", "../module.json", "../scripts/constants.mjs", "../scripts/foundry/docs.mjs"]) {
     const text = await (await fetch(new URL(file, import.meta.url))).text();

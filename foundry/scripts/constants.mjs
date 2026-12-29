@@ -46,7 +46,7 @@ export const ROLE_LIST = Object.freeze([
 
 export const SITE_URL = "https://tablegoblin.com/?ref=foundry";
 /** The Table Goblin Discord server (a join link; 0.3.1 replaced the bot-install link). */
-export const DISCORD_INVITE_URL = "https://discord.gg/cHMex5xFsV";
+export const DISCORD_INVITE_URL = "https://discord.gg/ppUXmVJdTV";
 
 /**
  * The module's sidebar folders, one place for every tool (owner 2026-11-29): each tool that writes several documents makes its OWN

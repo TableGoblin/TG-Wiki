@@ -135,7 +135,7 @@ def check(manifest: dict, files: list) -> list:
 SITE = "https://tablegoblin.com/"
 MANIFEST_URL = SITE + "foundry-module/module.json"
 NOTES_URL = SITE + "changelog-foundry.html"         # Change Log Foundry: the module's readme and changelog link (owner 2026-12-13)
-BUGS_URL = "https://discord.gg/cHMex5xFsV"          # the Table Goblin Discord
+BUGS_URL = "https://discord.gg/ppUXmVJdTV"          # the Table Goblin Discord
 
 
 def stamp(manifest: dict, version: str, repo: str) -> dict:

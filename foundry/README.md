@@ -1,7 +1,7 @@
 # PF2e Table Goblin Tools
 
 Table Goblin's free GM tools inside Foundry VTT. Table Goblin is a tabletop RPG Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
-brings the web tools to your table. Questions, ideas, bugs: [join the Table Goblin Discord](https://discord.gg/cHMex5xFsV).
+brings the web tools to your table. Questions, ideas, bugs: [join the Table Goblin Discord](https://discord.gg/ppUXmVJdTV).
 
 ## Tools
 

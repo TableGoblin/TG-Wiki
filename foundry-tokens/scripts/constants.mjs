@@ -19,7 +19,7 @@ export const KNOWN_VERSIONS = Object.freeze({
 export const ROLES = Object.freeze({PLAYER: 1, TRUSTED: 2, ASSISTANT: 3, GAMEMASTER: 4});
 
 export const SITE_URL = "https://tablegoblin.com/?ref=foundry-tokens";
-export const DISCORD_INVITE_URL = "https://discord.gg/cHMex5xFsV";
+export const DISCORD_INVITE_URL = "https://discord.gg/ppUXmVJdTV";
 
 export function detectSystem(systemId) {
   const id = String(systemId || "").toLowerCase();
