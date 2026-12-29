@@ -4,9 +4,12 @@
 // (language_tag.py). The tag is the LAST thing in the line. The short form `| elven` counts only for a name that is a language; the
 // long form `| lang xyz` with an unknown name is refused. `| common` posts the line in plain English.
 //
-// Languages come from the translator service (GET /languages -> {languages: [{id, name, setting}]}), never from the bot. A service
-// name like "Sylvan / Fey" answers to both parts. The game system's own language list (an actor's `system.details.languages.value`
-// slugs) and the bot's aliases (dwarvish, undercommon, ...) map onto the service's ids. A name the service doesn't list is refused.
+// Languages come from the translator service (GET /languages -> {languages: [{id, name, setting, description, typed_as}], disclaimer}),
+// never from the bot. Each is one of Table Goblin's own languages: `name` is our name for it (Eliren, Sloggak ...), `typed_as` the
+// generic names it also answers to (Elven, Goblin ...). The game system's own language list (an actor's `system.details.languages.value`
+// slugs, read live from the installed system -- the module ships no list of setting language names) and the bot's aliases (dwarvish,
+// undercommon, ...) map onto the service's ids; the GM's language map (the Languages tab: system language -> one of ours, a world
+// setting) comes first. A name the service doesn't list is refused.
 //
 // POST <service>/module/translate {key, world_id, language, text, anyway?}   (key = the GM key, else the world's table key)
 //   200 {target, translation, pronunciation, pronunciation_approximate, untranslated, mode, missing}
@@ -40,7 +43,7 @@ export function norm(text) {
  * The language table: {lookup: Map(norm name -> id), rows: Map(id -> {id, name, service})}. `service` = the translator's list
  * (ids are the service's ids); `systemNames` = {slug: label} from the game system (a slug the service lacks stays, unlisted).
  */
-export function buildTable(service = [], systemNames = {}) {
+export function buildTable(service = [], systemNames = {}, languageMap = {}) {
   const lookup = new Map();
   const rows = new Map();
   const add = (name, id) => {
@@ -49,13 +52,22 @@ export function buildTable(service = [], systemNames = {}) {
   };
   rows.set(COMMON_ID, {id: COMMON_ID, name: "Common", service: false});
   for (const n of COMMON_NAMES) add(n, COMMON_ID);
+  const offered = new Set((Array.isArray(service) ? service : []).map(r => String(r?.id ?? "").trim()).filter(Boolean));
+  // The GM's map first (system slug -> service id): the slug and the system's label for it then mean the language picked.
+  for (const [slug, id] of Object.entries(languageMap ?? {})) {
+    if (!offered.has(String(id)) || norm(slug) === COMMON_ID) continue;
+    add(slug, String(id));
+    if (systemNames?.[slug]) add(systemNames[slug], String(id));
+  }
   for (const row of Array.isArray(service) ? service : []) {
     const id = String(row?.id ?? "").trim();
     if (!id) continue;
     const parts = String(row.name ?? id).split(" / ").map(s => s.trim()).filter(Boolean);
-    rows.set(id, {id, name: parts.at(-1) ?? id, service: true});       // "Sylvan / Fey" shows as Fey (the current name)
+    rows.set(id, {id, name: parts.at(-1) ?? id, service: true, setting: String(row.setting ?? ""),
+      description: String(row.description ?? "")});
     add(id, id);
     for (const p of parts) add(p, id);
+    for (const p of Array.isArray(row.typed_as) ? row.typed_as : []) add(p, id);      // Elven, Goblin ...: still typeable
   }
   const table = {lookup, rows};
   for (const [alias, target] of Object.entries(ALIASES)) {
@@ -227,20 +239,37 @@ async function postJson(url, body, fetchFn, timeoutMs) {
   }
 }
 
-/** GET /languages -> the list ([{id, name, setting}]), or null when it can't be read. */
-export async function fetchLanguages({fetchFn = globalThis.fetch, baseUrl = TRANSLATOR_SERVICE_URL, timeoutMs = 8000} = {}) {
+/** GET /languages -> {languages: [{id, name, setting, description, typed_as}], disclaimer}, or null when it can't be read. */
+export async function fetchLanguageInfo({fetchFn = globalThis.fetch, baseUrl = TRANSLATOR_SERVICE_URL, timeoutMs = 8000} = {}) {
   const ctrl = typeof AbortController === "function" ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
   try {
     const res = await fetchFn(`${String(baseUrl).replace(/\/+$/, "")}/languages`, {method: "GET", signal: ctrl?.signal});
     if (!res.ok) return null;
     const body = await res.json();
-    return Array.isArray(body?.languages) ? body.languages.filter(r => r && typeof r.id === "string") : null;
+    if (!Array.isArray(body?.languages)) return null;
+    return {languages: body.languages.filter(r => r && typeof r.id === "string"),
+      disclaimer: typeof body.disclaimer === "string" ? body.disclaimer : ""};
   } catch {
     return null;
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+/** GET /languages -> the list ([{id, name, setting, ...}]), or null when it can't be read. */
+export async function fetchLanguages(opts = {}) {
+  return (await fetchLanguageInfo(opts))?.languages ?? null;
+}
+
+/** The GM's language map, cleaned: {system slug: service id} with string keys and values only. Pure. */
+export function cleanLanguageMap(map) {
+  const out = {};
+  if (!map || typeof map !== "object" || Array.isArray(map)) return out;
+  for (const [slug, id] of Object.entries(map)) {
+    if (typeof slug === "string" && slug && typeof id === "string" && id) out[slug] = id;
+  }
+  return out;
 }
 
 /** One /module/translate call. {kind: "ok", result} | {kind: error kind}. Error kinds match REFUSALS. */

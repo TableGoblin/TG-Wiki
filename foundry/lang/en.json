@@ -499,7 +499,21 @@
       "AnywayHint": "Post anyway posts it now, with each missing word written in stand-in letters.",
       "PostAnyway": "Post anyway",
       "Posted": "Posted.",
-      "PreviewGone": "This preview can't be posted anymore. Send the line again."
+      "PreviewGone": "This preview can't be posted anymore. Send the line again.",
+      "Map": {
+        "Title": "Languages",
+        "Intro": "Table Goblin's languages are its own, each with its own name. Pick which one each language of your game comes out in: a line tagged with that language (Ready your axes! | dwarven) then posts in the language you pick. Default keeps the automatic match. Saved for this world.",
+        "System": "Language in your game",
+        "Ours": "Translates into",
+        "DefaultIs": "Default ({language})",
+        "DefaultNone": "Default (not translated)",
+        "NoSystem": "This world's game system lists no languages.",
+        "Pairs": "What each of our languages pairs best with",
+        "Language": "Language",
+        "PairsWith": "Pairs best with",
+        "Loading": "Asking the translator for its languages...",
+        "Unreachable": "The translator can't be reached right now, so its languages can't be listed. Try again later."
+      }
     }
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (waits for the owner's OK)
+- **Our own language names.** Each translator language now shows Table Goblin's own name for it (Eliren, Sloggak, Kharmald ...),
+  and chat cards say "Spoken in Eliren". The generic names (Elven, Goblin, Dwarven) still work in a tag.
+- **Languages tab.** In the Table Goblin settings window, map each language of your game system to one of our languages; a tagged
+  line then posts in the language you picked. The tab also lists what each of our languages pairs best with, and shows a short
+  note that these are original Table Goblin languages. The map is saved for the world.
+
 ## 0.9.0
 - Language tags work with the VTT v14 rich-text chat box (the line arrives as HTML); a refused line goes back into the editor.
 

@@ -13,6 +13,7 @@ import {TOWNS_TOOL} from "./apps/towns-tab.mjs";
 import {openTreasure, rollAndSavePlan} from "./apps/treasure.mjs";
 import {TREASURE_TOOL} from "./apps/treasure-tab.mjs";
 import {TOKENS_TOOL} from "./apps/tokens-tab.mjs";
+import {LANGUAGES_TOOL} from "./lang/lang-tab.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, SHOW_DEVELOPER_SETTING, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
@@ -196,6 +197,7 @@ Hooks.once("init", () => {
     registerTool({...TREASURE_TOOL, open: openTreasure});
     registerTool(TOKENS_TOOL);                  // a notice-only tab (0.7.0)
     installLanguageTag();                       // `| dwarven` chat tags (0.9.0): free, needs the campaign link
+    registerTool(LANGUAGES_TOOL);               // the Languages tab: map the game's languages to ours (a settings tab only)
   }
 });
 

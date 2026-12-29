@@ -399,3 +399,57 @@ test("v14's rich-text chat box: the hook gets HTML (<p>...</p>) and still finds 
     eq(onChatMessage(null, "<p>I'll go left | right</p>", {}), undefined, "list loaded: HTML, not a language -> untouched");
   });
 });
+
+// ------------------------------------------------------------------ our own language names and the GM's map (owner 2026-12-28)
+const OURS = [
+  {id: "elven", name: "Eliren", setting: "Fantasy", description: "graceful, long-lived forest folk", typed_as: ["Elven", "Elvish"]},
+  {id: "goblin", name: "Sloggak", setting: "Fantasy", description: "scrappy, fire-loving scavengers", typed_as: ["Goblin"]},
+  {id: "tzebik", name: "Tzebik", setting: "Sci-fi", description: "frontier desert traders and scavengers", typed_as: []},
+];
+
+test("our names show on the cards; the generic names stay typeable; a system language the service renamed stays unmatched", () => {
+  const table = buildTable(OURS, {elven: "Elven", goblin: "Goblin", oldtongue: "Old Tongue"});
+  eq(resolve(table, "Eliren"), "elven");
+  eq(resolve(table, "Elven"), "elven");
+  eq(resolve(table, "elvish"), "elven");
+  eq(displayName(table, "elven"), "Eliren");
+  eq(displayName(table, "tzebik"), "Tzebik");
+  eq(inService(table, "oldtongue"), false);                       // no automatic match: the GM maps it on the Languages tab
+});
+
+test("the GM's map comes first: a system language (slug and label) means the language picked", () => {
+  const table = buildTable(OURS, {elven: "Elven", oldtongue: "Old Tongue"}, {oldtongue: "tzebik", elven: "goblin", bad: "nope"});
+  eq(resolve(table, "oldtongue"), "tzebik");
+  eq(resolve(table, "Old Tongue"), "tzebik");
+  eq(resolve(table, "elven"), "goblin");                          // remapped
+  eq(resolve(table, "Eliren"), "elven");                          // our own name still means our language
+  eq(resolve(table, "bad"), null);                                // a pick the service doesn't offer is ignored
+  eq(splitTail("Hello | old tongue", table).tag, {language: "tzebik"});
+  assert(knows(table, {system: {details: {languages: {value: ["oldtongue"]}}}}, "tzebik"), "a sheet's mapped language counts");
+});
+
+test("the Languages tab: the system's languages, our names by setting, Default shows the automatic match, the disclaimer", async () => {
+  const {renderLanguagesTab, readLanguagesTab} = await import("../scripts/lang/lang-tab.mjs");
+  const html = renderLanguagesTab({system: {common: "Common", elven: "Elven", oldtongue: "Old Tongue"}, service: OURS,
+    map: {oldtongue: "tzebik"}, disclaimer: "These are original Table Goblin languages.", canSave: true}, t);
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+  const selects = [...doc.querySelectorAll("select")];
+  eq(selects.map(s => s.name), ["languages.map.elven", "languages.map.oldtongue"]);   // Common is never mapped
+  eq(selects[0].options[0].textContent, t("Lang.Map.DefaultIs", {language: "Eliren"}));
+  eq(selects[1].value, "tzebik");
+  eq([...selects[0].querySelectorAll("optgroup")].map(g => g.label), ["Fantasy", "Sci-fi"]);
+  assert(doc.querySelector(".tgt-lang-disclaimer").textContent.includes("original Table Goblin languages"));
+  assert(doc.querySelector(".tgt-lang-pairs").textContent.includes("frontier desert traders"));
+  const config = {languages: {map: {oldtongue: "tzebik"}}};
+  readLanguagesTab({"languages.map.elven": "goblin", "languages.map.oldtongue": ""}, config);
+  eq(config.languages.map, {elven: "goblin"});
+  const down = renderLanguagesTab({system: {elven: "Elven"}, service: [], map: {}, disclaimer: "", canSave: true}, t);
+  assert(new DOMParser().parseFromString(down, "text/html").body.textContent.includes(t("Lang.Map.Unreachable")));
+});
+
+test("GET /languages: the disclaimer is read with the list", async () => {
+  const {fetchLanguageInfo, fetchLanguages} = await import("../scripts/lang/lang-core.mjs");
+  const svc = fakeService({languages: [200, {languages: OURS, disclaimer: "Not Paizo's."}]});
+  eq((await fetchLanguageInfo({fetchFn: svc.fetchFn, baseUrl: "https://tr.example"})).disclaimer, "Not Paizo's.");
+  eq((await fetchLanguages({fetchFn: svc.fetchFn, baseUrl: "https://tr.example"})).map(r => r.id), ["elven", "goblin", "tzebik"]);
+});
