@@ -502,15 +502,14 @@
       "PreviewGone": "This preview can't be posted anymore. Send the line again.",
       "Map": {
         "Title": "Languages",
-        "Intro": "Table Goblin's languages are its own, each with its own name. Pick which one each language of your game comes out in: a line tagged with that language (Ready your axes! | dwarven) then posts in the language you pick. Default keeps the automatic match. Saved for this world.",
-        "System": "Language in your game",
-        "Ours": "Translates into",
-        "DefaultIs": "Default ({language})",
-        "DefaultNone": "Default (not translated)",
-        "NoSystem": "This world's game system lists no languages.",
-        "Pairs": "What each of our languages pairs best with",
+        "Intro": "Table Goblin's languages are its own, each with its own name. Give any of them aliases, the names your game uses for them, separated by commas (for example goblin, tengu). A chat tag then takes our name or any of your aliases: Ready your axes! | goblin. An alias belongs to one language. Saved for this world.",
         "Language": "Language",
         "PairsWith": "Pairs best with",
+        "Aliases": "Your aliases",
+        "AliasPlaceholder": "e.g. goblin, tengu",
+        "AliasesFor": "Aliases for {language}",
+        "Unaliased": "Your game's languages that aren't an alias yet, so a tag can't use them: {languages}.",
+        "Clash": "\u201c{alias}\u201d wasn't saved for {language}: it is already {owner}'s alias or name.",
         "Loading": "Asking the translator for its languages...",
         "Unreachable": "The translator can't be reached right now, so its languages can't be listed. Try again later."
       }

@@ -14,7 +14,7 @@
 
 import {MODULE_ID, TRANSLATOR_SERVICE_URL} from "../constants.mjs";
 import {clientKey, currentLink, worldId, worldLink} from "../link/link-state.mjs";
-import {MAX_ENGLISH, REFUSALS, buildTable, chatBody, cleanLanguageMap, plainChat, displayName, escapeHtml, fetchLanguageInfo, inService, knows,
+import {MAX_ENGLISH, REFUSALS, buildTable, chatBody, cleanAliases, plainChat, displayName, escapeHtml, fetchLanguageInfo, inService, knows,
   looksTagged, readerIds, splitTail, translateLine} from "./lang-core.mjs";
 import {services} from "../services.mjs";
 import {t} from "../util/i18n.mjs";
@@ -84,9 +84,9 @@ export function languagesDisclaimer() {
   return serviceDisclaimer;
 }
 
-/** The GM's language map (Languages tab, in the world's `config` setting): {system slug: service id}. */
-export function languageMap() {
-  try { return cleanLanguageMap(services.getConfig?.()?.languages?.map); } catch { return {}; }
+/** The GM's aliases (Languages tab, in the world's `config` setting): {service id: [alias, ...]}. */
+export function languageAliases() {
+  try { return cleanAliases(services.getConfig?.()?.languages?.aliases); } catch { return {}; }
 }
 
 /** The game system's language list: {slug: label}. */
@@ -101,7 +101,7 @@ export function systemLanguages() {
 }
 
 export function languageTable() {
-  return buildTable(serviceLanguages ?? [], systemLanguages(), languageMap());
+  return buildTable(serviceLanguages ?? [], systemLanguages(), languageAliases());
 }
 
 function refuse(kind, original, data) {

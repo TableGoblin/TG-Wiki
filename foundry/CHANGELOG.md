@@ -2,10 +2,12 @@
 
 ## Unreleased (waits for the owner's OK)
 - **Our own language names.** Each translator language now shows Table Goblin's own name for it (Eliren, Sloggak, Kharmald ...),
-  and chat cards say "Spoken in Eliren". The generic names (Elven, Goblin, Dwarven) still work in a tag.
-- **Languages tab.** In the Table Goblin settings window, map each language of your game system to one of our languages; a tagged
-  line then posts in the language you picked. The tab also lists what each of our languages pairs best with, and shows a short
-  note that these are original Table Goblin languages. The map is saved for the world.
+  and chat cards say "Spoken in Eliren". A tag takes our name, or an alias you set.
+- **Languages tab.** In the Table Goblin settings window, every one of our languages is listed with what it pairs best with and an
+  alias box: type the names your game uses for it (for example goblin, tengu). A chat tag then takes our name or any of your
+  aliases, and a character with an aliased language on their sheet can read it. An alias belongs to one language. The tab also
+  names your game's languages that aren't an alias yet, and shows a short note that these are original Table Goblin languages.
+  Saved for the world.
 
 ## 0.9.0
 - Language tags work with the VTT v14 rich-text chat box (the line arrives as HTML); a refused line goes back into the editor.

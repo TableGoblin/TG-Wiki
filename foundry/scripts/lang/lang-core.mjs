@@ -5,11 +5,14 @@
 // long form `| lang xyz` with an unknown name is refused. `| common` posts the line in plain English.
 //
 // Languages come from the translator service (GET /languages -> {languages: [{id, name, setting, description, typed_as}], disclaimer}),
-// never from the bot. Each is one of Table Goblin's own languages: `name` is our name for it (Eliren, Sloggak ...), `typed_as` the
-// generic names it also answers to (Elven, Goblin ...). The game system's own language list (an actor's `system.details.languages.value`
-// slugs, read live from the installed system -- the module ships no list of setting language names) and the bot's aliases (dwarvish,
-// undercommon, ...) map onto the service's ids; the GM's language map (the Languages tab: system language -> one of ours, a world
-// setting) comes first. A name the service doesn't list is refused.
+// never from the bot. Each is one of Table Goblin's own languages: `name` is our name for it (Eliren, Sloggak ...); `typed_as` (generic
+// names) is empty while the service's built-in-names switch is off (owner 2026-12-28: "Keep them off").
+//
+// Owner 2026-12-28 -- aliases: the GM gives any of our languages aliases, the names their game uses (goblin, tengu), on the Languages tab
+// (a world setting: {service id: [alias, ...]}). A TYPED tag takes our name or a GM alias only (and Common); a language the translator
+// doesn't list keeps the game system's own names, so it is refused as unlisted. An actor's language slugs (`system.details.languages.value`,
+// read live from the installed system -- the module ships no list of setting language names) still match by the system's names, the
+// service's ids and the bot's legacy aliases, and a GM alias counts there too.
 //
 // POST <service>/module/translate {key, world_id, language, text, anyway?}   (key = the GM key, else the world's table key)
 //   200 {target, translation, pronunciation, pronunciation_approximate, untranslated, mode, missing}
@@ -39,25 +42,62 @@ export function norm(text) {
   return String(text ?? "").toLowerCase().replace(/\u2019/g, "'").replace(/[_-]/g, " ").split(/\s+/).filter(Boolean).join(" ");
 }
 
+/** The GM's aliases, cleaned: {service id: [alias, ...]} -- strings only, trimmed, up to ALIAS_MAX per language, each alias once. Pure. */
+export const ALIAS_MAX = 10;
+export const ALIAS_LEN = 40;
+export function cleanAliases(aliases) {
+  const out = {};
+  if (!aliases || typeof aliases !== "object" || Array.isArray(aliases)) return out;
+  const seen = new Set();
+  for (const [id, list] of Object.entries(aliases)) {
+    if (typeof id !== "string" || !id || !Array.isArray(list)) continue;
+    const keep = [];
+    for (const a of list) {
+      const name = String(typeof a === "string" ? a : "").replace(/\s+/g, " ").trim().slice(0, ALIAS_LEN);
+      const k = norm(name);
+      if (!name || !/\p{L}/u.test(name) || seen.has(k) || keep.length >= ALIAS_MAX) continue;
+      seen.add(k);
+      keep.push(name);
+    }
+    if (keep.length) out[id] = keep;
+  }
+  return out;
+}
+
+/** "goblin, Tengu; tengu" -> ["goblin", "Tengu"] (comma, semicolon or new line; each once). Pure. */
+export function splitAliases(text) {
+  const out = [];
+  const seen = new Set();
+  for (const part of String(text ?? "").split(/[,;\n]/)) {
+    const name = part.replace(/\s+/g, " ").trim().slice(0, ALIAS_LEN);
+    if (name && !seen.has(norm(name))) { seen.add(norm(name)); out.push(name); }
+  }
+  return out;
+}
+
 /**
- * The language table: {lookup: Map(norm name -> id), rows: Map(id -> {id, name, service})}. `service` = the translator's list
- * (ids are the service's ids); `systemNames` = {slug: label} from the game system (a slug the service lacks stays, unlisted).
+ * The language table: {lookup, typed, rows}. lookup = Map(norm name -> id) for an actor's slugs (everything); typed = the names a typed
+ * tag may use (Common, our names, the GM's aliases, a system-only language's own names). `service` = the translator's list (ids are
+ * the service's ids); `systemNames` = {slug: label} from the game system (a slug the service lacks stays, unlisted); `aliases` = the
+ * GM's {service id: [alias, ...]}.
  */
-export function buildTable(service = [], systemNames = {}, languageMap = {}) {
+export function buildTable(service = [], systemNames = {}, aliases = {}) {
   const lookup = new Map();
+  const typed = new Map();
   const rows = new Map();
-  const add = (name, id) => {
+  const add = (name, id, tag = false) => {
     const k = norm(name);
-    if (k && !lookup.has(k)) lookup.set(k, id);
+    if (!k) return;
+    if (!lookup.has(k)) lookup.set(k, id);
+    if (tag && !typed.has(k)) typed.set(k, id);
   };
   rows.set(COMMON_ID, {id: COMMON_ID, name: "Common", service: false});
-  for (const n of COMMON_NAMES) add(n, COMMON_ID);
+  for (const n of COMMON_NAMES) add(n, COMMON_ID, true);
   const offered = new Set((Array.isArray(service) ? service : []).map(r => String(r?.id ?? "").trim()).filter(Boolean));
-  // The GM's map first (system slug -> service id): the slug and the system's label for it then mean the language picked.
-  for (const [slug, id] of Object.entries(languageMap ?? {})) {
-    if (!offered.has(String(id)) || norm(slug) === COMMON_ID) continue;
-    add(slug, String(id));
-    if (systemNames?.[slug]) add(systemNames[slug], String(id));
+  // The GM's aliases first: in a tag and on a sheet they mean our language.
+  for (const [id, list] of Object.entries(cleanAliases(aliases))) {
+    if (!offered.has(id)) continue;
+    for (const alias of list) if (norm(alias) !== COMMON_ID) add(alias, id, true);
   }
   for (const row of Array.isArray(service) ? service : []) {
     const id = String(row?.id ?? "").trim();
@@ -65,22 +105,27 @@ export function buildTable(service = [], systemNames = {}, languageMap = {}) {
     const parts = String(row.name ?? id).split(" / ").map(s => s.trim()).filter(Boolean);
     rows.set(id, {id, name: parts.at(-1) ?? id, service: true, setting: String(row.setting ?? ""),
       description: String(row.description ?? "")});
+    for (const p of parts) add(p, id, true);                                          // our name
+    for (const p of Array.isArray(row.typed_as) ? row.typed_as : []) add(p, id, true); // built-in names (only while the service sends them)
     add(id, id);
-    for (const p of parts) add(p, id);
-    for (const p of Array.isArray(row.typed_as) ? row.typed_as : []) add(p, id);      // Elven, Goblin ...: still typeable
   }
-  const table = {lookup, rows};
+  const table = {lookup, typed, rows};
   for (const [alias, target] of Object.entries(ALIASES)) {
     const id = resolve(table, target);
     if (id) add(alias, id);
   }
   for (const [slug, label] of Object.entries(systemNames ?? {})) {
-    if (resolve(table, slug) || resolve(table, label)) continue;
+    const known = resolve(table, slug) ?? resolve(table, label);
+    if (known) {                                                                      // one half matched: the other means it too (a sheet)
+      add(slug, known);
+      add(label, known);
+      continue;
+    }
     const id = norm(slug).replace(/ /g, "-");
     if (!id) continue;
     rows.set(id, {id, name: String(label || slug), service: false});
-    add(slug, id);
-    add(label, id);
+    add(slug, id, true);                                                              // a system-only language: typed, then refused as unlisted
+    add(label, id, true);
   }
   for (const [alias, target] of Object.entries(ALIASES)) {     // an alias of a system-only language
     const id = resolve(table, target);
@@ -89,14 +134,30 @@ export function buildTable(service = [], systemNames = {}, languageMap = {}) {
   return table;
 }
 
-/** A typed name, alias or actor language slug -> its id in the table, or null. */
-export function resolve(table, name) {
+/** A name or actor language slug -> its id in the table, or null. {typed: true} = from a chat tag: our names and the GM's aliases only. */
+export function resolve(table, name, {typed = false} = {}) {
   const k = norm(name);
   if (!k) return null;
+  if (typed) return table.typed?.get(k) ?? table.typed?.get(k.replace(/'/g, "")) ?? null;
   const hit = table.lookup.get(k) ?? table.lookup.get(k.replace(/'/g, ""));
   if (hit) return hit;
   const alias = ALIASES[k];
   return alias ? table.lookup.get(norm(alias)) ?? null : null;
+}
+
+/** Why `list` can't be the aliases of `id` -- {alias, owner} (owner = the language that has it, or whose name it is) -- or null. Pure. */
+export function aliasClash(id, list, aliases, service = []) {
+  const others = cleanAliases(aliases);
+  for (const alias of list) {
+    const k = norm(alias);
+    if (k === COMMON_ID) return {alias, owner: "Common"};
+    for (const row of Array.isArray(service) ? service : []) {
+      if (String(row?.id) === id) continue;
+      if (String(row?.name ?? "").split(" / ").some(p => norm(p) === k)) return {alias, owner: String(row.name)};
+      if ((others[row?.id] ?? []).some(a => norm(a) === k)) return {alias, owner: String(row.name)};
+    }
+  }
+  return null;
 }
 
 export function displayName(table, id) {
@@ -120,7 +181,7 @@ export function splitTail(text, table) {
   const m = LANG_TAIL_RE.exec(s);
   if (!m) return {head: s, tag: null};
   const raw = m.groups.name.trim();
-  const id = resolve(table, raw);
+  const id = resolve(table, raw, {typed: true});
   const head = s.slice(0, m.index);
   if (id === COMMON_ID) return {head, tag: {common: true}};
   if (id) return {head, tag: {language: id}};
@@ -260,16 +321,6 @@ export async function fetchLanguageInfo({fetchFn = globalThis.fetch, baseUrl = T
 /** GET /languages -> the list ([{id, name, setting, ...}]), or null when it can't be read. */
 export async function fetchLanguages(opts = {}) {
   return (await fetchLanguageInfo(opts))?.languages ?? null;
-}
-
-/** The GM's language map, cleaned: {system slug: service id} with string keys and values only. Pure. */
-export function cleanLanguageMap(map) {
-  const out = {};
-  if (!map || typeof map !== "object" || Array.isArray(map)) return out;
-  for (const [slug, id] of Object.entries(map)) {
-    if (typeof slug === "string" && slug && typeof id === "string" && id) out[slug] = id;
-  }
-  return out;
 }
 
 /** One /module/translate call. {kind: "ok", result} | {kind: error kind}. Error kinds match REFUSALS. */
