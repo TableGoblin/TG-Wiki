@@ -10,7 +10,7 @@ import {createIdService} from "./data/tg-ids.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
 import {services, setServices} from "./services.mjs";
 import {applyToActor, applyToToken, applyWorld, installTokenHooks, resolveActors, tokenData, tokenFor} from "./tokens/token-art.mjs";
-import {IMPORT_FLAG, fixPaths, importOldSettings, scanPaths} from "./tokens/migrate.mjs";
+import {IMPORT_FLAG, fixOldSiteLinks, fixPaths, importOldSettings, scanPaths} from "./tokens/migrate.mjs";
 import {DEFAULT_FOLDER, TOKENS_DEFAULTS, mayOpen, normalizeTokensConfig} from "./tokens/token-rules.mjs";
 import {t} from "./util/i18n.mjs";
 
@@ -146,6 +146,11 @@ Hooks.once("ready", async () => {
     await importOldSettings();
   } catch (err) {
     console.warn(`${MODULE_ID} | settings import`, err);
+  }
+  try {
+    await fixOldSiteLinks();                // images linked to the site under a file name from before the files were named by id
+  } catch (err) {
+    console.warn(`${MODULE_ID} | old token links`, err);
   }
 });
 

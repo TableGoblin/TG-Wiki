@@ -6,10 +6,10 @@
  "minModule": "0.1.0",
  "datasets": {
   "creature-tokens": {
-   "bytes": 512471,
+   "bytes": 496078,
    "file": "creature-tokens.json",
    "format": "tablegoblin-creature-tokens",
-   "revision": "8af6ca001076",
+   "revision": "c9cbaeffb0fd",
    "systems": [
     "pf2e",
     "sf2e"

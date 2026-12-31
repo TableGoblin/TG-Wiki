@@ -5,6 +5,12 @@
 - Creatures are matched to their art by the compendium record they came from, looked up on Table Goblin's lookup service (record ids
   only). Matching by name is gone: a creature with no compendium record gets no suggestion, but you can still pick art in the window.
 - Reads the site's data files version 2 (`api/v2`).
+- Token images on tablegoblin.com are now named by their Table Goblin id (`creature-tokens/tg-t-271903.webp`) instead of a creature's
+  name, so a later rename never breaks an image. The window still shows and searches each token's name and its creatures.
+- Images that still point at a tablegoblin.com file under its old name are moved onto the new file by themselves when a GM loads the
+  world, found through the compendium record the creature came from (never by the old name). The path fix window does the same for
+  old module paths and unlocked world compendiums. An image on a creature with no compendium record stays as it is: pick new art for it
+  in the window.
 
 ## 1.2.0
 

@@ -3,6 +3,8 @@
 //
 // The data is the site's creature-tokens dataset (names and file names only; the images stay on tablegoblin.com):
 //   data.tokens: [[file stem, label, [[creature name, level, system], ...], [creature type, ...], game], ...]
+//     The file stem is the token's Table Goblin id ("tg-t-271903": the image is creature-tokens/tg-t-271903.webp); the label is its
+//     display name, which the window shows and searches. A file stem never changes, so a saved image never breaks when a name does.
 //     General art (no creature match, type "general") has an empty creature list and its game ("pf2e"/"sf2e") as the 5th element.
 //   keys.creatures: parallel to each token's creature list -- the creature's Table Goblin id ("tg-n-482913", data API v2), or null
 //   images: {path: "creature-tokens/", ext: ".webp"} -- relative to the site root
@@ -84,8 +86,9 @@ export function normName(name) {
   return s.trim().replace(/\s+/g, " ");
 }
 
-/** An alternate drawing ("goblin_warrior-ROG") loses to the main one for the same creature. */
-const isAlt = stem => /-ROG$/.test(stem);
+/** An alternate drawing (label "Goblin warrior (alt)") loses to the main one for the same creature. */
+const ALT = /\s*\(alt\)$/i;
+const isAlt = label => ALT.test(label);
 
 const indexes = new WeakMap();
 const TG_CREATURE = /^tg-n-[1-9][0-9]{5}$/;
@@ -101,8 +104,13 @@ export function tokenIndex(ds) {
   const keys = Array.isArray(ds.keys?.creatures) ? ds.keys.creatures : [];
   const byKey = new Map();
   const tokens = [];
-  // Several drawings can fit one creature: the one named after it wins, then a main drawing over an alternate, then the first.
-  const rank = (stem, name) => (normName(stem.replace(/-ROG$/, "").replace(/_/g, " ")) === normName(name) ? 2 : 0) + (isAlt(stem) ? 0 : 1);
+  // Several drawings can fit one creature: the one named after it wins, then a main drawing over an alternate, then the first. Read
+  // from the label (the file stem is an id).
+  const labels = new Map();
+  const rank = (stem, name) => {
+    const label = labels.get(stem) ?? "";
+    return (normName(label.replace(ALT, "")) === normName(name) ? 2 : 0) + (isAlt(label) ? 0 : 1);
+  };
   const claim = (map, k, stem, name) => {
     const have = map.get(k);
     if (!have || rank(stem, name) > rank(have, name)) map.set(k, stem);
@@ -112,6 +120,7 @@ export function tokenIndex(ds) {
     if (typeof stem !== "string" || !stem) return;
     const creatures = (Array.isArray(list) ? list : []).map(([name, level, system]) => ({name: String(name), level: Number(level), system}));
     const tok = {stem, label: String(label ?? stem), creatures, types: (Array.isArray(types) ? types : []).map(String)};
+    labels.set(stem, tok.label);
     if (!creatures.length) {                       // general art: never matched to a creature, only picked by hand in the gallery
       tok.general = true;
       tok.game = game === "sf2e" ? "sf2e" : "pf2e";
@@ -138,7 +147,7 @@ export function findToken(index, {tgIds = []} = {}) {
   return null;
 }
 
-/** The image's file name ("goblin_warrior.webp"). */
+/** The image's file name ("tg-t-271903.webp"). */
 export function fileName(index, stem) {
   return `${stem}${index?.images?.ext ?? ".webp"}`;
 }

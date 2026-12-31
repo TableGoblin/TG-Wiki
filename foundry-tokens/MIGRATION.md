@@ -16,5 +16,11 @@ PF2e Table Goblin Tools 0.7.0 no longer carries the creature tokens. This module
    (used when an upload failed). Nothing changes until you click **Fix these images**, which saves each image in your folder and
    points the actor, token or compendium entry at it. Covers world actors, tokens on the world's scenes, and actors and scenes in
    unlocked world compendiums. Most worlds have nothing to fix.
-5. **Macros** that called `game.modules.get("pf2e-table-goblin-tools").api.tokens.*` should call
+5. **Token files named by id (the Table Goblin id switch).** The site's images are now named by id
+   (`https://tablegoblin.com/creature-tokens/tg-t-271903.webp`) and the old name-based files are gone. Images saved in your folder keep
+   working. An image that still links the site under an old file name is moved onto the new file when a GM loads the world: the module
+   looks up the compendium record the creature came from (record ids only) and saves the new image in your folder (or links the new
+   site file if it can't be saved). The path fix window (step 4) does the same for old module paths and unlocked world compendiums.
+   An image on a creature with no compendium record can't be matched and stays as it is; pick new art for it in the window.
+6. **Macros** that called `game.modules.get("pf2e-table-goblin-tools").api.tokens.*` should call
    `game.modules.get("table-goblin-creature-tokens").api.*` (same function names).

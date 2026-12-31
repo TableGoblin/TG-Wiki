@@ -70,14 +70,28 @@ function isCreature(actor) {
 
 const resolved = new Map();       // compendium source -> its creature's Table Goblin id, or null (this session; also the world setting)
 
-/** Look up the compendium sources of these actors (and their world actors) on Table Goblin's service, once each: record ids only,
- *  never names. Call before tokenFor. */
-export async function resolveActors(actors) {
-  const want = [...new Set(actors.flatMap(a => actorSources(a)))].filter(s => !resolved.has(s));
+/** Look up these compendium sources on Table Goblin's service, once each: record ids only, never names. */
+async function resolveSources(sources) {
+  const want = [...new Set(sources)].filter(s => !resolved.has(s));
   if (!want.length) return;
   let got;
   try { got = await services.ids.resolve(want); } catch { return; }
   for (const s of want) if (got.has(s)) resolved.set(s, got.get(s)?.tg ?? null);
+}
+
+/** Look up the compendium sources of these actors (and their world actors) on Table Goblin's service, once each: record ids only,
+ *  never names. Call before tokenFor. */
+export async function resolveActors(actors) {
+  await resolveSources(actors.filter(Boolean).flatMap(a => actorSources(a)));
+}
+
+/** The art for the creature these actors came from, by the Table Goblin id of their compendium record (looked up first), or null.
+ *  For an image that already links Table Goblin art under a file name from before the files were named by id (migrate.mjs). */
+export async function tokenForActors(index, actors) {
+  const sources = actors.filter(Boolean).flatMap(a => actorSources(a));
+  if (!index || !sources.length) return null;
+  await resolveSources(sources);
+  return findToken(index, {tgIds: sources.map(s => resolved.get(s)).filter(Boolean)});
 }
 
 /** The art for an actor (token actor or world actor), or null: an NPC with a match and no art module mapping. Matches only by the

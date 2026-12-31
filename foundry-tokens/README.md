@@ -22,13 +22,14 @@ or an art module chose is never replaced.
   that still show a default icon. Asks first.
 - **Who may open the window** (a setting): Game Masters only by default. Only GMs change tokens and actors.
 
-Matching: the creature's compendium entry first, then its name within the world's game. Weak and Elite creatures use the base
-creature's token. Named, unique NPCs have no token.
+Matching: only by the compendium entry the creature came from (looked up on Table Goblin's lookup service, below), never by name.
+Weak and Elite creatures use the base creature's token. Named, unique NPCs have no token.
 
 ## Images and data
 
 The token list (names and file names) comes from tablegoblin.com's public data files, with a bundled copy for offline play. Each
-image is downloaded from `https://tablegoblin.com/creature-tokens/` the first time it is used and saved in your user Data folder
+image file is named by its Table Goblin id (`tg-t-271903.webp`), so a renamed creature never breaks a saved image; the window shows
+and searches the token's name. Each image is downloaded from `https://tablegoblin.com/creature-tokens/` the first time it is used and saved in your user Data folder
 (**TableGoblinTokens** by default, a setting with a folder picker), so scenes keep working offline. There is no login.
 
 To find a creature's art, the module sends the compendium record id each creature came from (an id such as the one in its
