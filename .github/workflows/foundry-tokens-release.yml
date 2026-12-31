@@ -1,6 +1,6 @@
 # Release Table Goblin Creature Tokens (the self-published Foundry VTT module in foundry-tokens/) when a tag
 # table-goblin-creature-tokens-vX.Y.Z is pushed. Never submitted to Foundry's package list.
-# Builds with foundry-tokens/tools/build_release.py (fresh creature-tokens snapshot from tablegoblin.com/api/v1, stamped module.json,
+# Builds with foundry-tokens/tools/build_release.py (fresh creature-tokens snapshot from tablegoblin.com/api/v2, stamped module.json,
 # module.zip; no images ship), publishes module.json + module.zip as the GitHub Release's assets (a backup copy), then copies them to
 # creature-tokens-module/ on main, so the stable manifest URL
 #   https://tablegoblin.com/creature-tokens-module/module.json
@@ -35,7 +35,7 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" dist/module.json dist/module.zip \
             --title "Table Goblin Creature Tokens ${GITHUB_REF_NAME#table-goblin-creature-tokens-v}" \
-            --notes "Table Goblin Creature Tokens. Install in Foundry with the manifest URL https://tablegoblin.com/creature-tokens-module/module.json -- https://tablegoblin.com/creature-tokens.html#vtt-module"
+            --notes "Table Goblin Creature Tokens. Install in your VTT with the manifest URL https://tablegoblin.com/creature-tokens-module/module.json -- https://tablegoblin.com/creature-tokens.html#vtt-module"
 
       - name: Publish the manifest on the site
         run: |
