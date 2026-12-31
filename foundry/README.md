@@ -1,6 +1,6 @@
 # PF2e Table Goblin Tools
 
-Table Goblin's free GM tools inside Foundry VTT. Table Goblin is a tabletop RPG Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
+Table Goblin's free GM tools inside your VTT. Table Goblin is a tabletop RPG Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
 brings the web tools to your table. Questions, ideas, bugs: [join the Table Goblin Discord](https://discord.gg/ppUXmVJdTV).
 
 ## Tools
@@ -99,15 +99,20 @@ set on the Languages tab (for example dwarven). `/ic` lines count; other chat co
 - The language list comes from the translator service, read once per session. The GM's browser translates with its link key; other
   browsers use the world's table key.
 
+**Languages tab** (in the Table Goblin settings window): every one of Table Goblin's languages by its own name, with a short line about
+its people and a box for aliases, the names your game uses for it (comma-separated). An alias belongs to one language. Below the table,
+your game system's languages that a tag can't use yet each have a **Link to...** menu: pick one of our languages and that name becomes
+its alias, saved at once. Saved for the world.
+
 ## Install
 
-In Foundry's setup screen: **Add-on Modules -> Install Module**, paste this manifest URL and click Install:
+In the VTT's setup screen: **Add-on Modules -> Install Module**, paste this manifest URL and click Install:
 
 ```
 https://tablegoblin.com/foundry-module/module.json
 ```
 
-Foundry VTT v14 (v13 also works). Enable the module in a world whose game system is `pf2e` or `sf2e` (the module stays idle in any
+VTT version 14 (13 also works). Enable the module in a world whose game system is `pf2e` or `sf2e` (the module stays idle in any
 other world).
 
 ## Use

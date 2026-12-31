@@ -54,7 +54,7 @@ export function quickLink(aliases, id, name, service = []) {
   return {aliases: cleanAliases({...before, [id]: [...have, alias]}), clash: null};
 }
 
-/** One quick-link menu entry's text: our name, its setting, and a short "pairs best with" hint. Pure. */
+/** One quick-link menu entry's text: our name, its setting, and a short line about its people. Pure. */
 export function linkOptionText(row) {
   const hint = String(row?.description ?? "").replace(/\s+/g, " ").trim();
   const short = hint.length > HINT_LEN ? hint.slice(0, HINT_LEN - 3).trimEnd() + "..." : hint;

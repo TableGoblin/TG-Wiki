@@ -47,10 +47,10 @@
         "ApiBaseHint": "For testing unpublished data, e.g. http://127.0.0.1:8765/api/v1/ from the site's dev server. Turn developer mode off to go back to tablegoblin.com."
       },
       "Access": {
-        "Intro": "Choose which Foundry roles may open this settings window and each tool. The Game Master always may.",
+        "Intro": "Choose which roles may open this settings window and each tool. The Game Master always may.",
         "Config": "This settings window",
         "GmAlways": "Game Masters always have access, so no one can be locked out.",
-        "SaveNeeds": "Saving changes here needs Foundry's \"Modify Configuration Settings\" permission (Assistant GMs have it by default); other roles see the settings read-only."
+        "SaveNeeds": "Saving changes here needs the VTT's \"Modify Configuration Settings\" permission (Assistant GMs have it by default); other roles see the settings read-only."
       },
       "Roles": {
         "PLAYER": "Player",
@@ -428,7 +428,7 @@
     },
     "Tokens": {
       "Title": "Creature tokens",
-      "Moved": "Looking for creature tokens? They've moved to a separate Table Goblin module so this module fits Foundry's listing guidelines. Grab it from the Table Goblin site!"
+      "Moved": "Looking for creature tokens? They've moved to a separate Table Goblin module so this module fits the VTT's listing guidelines. Grab it from the Table Goblin site!"
     },
     "Link": {
       "Legend": "Table Goblin campaign link",
@@ -504,7 +504,7 @@
         "Title": "Languages",
         "Intro": "Table Goblin's languages are its own, each with its own name. Give any of them aliases, the names your game uses for them, separated by commas (for example goblin, tengu). A chat tag then takes our name or any of your aliases: Ready your axes! | goblin. An alias belongs to one language. Saved for this world.",
         "Language": "Language",
-        "PairsWith": "Pairs best with",
+        "PairsWith": "About the people",
         "Aliases": "Your aliases",
         "AliasPlaceholder": "e.g. goblin, tengu",
         "AliasesFor": "Aliases for {language}",

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (with the Table Goblin id switch)
+## 1.3.0
 
 - Creatures are matched to their art by the compendium record they came from, looked up on Table Goblin's lookup service (record ids
   only). Matching by name is gone: a creature with no compendium record gets no suggestion, but you can still pick art in the window.

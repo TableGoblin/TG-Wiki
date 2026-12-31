@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (with the Table Goblin id switch)
+## 0.10.0
 
 - Reads the site's data files version 2 (`api/v2`), which name rules records by Table Goblin ids only.
 - Towns & Shops, the Treasure Planner and Monster parts look those ids up on Table Goblin's service in every world, linked or not.
@@ -8,11 +8,13 @@
   be reached, shop and treasure items are made without a compendium link and Monster parts goes by the creature's name.
 - **Our own language names.** Each translator language now shows Table Goblin's own name for it (Eliren, Sloggak, Kharmald ...),
   and chat cards say "Spoken in Eliren". A tag takes our name, or an alias you set.
-- **Languages tab.** In the Table Goblin settings window, every one of our languages is listed with what it pairs best with and an
+- **Languages tab.** In the Table Goblin settings window, every one of our languages is listed with a short line about its people and an
   alias box: type the names your game uses for it (for example goblin, tengu). A chat tag then takes our name or any of your
   aliases, and a character with an aliased language on their sheet can read it. An alias belongs to one language. The tab also
   names your game's languages that aren't an alias yet, and shows a short note that these are original Table Goblin languages.
   Saved for the world.
+- **Quick links.** Each of your game's languages that isn't linked yet has a **Link to...** menu of our languages: pick one and that
+  name becomes its alias, saved at once.
 - **No built-in or old language names.** The module no longer carries its own list of language names (old names like the ones
   0.9.0 accepted, and the generic built-in names): a tag takes our name or a GM's alias, and a sheet's language matches by the
   game system's id or a GM's alias. `| common` still posts plain English.
@@ -50,7 +52,7 @@
 
 ## 0.7.0
 
-- **Creature tokens have moved** to their own free module, **Table Goblin Creature Tokens**, so this module fits Foundry's listing
+- **Creature tokens have moved** to their own free module, **Table Goblin Creature Tokens**, so this module fits the VTT's listing
   guidelines. The **Creature tokens** tab now shows where to get it. Install link: https://tablegoblin.com/creature-tokens.html#vtt-module
 - **Your token art stays.** Images already saved in your Data folder keep working. The tokens module brings over your token options
   the first time a GM loads the world, and its **Fix old token image paths** setting repoints any image that still uses the old module.
@@ -101,7 +103,7 @@
 
 ## 0.5.0
 
-- New tool: **Treasure Planner**, the planner from tablegoblin.com inside Foundry. Set the party's level and players (they start
+- New tool: **Treasure Planner**, the planner from tablegoblin.com inside your VTT. Set the party's level and players (they start
   from the world's party actor, or its player characters; **Use the party** sets them again), the encounters to split the level's
   treasure into and whether uncommon or rare items may turn up, then **Roll treasure**. GM Core's Party Treasure by Level is rolled
   on the per-level treasure tables, as the Table Goblin bot does (a rune or material result says "choose base item"); Starfinder
