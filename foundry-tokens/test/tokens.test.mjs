@@ -9,7 +9,7 @@ import {renderPathFix} from "../scripts/apps/path-fix.mjs";
 import {_resetTokenArt, applyToToken, imageFor, worldCandidates} from "../scripts/tokens/token-art.mjs";
 import * as M from "../scripts/tokens/migrate.mjs";
 import * as R from "../scripts/tokens/token-rules.mjs";
-import {fakeUuid, installFakeIds} from "./fake-ids.mjs";
+import {compendiumRef, fakeUuid, installFakeIds} from "./fake-ids.mjs";
 import {createFakeWorld} from "./fake-world.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
@@ -245,8 +245,9 @@ test("tokens: art a GM or an art module chose is never replaced; auto off does n
     eq(a1.prototypeToken.texture.src, "modules/some-art/goblin-token.webp");
     eq(files.fetched.length, 0, "a file already in the folder isn't fetched");
     // An art module maps this compendium creature: leave it alone entirely
-    game.compendiumArt = {get: uuid => (uuid === "Compendium.pf2e.pathfinder-monster-core.Actor.mapped" ? {actor: "x"} : undefined)};
-    const a2 = npcActor({name: "Goblin Commando", source: "Compendium.pf2e.pathfinder-monster-core.Actor.mapped"});
+    const mapped = compendiumRef("pf2e.pathfinder-monster-core", "mapped", "Actor");
+    game.compendiumArt = {get: uuid => (uuid === mapped ? {actor: "x"} : undefined)};
+    const a2 = npcActor({name: "Goblin Commando", source: mapped});
     const t2 = tokenOf(a2);
     eq(await applyToToken(t2), null);
     eq(t2.texture.src, "icons/svg/mystery-man.svg");
