@@ -516,6 +516,38 @@ test("GET /languages: the disclaimer is read with the list", async () => {
   eq((await fetchLanguages({fetchFn: svc.fetchFn, baseUrl: "https://tr.example"})).map(r => r.id), ["elven", "goblin", "tzebik"]);
 });
 
+test("the live /languages contract: tg-w ids, our name, setting, a one-sentence description and the disclaimer, end to end", async () => {
+  // engine.language_list() + identity.disclaimer() on the translator (D7434, D7454, D7456): {languages: [{id, name, setting,
+  // description}], disclaimer}. Made-up names here: the shapes are what matter.
+  const {fetchLanguageInfo} = await import("../scripts/lang/lang-core.mjs");
+  const {linkOptionText, readLanguagesTab, renderLanguagesTab, unaliased} = await import("../scripts/lang/lang-tab.mjs");
+  const LIVE = [
+    {id: "tg-w-482913", name: "Testmark", setting: "Fantasy", description: "Hill clans who trade songs for salt."},
+    {id: "tg-w-730155", name: "Probevox", setting: "Sci-fi", description: "Station crews who speak in clipped, careful bursts."},
+  ];
+  const svc = fakeService({languages: [200, {languages: [...LIVE, {name: "no id"}], disclaimer: "Original Table Goblin languages."}]});
+  const info = await fetchLanguageInfo({fetchFn: svc.fetchFn, baseUrl: "https://tr.example"});
+  eq(info.languages.map(r => r.id), ["tg-w-482913", "tg-w-730155"], "a row without an id is dropped");
+  eq(info.disclaimer, "Original Table Goblin languages.");
+  // A tag takes our name and resolves to the tg-w id; the system's own language isn't matched until the GM links it.
+  const system = {common: "Common", dwarven: "Dwarven"};
+  eq(splitTail("Ready! | testmark", buildTable(LIVE, system)).tag, {language: "tg-w-482913"});
+  eq(unaliased(system, LIVE, {}), ["Dwarven"]);
+  // The tab: one row per language, the description shown whole, boxes and menus keyed by the tg-w id.
+  const html = renderLanguagesTab({system, service: LIVE, aliases: {}, disclaimer: info.disclaimer, canSave: true}, t);
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+  eq([...doc.querySelectorAll("input[type=text]")].map(b => b.name), ["languages.aliases.tg-w-482913", "languages.aliases.tg-w-730155"]);
+  assert(doc.querySelector(".tgt-lang-map").textContent.includes("Hill clans who trade songs for salt."));
+  eq([...doc.querySelector(".tgt-lang-links select").options].map(o => o.value), ["", "tg-w-482913", "tg-w-730155"]);
+  eq(linkOptionText(LIVE[0]), "Testmark (Fantasy): Hill clans who trade songs for salt.");
+  assert(doc.querySelector(".tgt-lang-disclaimer").textContent.includes("Original Table Goblin languages."));
+  // A quick link saves the system's name as an alias of the tg-w id; the tag then resolves through it.
+  const config = {languages: {aliases: {}}};
+  eq(readLanguagesTab({"languages.link.Dwarven": "tg-w-482913"}, config, LIVE), []);
+  eq(config.languages.aliases, {"tg-w-482913": ["Dwarven"]});
+  eq(splitTail("Ready! | dwarven", buildTable(LIVE, system, config.languages.aliases)).tag, {language: "tg-w-482913"});
+});
+
 test("nothing the module ships carries an old language name: no legacy list, no built-in names, no protected name", async () => {
   // Read from the source files the release ships (tools/build_release.py SHIP: scripts, lang ...). The test itself isn't shipped.
   const files = ["../scripts/lang/lang-core.mjs", "../scripts/lang/lang-chat.mjs", "../scripts/lang/lang-tab.mjs", "../lang/en.json",
