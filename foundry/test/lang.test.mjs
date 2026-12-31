@@ -3,7 +3,7 @@
 // end in the fake world against a fake translator service (post + whisper, the missing-word preview and Post anyway, no link,
 // can't reach).
 
-import {ALIASES, MAX_ENGLISH, buildTable, chatBody, plainChat, displayName, edges, inService, knows, looksTagged, readerIds, requestTranslate,
+import {MAX_ENGLISH, buildTable, chatBody, plainChat, displayName, edges, inService, knows, looksTagged, readerIds, requestTranslate,
   resolve, segments, splitTail, translateLine} from "../scripts/lang/lang-core.mjs";
 import {_resetLang, handleTagged, langDeps, onChatMessage, onRenderMessage, postAnyway} from "../scripts/lang/lang-chat.mjs";
 import {LINK_KEYS_SETTING, LINK_STATUS_SETTING, TABLE_LINK_SETTING, linkDeps} from "../scripts/link/link-state.mjs";
@@ -20,12 +20,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 // The translator's GET /languages (a few rows, shaped exactly as engine.language_list()).
 const SERVICE = [
-  {id: "dwarven", name: "Dwarven", setting: "Golarion / Pathfinder"},
-  {id: "elven", name: "Elven", setting: "Golarion / Pathfinder"},
-  {id: "sylvan", name: "Sylvan / Fey", setting: "Golarion / Pathfinder"},
-  {id: "sakvroth", name: "Sakvroth", setting: "Golarion / Pathfinder"},
-  {id: "goblin", name: "Goblin", setting: "Golarion / Pathfinder"},
-  {id: "jotun", name: "Jotun", setting: "Golarion / Pathfinder"},
+  {id: "dwarven", name: "Dwarven", setting: "Fantasy"},
+  {id: "elven", name: "Elven", setting: "Fantasy"},
+  {id: "sylvan", name: "Sylvan / Fey", setting: "Fantasy"},
+  {id: "sakvroth", name: "Sakvroth", setting: "Fantasy"},
+  {id: "goblin", name: "Goblin", setting: "Fantasy"},
+  {id: "jotun", name: "Jotun", setting: "Fantasy"},
 ];
 // The game system's list (PF2e CONFIG.PF2E.languages: slug -> label); kelish isn't on the service.
 const SYSTEM = {common: "Common", dwarven: "Dwarven", elven: "Elven", fey: "Fey", sakvroth: "Sakvroth", goblin: "Goblin", jotun: "Jotun",
@@ -54,17 +54,19 @@ function ok(translation, pronunciation = "", missing = []) {
     missing};
 }
 
-test("tag forms (the bot's): `| dwarven`, `| lang Dwarvish`, `| language: elvish`; aliases and both halves of a service name", () => {
+test("tag forms (the bot's): `| dwarven`, `| lang Elven`, `| language: elven`; the service's names; built-in aliases only on sheets", () => {
   eq(splitTail("Ready your axes! | dwarven", TABLE), {head: "Ready your axes!", tag: {language: "dwarven"}});
-  eq(splitTail("Ready! | lang Dwarvish", TABLE).tag, {language: "dwarven"});
-  eq(splitTail("Ready! |language: elvish", TABLE).tag, {language: "elven"});
-  eq(splitTail("Ready! | Undercommon", TABLE).tag, {language: "sakvroth"}, "a legacy name");
+  eq(splitTail("Ready! | lang Elven", TABLE).tag, {language: "elven"});
+  eq(splitTail("Ready! |language: elven", TABLE).tag, {language: "elven"});
+  eq(splitTail("Ready! | lang Dwarvish", TABLE).tag, {unknown: "Dwarvish"}, "a built-in alias isn't typeable (owner: keep them off)");
+  eq(splitTail("Ready! | Undercommon", TABLE).tag, null, "...nor a legacy name");
+  eq(resolve(TABLE, "Undercommon"), null, "the module carries no legacy names at all (owner: delete the old names)");
   eq(splitTail("Ready! | sylvan", TABLE).tag, {language: "sylvan"});
   eq(splitTail("Ready! | Fey", TABLE).tag, {language: "sylvan"}, "\"Sylvan / Fey\" answers to both");
-  eq(splitTail("Ready! | giant", TABLE).tag, {language: "jotun"});
+  eq(splitTail("Ready! | lang giant", TABLE).tag, {unknown: "giant"});
   eq(displayName(TABLE, "sylvan"), "Fey", "the current name shows");
   eq(splitTail("Hello | common", TABLE), {head: "Hello", tag: {common: true}});
-  eq(splitTail("Hello | Taldane", TABLE).tag, {common: true});
+  eq(splitTail("Hello | lang Taldane", TABLE).tag, {unknown: "Taldane"}, "only `| common` means Common");
   eq(splitTail("Hello | lang xyzzy", TABLE), {head: "Hello", tag: {unknown: "xyzzy"}}, "the long form with an unknown name is an error");
   eq(splitTail("I'll take the left | right", TABLE), {head: "I'll take the left | right", tag: null}, "a short form that names no language is just text");
   eq(splitTail("no tag here", TABLE).tag, null);
@@ -72,9 +74,6 @@ test("tag forms (the bot's): `| dwarven`, `| lang Dwarvish`, `| language: elvish
   assert(!inService(TABLE, "kelish"), "...but the translator doesn't list it (refused)");
   assert(inService(TABLE, "dwarven"));
   assert(looksTagged("x | y") && !looksTagged("x y"));
-  for (const [alias, target] of Object.entries(ALIASES)) {
-    if (resolve(TABLE, target)) eq(resolve(TABLE, alias), resolve(TABLE, target), alias);
-  }
 });
 
 test("chat lines the hook takes: plain text and /ic; other commands (/ooc, /w, /r) are left alone", () => {
@@ -90,7 +89,10 @@ test("speaker check: the actor's language slugs (system.details.languages.value)
   const old = {system: {details: {languages: {value: ["undercommon"]}}}};
   assert(knows(TABLE, fey, "sylvan"), "fey on the sheet = the service's sylvan");
   assert(!knows(TABLE, fey, "dwarven"));
-  assert(knows(TABLE, old, "sakvroth"), "a legacy slug still counts");
+  assert(!knows(TABLE, old, "sakvroth"), "a legacy slug the system no longer lists needs a GM alias");
+  assert(knows(buildTable(SERVICE, SYSTEM, {sakvroth: ["undercommon"]}), old, "sakvroth"), "...and with one it counts");
+  const first = buildTable([{id: "firstone", name: "Umanumam", setting: "Sci-fi"}], {"first-one": "First One"});
+  assert(knows(first, {system: {details: {languages: {value: ["first-one"]}}}}, "firstone"), "a dashed slug matches its id");
   assert(!knows(TABLE, null, "dwarven"));
   assert(!knows(TABLE, {system: {}}, "dwarven"), "no language list");
 });
@@ -317,7 +319,7 @@ test("`| common` posts plain English (hint once); a short form that isn't a lang
     langDeps.fetchFn = fakeService().fetchFn;
     asUser("p1");
     eq((await handleTagged("Hello there | common", {speaker: {actor: golin.id}})).kind, "sent_on");
-    eq((await handleTagged("/ic Hi | taldane", {speaker: {actor: golin.id}})).kind, "sent_on");
+    eq((await handleTagged("/ic Hi | common", {speaker: {actor: golin.id}})).kind, "sent_on");
     eq(reposted, ["Hello there", "/ic Hi"]);
     eq(W.notes.filter(([l]) => l === "info").length, 1, "the hint shows once");
     eq(onChatMessage(null, "Hello there", {}), undefined, "the line sent on passes the hook");
@@ -375,7 +377,7 @@ test("the hook: a tagged line is stopped before it posts (returns false) and han
     eq(onChatMessage(null, "Ready! | dwarven", {speaker: {actor: golin.id}}), false);
     await wait(40);
     eq(W.chat.length, 2, "the line and its whisper");
-    eq(onChatMessage(null, "/ic Ready! | lang dwarvish", {speaker: {actor: golin.id}}), false);
+    eq(onChatMessage(null, "/ic Ready! | lang dwarven", {speaker: {actor: golin.id}}), false);
     await wait(40);
     eq(W.chat.length, 4);
   });
@@ -398,4 +400,89 @@ test("v14's rich-text chat box: the hook gets HTML (<p>...</p>) and still finds 
     assert(!W.chat.some(m => /&lt;p&gt;|<p>Ready!/.test(String(m.content ?? ""))), "no editor markup leaks into the post");
     eq(onChatMessage(null, "<p>I'll go left | right</p>", {}), undefined, "list loaded: HTML, not a language -> untouched");
   });
+});
+
+// ------------------------------------------------------------------ our own language names and the GM's map (owner 2026-12-28)
+const OURS = [
+  {id: "elven", name: "Eliren", setting: "Fantasy", description: "graceful, long-lived forest folk"},
+  {id: "goblin", name: "Sloggak", setting: "Fantasy", description: "scrappy, fire-loving scavengers"},
+  {id: "tzebik", name: "Tzebik", setting: "Sci-fi", description: "frontier desert traders and scavengers"},
+];
+
+test("our names show on the cards; a generic name is typeable only as a GM alias; a sheet's own names still count", () => {
+  const table = buildTable(OURS, {elven: "Elven", goblin: "Goblin", oldtongue: "Old Tongue"});
+  eq(resolve(table, "Eliren", {typed: true}), "elven");
+  eq(resolve(table, "Elven", {typed: true}), null, "no alias set: Elven isn't a tag");
+  eq(resolve(table, "elven"), "elven", "an actor's elven slug still means Eliren");
+  eq(displayName(table, "elven"), "Eliren");
+  eq(displayName(table, "tzebik"), "Tzebik");
+  eq(inService(table, "oldtongue"), false);                       // no match: refused as unlisted until the GM aliases it
+  const sent = buildTable([{...OURS[0], typed_as: ["Elven"]}], {});
+  eq(resolve(sent, "Elven", {typed: true}), null, "built-in names are gone: a stray typed_as field is ignored");
+});
+
+test("the GM's aliases: our name or any alias, case-insensitive, on a tag and on a sheet", () => {
+  const aliases = {goblin: ["goblin", "Tengu"], tzebik: ["Old Tongue"], nope: ["x"]};
+  const table = buildTable(OURS, {elven: "Elven", oldtongue: "Old Tongue"}, aliases);
+  eq(splitTail("Hello | TENGU", table).tag, {language: "goblin"});
+  eq(splitTail("Hello | goblin", table).tag, {language: "goblin"});
+  eq(splitTail("Hello | sloggak", table).tag, {language: "goblin"});
+  eq(splitTail("Hello | old tongue", table).tag, {language: "tzebik"});
+  eq(resolve(table, "oldtongue"), "tzebik", "the system slug of an aliased label");
+  eq(resolve(table, "x", {typed: true}), null, "an alias of a language the service doesn't offer is ignored");
+  assert(knows(table, {system: {details: {languages: {value: ["oldtongue"]}}}}, "tzebik"), "a sheet's aliased language counts");
+  assert(knows(table, {system: {details: {languages: {value: ["tengu"]}}}}, "goblin"));
+});
+
+test("the Languages tab: our languages with what they pair best with, an alias box each, the system's unaliased names, the disclaimer", async () => {
+  const {renderLanguagesTab, readLanguagesTab, unaliased} = await import("../scripts/lang/lang-tab.mjs");
+  const html = renderLanguagesTab({system: {common: "Common", elven: "Elven", oldtongue: "Old Tongue"}, service: OURS,
+    aliases: {tzebik: ["Old Tongue"]}, disclaimer: "These are original Table Goblin languages.", canSave: true}, t);
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+  const boxes = [...doc.querySelectorAll("input[type=text]")];
+  eq(boxes.map(b => b.name), ["languages.aliases.elven", "languages.aliases.goblin", "languages.aliases.tzebik"]);   // Fantasy, then Sci-fi
+  eq(boxes[2].value, "Old Tongue");
+  eq([...doc.querySelectorAll("tbody th")].map(th => th.textContent), ["Eliren", "Sloggak", "Tzebik"]);
+  assert(doc.querySelector(".tgt-lang-map").textContent.includes("frontier desert traders"));
+  assert(doc.querySelector(".tgt-lang-unaliased").textContent.includes("Elven") && !doc.querySelector(".tgt-lang-unaliased").textContent.includes("Old Tongue"));
+  assert(doc.querySelector(".tgt-lang-disclaimer").textContent.includes("original Table Goblin languages"));
+  eq(unaliased({common: "Common", elven: "Elven"}, OURS, {elven: ["elven"]}), []);
+  const config = {languages: {aliases: {tzebik: ["Old Tongue"]}}};
+  const dropped = readLanguagesTab({"languages.aliases.elven": "elf, Elves ; elf", "languages.aliases.goblin": "old tongue, tengu, Eliren, common",
+    "languages.aliases.tzebik": "Old Tongue"}, config, OURS);
+  eq(config.languages.aliases, {elven: ["elf", "Elves"], goblin: ["tengu"], tzebik: ["Old Tongue"]});
+  eq(dropped.map(d => [d.alias, d.owner, d.language]), [["old tongue", "Tzebik", "Sloggak"], ["Eliren", "Eliren", "Sloggak"], ["common", "Common", "Sloggak"]]);
+  readLanguagesTab({"languages.aliases.elven": ""}, config, OURS);
+  eq(config.languages.aliases, {goblin: ["tengu"], tzebik: ["Old Tongue"]}, "an emptied box clears that language only");
+  const down = renderLanguagesTab({system: {elven: "Elven"}, service: [], aliases: {}, disclaimer: "", canSave: true}, t);
+  assert(new DOMParser().parseFromString(down, "text/html").body.textContent.includes(t("Lang.Map.Unreachable")));
+});
+
+test("the aliases' clean-up: strings only, trimmed, each once, up to 10 a language", async () => {
+  const {cleanAliases, splitAliases, ALIAS_MAX} = await import("../scripts/lang/lang-core.mjs");
+  eq(splitAliases(" goblin,  Tengu ;\nTENGU , "), ["goblin", "Tengu"]);
+  eq(cleanAliases({goblin: ["a", " a ", 3, "", "b"], bad: "x", elven: ["A"]}), {goblin: ["a", "b"]});
+  eq(cleanAliases({goblin: Array.from({length: 15}, (_v, i) => `n${i}`)}).goblin.length, ALIAS_MAX);
+  eq(cleanAliases(null), {});
+});
+
+test("GET /languages: the disclaimer is read with the list", async () => {
+  const {fetchLanguageInfo, fetchLanguages} = await import("../scripts/lang/lang-core.mjs");
+  const svc = fakeService({languages: [200, {languages: OURS, disclaimer: "Not Paizo's."}]});
+  eq((await fetchLanguageInfo({fetchFn: svc.fetchFn, baseUrl: "https://tr.example"})).disclaimer, "Not Paizo's.");
+  eq((await fetchLanguages({fetchFn: svc.fetchFn, baseUrl: "https://tr.example"})).map(r => r.id), ["elven", "goblin", "tzebik"]);
+});
+
+test("nothing the module ships carries an old language name: no legacy list, no built-in names, no protected name", async () => {
+  // Read from the source files the release ships (tools/build_release.py SHIP: scripts, lang ...). The test itself isn't shipped.
+  const files = ["../scripts/lang/lang-core.mjs", "../scripts/lang/lang-chat.mjs", "../scripts/lang/lang-tab.mjs", "../lang/en.json",
+    "../CHANGELOG.md", "../README.md"];
+  const OLD = ["akiton", "castrovel", "eoxian", "vercite", "verces", "triaxian", "triaxus", "aballon", "brethed", "diaspor", "rodnarth",
+    "talphir", "xofirth", "androff", "undercommon", "taldane", "pact common", "aquan", "auran", "ignan", "terran", "abyssal", "infernal",
+    "celestial", "dwarvish", "elvish", "kasathan", "draconian", "typed_as"];
+  for (const f of files) {
+    const text = (await (await fetch(new URL(f, import.meta.url))).text()).toLowerCase();
+    const hits = OLD.filter(w => new RegExp(`\\b${w}`).test(text));
+    eq(hits, [], f);
+  }
 });

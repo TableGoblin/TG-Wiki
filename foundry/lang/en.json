@@ -499,7 +499,20 @@
       "AnywayHint": "Post anyway posts it now, with each missing word written in stand-in letters.",
       "PostAnyway": "Post anyway",
       "Posted": "Posted.",
-      "PreviewGone": "This preview can't be posted anymore. Send the line again."
+      "PreviewGone": "This preview can't be posted anymore. Send the line again.",
+      "Map": {
+        "Title": "Languages",
+        "Intro": "Table Goblin's languages are its own, each with its own name. Give any of them aliases, the names your game uses for them, separated by commas (for example goblin, tengu). A chat tag then takes our name or any of your aliases: Ready your axes! | goblin. An alias belongs to one language. Saved for this world.",
+        "Language": "Language",
+        "PairsWith": "Pairs best with",
+        "Aliases": "Your aliases",
+        "AliasPlaceholder": "e.g. goblin, tengu",
+        "AliasesFor": "Aliases for {language}",
+        "Unaliased": "Your game's languages that aren't an alias yet, so a tag can't use them: {languages}.",
+        "Clash": "\u201c{alias}\u201d wasn't saved for {language}: it is already {owner}'s alias or name.",
+        "Loading": "Asking the translator for its languages...",
+        "Unreachable": "The translator can't be reached right now, so its languages can't be listed. Try again later."
+      }
     }
   }
 }

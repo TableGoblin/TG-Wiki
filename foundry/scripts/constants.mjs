@@ -7,7 +7,7 @@ export const MODULE_TITLE = "PF2e Table Goblin Tools";
 export const SYSTEMS = Object.freeze(["pf2e", "sf2e"]);
 
 /** Order of the tool tabs in the settings window (and of the tool buttons). One array: reorder freely. Unbuilt tools never show. */
-export const TOOL_TABS = Object.freeze(["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure", "creature-tokens", "npc"]);
+export const TOOL_TABS = Object.freeze(["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure", "creature-tokens", "languages", "npc"]);
 
 /** The site data API. A world setting may point it at a local dev server (developer mode). */
 /** Hidden client setting: shows the General tab's Developer section (developer mode + site data address). Off by default; turned on

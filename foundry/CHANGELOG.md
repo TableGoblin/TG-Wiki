@@ -6,13 +6,23 @@
 - Towns & Shops, the Treasure Planner and Monster parts look those ids up on Table Goblin's service in every world, linked or not.
   The lookups send only record ids, with no key; a linked world also sends its key, only for bigger batches. If the service can't
   be reached, shop and treasure items are made without a compendium link and Monster parts goes by the creature's name.
+- **Our own language names.** Each translator language now shows Table Goblin's own name for it (Eliren, Sloggak, Kharmald ...),
+  and chat cards say "Spoken in Eliren". A tag takes our name, or an alias you set.
+- **Languages tab.** In the Table Goblin settings window, every one of our languages is listed with what it pairs best with and an
+  alias box: type the names your game uses for it (for example goblin, tengu). A chat tag then takes our name or any of your
+  aliases, and a character with an aliased language on their sheet can read it. An alias belongs to one language. The tab also
+  names your game's languages that aren't an alias yet, and shows a short note that these are original Table Goblin languages.
+  Saved for the world.
+- **No built-in or old language names.** The module no longer carries its own list of language names (old names like the ones
+  0.9.0 accepted, and the generic built-in names): a tag takes our name or a GM's alias, and a sheet's language matches by the
+  game system's id or a GM's alias. `| common` still posts plain English.
 
 ## 0.9.0
 - Language tags work with the VTT v14 rich-text chat box (the line arrives as HTML); a refused line goes back into the editor.
 
 - **Language tags in chat.** In a linked world, end a chat line with a language tag, the same way as in Discord:
-  `Ready your axes! | dwarven` (also `| lang dwarvish` or `| language: elven`). The line posts in that language, in character, with
-  "Spoken in Dwarven" under it. Old names like Undercommon and Sylvan still work. `| common` posts plain English. Free for any
+  `Ready your axes! | dwarven` (also the long forms `| lang ...` and `| language: ...`). The line posts in that language, in
+  character, with "Spoken in Dwarven" under it. `| common` posts plain English. Free for any
   linked campaign.
 - **Who reads the English.** The English (and how it's said aloud) is whispered to the GMs and to each player who owns a character
   that speaks the language. It is never in the public message.
