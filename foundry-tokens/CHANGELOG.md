@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (with the Table Goblin id switch)
+
+- Creatures are matched to their art by the compendium record they came from, looked up on Table Goblin's lookup service (record ids
+  only). Matching by name is gone: a creature with no compendium record gets no suggestion, but you can still pick art in the window.
+- Reads the site's data files version 2 (`api/v2`).
+
 ## 1.2.0
 
 - **General NPCs & animals.** The Creature tokens window now has the site's general art too: tokens that aren't tied to one creature

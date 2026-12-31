@@ -12,6 +12,7 @@ import * as S from "../scripts/loot/salvage-rule.mjs";
 import {defaultConfig, migrateConfig} from "../scripts/settings/config.mjs";
 import {readForm} from "../scripts/settings/panel-views.mjs";
 import {services} from "../scripts/services.mjs";
+import {fakeUuid} from "./fake-ids.mjs";
 import {W} from "./main.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
@@ -34,11 +35,12 @@ const snap = async name => (await fetch(new URL(`../data/snapshot/${name}.json`,
 const SALVAGE = await snap("salvage");
 const TRINKETS = await snap("trinkets");
 const rowIndex = name => SALVAGE.data.creatures.findIndex(r => r[0] === name);
-/** The pack whose hash a data key carries (the key is "<system>:<pack hash>.<id>"). */
-const PACKS = ["pathfinder-monster-core", "pathfinder-monster-core-2", "pathfinder-npc-core", "pathfinder-bestiary", "pathfinder-bestiary-2",
-  "pathfinder-bestiary-3", "howl-of-the-wild-bestiary", "rage-of-elements-bestiary", "war-of-immortals-bestiary", "kingmaker-bestiary",
-  "pathfinder-dark-archive", "book-of-the-dead-bestiary", "lost-omens-bestiary", "season-of-ghosts-bestiary"];
-const foundryPack = key => PACKS.find(p => R.packHash(p) === key.split(":")[1].split(".")[0]) ?? null;
+/** An actor's facts with its sources' Table Goblin ids, as loot-drops looks them up (services.ids: the harness's fake service). */
+async function factsOf(actor) {
+  const facts = R.actorFacts(actor);
+  facts.tgIds = [...(await services.ids.resolve(facts.sources)).values()].filter(Boolean).map(v => v.tg);
+  return facts;
+}
 
 const asGM = () => {
   W.user.role = 4;
@@ -140,13 +142,12 @@ test("loot rules: enemy side and defeated, from the pf2e actor's own fields", ()
   eq(R.baseName("Goblin Warrior (BB)"), "Goblin Warrior");
 });
 
-test("monster parts: a compendium creature is found by its source (pack hash + id) and gives the site's parts", () => {
+test("monster parts: a compendium creature is found by its source's Table Goblin id and gives the site's parts", async () => {
   const i = rowIndex("Griffon");
   assert(i >= 0, "the data has a Griffon");
   const key = SALVAGE.keys.creatures[i];
-  const id = key.split(".")[1];
-  eq(key.split(":")[1].split(".")[0], R.packHash("pathfinder-monster-core"), "the key's pack is Monster Core");
-  const facts = R.actorFacts(npc({name: "Grumbletail", source: `Compendium.pf2e.pathfinder-monster-core.Actor.${id}`, level: 4}));
+  assert(/^tg-n-[1-9][0-9]{5}$/.test(key), "the data names it by its tg id");
+  const facts = await factsOf(npc({name: "Grumbletail", source: fakeUuid("pf2e.pathfinder-monster-core", key, "Actor"), level: 4}));
   eq(R.findCreature(R.salvageIndex(SALVAGE), facts), i, "by source, whatever the token is called");
   const out = R.partsFor(SALVAGE, facts);
   const row = SALVAGE.data.creatures[i];
@@ -157,14 +158,12 @@ test("monster parts: a compendium creature is found by its source (pack hash + i
   eq(R.partsFor(SALVAGE, facts, {mode: "one", rng: seeded(3)}).parts.length, 1, "one random part");
 });
 
-test("monster parts: a creature matched by its key is named as the installed system names it, not the site's display name", () => {
+test("monster parts: a creature matched by its key is named as the installed system names it, not the site's display name", async () => {
   const i = rowIndex("Clay Effigy");
   const row = SALVAGE.data.creatures[i];
   eq(row[1], "{} of the Frost Clay Effigy", "a construct's template with its flavor word");
-  const id = SALVAGE.keys.creatures[i].split(".")[1];
-  const pack = foundryPack(SALVAGE.keys.creatures[i]);
-  const actor = npc({name: "Sihedron Effigy", source: `Compendium.pf2e.${pack}.Actor.${id}`, level: row[2]});
-  const out = R.partsFor(SALVAGE, R.actorFacts(actor));
+  const actor = npc({name: "Sihedron Effigy", source: fakeUuid("pf2e.some-bestiary", SALVAGE.keys.creatures[i], "Actor"), level: row[2]});
+  const out = R.partsFor(SALVAGE, await factsOf(actor));
   assert(out.row === row, "found by key");
   assert(out.parts.length && out.parts.every(p => p.name.endsWith(" of the Frost Sihedron Effigy")), out.parts.map(p => p.name).join(", "));
   eq(R.rowBase(["Griffon", "Griffon"], "Sihedron Griffon"), "Sihedron Griffon");
@@ -178,8 +177,7 @@ test("monster parts: by name (Elite / numbered tokens), never humanoids or giant
   eq(R.partsFor(SALVAGE, R.actorFacts(npc({name: "Bandit", traits: ["human", "humanoid"]}))).reason, "never");
   eq(R.partsFor(SALVAGE, R.actorFacts(npc({name: "Hill Giant", traits: ["giant", "humanoid"]}))).reason, "never");
   eq(R.partsFor(SALVAGE, R.actorFacts(npc({name: "Homebrew Thing", traits: ["beast"]}))).reason, "unlisted");
-  eq(R.sourceKey("Compendium.pf2e.pathfinder-monster-core.Actor.abcdefghijklmnop"), `${R.packHash("pathfinder-monster-core")}.abcdefghijklmnop`);
-  eq(R.sourceKey("Actor.abcdefghijklmnop"), null);
+  eq([R.sourceKey, R.packHash], [undefined, undefined], "no record keys or pack hashes any more");
   eq(R.partName(["Abysium Sentinel", "{} of the Abysium Sentinel"], "Core"), "Core of the Abysium Sentinel");
 });
 
@@ -521,7 +519,7 @@ test("Starfinder: monster parts say 'not available yet' (once per encounter) unt
   const keep = {system: services.system, data: services.data};
   const fixture = {
     format: "tablegoblin-salvage", version: 1, system: "sf2e", systems: ["sf2e"],
-    keys: {creatures: [`sf2e:${R.packHash("alien-core-bestiary")}.AAAAAAAAAAAAAAAA`]},
+    keys: {creatures: ["tg-n-123456"]},
     data: {creatures: [["Ksarik", "Ksarik", 3, "common", "Large", 0, ["animal"], 18, 16, 13, [[2, [0, 1]], [3, [1]]]]],
       skills: SALVAGE.data.skills, words: ["Tendril", "Hide"], packs: ["Alien Core"]},
   };
@@ -558,7 +556,7 @@ test("Starfinder: monster parts say 'not available yet' (once per encounter) unt
 
     published = true;
     _resetLootData();
-    const ksarik = npc({name: "Big Bug", source: "Compendium.sf2e.alien-core-bestiary.Actor.AAAAAAAAAAAAAAAA", traits: ["animal"], level: 3});
+    const ksarik = npc({name: "Big Bug", source: fakeUuid("sf2e.alien-core-bestiary", "tg-n-123456", "Actor"), traits: ["animal"], level: 3});
     const r = await W.api.parts.forActor(ksarik);
     eq(r.items.map(i => i.name), ["Big Bug Tendril", "Big Bug Hide"], "the sf2e dataset, found by its source; the actor's own name");
     eq((await W.api.parts.forActor(caseActor("line-class-soldier-robot"))).reason, "unlisted", "no Starfinder rules published: none");

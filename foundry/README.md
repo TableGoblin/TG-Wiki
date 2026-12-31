@@ -147,7 +147,7 @@ other world).
 
 ## Data and privacy
 
-The module downloads public data files from `https://tablegoblin.com/api/v1/` and saves them in your browser (IndexedDB) so the
+The module downloads public data files from `https://tablegoblin.com/api/v2/` and saves them in your browser (IndexedDB) so the
 tools work offline; a copy bundled with each release is the last fallback. It needs no login and runs no code from the network
 (the tools' code ships inside the module).
 
@@ -155,7 +155,10 @@ Nothing is sent unless a campaign is linked. When a GM links one (see **Campaign
 check and the world's id to Table Goblin's translator service (`tablegoblin-translator`), at world load, when the settings window
 opens and on **Check now**. In a linked world, each browser also reads the translator's language list once per session, and a
 chat line with a language tag sends its text, the language, the world's id and the table key (or the GM's link key) to the same
-service to be translated. Nothing else about you, your world or your players is sent.
+service to be translated. In a linked world, the module also looks up rules records on the same service: Towns & Shops and the
+Treasure Planner send the Table Goblin ids of the items they need (the GM's browser only) to find them in your system's compendium,
+and Monster parts sends the compendium record id a defeated creature came from (record ids only, never names). An unlinked world
+builds those items without a compendium link instead. Nothing else about you, your world or your players is sent.
 
 ## Credits
 

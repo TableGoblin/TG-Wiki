@@ -16,9 +16,10 @@ import {TOKENS_TOOL} from "./apps/tokens-tab.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, SHOW_DEVELOPER_SETTING, detectSystem} from "./constants.mjs";
 import {drawForMessage, installCritCards} from "./crit/crit-cards.mjs";
 import {createDataClient} from "./data/client.mjs";
+import {createIdService} from "./data/tg-ids.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
 import {installLanguageTag, loadLanguages} from "./lang/lang-chat.mjs";
-import {currentLink, linkOnReady, registerLinkSettings} from "./link/link-state.mjs";
+import {currentLink, idCredentials, linkDeps, linkOnReady, registerLinkSettings} from "./link/link-state.mjs";
 import {encounterOn, forActor, installLootHooks, toggleEncounter} from "./loot/loot-drops.mjs";
 import {PARTS_ID, TRINKETS_ID} from "./loot/loot-rules.mjs";
 import {canAccess, effectiveApiBase, migrateConfig} from "./settings/config.mjs";
@@ -182,6 +183,7 @@ Hooks.once("init", () => {
     },
     notify,
     link: () => currentLink(),
+    ids: createIdService({credentials: idCredentials, baseUrl: () => linkDeps.baseUrl, fetchFn: (...a) => linkDeps.fetchFn(...a)}),
     showDeveloper: () => !!game.settings.get(MODULE_ID, SHOW_DEVELOPER_SETTING),
   });
   if (system) {

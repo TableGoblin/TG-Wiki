@@ -7,6 +7,7 @@
 //   setConfig(k, v) Promise -- writes one of them
 //   userRole()      the current user's role number
 //   isGM()          boolean
+//   ids             the tg id lookups (scripts/data/tg-ids.mjs createIdService): resolve(uuids)
 //   notify(level, key, data)
 
 export const services = {
@@ -17,6 +18,7 @@ export const services = {
   setConfig: async () => {},
   userRole: () => 0,
   isGM: () => false,
+  ids: {resolve: async uuids => new Map([...uuids].map(u => [u, null])), locate: async () => new Map()},
   notify: () => {},
 };
 

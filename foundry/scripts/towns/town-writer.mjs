@@ -1,4 +1,4 @@
-// Towns & Shops, the Foundry part: resolve the shop items' opaque keys (D3183) in the installed system's compendium, then write the
+// Towns & Shops, the VTT part: resolve the shop items' Table Goblin ids (D7455) in the installed system's compendium, then write the
 // town into the world -- Journal: "Table Goblin Towns" > [the GM's region] > one entry per town, "<Town> (<Size>)" (an overview page +
 // a page per shop); Actors: "Table Goblin Towns" > [region] > "<Town> (<Size>)" > one PF2e/SF2e Loot actor per shop, set to Merchant
 // and stocked (owner 2026-11-29; the size, not the level, in titles and a color per region folder: owner 2026-12-01). Runs on a GM client only (the window refuses others). Who sees what: town-model's townVisibility
@@ -6,56 +6,74 @@
 
 import {FOLDERS, MODULE_ID} from "../constants.mjs";
 import {findOrCreateFolder, folderParentId} from "../foundry/docs.mjs";
-import {actorDescription, fnv1a8, journalPages, parseKey, regionColor, shopSpec, townKey, townTitle, townVisibility} from "./town-model.mjs";
+import {isTgId, uuidParts} from "../data/tg-ids.mjs";
+import {services} from "../services.mjs";
+import {actorDescription, journalPages, regionColor, shopSpec, townKey, townTitle, townVisibility} from "./town-model.mjs";
 
 export const TOWNS_ROOT = FOLDERS.towns;
 
-/** {hash: pack} for the Item compendiums the system itself ships (a key's "<system>:" names the system package). */
-export function systemItemPacks(system) {
-  const out = new Map();
-  for (const pack of game.packs ?? []) {
-    const m = pack.metadata ?? {};
-    if ((pack.documentName ?? m.type) !== "Item") continue;
-    const owner = m.packageType === "system" ? m.packageName : (m.packageName ?? m.system);
-    if (owner !== system) continue;
-    out.set(fnv1a8(m.name), pack);
+/** The world's compendium for a "<package>.<pack>" collection id (a system's own pack: the package is the system), or null. */
+function findPack(collection) {
+  const packs = game.packs;
+  const direct = typeof packs?.get === "function" ? packs.get(collection) : null;
+  if (direct) return direct;
+  for (const p of packs ?? []) {
+    const m = p.metadata ?? {};
+    if ((p.collection ?? `${m.packageName ?? m.system}.${m.name}`) === collection && (m.packageType ?? "system") === "system") return p;
   }
-  return out;
+  return null;
 }
 
 /**
- * Resolve item indices to compendium documents. keys: the dataset's keys.items; indices: item indices wanted. Returns
- * {docs: Map(index -> document), missing: Set(index)} -- missing = a null key (bot-built), another system's key, or no such document.
+ * Resolve item indices to compendium documents. keys: the dataset's keys.items (Table Goblin ids, data API v2); indices: item indices
+ * wanted. The ids are looked up on Table Goblin's service (POST /module/locate, a linked world's GM only: services.ids); the documents
+ * come from this world's own compendiums. Returns {docs: Map(index -> document), missing: Set(index)} -- missing = a null key
+ * (bot-built), an unlinked world, another system's record, or no such document; those become plain items as before.
  */
-export async function resolveItems(keys, indices, system) {
-  const packs = systemItemPacks(system);
-  const byPack = new Map();
+export async function resolveItems(keys, indices, system, ids = services.ids) {
   const docs = new Map();
   const missing = new Set();
-  for (const i of new Set(indices)) {
-    const k = parseKey(keys?.[i]);
-    const pack = k && k.system === system ? packs.get(k.hash) : null;
+  const wanted = [...new Set(indices)];
+  const uuids = await ids.locate(wanted.map(i => keys?.[i]).filter(isTgId));
+  const byPack = new Map();
+  for (const i of wanted) {
+    const parts = uuidParts(uuids.get(keys?.[i]));
+    const pack = parts && parts.system === system ? findPack(parts.collection) : null;
     if (!pack) {
       missing.add(i);
       continue;
     }
     if (!byPack.has(pack)) byPack.set(pack, new Map());
-    byPack.get(pack).set(k.id, i);
+    const want = byPack.get(pack);
+    if (!want.has(parts.id)) want.set(parts.id, []);
+    want.get(parts.id).push(i);
   }
-  for (const [pack, ids] of byPack) {
+  for (const [pack, want] of byPack) {
     let found = [];
     try {
-      found = await pack.getDocuments({_id__in: [...ids.keys()]});
+      found = await pack.getDocuments({_id__in: [...want.keys()]});
     } catch {
-      for (const id of ids.keys()) {
+      for (const id of want.keys()) {
         const d = await pack.getDocument(id).catch(() => null);
         if (d) found.push(d);
       }
     }
-    for (const d of found) if (ids.has(d.id)) docs.set(ids.get(d.id), d);
-    for (const [id, i] of ids) if (!docs.has(i)) missing.add(i);
+    for (const d of found) for (const i of want.get(d.id) ?? []) docs.set(i, d);
+    for (const list of want.values()) for (const i of list) if (!docs.has(i)) missing.add(i);
   }
   return {docs, missing};
+}
+
+/** Map(index -> compendium uuid) for the indices whose record this world's GM can locate (no document loaded). */
+export async function itemUuids(keys, indices, system, ids = services.ids) {
+  const wanted = [...new Set(indices)];
+  const uuids = await ids.locate(wanted.map(i => keys?.[i]).filter(isTgId));
+  const out = new Map();
+  for (const i of wanted) {
+    const u = uuids.get(keys?.[i]);
+    if (u && uuidParts(u)?.system === system) out.set(i, u);
+  }
+  return out;
 }
 
 /** An embedded item's data from a compendium document: its own data, linked to the compendium entry, the stock's quantity applied. */

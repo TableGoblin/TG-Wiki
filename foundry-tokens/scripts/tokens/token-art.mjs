@@ -68,13 +68,25 @@ function isCreature(actor) {
   return actor?.type === "npc";
 }
 
-/** The art for an actor (token actor or world actor), or null: an NPC with a match and no art module mapping. */
+const resolved = new Map();       // compendium source -> its creature's Table Goblin id, or null (this session; also the world setting)
+
+/** Look up the compendium sources of these actors (and their world actors) on Table Goblin's service, once each: record ids only,
+ *  never names. Call before tokenFor. */
+export async function resolveActors(actors) {
+  const want = [...new Set(actors.flatMap(a => actorSources(a)))].filter(s => !resolved.has(s));
+  if (!want.length) return;
+  let got;
+  try { got = await services.ids.resolve(want); } catch { return; }
+  for (const s of want) if (got.has(s)) resolved.set(s, got.get(s)?.tg ?? null);
+}
+
+/** The art for an actor (token actor or world actor), or null: an NPC with a match and no art module mapping. Matches only by the
+ *  Table Goblin id of the compendium record it came from (resolveActors first). */
 export function tokenFor(index, actor, base = null) {
   if (!index || !isCreature(actor ?? base)) return null;
   const sources = [...actorSources(actor), ...actorSources(base)];
   if (hasMappedArt(sources)) return null;
-  return findToken(index, {name: actor?.name ?? base?.name, sources, system: services.system})
-    ?? (base && base !== actor ? findToken(index, {name: base.name, sources, system: services.system}) : null);
+  return findToken(index, {tgIds: sources.map(s => resolved.get(s)).filter(Boolean)});
 }
 
 // ---------------------------------------------------------------------------------------------------- saving images
@@ -178,6 +190,7 @@ export async function applyToToken(token, {actor = tokensConfig().actor, index =
   const tokenDefault = isDefault(token.texture?.src, tokActor);
   const changes = actor && base ? actorChanges(base, "") : {};
   if (!tokenDefault && !Object.keys(changes).length) return null;
+  await resolveActors([tokActor, base].filter(Boolean));
   const hit = tokenFor(index, tokActor, base);
   if (!hit) return null;
   const {src, downloaded} = await imageFor(index, hit.stem);
@@ -201,6 +214,7 @@ export async function applyToActor(actor, {index = null} = {}) {
   index ??= await tokenData();
   if (!index || !isCreature(actor)) return false;
   if (!Object.keys(actorChanges(actor, "")).length) return false;
+  await resolveActors([actor]);
   const hit = tokenFor(index, actor);
   if (!hit) return false;
   const {src} = await imageFor(index, hit.stem);
@@ -215,6 +229,8 @@ export async function worldCandidates(index = null) {
   index ??= await tokenData();
   const out = {actors: [], tokens: [], index};
   if (!index) return out;
+  const tokens = [...(globalThis.game?.scenes ?? [])].flatMap(scene => [...(scene.tokens ?? [])]);
+  await resolveActors([...(globalThis.game?.actors ?? []), ...tokens.flatMap(tk => [tk.actor, worldActor(tk)])].filter(Boolean));
   for (const actor of globalThis.game?.actors ?? []) {
     if (Object.keys(actorChanges(actor, "")).length && tokenFor(index, actor)) out.actors.push(actor);
   }
@@ -305,6 +321,7 @@ export function installTokenHooks() {
 /** Test helper: forget this session's saved-file answers and the data's availability. */
 export function _resetTokenArt() {
   saved.clear();
+  resolved.clear();
   listings.clear();
   unavailableAt = 0;
 }

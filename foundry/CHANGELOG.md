@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (with the Table Goblin id switch)
+
+- Reads the site's data files version 2 (`api/v2`), which name rules records by Table Goblin ids only.
+- Towns & Shops, the Treasure Planner and Monster parts look those ids up on Table Goblin's service in a linked world. An unlinked
+  world builds shop and treasure items without a compendium link, and Monster parts goes by the creature's name.
+
 ## 0.9.0
 - Language tags work with the VTT v14 rich-text chat box (the line arrives as HTML); a refused line goes back into the editor.
 

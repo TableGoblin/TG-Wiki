@@ -8,12 +8,12 @@
 import {footerHTML} from "../foundry/docs.mjs";
 import {canAccess} from "../settings/config.mjs";
 import {services} from "../services.mjs";
-import {systemItemPacks} from "../towns/town-writer.mjs";
+import {itemUuids} from "../towns/town-writer.mjs";
 import {
   TOOL_ID, budget, gp, normalizeInputs, planFromFile, planText, planToFile, planTotals, rerollItem, resizeParty, resplitPlan, rollPlan,
 } from "../treasure/treasure-model.mjs";
 import {
-  NEW_LOOT, allPlans, getPlan, giveList, itemUuid, loadTreasureData, markList, partyDefaults, recipients, removePlan, savePlan,
+  NEW_LOOT, allPlans, getPlan, giveList, loadTreasureData, markList, partyDefaults, recipients, removePlan, savePlan,
   treasureConfig,
 } from "../treasure/treasure-state.mjs";
 import {esc} from "../util/html.mjs";
@@ -116,8 +116,9 @@ export class TGTreasure extends ApplicationV2 {
       this.inputs.encounters = plan.encounters.length;
     }
     const system = services.system;
-    const packs = systemItemPacks(system);
-    const uuids = plan ? plan.encounters.map(e => e.items.map(it => (it.estimate || it.idx < 0 ? null : itemUuid(this.keys, it.idx, system, packs)))) : [];
+    const linkable = plan ? plan.encounters.flatMap(e => e.items.filter(it => !it.estimate && it.idx >= 0).map(it => it.idx)) : [];
+    const found = await itemUuids(this.keys, linkable, system);          // a linked world's GM only; else the names show without links
+    const uuids = plan ? plan.encounters.map(e => e.items.map(it => (it.estimate || it.idx < 0 ? null : found.get(it.idx) ?? null))) : [];
     return {inputs: this.inputs, plan, uuids, system, budget: budget(this.data, this.inputs.level, this.inputs.players),
       totals: planTotals(plan), canEdit: services.isGM(), busy: this.busy, message: this.message, party: partyDefaults(),
       levels: allPlans().map(p => ({level: p.level, name: p.name, given: p.encounters.filter(e => e.given).length, lists: p.encounters.length})),

@@ -6,9 +6,10 @@ import {TGCTokenWindowMenu, openTokenWindow} from "./apps/gallery.mjs";
 import {TGCPathFix} from "./apps/path-fix.mjs";
 import {DEFAULT_API_BASE, MODULE_ID, detectSystem} from "./constants.mjs";
 import {createDataClient} from "./data/client.mjs";
+import {createIdService} from "./data/tg-ids.mjs";
 import {indexedDbStorage} from "./data/idb.mjs";
 import {services, setServices} from "./services.mjs";
-import {applyToActor, applyToToken, applyWorld, installTokenHooks, tokenData, tokenFor} from "./tokens/token-art.mjs";
+import {applyToActor, applyToToken, applyWorld, installTokenHooks, resolveActors, tokenData, tokenFor} from "./tokens/token-art.mjs";
 import {IMPORT_FLAG, fixPaths, importOldSettings, scanPaths} from "./tokens/migrate.mjs";
 import {DEFAULT_FOLDER, TOKENS_DEFAULTS, mayOpen, normalizeTokensConfig} from "./tokens/token-rules.mjs";
 import {t} from "./util/i18n.mjs";
@@ -40,6 +41,7 @@ function dataNotice(kind, info) {
 }
 
 const OPTION_KEYS = ["auto", "actor", "folder", "role"];
+const RESOLVED_SETTING = "resolved";
 
 function getConfig() {
   const raw = {};
@@ -77,6 +79,8 @@ Hooks.once("init", () => {
     onChange: () => ui.controls?.render(),
   });
   game.settings.register(MODULE_ID, IMPORT_FLAG, {scope: world, config: false, type: Boolean, default: false});
+  // Lookups already answered for this world's creatures (compendium record -> Table Goblin id), so they are asked once per world.
+  game.settings.register(MODULE_ID, RESOLVED_SETTING, {scope: world, config: false, type: Object, default: {}});
   game.settings.registerMenu(MODULE_ID, "window", {
     name: "TGCT.Settings.WindowName", label: "TGCT.Settings.WindowLabel", hint: "TGCT.Settings.WindowHint",
     icon: "fa-solid fa-chess-pawn", type: TGCTokenWindowMenu, restricted: false,
@@ -94,6 +98,13 @@ Hooks.once("init", () => {
     userRole: () => game.user?.role ?? 0,
     isGM: () => !!game.user?.isGM,
     notify,
+    ids: createIdService({
+      open: true,                                 // free and not linked to a campaign: the service answers creatures with art only
+      store: {
+        get: () => game.settings.get(MODULE_ID, RESOLVED_SETTING) ?? {},
+        set: v => (game.user?.isGM ? game.settings.set(MODULE_ID, RESOLVED_SETTING, v) : null),
+      },
+    }),
   });
   if (services.system) installTokenHooks();       // creature art on placed tokens (the "auto" setting, off by default)
 });
@@ -111,7 +122,11 @@ Hooks.once("setup", () => {
     open: () => openTokenWindow(),
     /** find(actor): the matching token {stem, label, creatures} or null. GM client for anything that writes; only DEFAULT icons are
      *  ever replaced: applyToken(tokenDocument, {actor}) / applyActor(actor) / applyWorld({ask}) -> {actors, tokens, downloaded}. */
-    find: async actor => tokenFor(await tokenData(), actor),
+    find: async actor => {
+      const index = await tokenData();
+      await resolveActors([actor]);
+      return tokenFor(index, actor);
+    },
     applyToken: gmOnly((token, opts) => applyToToken(token, opts ?? {})),
     applyActor: gmOnly(actor => applyToActor(actor)),
     applyWorld: gmOnly(opts => applyWorld(opts ?? {})),

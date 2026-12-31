@@ -20,6 +20,7 @@
   await installI18n();
   installFoundry();
   await import("./tokens.test.mjs");
+  await import("./tg-ids.test.mjs");
   window.TG_TEST_RESULT = await run();
 </script>
 </body>

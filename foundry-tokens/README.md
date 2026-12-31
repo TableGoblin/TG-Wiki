@@ -29,8 +29,12 @@ creature's token. Named, unique NPCs have no token.
 
 The token list (names and file names) comes from tablegoblin.com's public data files, with a bundled copy for offline play. Each
 image is downloaded from `https://tablegoblin.com/creature-tokens/` the first time it is used and saved in your user Data folder
-(**TableGoblinTokens** by default, a setting with a folder picker), so scenes keep working offline. Nothing is sent and there is no
-login. If a file can't be saved (no upload permission), the image is used from the site instead.
+(**TableGoblinTokens** by default, a setting with a folder picker), so scenes keep working offline. There is no login.
+
+To find a creature's art, the module sends the compendium record id each creature came from (an id such as the one in its
+compendium link, never its name) to Table Goblin's lookup service (`tablegoblin-translator`), once per creature per world, and keeps
+the answers in the world. A creature you made yourself (no compendium record) gets no suggestion; you can still pick art for it in
+the window. Nothing else about you, your world or your players is sent. If a file can't be saved (no upload permission), the image is used from the site instead.
 
 ## Coming from PF2e Table Goblin Tools 0.6.0
 

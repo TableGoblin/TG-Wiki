@@ -132,6 +132,17 @@ export async function unlink() {
   return true;
 }
 
+/** The link key this client may send for id lookups (data/tg-ids.mjs): the GM key in a GM's browser ({gm: true}), else the world's table
+ *  key while the world is linked, else null (an unlinked world: only the open lookups). */
+export function idCredentials() {
+  const id = worldId();
+  if (!id) return null;
+  const key = clientKey();
+  if (key && isGM()) return {key, worldId: id, gm: true};
+  const w = worldLink();
+  return w?.linked && typeof w.tableKey === "string" && w.tableKey ? {key: w.tableKey, worldId: id, gm: false} : null;
+}
+
 /** World ready, on a GM's client with a key: check, then say plainly if the link moved here or the key is no longer known. */
 export async function linkOnReady(notify = () => {}) {
   if (!isGM() || !clientKey()) return null;

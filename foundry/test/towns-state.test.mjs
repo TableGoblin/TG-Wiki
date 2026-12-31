@@ -8,6 +8,7 @@ import * as M from "../scripts/towns/town-model.mjs";
 import {esc} from "../scripts/util/html.mjs";
 import * as S from "../scripts/towns/town-state.mjs";
 import {writeTown} from "../scripts/towns/town-writer.mjs";
+import {fakeRecordId} from "./fake-ids.mjs";
 import {W} from "./main.test.mjs";
 import {LOOT, TABLES} from "./towns.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
@@ -231,7 +232,7 @@ test("0.3.1 migration: a 0.3.0 town (old Table Goblin > Towns layout, no marks) 
   const handPicked = await actor.createEmbeddedDocuments("Item", [{name: "Hand-picked Rope", type: "equipment", system: {quantity: 1},
     _stats: {compendiumSource: "Compendium.pf2e.equipment-srd.Item.NOTONTHEPAGE0000"}}]);
   const listed = M.stockUuids(S.townJournals().find(x => x.id === j.id).pages[n + 1].text.content);
-  eq(listed.size, new Set(town.shops[n].stock.map(([i]) => `Compendium.pf2e.equipment-srd.Item.${M.parseKey(LOOT.keys.items[i]).id}`)).size);
+  eq(listed.size, new Set(town.shops[n].stock.map(([i]) => `Compendium.pf2e.equipment-srd.Item.${fakeRecordId(LOOT.keys.items[i])}`)).size);
   const r = await W.api.towns.restock(actor, {seed: "legacy"});
   eq(r.removed, town.shops[n].stock.length, "every listed item counted as stock");
   assert(actor.items.some(it => it.id === handPicked[0].id), "the GM's item stays");

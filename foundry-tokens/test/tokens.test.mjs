@@ -1,5 +1,5 @@
-// Table Goblin Creature Tokens: the pure rules over the real bundled dataset (default icons, names, compendium keys, Weak/Elite, the
-// gallery filter), the window's markup, and in the fake world through the real main.mjs: art on a placed token only while its image
+// Table Goblin Creature Tokens: the pure rules over the real bundled dataset (default icons, names, Table Goblin ids looked up through a
+// fake id service -- never names --, the gallery filter), the window's markup, and in the fake world through the real main.mjs: art on a placed token only while its image
 // is a default icon (and the setting is on), the world actor's portrait / prototype token only while default, an art module's mapping
 // left alone, images saved once in the chosen Data folder with the site URL as the fallback, the one-click pass, the one-time import
 // of the old module's options, and the path fix.
@@ -9,6 +9,7 @@ import {renderPathFix} from "../scripts/apps/path-fix.mjs";
 import {_resetTokenArt, applyToToken, imageFor, worldCandidates} from "../scripts/tokens/token-art.mjs";
 import * as M from "../scripts/tokens/migrate.mjs";
 import * as R from "../scripts/tokens/token-rules.mjs";
+import {fakeUuid, installFakeIds} from "./fake-ids.mjs";
 import {createFakeWorld} from "./fake-world.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
@@ -19,8 +20,19 @@ stage.hidden = true;
 document.body.append(stage);
 const W = await createFakeWorld({stage, stored: [[`${OLD}.config`, {schema: 1, access: {config: [4], "creature-tokens": [2, 3, 4]},
   "creature-tokens": {auto: true, actor: false, folder: "old/art"}}]]});
-const packHash = R.packHash;
 const DS = await (await fetch(new URL("../data/snapshot/creature-tokens.json", import.meta.url))).json();
+const IDS = installFakeIds();
+/** The tg id of a listed PF2e creature (by its name in the list; Weak / Elite in front mean the same creature), or null. */
+function tgOf(name) {
+  const want = R.normName(name);
+  for (const [i, r] of DS.data.tokens.entries()) {
+    const j = r[2].findIndex(c => c[2] === "pf2e" && R.normName(c[0]) === want);
+    if (j >= 0 && DS.keys.creatures[i][j]) return DS.keys.creatures[i][j];
+  }
+  return null;
+}
+/** The compendium source a world actor made from that creature carries (a made-up record id the fake service knows). */
+const sourceFor = name => (tgOf(name) ? fakeUuid("pf2e.pathfinder-monster-core", tgOf(name), "Actor") : null);
 const IDX = R.tokenIndex(DS);
 const row = stem => DS.data.tokens.find(r => r[0] === stem);
 const GOBLIN = row("goblin_commando");
@@ -52,8 +64,9 @@ test("tokens: the old module's options are imported once at ready (role = the lo
   await setTokens({auto: false, actor: true, folder: "TableGoblinTokens", role: 4});
 });
 
-test("tokens: init registers four world options, the import flag, two menus; the control button follows the role", () => {
-  eq([...W.settings.keys()].sort(), [`${ID}.actor`, `${ID}.auto`, `${ID}.folder`, `${ID}.${M.IMPORT_FLAG}`, `${ID}.role`]);
+test("tokens: init registers four world options, the import flag, the lookup cache, two menus; the control button follows the role", () => {
+  eq([...W.settings.keys()].sort(), [`${ID}.actor`, `${ID}.auto`, `${ID}.folder`, `${ID}.${M.IMPORT_FLAG}`, `${ID}.resolved`, `${ID}.role`]);
+  eq(W.settings.get(`${ID}.resolved`).config, false, "the lookup cache is hidden");
   eq(W.settings.get(`${ID}.folder`).filePicker, "folder");
   eq([...W.menus.keys()], [`${ID}.window`, `${ID}.pathFix`]);
   asGM();
@@ -89,30 +102,22 @@ test("tokens: only default icons count as default (mystery man, the systems' def
 test("tokens: names -- Weak/Elite match the base creature, punctuation and case don't matter", () => {
   eq(R.normName("Elite Red Dragon (Adult)"), "red dragon adult");
   eq(R.normName("Weak Will-o'-Wisp"), R.normName("Will-o'-Wisp"));
-  eq(R.sourceKey("Compendium.pf2e.pathfinder-monster-core.Actor.abc123"), `pf2e:${packHash("pathfinder-monster-core")}.abc123`);
-  eq(R.sourceKey("Actor.abc"), null);
+  eq([R.sourceKey, R.packHash], [undefined, undefined], "no record keys or pack hashes any more");
 });
 
-test("tokens: the bundled list -- tokens, a key per creature, and lookup by key, then name within the game", () => {
+test("tokens: the bundled list -- tokens, a tg id per creature, lookup by tg id only (never by name)", () => {
   assert(IDX.tokens.length > 500, `tokens: ${IDX.tokens.length}`);
   eq(DS.keys.creatures.length, DS.data.tokens.length);
+  assert(DS.keys.creatures.flat().every(k => k === null || /^tg-n-[1-9][0-9]{5}$/.test(k)), "data API v2: tg ids only");
   assert(GOBLIN, "a token for Goblin Commando");
   const stem = GOBLIN[0];
-  eq(R.findToken(IDX, {name: "Goblin Commando", system: "pf2e"})?.stem, stem);
-  eq(R.findToken(IDX, {name: "Elite Goblin Commando", system: "pf2e"})?.stem, stem);
-  eq(R.findToken(IDX, {name: "weak goblin commando", system: "pf2e"})?.stem, stem);
-  eq(R.findToken(IDX, {name: "Goblin Commando", system: "sf2e"}), null, "name matches stay within the game");
-  eq(R.findToken(IDX, {name: "Lord Nobody the Unique", system: "pf2e"}), null);
-  // By compendium document, even under another name (a renamed creature); another pack with the same id is another document
-  const i = DS.data.tokens.indexOf(GOBLIN);
-  const j = GOBLIN[2].findIndex(c => c[0] === "Goblin Commando");
-  const [pkg, rest] = DS.keys.creatures[i][j].split(":");
-  const [hash, docId] = rest.split(".");
-  const pack = ["pathfinder-monster-core", "pathfinder-bestiary", "pathfinder-npc-core", "menace-under-otari-bestiary"].find(p => packHash(p) === hash);
-  assert(pack, "the goblin's pack is one of the usual bestiaries");
-  eq(R.findToken(IDX, {name: "Renamed Thing", sources: [`Compendium.${pkg}.${pack}.Actor.${docId}`], system: "pf2e"})?.stem, stem);
-  eq(R.findToken(IDX, {name: "Renamed Thing", sources: [`Compendium.${pkg}.other-pack.Actor.${docId}`], system: "pf2e"}), null);
-  eq(R.remoteUrl(IDX, stem, "https://tablegoblin.com/api/v1/"), `https://tablegoblin.com/creature-tokens/${stem}.webp`);
+  const tg = tgOf("Goblin Commando");
+  eq(R.findToken(IDX, {tgIds: [tg]})?.stem, stem);
+  eq(R.findToken(IDX, {tgIds: ["tg-n-100000", tg]})?.stem, stem, "the first known id decides");
+  eq(R.findToken(IDX, {name: "Goblin Commando", system: "pf2e"}), null, "a name alone finds nothing");
+  eq(R.findToken(IDX, {tgIds: []}), null);
+  eq(IDX.byName, undefined);
+  eq(R.remoteUrl(IDX, stem, "https://tablegoblin.com/api/v2/"), `https://tablegoblin.com/creature-tokens/${stem}.webp`);
 });
 
 test("tokens: the gallery filter -- text, game and level", () => {
@@ -124,7 +129,7 @@ test("tokens: the gallery filter -- text, game and level", () => {
   assert(low.length && low.every(x => x.creatures.some(c => c.level >= 20)));
   assert(R.filterTokens(IDX, {system: "sf2e"}).some(x => x.stem === SF[0]));
   const html = renderGallery({index: IDX, filter: {text: "", system: "pf2e", min: "", max: ""}, shown: 5, matches: all,
-    apiBase: "https://tablegoblin.com/api/v1/", canApply: true});
+    apiBase: "https://tablegoblin.com/api/v2/", canApply: true});
   eq((html.match(/class="tgct-card"/g) ?? []).length, 5);
   assert(html.includes('data-action="moreTokens"') && html.includes('data-action="applyToken"'));
 });
@@ -132,7 +137,7 @@ test("tokens: the gallery filter -- text, game and level", () => {
 // ---------------------------------------------------------------------------------------------------- in the fake world
 
 let n = 0;
-function npcActor({name, img = "systems/pf2e/icons/default-icons/npc.svg", tokenImg = img, source = null, type = "npc"} = {}) {
+function npcActor({name, img = "systems/pf2e/icons/default-icons/npc.svg", tokenImg = img, source = sourceFor(name), type = "npc"} = {}) {
   const id = `tka${++n}`;
   const a = {
     id, name, type, img, documentName: "Actor", prototypeToken: {texture: {src: tokenImg}}, _stats: {compendiumSource: source},
