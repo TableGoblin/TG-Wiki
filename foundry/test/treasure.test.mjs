@@ -14,6 +14,7 @@ import TGRandom from "../scripts/vendor/tg-random.mjs";
 import {W} from "./main.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
 import {LOOT, LOOT_SF} from "./towns.test.mjs";
+import {compendiumRef} from "./fake-ids.mjs";
 
 const ID = "pf2e-table-goblin-tools";
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -227,7 +228,7 @@ test("treasure world: roll in the window, one plan per level in the world, 🎲,
   await until(() => !app.busy && !app.element.querySelector('[data-action="reroll"][disabled]'));
   eq(app.element.querySelectorAll(".tgt-treasure-list").length, 4);
   const link = app.element.querySelector('.tgt-treasure-list [data-action="openDoc"]');
-  assert(link?.dataset.uuid.startsWith("Compendium.pf2e.equipment-srd.Item."), link?.dataset.uuid);
+  assert(link?.dataset.uuid.startsWith(`${compendiumRef("pf2e.equipment-srd")}`), link?.dataset.uuid);
 
   const first = getPlan(3).encounters[0];
   click(app, `[data-action="reroll"][data-list="${first.id}"][data-item="0"]`);
@@ -279,7 +280,7 @@ test("treasure world: Give puts the list's compendium items and coin on a charac
   eq(VALEROS.items.length, real.length, "one item per resolvable entry");
   for (const it of VALEROS.items) {
     eq(it.flags[ID].kind, "treasure");
-    assert(it._stats.compendiumSource.startsWith("Compendium.pf2e.equipment-srd.Item."), it._stats.compendiumSource);
+    assert(it._stats.compendiumSource.startsWith(`${compendiumRef("pf2e.equipment-srd")}`), it._stats.compendiumSource);
     assert(!it.flags[ID].stock, "not a town's stock");
   }
   eq(VALEROS.coins, M.coinsFor(list.coin, "pf2e"), "the list's coin, as gp/sp/cp");

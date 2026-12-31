@@ -17,6 +17,7 @@ import {esc} from "../scripts/util/html.mjs";
 import {t} from "../scripts/util/i18n.mjs";
 import {W} from "./main.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
+import {compendiumRef} from "./fake-ids.mjs";
 
 const ID = "pf2e-table-goblin-tools";
 const FULL = await (await fetch(new URL("../data/snapshot/crit-cards.json", import.meta.url))).json();
@@ -87,7 +88,7 @@ class FakeActor {
   conditions() { return [...this.items.values()].filter(i => i.type === "condition").map(i => [i.slug, i.system.value?.value ?? null]); }
 }
 globalThis.game.pf2e = {ConditionManager: {
-  getCondition: slug => ({_stats: {compendiumSource: `Compendium.pf2e.conditionitems.Item.${slug}`},
+  getCondition: slug => ({_stats: {compendiumSource: `${compendiumRef("pf2e.conditionitems")}${slug}`},
     toObject: () => ({type: "condition", name: slug, system: {slug, value: {value: null}}})}),
   async updateConditionValue(id, actor, value) {
     const item = actor.items.get(id);
@@ -384,7 +385,7 @@ test("crit: only one draw per message even if the hook fires twice; services wir
 
 const ACTX = {card: {id: "x", title: "Test"}, deck: "crit", attacker: {uuid: "Actor.a1", name: "Mara", level: 5, signature: "sig-a1"},
   target: {uuid: "Actor.n1", name: "Goblin Boss", signature: "sig-n1"}, damageType: "slashing", position: () => null,
-  conditionUuid: slug => `Compendium.pf2e.conditionitems.Item.${slug}`};
+  conditionUuid: slug => `${compendiumRef("pf2e.conditionitems")}${slug}`};
 
 test("apply plan: every op kind maps to a PF2e action, or is stated for the GM", () => {
   const {actions, stated} = P.planOps([
@@ -407,7 +408,7 @@ test("apply plan: every op kind maps to a PF2e action, or is stated for the GM",
     ["attacker", "save"]]);
   eq(actions[0].line, "Frightened 2 on Goblin Boss");
   const grant = actions[1].source.system.rules[0];
-  eq(grant, {key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.stupefied",
+  eq(grant, {key: "GrantItem", uuid: `${compendiumRef("pf2e.conditionitems")}stupefied`,
     alterations: [{itemType: "condition", mode: "override", property: "badge-value", value: 1}]});
   eq(actions[1].source.system.context.origin.actor, "Actor.n1", "the target's own turn measures 'its next turn'");
   eq(actions[4].source.system.rules, [{key: "FlatModifier", selector: "reflex", type: "status", value: -1}]);
@@ -415,7 +416,7 @@ test("apply plan: every op kind maps to a PF2e action, or is stated for the GM",
   eq(actions[6].source.system.rules, [], "no reactions: a reminder effect");
   const eph = actions[7].source.system.rules[0];
   eq([eph.key, eph.affects, eph.predicate, eph.uuid], ["EphemeralEffect", "target", ["target:signature:sig-n1"],
-    "Compendium.pf2e.conditionitems.Item.off-guard"]);
+    `${compendiumRef("pf2e.conditionitems")}off-guard`]);
   eq(actions[7].source.system.duration, {value: 2, unit: "rounds", expiry: "turn-start", sustained: false});
   eq(actions[8].source.system.duration, {value: 0, unit: "rounds", expiry: "turn-end", sustained: false});
   eq(stated, ["Mara takes 1d4 slashing damage (GM: roll and apply)", "GM: Describe it."]);
@@ -504,7 +505,7 @@ test("apply: a timed condition is an effect granting it; an untimed one raises t
   const card = await cardMessage("crit-blud-min-001");
   const msg = await A.applyCard(card);
   const eff = NPC.effects().at(-1);
-  eq(eff.system.rules[0].uuid, "Compendium.pf2e.conditionitems.Item.stupefied");
+  eq(eff.system.rules[0].uuid, `${compendiumRef("pf2e.conditionitems")}stupefied`);
   eq(eff.system.context.origin.actor, "Actor.n1");
   await A.undo(msg.flags[ID].receipt);
   const run = value => A.execute(P.planOps([{op: "condition", who: "target", name: "frightened", value}], ACTX), ACTX, {target: NPC, attacker: PC});
@@ -595,12 +596,12 @@ test("apply flow: a card posted on a player's client goes to the GM over the soc
 // ---- 0.2.1: condition links in the card text (owner 2026-11-29) ----------------------------------------------------------------
 
 test("links: conditions named on a card become the system's @UUID condition links (valued ones keep their number)", () => {
-  const uuidOf = slug => `Compendium.pf2e.conditionitems.Item.${slug}`;
+  const uuidOf = slug => `${compendiumRef("pf2e.conditionitems")}${slug}`;
   eq(V.linkConditions("The target is clumsy 1 and off-guard for 2 rounds; it falls prone.", uuidOf),
-    "The target is @UUID[Compendium.pf2e.conditionitems.Item.clumsy]{Clumsy 1} and "
-    + "@UUID[Compendium.pf2e.conditionitems.Item.off-guard]{Off-Guard} for 2 rounds; it falls @UUID[Compendium.pf2e.conditionitems.Item.prone]{Prone}.");
-  eq(V.linkConditions("Frightened 2, then Hidden.", uuidOf), "@UUID[Compendium.pf2e.conditionitems.Item.frightened]{Frightened 2}, then Hidden.");
-  eq(V.linkConditions("prone 2 rounds", uuidOf), "@UUID[Compendium.pf2e.conditionitems.Item.prone]{Prone} 2 rounds", "no number on an unvalued one");
+    `The target is @UUID[${compendiumRef("pf2e.conditionitems")}clumsy]{Clumsy 1} and `
+    + `@UUID[${compendiumRef("pf2e.conditionitems")}off-guard]{Off-Guard} for 2 rounds; it falls @UUID[${compendiumRef("pf2e.conditionitems")}prone]{Prone}.`);
+  eq(V.linkConditions("Frightened 2, then Hidden.", uuidOf), `@UUID[${compendiumRef("pf2e.conditionitems")}frightened]{Frightened 2}, then Hidden.`);
+  eq(V.linkConditions("prone 2 rounds", uuidOf), `@UUID[${compendiumRef("pf2e.conditionitems")}prone]{Prone} 2 rounds`, "no number on an unvalued one");
   eq(V.linkConditions("clumsy 1", () => null), "clumsy 1", "no entry -> plain text");
   eq(V.linkConditions("clumsy 1", null), "clumsy 1");
 });
@@ -636,10 +637,10 @@ test("0.2.1 owner case: the GM's Draw button with a target set -> the card links
 });
 
 test("the module version (0.9.0) and the condition uuid comes from the system's condition (compendium entry)", async () => {
-  eq(A.conditionUuid("clumsy"), "Compendium.pf2e.conditionitems.Item.clumsy");
+  eq(A.conditionUuid("clumsy"), `${compendiumRef("pf2e.conditionitems")}clumsy`);
   const saved = game.pf2e;
-  game.pf2e = {ConditionManager: {getCondition: () => ({uuid: "Compendium.pf2e.conditionitems.Item.abc", _stats: {}})}};
-  eq(A.conditionUuid("clumsy"), "Compendium.pf2e.conditionitems.Item.abc", "falls back to the condition's own compendium uuid");
+  game.pf2e = {ConditionManager: {getCondition: () => ({uuid: `${compendiumRef("pf2e.conditionitems")}abc`, _stats: {}})}};
+  eq(A.conditionUuid("clumsy"), `${compendiumRef("pf2e.conditionitems")}abc`, "falls back to the condition's own compendium uuid");
   game.pf2e = {ConditionManager: {getCondition: () => ({uuid: "Actor.x.Item.y", _stats: {}})}};
   eq(A.conditionUuid("clumsy"), null, "never a world item");
   game.pf2e = saved;
@@ -662,17 +663,17 @@ test("0.2.1 drag links: the card carries the system's draggable links for every 
   eq(timed.sources[0].system.rules, [{key: "FlatModifier", selector: "attack", type: "status", value: -1}]);
   const cond = await A.dragLinks("crit-blud-min-001", {attackerUuid: "Actor.a1", targetUuid: "Actor.n1", level: 5});
   eq(cond.sources[0].system.rules[0].alterations[0].value, 1, "the timed Stupefied 1 effect carries its value");
-  assert(cond.html.includes("@UUID[Compendium.pf2e.conditionitems.Item.stupefied]{Stupefied 1}"), "and the plain condition link: " + cond.html);
+  assert(cond.html.includes(`@UUID[${compendiumRef("pf2e.conditionitems")}stupefied]{Stupefied 1}`), "and the plain condition link: " + cond.html);
   const save = await A.dragLinks("fumb-any-min-001", {attackerUuid: "Actor.a1", targetUuid: "Actor.n1", level: 5});
   assert(save.html.includes("@Check[reflex|dc:20]"), save.html);
-  assert(save.html.includes("@UUID[Compendium.pf2e.conditionitems.Item.off-guard]{Off-Guard}") || save.sources.length, save.html);
+  assert(save.html.includes(`@UUID[${compendiumRef("pf2e.conditionitems")}off-guard]{Off-Guard}`) || save.sources.length, save.html);
   // A valued untimed condition is a @UUID link whose text carries the value (PF2e reads the value from the link text on drag).
   const fr = DATA.cards.find(c => (FULL.effects[c[0]] ?? []).some(o => o.op === "condition" && o.value && !o.until && !o.rounds && !o.minutes));
   if (fr) {
     const op = FULL.effects[fr[0]].find(o => o.op === "condition" && o.value && !o.until && !o.rounds && !o.minutes);
     const html = (await A.dragLinks(fr[0], {attackerUuid: "Actor.a1", targetUuid: "Actor.n1"})).html;
     const label = op.name.replace(/(^|-)([a-z])/g, (m, a, b) => a + b.toUpperCase()) + ` ${op.value}`;
-    assert(html.includes(`@UUID[Compendium.pf2e.conditionitems.Item.${op.name}]{${label}}`), html);
+    assert(html.includes(`@UUID[${compendiumRef("pf2e.conditionitems")}${op.name}]{${label}}`), html);
   }
   // No target set: the links are still there (the manual fallback), with no clock creature on the effects.
   const none = await A.dragLinks("crit-slas-mod-001", {attackerUuid: "Actor.a1", targetUuid: null});
