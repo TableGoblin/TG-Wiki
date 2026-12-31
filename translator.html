@@ -49,6 +49,16 @@
   .kw .words { padding: 8px 12px 10px; font-size: 14px; line-height: 1.7; color: var(--text-2); }
   .kw .redacted { font-style: italic; color: var(--text-3); }
   .tr-count { font: 12px "IBM Plex Mono", monospace; color: var(--text-3); }
+  .tr-disclaimer { font-size: 13.5px; color: var(--text-2); border-left: 3px solid var(--line-strong); padding: 4px 0 4px 10px; margin: 10px 0 0; }
+  .pairs { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pairs th, .pairs td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line-strong); vertical-align: top; }
+  .pairs th { font: 600 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); }
+  .pairs td.lang { font-weight: 600; white-space: nowrap; }
+  .pairs .set { font: 600 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); margin-right: 6px; }
+  .pairs td.alias { min-width: 180px; }
+  .pairs td.alias input { width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--ground); color: var(--text); font: 14px "IBM Plex Sans", sans-serif; }
+  .pairs td.alias .why { display: block; font-size: 12.5px; color: var(--danger, #b3261e); margin-top: 3px; }
+  .tr-bar input[type=text] { min-width: 170px; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--ground); color: var(--text); font: 14px "IBM Plex Sans", sans-serif; }
 </style>
 </head>
 <body>
@@ -129,13 +139,16 @@
         <div class="eyebrow">Player tool</div>
         <h1>Translator</h1>
         <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="creature-tokens.html">Creature tokens</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="translator.html" aria-current="page">Translator</a><a href="monster-parts.html">Monster Parts</a></nav>
-        <p class="lede">Type in English and get it back in one of Table Goblin's constructed languages, with a pronunciation guide so you can say it at the table. The languages are the bot's own inventions, not official translations. A word that isn't in the word list yet shows as <mark>[?]</mark>; it is noted (just the word, never your message) so it can be added.</p>
+        <p class="lede" id="lede">Type in English and get it back in one of Table Goblin's constructed languages, with a pronunciation guide so you can say it at the table. The languages are Table Goblin's own inventions with their own names, not official translations: the list below says what kind of game each one pairs best with, and you can give each one aliases: the names your own game uses. A word that isn't in the word list yet shows as <mark>[?]</mark>; it is noted (just the word, never your message) so it can be added.</p>
+        <p class="tr-disclaimer" id="disclaimer" hidden></p>
       </header>
 
       <div class="tool-body">
         <div class="panel">
           <div class="tr-bar">
             <label>Language<select id="target" aria-label="Target language"><option value="">Loading…</option></select></label>
+            <label>Or type a name or alias<input type="text" id="find" maxlength="40" autocomplete="off" placeholder="e.g. goblin"></label>
+            <span class="tr-count" id="find-note" aria-live="polite"></span>
             <div class="tr-check" id="turnstile" aria-label="Verification"></div>
             <button type="button" class="tbtn primary" id="go" disabled>Translate</button>
             <span class="tr-count" id="count"></span>
@@ -146,6 +159,13 @@
               <div class="tr-out" id="out" role="status" aria-live="polite" aria-readonly="true"><span class="note">Nothing translated yet.</span></div></div>
           </div>
         </div>
+        <section class="panel" id="pairs-panel" aria-labelledby="pairs-title">
+          <details class="kw-outer" id="pairs-outer">
+          <summary><h2 id="pairs-title">Our languages <span id="pairs-count"></span></h2><span class="kw-sub">What each language pairs best with, and your aliases: tap to show</span></summary>
+          <p class="hint">Each language is a stand-in that would suit a kind of culture or setting. Give any language one or more aliases, the names your own game uses for it (for example goblin, tengu), separated by commas. You can then type our name or one of your aliases to pick it, and the Language list shows your aliases. An alias can belong to only one language. Aliases are kept in this browser only.</p>
+          <table class="pairs"><thead><tr><th>Language</th><th>Pairs best with</th><th>Your aliases</th></tr></thead><tbody id="pairs"><tr><td colspan="3"><span class="note">Loading…</span></td></tr></tbody></table>
+          </details>
+        </section>
         <section class="panel" id="known" aria-labelledby="known-title">
           <details class="kw-outer" id="kw-outer">
           <summary><h2 id="known-title">Known words <span id="kw-count"></span></h2><span class="kw-sub">English words you can type: tap to show</span></summary>
@@ -171,7 +191,8 @@
   "use strict";
   // D4104 -- the translator page (unlisted): English -> a built constructed language through the translator service (translator_service/).
   var SERVICE_URL = "https://tablegoblin-translator-80200350949.us-east1.run.app";   // set to the Cloud Run URL after tools/translator_service_deploy.sh
-  var STORE = "tg-translator-v1", MAX = 1000;
+  var STORE = "tg-translator-v1", ALIAS_STORE = "tg-translator-aliases-v1", MAX = 1000, ALIAS_MAX = 10, ALIAS_LEN = 40;
+  var LANGS = [];        // D7434: GET /languages -- public ids, Table Goblin's own names, Fantasy / Sci-fi, a generic description
   // D4210 -- Cloudflare Turnstile (managed widget). Tokens are single-use: the widget resets after every request.
   var TURNSTILE_SITE_KEY = "0x4AAAAAAG-Tf1rtz6eSdh4u";
   var token = "", widget = null, busy = false;
@@ -180,6 +201,50 @@
   function marks(s) { return esc(s).replace(/\[\?\]/g, "<mark>[?]</mark>"); }
   function note(text) { $("out").innerHTML = '<span class="note">' + esc(text) + "</span>"; }
   function save() { try { localStorage.setItem(STORE, JSON.stringify({target: $("target").value})); } catch (e) {} }
+  // D7435 (owner 2026-12-28) -- aliases: {our language's public id: ["goblin", "tengu"]}, typed by the user, in this browser only. Our name or
+  // any alias picks the language; an alias belongs to one language only.
+  function loadAliases() {
+    try {
+      var m = JSON.parse(localStorage.getItem(ALIAS_STORE) || "{}"), out = {};
+      if (!m || typeof m !== "object" || Array.isArray(m)) return {};
+      Object.keys(m).forEach(function (id) { if (Array.isArray(m[id])) out[id] = m[id].filter(function (a) { return typeof a === "string" && a; }).slice(0, ALIAS_MAX); });
+      return out;
+    } catch (e) { return {}; }
+  }
+  function saveAliases(m) { try { localStorage.setItem(ALIAS_STORE, JSON.stringify(m)); } catch (e) {} }
+  function aliasKey(a) { return String(a).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function splitAliases(text) {
+    var seen = {}, out = [];
+    String(text || "").split(/[,;\n]/).forEach(function (a) {
+      a = a.replace(/\s+/g, " ").trim().slice(0, ALIAS_LEN);
+      if (a && !seen[aliasKey(a)]) { seen[aliasKey(a)] = 1; out.push(a); }
+    });
+    return out;
+  }
+  // Why these aliases can't be saved for `id` (another language already has one, or it is another language's own name), or "".
+  function aliasRefusal(id, list) {
+    var mine = loadAliases();
+    if (list.length > ALIAS_MAX) return "Up to " + ALIAS_MAX + " aliases per language.";
+    for (var i = 0; i < list.length; i++) {
+      var k = aliasKey(list[i]);
+      for (var j = 0; j < LANGS.length; j++) {
+        var l = LANGS[j];
+        if (l.id === id) continue;
+        if (aliasKey(l.name) === k) return "\u201c" + list[i] + "\u201d is the name of another of our languages.";
+        if ((mine[l.id] || []).some(function (a) { return aliasKey(a) === k; })) return "\u201c" + list[i] + "\u201d is already an alias of " + l.name + ". Remove it there first.";
+      }
+    }
+    return "";
+  }
+  // Our name or one of the user's aliases -> the language's public id, or "".
+  function findLanguage(text) {
+    var k = aliasKey(text), mine = loadAliases(), i;
+    if (!k) return "";
+    for (i = 0; i < LANGS.length; i++) if (aliasKey(LANGS[i].name) === k) return LANGS[i].id;
+    for (i = 0; i < LANGS.length; i++) if ((mine[LANGS[i].id] || []).some(function (a) { return aliasKey(a) === k; })) return LANGS[i].id;
+    return "";
+  }
+  function langName(id) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].id === id) return LANGS[i].name; return ""; }
   function load() { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { return {}; } }
   function ready() { $("go").disabled = busy || !token; }
   function resetCheck() {
@@ -265,15 +330,59 @@
     Array.prototype.forEach.call($("words").querySelectorAll("details"), function (d) { d.open = open; });
     $("kw-toggle").textContent = open ? "Collapse all" : "Expand all";
   }
-  function fillLanguages(list) {
-    var st = load(), sel = $("target");
-    sel.innerHTML = list.map(function (l) { return '<option value="' + esc(l.id) + '">' + esc(l.name) + "</option>"; }).join("");
-    if (st.target && list.some(function (l) { return l.id === st.target; })) sel.value = st.target;
+  function opt(value, text) { return '<option value="' + esc(value) + '">' + esc(text) + "</option>"; }
+  function group(label, rows) { return rows.length ? '<optgroup label="' + esc(label) + '">' + rows.join("") + "</optgroup>" : ""; }
+  function bySetting(setting, mine) {
+    return LANGS.filter(function (l) { return l.setting === setting; }).map(function (l) {
+      var al = mine[l.id] || [];
+      return opt(l.id, al.length ? l.name + " (" + al.join(", ") + ")" : l.name);
+    });
+  }
+  function fillLanguages() {
+    var st = load(), sel = $("target"), prev = sel.value || st.target, mine = loadAliases();
+    var settings = [];
+    LANGS.forEach(function (l) { if (settings.indexOf(l.setting) < 0) settings.push(l.setting); });
+    sel.innerHTML = settings.map(function (s) { return group(s, bySetting(s, mine)); }).join("");
+    if (prev && LANGS.some(function (l) { return l.id === prev; })) sel.value = prev;
     loadWords();
   }
+  function pairsCount() {
+    var mine = loadAliases(), n = Object.keys(mine).filter(function (id) { return (mine[id] || []).length; }).length;
+    $("pairs-count").textContent = "(" + LANGS.length + (n ? ", " + n + " with your aliases" : "") + ")";
+  }
+  function fillPairs() {
+    var mine = loadAliases();
+    $("pairs").innerHTML = LANGS.map(function (l) {
+      return '<tr><td class="lang">' + esc(l.name) + '</td><td><span class="set">' + esc(l.setting) + "</span>" + esc(l.description || "") +
+        '</td><td class="alias"><input type="text" maxlength="200" autocomplete="off" data-lang="' + esc(l.id) + '" aria-label="' + esc("Aliases for " + l.name) +
+        '" value="' + esc((mine[l.id] || []).join(", ")) + '"><span class="why" hidden></span></td></tr>';
+    }).join("");
+    pairsCount();
+  }
+  function saveRow(input) {
+    var id = input.getAttribute("data-lang"), list = splitAliases(input.value), why = aliasRefusal(id, list), box = input.nextElementSibling;
+    box.textContent = why; box.hidden = !why;
+    if (why) return;
+    var mine = loadAliases();
+    if (list.length) mine[id] = list; else delete mine[id];
+    saveAliases(mine);
+    input.value = list.join(", ");
+    fillLanguages(); pairsCount();
+  }
+  $("pairs").addEventListener("change", function (e) { if (e.target && e.target.getAttribute("data-lang")) saveRow(e.target); });
+  $("pairs").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target && e.target.getAttribute("data-lang")) { e.preventDefault(); saveRow(e.target); } });
+  $("find").addEventListener("input", function () {
+    var text = $("find").value, id = findLanguage(text);
+    $("find-note").textContent = !text.trim() ? "" : id ? "\u2192 " + langName(id) : "no language by that name";
+    if (id && $("target").value !== id) { $("target").value = id; save(); loadWords(); }
+  });
   fetch(SERVICE_URL + "/languages").then(function (r) { return r.json(); })
-    .then(function (body) { fillLanguages(body.languages || []); })
-    .catch(function () { $("target").innerHTML = '<option value="">Unavailable</option>'; note("The translator isn't reachable right now."); $("words").innerHTML = SWEARS; });
+    .then(function (body) {
+      LANGS = body.languages || [];
+      if (body.disclaimer) { $("disclaimer").textContent = body.disclaimer; $("disclaimer").hidden = false; }
+      fillLanguages(); fillPairs();
+    })
+    .catch(function () { $("target").innerHTML = '<option value="">Unavailable</option>'; note("The translator isn't reachable right now."); $("words").innerHTML = SWEARS; $("pairs").innerHTML = '<tr><td colspan="3"><span class="note">The language list isn\'t reachable right now.</span></td></tr>'; });
   $("target").addEventListener("change", function () { save(); loadWords(); });
   $("kw-toggle").addEventListener("click", toggleWords);
   $("source").addEventListener("input", count);
