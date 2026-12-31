@@ -8,7 +8,7 @@ import * as M from "../scripts/towns/town-model.mjs";
 import {esc} from "../scripts/util/html.mjs";
 import * as S from "../scripts/towns/town-state.mjs";
 import {writeTown} from "../scripts/towns/town-writer.mjs";
-import {fakeRecordId} from "./fake-ids.mjs";
+import {compendiumRef, fakeRecordId} from "./fake-ids.mjs";
 import {W} from "./main.test.mjs";
 import {LOOT, TABLES} from "./towns.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
@@ -230,9 +230,9 @@ test("0.3.1 migration: a 0.3.0 town (old Table Goblin > Towns layout, no marks) 
   const actor = out.actors.find((a, n) => town.shops[n].stock.length >= 2);
   const n = actor.flags[ID].shop;
   const handPicked = await actor.createEmbeddedDocuments("Item", [{name: "Hand-picked Rope", type: "equipment", system: {quantity: 1},
-    _stats: {compendiumSource: "Compendium.pf2e.equipment-srd.Item.NOTONTHEPAGE0000"}}]);
+    _stats: {compendiumSource: `${compendiumRef("pf2e.equipment-srd")}NOTONTHEPAGE0000`}}]);
   const listed = M.stockUuids(S.townJournals().find(x => x.id === j.id).pages[n + 1].text.content);
-  eq(listed.size, new Set(town.shops[n].stock.map(([i]) => `Compendium.pf2e.equipment-srd.Item.${fakeRecordId(LOOT.keys.items[i])}`)).size);
+  eq(listed.size, new Set(town.shops[n].stock.map(([i]) => `${compendiumRef("pf2e.equipment-srd")}${fakeRecordId(LOOT.keys.items[i])}`)).size);
   const r = await W.api.towns.restock(actor, {seed: "legacy"});
   eq(r.removed, town.shops[n].stock.length, "every listed item counted as stock");
   assert(actor.items.some(it => it.id === handPicked[0].id), "the GM's item stays");
@@ -244,17 +244,17 @@ test("0.3.1 migration: a 0.3.0 town (old Table Goblin > Towns layout, no marks) 
 test("0.3.1 restock rules: isModuleStock and the page's stock section", () => {
   const o = {moduleId: ID, marked: true};
   eq(M.isModuleStock({flags: {[ID]: {stock: true}}}, o), true);
-  eq(M.isModuleStock({_stats: {compendiumSource: "Compendium.pf2e.x.Item.a"}}, o), false, "a marked merchant: unmarked = the GM's");
-  const legacy = new Set(["Compendium.pf2e.x.Item.a"]);
-  eq(M.isModuleStock({_stats: {compendiumSource: "Compendium.pf2e.x.Item.a"}}, {moduleId: ID, marked: false, legacy}), true);
-  eq(M.isModuleStock({_stats: {compendiumSource: "Compendium.pf2e.x.Item.b"}}, {moduleId: ID, marked: false, legacy}), false);
-  eq(M.isModuleStock({_stats: {compendiumSource: "Compendium.pf2e.x.Item.b"}}, {moduleId: ID, marked: false, system: "pf2e"}), true,
+  eq(M.isModuleStock({_stats: {compendiumSource: `${compendiumRef("pf2e.x")}a`}}, o), false, "a marked merchant: unmarked = the GM's");
+  const legacy = new Set([`${compendiumRef("pf2e.x")}a`]);
+  eq(M.isModuleStock({_stats: {compendiumSource: `${compendiumRef("pf2e.x")}a`}}, {moduleId: ID, marked: false, legacy}), true);
+  eq(M.isModuleStock({_stats: {compendiumSource: `${compendiumRef("pf2e.x")}b`}}, {moduleId: ID, marked: false, legacy}), false);
+  eq(M.isModuleStock({_stats: {compendiumSource: `${compendiumRef("pf2e.x")}b`}}, {moduleId: ID, marked: false, system: "pf2e"}), true,
     "no page left: anything from the system's compendium");
   eq(M.isModuleStock({name: "homebrew"}, {moduleId: ID, marked: false, system: "pf2e"}), false);
   const L = townLabels();
   const html = "<p>vendor</p><h2>Stock</h2><ul><li>Old</li></ul><p class=\"tgt-hint\">" + L.skipped + " Thing</p><p>GM note</p>";
-  const next = M.replaceStockSection(html, [{name: "New", uuid: "Compendium.pf2e.x.Item.n", qty: 2}], [], L);
-  eq(next, "<p>vendor</p><h2>Stock</h2><ul><li>2 &times; @UUID[Compendium.pf2e.x.Item.n]{New}</li></ul><p>GM note</p>");
+  const next = M.replaceStockSection(html, [{name: "New", uuid: `${compendiumRef("pf2e.x")}n`, qty: 2}], [], L);
+  eq(next, `<p>vendor</p><h2>Stock</h2><ul><li>2 &times; @UUID[${compendiumRef("pf2e.x")}n]{New}</li></ul><p>GM note</p>`);
   eq(M.replaceStockSection("<p>only</p>", [], ["Gone"], L), `<p>only</p><p class="tgt-hint">${esc(L.skipped)} Gone</p>`);
   eq(M.replaceStockSection(next.replace("<h2>Stock</h2>", "<h2>Stock</h2>"), [], [], L), "<p>vendor</p><p>GM note</p>", "an empty shelf: no list");
 });

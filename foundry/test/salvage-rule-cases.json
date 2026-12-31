@@ -1,5 +1,5 @@
 {
- "note": "Generated from the Table Goblin bot's own Salvage rule (salvage.py) over real stat blocks: each actor's relevant fields and the parts the bot gives it. sf2e: the salvage-sf2e dataset's skills and rules.",
+ "note": "Generated from the Table Goblin bot's own Salvage rule (salvage.py) over real stat blocks: each actor's relevant fields and the parts the bot gives it. sf2e: the salvage-sf2e dataset's skills and rules. Keys are the creature's file stem only; record ids, compendium links and damage-roll ids are replaced by plain stand-ins (D7458, strict leak guard).",
  "sf2e": {
   "skills": [
    [
@@ -633,7 +633,7 @@
  "cases": [
   {
    "system": "pf2e",
-   "key": "pathfinder-bestiary-2/ice-golem",
+   "key": "ice-golem",
    "actor": {
     "name": "Ice Golem",
     "type": "npc",
@@ -651,7 +651,7 @@
         ]
        },
        "damageRolls": {
-        "0": {
+        "roll1": {
          "damage": "2d6+7",
          "damageType": "bludgeoning"
         }
@@ -755,7 +755,7 @@
   },
   {
    "system": "pf2e",
-   "key": "pathfinder-bestiary-2/wood-golem",
+   "key": "wood-golem",
    "actor": {
     "name": "Wood Golem",
     "type": "npc",
@@ -772,7 +772,7 @@
         ]
        },
        "damageRolls": {
-        "ndzpfo6yy7djls78v8y3": {
+        "roll2": {
          "damage": "2d8+8",
          "damageType": "bludgeoning"
         }
@@ -789,7 +789,7 @@
         ]
        },
        "damageRolls": {
-        "mdywnbjtpwp6nsmf4pii": {
+        "roll3": {
          "damage": "2d4+8",
          "damageType": "piercing"
         }
@@ -877,7 +877,7 @@
   },
   {
    "system": "pf2e",
-   "key": "pathfinder-bestiary/flesh-golem",
+   "key": "flesh-golem",
    "actor": {
     "name": "Flesh Golem",
     "type": "npc",
@@ -895,7 +895,7 @@
         ]
        },
        "damageRolls": {
-        "p5d1nbdm06qkq6wsqaq5": {
+        "roll4": {
          "damage": "2d10+7",
          "damageType": "bludgeoning"
         }
@@ -980,7 +980,7 @@
   },
   {
    "system": "pf2e",
-   "key": "pathfinder-bestiary/owlbear",
+   "key": "owlbear",
    "actor": {
     "name": "Owlbear",
     "type": "npc",
@@ -997,7 +997,7 @@
         ]
        },
        "damageRolls": {
-        "9486b2kk8mrlln50qt9w": {
+        "roll5": {
          "damage": "1d10+6",
          "damageType": "piercing"
         }
@@ -1020,7 +1020,7 @@
         ]
        },
        "damageRolls": {
-        "ekcdli6u03agzl4ogde6": {
+        "roll6": {
          "damage": "1d12+6",
          "damageType": "piercing"
         }
@@ -1115,7 +1115,7 @@
   },
   {
    "system": "pf2e",
-   "key": "pathfinder-monster-core/giant-centipede",
+   "key": "giant-centipede",
    "actor": {
     "name": "Giant Centipede",
     "type": "npc",
@@ -1132,7 +1132,7 @@
         ]
        },
        "damageRolls": {
-        "i28pzph4jgh3a034vmwx": {
+        "roll7": {
          "damage": "1d4-1",
          "damageType": "piercing"
         }
@@ -1156,7 +1156,7 @@
         ]
        },
        "description": {
-        "value": "<p><strong>Saving Throw</strong> @Check[fortitude|dc:14]</p><hr /><p><strong>Maximum Duration</strong> 6 rounds</p>\n<p><strong>Stage 1</strong> @Damage[1d4[poison]] damage (1 round)</p>\n<p><strong>Stage 2</strong> 1d4 poison damage and @UUID[Compendium.pf2e.conditionitems.Item.Off-Guard] (1 round)</p>\n<p><strong>Stage 3</strong> 1d4 poison damage, @UUID[Compendium.pf2e.conditionitems.Item.Clumsy]{Clumsy 1}, and @UUID[Compendium.pf2e.conditionitems.Item.Fatigued] (1 round)</p>"
+        "value": "<p><strong>Saving Throw</strong> @Check[fortitude|dc:14]</p><hr /><p><strong>Maximum Duration</strong> 6 rounds</p>\n<p><strong>Stage 1</strong> @Damage[1d4[poison]] damage (1 round)</p>\n<p><strong>Stage 2</strong> 1d4 poison damage and Off-Guard (1 round)</p>\n<p><strong>Stage 3</strong> 1d4 poison damage, Clumsy 1, and Fatigued (1 round)</p>"
        }
       }
      }
@@ -1203,7 +1203,7 @@
   },
   {
    "system": "pf2e",
-   "key": "pathfinder-monster-core/griffon",
+   "key": "griffon",
    "actor": {
     "name": "Griffon",
     "type": "npc",
@@ -1220,7 +1220,7 @@
         ]
        },
        "damageRolls": {
-        "ziusx055otp869eeys7n": {
+        "roll8": {
          "damage": "2d8+4",
          "damageType": "piercing"
         }
@@ -1242,7 +1242,7 @@
         ]
        },
        "damageRolls": {
-        "pqcm1oree96cu6xcpnpr": {
+        "roll9": {
          "damage": "2d6+4",
          "damageType": "piercing"
         }
@@ -1263,7 +1263,7 @@
         ]
        },
        "damageRolls": {
-        "s3y99qfk86vaafrreuwr": {
+        "roll10": {
          "damage": "2d6+4",
          "damageType": "bludgeoning"
         }
@@ -1342,7 +1342,7 @@
   },
   {
    "system": "sf2e",
-   "key": "sf2e:alien-core-bestiary/line-class-soldier-robot",
+   "key": "line-class-soldier-robot",
    "actor": {
     "name": "Line-Class Soldier Robot",
     "type": "npc",
@@ -1360,7 +1360,7 @@
         ]
        },
        "damageRolls": {
-        "oPdKTBE6JntqrKoX": {
+        "roll11": {
          "damage": "1d8+6",
          "damageType": "bludgeoning"
         }
@@ -1380,7 +1380,7 @@
         ]
        },
        "damageRolls": {
-        "uVPaM0qfm9T1yfoD": {
+        "roll12": {
          "damage": "1d8+3",
          "damageType": "fire"
         }
@@ -1442,7 +1442,7 @@
   },
   {
    "system": "sf2e",
-   "key": "sf2e:starfinder-society-bestiary/cy-boar",
+   "key": "cy-boar",
    "actor": {
     "name": "Cy-Boar",
     "type": "npc",
@@ -1459,7 +1459,7 @@
         ]
        },
        "damageRolls": {
-        "L7KwVOQk7usRodc7": {
+        "roll13": {
          "damage": "2d6+4",
          "damageType": "piercing"
         }
@@ -1476,7 +1476,7 @@
         ]
        },
        "damageRolls": {
-        "mVJGDyKGJoD65Jqv": {
+        "roll14": {
          "damage": "1d6",
          "damageType": "fire"
         }

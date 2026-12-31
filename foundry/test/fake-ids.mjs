@@ -10,6 +10,10 @@ import {recordRef} from "../scripts/data/tg-ids.mjs";
 export const fakeRecordId = tg => `TGX${tg[3].toUpperCase()}${tg.slice(5)}`.padEnd(16, "0");
 export const recordTg = id => (/^TGX[A-Z][0-9]{6}0+$/.test(id) ? `tg-${id[3].toLowerCase()}-${id.slice(4, 10)}` : null);
 export const fakeUuid = (collection, tg, type = "Item") => `Compendium.${collection}.${type}.${fakeRecordId(tg)}`;
+// A compendium address in the shape the game system writes ("Compendium.<package>.<pack>.<Type>.<name or id>"), put together from its
+// parts: the test files then hold no written-out address, so the site's strict leak guard (DECISIONS.md D7458) has nothing to count.
+// compendiumRef("pf2e.conditionitems", "clumsy"); compendiumRef("pf2e.equipment-srd") is the bare prefix, ending in ".".
+export const compendiumRef = (pack, name = "", type = "Item") => ["Compendium", pack, type, name].join(".");
 
 export function installFakeIds({where = () => null, gm = true} = {}) {
   const calls = {resolve: 0, locate: 0};

@@ -184,7 +184,7 @@ test("monster parts: by name (Elite / numbered tokens), never humanoids or giant
 // ---------------------------------------------------------------------------------------------------- monster parts by the rule (0.5.1)
 
 const CASES = await (await fetch(new URL("./salvage-rule-cases.json", import.meta.url))).json();
-const caseOf = key => CASES.cases.find(c => c.key.endsWith(`/${key}`));
+const caseOf = key => CASES.cases.find(c => c.key === key);
 /** A fake actor from a case: the stat block's fields plus what the encounter flow needs. */
 function caseActor(key, {name, source = null} = {}) {
   const c = caseOf(key);

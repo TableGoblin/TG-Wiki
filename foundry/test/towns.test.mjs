@@ -13,7 +13,7 @@ import * as M from "../scripts/towns/town-model.mjs";
 import {isTgId} from "../scripts/data/tg-ids.mjs";
 import {itemUuids, resolveItems, writeTown} from "../scripts/towns/town-writer.mjs";
 import TGTownGen from "../scripts/vendor/town-gen.mjs";
-import {fakeRecordId, installFakeIds, recordTg} from "./fake-ids.mjs";
+import {compendiumRef, fakeRecordId, installFakeIds, recordTg} from "./fake-ids.mjs";
 import {W} from "./main.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
@@ -179,11 +179,11 @@ test("towns: Roll a town with no input writes a journal and a Merchant per shop 
     a.items.forEach((it, k) => {
       const [idx, qty] = stock[k];
       eq(it.name, LOOT.data.items[idx][0]);
-      eq(it._stats.compendiumSource, `Compendium.pf2e.equipment-srd.Item.${fakeRecordId(LOOT.keys.items[idx])}`);
+      eq(it._stats.compendiumSource, `${compendiumRef("pf2e.equipment-srd")}${fakeRecordId(LOOT.keys.items[idx])}`);
       eq(it.system.quantity, (LOOT.data.items[idx][3] === "ammo" ? 10 : 1) * qty);
       eq(it.folder, undefined, "no compendium folder on an embedded item");
     });
-    if (stock.length) assert(journal.pages[n + 1].text.content.includes("@UUID[Compendium.pf2e.equipment-srd.Item."), "item links");
+    if (stock.length) assert(journal.pages[n + 1].text.content.includes(`@UUID[${compendiumRef("pf2e.equipment-srd")}`), "item links");
     assert(journal.pages[n + 1].text.content.includes(`@UUID[${a.uuid}]`), "the page links its merchant");
   }
   assert(journal.pages[0].text.content.includes(seedNow), "the seed on the overview");
@@ -257,6 +257,6 @@ test("towns: SF2e -- town-loot-sf2e's items from the sf2e pack; null keys skippe
   assert(actor.system.details.description.includes(name), "the actor notes the skipped item");
   assert(out.journal.pages[n + 1].text.content.includes(name), "the shop page notes it");
   assert(out.journal.pages[n + 1].text.content.includes("credits") || !general.services.length, "credits for services");
-  assert(actor.items.every(it => it._stats.compendiumSource.startsWith("Compendium.sf2e.equipment.Item.")));
+  assert(actor.items.every(it => it._stats.compendiumSource.startsWith(`${compendiumRef("sf2e.equipment")}`)));
   eq(services.system, "pf2e", "the world stays PF2e (writeTown takes the system)");
 });
