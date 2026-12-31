@@ -26,9 +26,9 @@ function findPack(collection) {
 
 /**
  * Resolve item indices to compendium documents. keys: the dataset's keys.items (Table Goblin ids, data API v2); indices: item indices
- * wanted. The ids are looked up on Table Goblin's service (POST /module/locate, a linked world's GM only: services.ids); the documents
- * come from this world's own compendiums. Returns {docs: Map(index -> document), missing: Set(index)} -- missing = a null key
- * (bot-built), an unlinked world, another system's record, or no such document; those become plain items as before.
+ * wanted. The ids are looked up on Table Goblin's service (POST /module/locate, linked or not: services.ids); the documents come from
+ * this world's own compendiums. Returns {docs: Map(index -> document), missing: Set(index)} -- missing = a null key (bot-built), the
+ * service unreachable or busy, another system's record, or no such document; those become plain items as before.
  */
 export async function resolveItems(keys, indices, system, ids = services.ids) {
   const docs = new Map();
@@ -64,7 +64,7 @@ export async function resolveItems(keys, indices, system, ids = services.ids) {
   return {docs, missing};
 }
 
-/** Map(index -> compendium uuid) for the indices whose record this world's GM can locate (no document loaded). */
+/** Map(index -> compendium uuid) for the indices whose record the service locates (no document loaded). */
 export async function itemUuids(keys, indices, system, ids = services.ids) {
   const wanted = [...new Set(indices)];
   const uuids = await ids.locate(wanted.map(i => keys?.[i]).filter(isTgId));

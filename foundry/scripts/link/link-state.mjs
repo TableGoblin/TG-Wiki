@@ -132,8 +132,8 @@ export async function unlink() {
   return true;
 }
 
-/** The link key this client may send for id lookups (data/tg-ids.mjs): the GM key in a GM's browser ({gm: true}), else the world's table
- *  key while the world is linked, else null (an unlinked world: only the open lookups). */
+/** The link key this client may send with id lookups (data/tg-ids.mjs), only for the higher limits: the GM key in a GM's browser
+ *  ({gm: true}), else the world's table key while the world is linked, else null (an unlinked world: the same lookups, keyless). */
 export function idCredentials() {
   const id = worldId();
   if (!id) return null;

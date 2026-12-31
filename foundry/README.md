@@ -151,14 +151,17 @@ The module downloads public data files from `https://tablegoblin.com/api/v2/` an
 tools work offline; a copy bundled with each release is the last fallback. It needs no login and runs no code from the network
 (the tools' code ships inside the module).
 
-Nothing is sent unless a campaign is linked. When a GM links one (see **Campaign link**), that GM's browser sends the link key's
-check and the world's id to Table Goblin's translator service (`tablegoblin-translator`), at world load, when the settings window
-opens and on **Check now**. In a linked world, each browser also reads the translator's language list once per session, and a
-chat line with a language tag sends its text, the language, the world's id and the table key (or the GM's link key) to the same
-service to be translated. In a linked world, the module also looks up rules records on the same service: Towns & Shops and the
-Treasure Planner send the Table Goblin ids of the items they need (the GM's browser only) to find them in your system's compendium,
-and Monster parts sends the compendium record id a defeated creature came from (record ids only, never names). An unlinked world
-builds those items without a compendium link instead. Nothing else about you, your world or your players is sent.
+Rules lookups need no link. Towns & Shops and the Treasure Planner send the Table Goblin ids of the items they need to Table
+Goblin's lookup service (`tablegoblin-translator`) to find them in your system's compendium, and Monster parts sends the compendium
+record id a defeated creature came from. These lookups send only record ids: no names, no key, nothing about your world. In a
+linked world the link key goes along too, only so the service allows bigger batches. If the service can't be reached, shop and
+treasure items are made without a compendium link and Monster parts goes by the creature's name.
+
+The link is needed only for campaign features. When a GM links a campaign (see **Campaign link**), that GM's browser sends the link
+key's check and the world's id to the same service, at world load, when the settings window opens and on **Check now**. In a linked
+world, each browser also reads the translator's language list once per session, and a chat line with a language tag sends its text,
+the language, the world's id and the table key (or the GM's link key) to the same service to be translated. Nothing else about you,
+your world or your players is sent.
 
 ## Credits
 

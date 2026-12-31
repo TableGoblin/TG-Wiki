@@ -33,8 +33,8 @@ and searches the token's name. Each image is downloaded from `https://tablegobli
 (**TableGoblinTokens** by default, a setting with a folder picker), so scenes keep working offline. There is no login.
 
 To find a creature's art, the module sends the compendium record id each creature came from (an id such as the one in its
-compendium link, never its name) to Table Goblin's lookup service (`tablegoblin-translator`), once per creature per world, and keeps
-the answers in the world. A creature you made yourself (no compendium record) gets no suggestion; you can still pick art for it in
+compendium link, never its name, and no key) to Table Goblin's lookup service (`tablegoblin-translator`), once per creature per
+world, and keeps the answers in the world. A creature you made yourself (no compendium record) gets no suggestion; you can still pick art for it in
 the window. Nothing else about you, your world or your players is sent. If a file can't be saved (no upload permission), the image is used from the site instead.
 
 ## Coming from PF2e Table Goblin Tools 0.6.0

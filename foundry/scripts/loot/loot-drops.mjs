@@ -18,7 +18,8 @@ import {
 } from "./loot-rules.mjs";
 import {usableRules} from "./salvage-rule.mjs";
 
-/** The Table Goblin ids of an actor's compendium sources (a linked world asks the service; else none, and names decide). */
+/** The Table Goblin ids of an actor's compendium sources, asked of the service (linked or not); none when it can't be reached, and names
+ *  decide (as for a creature with no compendium record). */
 async function sourceTgIds(sources) {
   try {
     const got = await services.ids.resolve(sources ?? []);

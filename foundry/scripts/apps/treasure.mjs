@@ -117,7 +117,7 @@ export class TGTreasure extends ApplicationV2 {
     }
     const system = services.system;
     const linkable = plan ? plan.encounters.flatMap(e => e.items.filter(it => !it.estimate && it.idx >= 0).map(it => it.idx)) : [];
-    const found = await itemUuids(this.keys, linkable, system);          // a linked world's GM only; else the names show without links
+    const found = await itemUuids(this.keys, linkable, system);          // linked or not; the names show without links only when the service can't answer
     const uuids = plan ? plan.encounters.map(e => e.items.map(it => (it.estimate || it.idx < 0 ? null : found.get(it.idx) ?? null))) : [];
     return {inputs: this.inputs, plan, uuids, system, budget: budget(this.data, this.inputs.level, this.inputs.players),
       totals: planTotals(plan), canEdit: services.isGM(), busy: this.busy, message: this.message, party: partyDefaults(),

@@ -98,8 +98,7 @@ Hooks.once("init", () => {
     userRole: () => game.user?.role ?? 0,
     isGM: () => !!game.user?.isGM,
     notify,
-    ids: createIdService({
-      open: true,                                 // free and not linked to a campaign: the service answers creatures with art only
+    ids: createIdService({                        // free and not linked to a campaign: keyless lookups (D7459)
       store: {
         get: () => game.settings.get(MODULE_ID, RESOLVED_SETTING) ?? {},
         set: v => (game.user?.isGM ? game.settings.set(MODULE_ID, RESOLVED_SETTING, v) : null),
