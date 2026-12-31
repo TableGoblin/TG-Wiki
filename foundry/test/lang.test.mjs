@@ -458,6 +458,49 @@ test("the Languages tab: our languages with what they pair best with, an alias b
   assert(new DOMParser().parseFromString(down, "text/html").body.textContent.includes(t("Lang.Map.Unreachable")));
 });
 
+test("quick links: a system language linked to one of ours from its menu becomes that language's alias in one step", async () => {
+  const {quickLink, linkOptionText, readLanguagesTab, renderLanguagesTab, unaliased} = await import("../scripts/lang/lang-tab.mjs");
+  const system = {common: "Common", elven: "Elven", oldtongue: "Old Tongue", sylvan: "Sylvan"};
+  // Adding: the label goes on the end of that language's aliases; the input isn't changed.
+  const before = {goblin: ["tengu"]};
+  const out = quickLink(before, "elven", "Elven", OURS);
+  eq(out, {aliases: {goblin: ["tengu"], elven: ["Elven"]}, clash: null});
+  eq(before, {goblin: ["tengu"]}, "pure");
+  eq(quickLink(out.aliases, "elven", "elven", OURS).aliases, out.aliases, "a name it already has changes nothing");
+  // A clash: an alias belongs to one language (another's alias, another of our names, Common).
+  eq(quickLink({goblin: ["Old Tongue"]}, "tzebik", "old tongue", OURS).clash, {alias: "old tongue", owner: "Sloggak"});
+  eq(quickLink({}, "goblin", "Eliren", OURS).clash, {alias: "Eliren", owner: "Eliren"});
+  eq(quickLink({}, "goblin", "Common", OURS).clash, {alias: "Common", owner: "Common"});
+  eq(quickLink({tzebik: Array.from({length: 10}, (_v, i) => `n${i}`)}, "tzebik", "Sylvan", OURS).clash, {alias: "Sylvan", full: true});
+  eq(quickLink({}, "nope", "Sylvan", OURS).aliases, {}, "only one of our languages");
+  // Leaving the list: once linked, the language isn't "not linked" and shows in that language's alias box.
+  eq(unaliased(system, OURS, {}), ["Elven", "Old Tongue", "Sylvan"]);
+  eq(unaliased(system, OURS, quickLink({}, "tzebik", "Old Tongue", OURS).aliases), ["Elven", "Sylvan"]);
+  // The menus on the tab: one per unlinked language, our languages with a short hint, disabled without the right to save.
+  const html = renderLanguagesTab({system, service: OURS, aliases: {}, canSave: true}, t);
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
+  const menus = [...doc.querySelectorAll(".tgt-lang-links select")];
+  eq(menus.map(m => m.name), ["languages.link.Elven", "languages.link.Old Tongue", "languages.link.Sylvan"]);
+  assert(menus.every(m => m.hasAttribute("data-tgt-submit")), "picking one saves at once");
+  eq([...menus[0].options].map(o => o.value), ["", "elven", "goblin", "tzebik"]);
+  eq(menus[0].options[0].textContent, t("Lang.Map.LinkTo"));
+  eq(menus[0].options[1].textContent, "Eliren (Fantasy): graceful, long-lived forest folk");
+  assert(linkOptionText({id: "x", name: "X", description: "a".repeat(200)}).endsWith("..."), "a long hint is cut short");
+  const ro = new DOMParser().parseFromString(renderLanguagesTab({system, service: OURS, aliases: {}, canSave: false}, t), "text/html");
+  assert([...ro.querySelectorAll(".tgt-lang-links select")].every(m => m.disabled), "GM-only, like the alias boxes");
+  // Saving: the tab's form with a menu picked -> the alias, next to what the boxes keep; a clashing pick is dropped and reported.
+  const config = {languages: {aliases: {goblin: ["tengu"]}}};
+  const dropped = readLanguagesTab({"languages.aliases.elven": "", "languages.aliases.goblin": "tengu", "languages.aliases.tzebik": "",
+    "languages.link.Elven": "", "languages.link.Old Tongue": "tzebik", "languages.link.Sylvan": "goblin"}, config, OURS);
+  eq(config.languages.aliases, {goblin: ["tengu", "Sylvan"], tzebik: ["Old Tongue"]});
+  eq(dropped, []);
+  const clash = readLanguagesTab({"languages.aliases.goblin": "tengu, Sylvan", "languages.aliases.tzebik": "Old Tongue",
+    "languages.link.Elven": "", "languages.link.Sylvan2": "", "languages.link.Old Tongue": "elven"}, config, OURS);
+  eq(clash.map(d => [d.alias, d.owner, d.language]), [["Old Tongue", "Tzebik", "Eliren"]]);
+  eq(config.languages.aliases, {goblin: ["tengu", "Sylvan"], tzebik: ["Old Tongue"]}, "the clashing link adds nothing");
+  eq(unaliased(system, OURS, config.languages.aliases), ["Elven"], "linked languages leave the list");
+});
+
 test("the aliases' clean-up: strings only, trimmed, each once, up to 10 a language", async () => {
   const {cleanAliases, splitAliases, ALIAS_MAX} = await import("../scripts/lang/lang-core.mjs");
   eq(splitAliases(" goblin,  Tengu ;\nTENGU , "), ["goblin", "Tengu"]);

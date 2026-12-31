@@ -508,7 +508,10 @@
         "Aliases": "Your aliases",
         "AliasPlaceholder": "e.g. goblin, tengu",
         "AliasesFor": "Aliases for {language}",
-        "Unaliased": "Your game's languages that aren't an alias yet, so a tag can't use them: {languages}.",
+        "Unaliased": "Your game's languages that aren't linked yet, so a tag can't use them. Pick one of our languages to link one: its name is added as that language's alias and saved.",
+        "LinkTo": "Link to...",
+        "LinkFor": "Link {language} to one of our languages",
+        "LinkFull": "\u201c{alias}\u201d wasn't linked to {language}: it already has the most aliases a language can have.",
         "Clash": "\u201c{alias}\u201d wasn't saved for {language}: it is already {owner}'s alias or name.",
         "Loading": "Asking the translator for its languages...",
         "Unreachable": "The translator can't be reached right now, so its languages can't be listed. Try again later."
