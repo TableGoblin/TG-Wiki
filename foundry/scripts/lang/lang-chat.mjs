@@ -14,8 +14,8 @@
 
 import {MODULE_ID, TRANSLATOR_SERVICE_URL} from "../constants.mjs";
 import {clientKey, currentLink, worldId, worldLink} from "../link/link-state.mjs";
-import {MAX_ENGLISH, REFUSALS, buildTable, chatBody, plainChat, displayName, escapeHtml, fetchLanguages, inService, knows, looksTagged,
-  readerIds, splitTail, translateLine} from "./lang-core.mjs";
+import {MAX_ENGLISH, REFUSALS, buildTable, chatBody, cleanAliases, plainChat, displayName, escapeHtml, fetchLanguageInfo, inService, knows,
+  looksTagged, readerIds, splitTail, translateLine} from "./lang-core.mjs";
 import {services} from "../services.mjs";
 import {t} from "../util/i18n.mjs";
 
@@ -28,6 +28,7 @@ export const langDeps = {
 };
 
 let serviceLanguages = null;            // the session cache of GET /languages
+let serviceDisclaimer = "";             // its disclaimer (shown on the Languages tab)
 let loading = null;
 const bypass = new Set();               // lines the module sends on itself (not a tag, `| common`): the hook lets them through once
 const previews = new Map();             // preview message id -> {english, language, speaker}: this browser only
@@ -36,6 +37,7 @@ let commonHinted = false;
 /** Test helper: forget the language cache, the previews and the hint. */
 export function _resetLang() {
   serviceLanguages = null;
+  serviceDisclaimer = "";
   loading = null;
   bypass.clear();
   previews.clear();
@@ -62,11 +64,29 @@ export function restoreChatInput(text) {
 /** The translator's languages, once per session (a failure is not cached). null when they can't be read. */
 export function loadLanguages() {
   if (serviceLanguages) return Promise.resolve(serviceLanguages);
-  loading ??= fetchLanguages({fetchFn: langDeps.fetchFn, baseUrl: langDeps.baseUrl}).then(list => {
-    if (list) serviceLanguages = list;
-    return list;
+  loading ??= fetchLanguageInfo({fetchFn: langDeps.fetchFn, baseUrl: langDeps.baseUrl}).then(info => {
+    if (info) {
+      serviceLanguages = info.languages;
+      serviceDisclaimer = info.disclaimer;
+    }
+    return info?.languages ?? null;
   }).finally(() => { loading = null; });
   return loading;
+}
+
+/** The session's list of the translator's languages, or null before it was read (no request made). */
+export function cachedLanguages() {
+  return serviceLanguages;
+}
+
+/** The translator's disclaimer from the last GET /languages ("" before one was read). */
+export function languagesDisclaimer() {
+  return serviceDisclaimer;
+}
+
+/** The GM's aliases (Languages tab, in the world's `config` setting): {service id: [alias, ...]}. */
+export function languageAliases() {
+  try { return cleanAliases(services.getConfig?.()?.languages?.aliases); } catch { return {}; }
 }
 
 /** The game system's language list: {slug: label}. */
@@ -81,7 +101,7 @@ export function systemLanguages() {
 }
 
 export function languageTable() {
-  return buildTable(serviceLanguages ?? [], systemLanguages());
+  return buildTable(serviceLanguages ?? [], systemLanguages(), languageAliases());
 }
 
 function refuse(kind, original, data) {

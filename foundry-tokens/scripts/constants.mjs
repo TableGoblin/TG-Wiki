@@ -6,13 +6,18 @@ export const MODULE_TITLE = "Table Goblin Creature Tokens";
 /** The game systems the module serves. */
 export const SYSTEMS = Object.freeze(["pf2e", "sf2e"]);
 
-/** The site data API (the creature-tokens dataset; the images sit beside it on the site). */
-export const DEFAULT_API_BASE = "https://tablegoblin.com/api/v1/";
+/** The site data API, version 2 (the creature-tokens dataset; the images sit beside it on the site). Creatures are named by Table
+ *  Goblin ids only; version 1 is withdrawn. */
+export const DEFAULT_API_BASE = "https://tablegoblin.com/api/v2/";
+
+/** Table Goblin's lookup service (the translator service, Cloud Run `tablegoblin-translator`): POST /module/resolve turns a world
+ *  creature's compendium record id into its Table Goblin id, so its art can be found (scripts/data/tg-ids.mjs). Never names. */
+export const TRANSLATOR_SERVICE_URL = "https://tablegoblin-translator-80200350949.us-east1.run.app";
 
 /** Dataset schema versions this module's code understands. A newer one falls back to the bundled snapshot. */
 export const KNOWN_VERSIONS = Object.freeze({
-  "tablegoblin-api": 1,
-  "tablegoblin-creature-tokens": 1,
+  "tablegoblin-api": 2,
+  "tablegoblin-creature-tokens": 2,
 });
 
 /** Foundry's user roles (CONST.USER_ROLES), named here so the pure code and the tests don't need Foundry. */

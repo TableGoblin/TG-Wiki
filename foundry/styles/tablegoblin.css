@@ -171,3 +171,6 @@
 .tgt-lang-footer, .tgt-lang-note, .tgt-lang-said { font-size: 0.85em; opacity: 0.8; margin: 2px 0 0; }
 .tgt-lang-reveal p, .tgt-lang-preview p { margin: 2px 0; }
 .tgt-lang-preview button { margin-top: 4px; }
+.tgt-lang-links { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; align-items: center; }
+.tgt-lang-links li { display: contents; }
+.tgt-lang-links select { max-width: 100%; }

@@ -3,10 +3,10 @@ Build the release of Table Goblin Creature Tokens: refresh the bundled creature-
 module.json, and write dist/module.json + dist/module.zip. The GitHub workflow (.github/workflows/foundry-tokens-release.yml) runs it
 on a tag table-goblin-creature-tokens-vX.Y.Z; run it locally for a dry run (no network needed with --no-fetch).
 
-    python foundry-tokens/tools/build_release.py --version 1.0.0 [--repo TableGoblin/TG-Wiki] [--api https://tablegoblin.com/api/v1/]
+    python foundry-tokens/tools/build_release.py --version 1.0.0 [--repo TableGoblin/TG-Wiki] [--api https://tablegoblin.com/api/v2/]
                                           [--api-dir PATH] [--no-fetch] [--require-fetch] [--out foundry/dist]
 
-  --api-dir PATH   read the API from a local folder (e.g. the bot repo's docs/api/v1) instead of the site
+  --api-dir PATH   read the API from a local folder (e.g. the bot repo's docs/api/v2) instead of the site
   --no-fetch       keep the committed snapshot as it is
   --require-fetch  fail when the site can't be reached (the workflow sets it; locally the committed snapshot is fine)
 
@@ -27,7 +27,7 @@ MODULE = Path(__file__).resolve().parent.parent
 REQUIRED = ("id", "title", "description", "version", "compatibility", "esmodules", "manifest", "download")
 SHIP = ("module.json", "README.md", "LICENSE", "ORC-NOTICE.md", "CHANGELOG.md", "MIGRATION.md", "scripts", "styles", "lang", "data")
 DATASETS = {"creature-tokens"}                      # the only dataset this module bundles
-DEFAULT_API = "https://tablegoblin.com/api/v1/"
+DEFAULT_API = "https://tablegoblin.com/api/v2/"
 _IMPORT = re.compile(r"""^\s*(?:import|export)\s[^'"]*?from\s+["'](\.[^"']+)["']|^\s*import\s+["'](\.[^"']+)["']""", re.M)
 
 

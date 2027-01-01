@@ -7,17 +7,19 @@ export const MODULE_TITLE = "PF2e Table Goblin Tools";
 export const SYSTEMS = Object.freeze(["pf2e", "sf2e"]);
 
 /** Order of the tool tabs in the settings window (and of the tool buttons). One array: reorder freely. Unbuilt tools never show. */
-export const TOOL_TABS = Object.freeze(["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure", "creature-tokens", "npc"]);
+export const TOOL_TABS = Object.freeze(["gm-screen", "crit-cards", "trinkets", "monster-parts", "towns", "treasure", "creature-tokens", "languages", "npc"]);
 
 /** The site data API. A world setting may point it at a local dev server (developer mode). */
 /** Hidden client setting: shows the General tab's Developer section (developer mode + site data address). Off by default; turned on
  *  from the browser console only (README, Development). The section also shows while developer mode is already on. */
 export const SHOW_DEVELOPER_SETTING = "showDeveloper";
 
-export const DEFAULT_API_BASE = "https://tablegoblin.com/api/v1/";
+/** The site data API, version 2 (rules records named by Table Goblin ids only; version 1 is withdrawn). */
+export const DEFAULT_API_BASE = "https://tablegoblin.com/api/v2/";
 
 /** Table Goblin's translator service (Cloud Run `tablegoblin-translator`, the same address docs/translator.html calls). The campaign
- *  link's status check (/module/status) and, later, translation (/module/translate) go here, and only while a campaign is linked. */
+ *  link's status check (/module/status), translation (/module/translate) and the id lookups (/module/resolve, /module/locate:
+ *  data/tg-ids.mjs) go here. */
 export const TRANSLATOR_SERVICE_URL = "https://tablegoblin-translator-80200350949.us-east1.run.app";
 
 /** How long the last link answer is trusted when the service can't be reached (owner answer 10: 3 days). */
@@ -25,14 +27,14 @@ export const LINK_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
 
 /** Dataset schema versions this module's code understands (by dataset format). A newer one falls back to the bundled snapshot. */
 export const KNOWN_VERSIONS = Object.freeze({
-  "tablegoblin-api": 1,
+  "tablegoblin-api": 2,
   "tablegoblin-gm-screen": 1,
   "tablegoblin-crit-cards": 1,
   "tablegoblin-trinkets": 1,
-  "tablegoblin-salvage": 1,
-  "tablegoblin-town-loot": 1,
+  "tablegoblin-salvage": 2,
+  "tablegoblin-town-loot": 2,
   "tablegoblin-town-tables": 1,
-  "tablegoblin-npc": 1,
+  "tablegoblin-npc": 2,
 });
 
 /** Foundry's user roles (CONST.USER_ROLES), named here so the pure code and the tests don't need Foundry. */

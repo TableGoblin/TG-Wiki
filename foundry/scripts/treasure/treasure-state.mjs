@@ -1,13 +1,12 @@
 // Treasure Planner, the Foundry part (0.5.0): the world's plans (one per party level, like the bot's treasure plans) in the world
 // setting `treasurePlans`, the party's level and size from the world, and handing a list out -- its items from the system's equipment
-// compendium (the dataset's opaque keys, resolved as Towns & Shops does) and its coin, onto a character, the party actor or a new
+// compendium (the dataset's Table Goblin ids, resolved as Towns & Shops does) and its coin, onto a character, the party actor or a new
 // loot actor (Actors > "Table Goblin Treasure", made only when first needed). Only a GM client writes.
 
 import {FOLDERS, MODULE_ID} from "../constants.mjs";
 import {findOrCreateFolder, postCard} from "../foundry/docs.mjs";
 import {services} from "../services.mjs";
-import {resolveItems, systemItemPacks} from "../towns/town-writer.mjs";
-import {parseKey} from "../towns/town-model.mjs";
+import {resolveItems} from "../towns/town-writer.mjs";
 import {esc} from "../util/html.mjs";
 import {t} from "../util/i18n.mjs";
 import {TOOL_ID, coinsFor, gp, normalizePlans, normalizeTreasureConfig, partyFrom} from "./treasure-model.mjs";
@@ -92,16 +91,6 @@ export function recipients() {
 }
 
 // ---------------------------------------------------------------------------------------------------- links and giving
-
-/** The compendium uuid a dataset row's key names in this world (no document loaded), or null. */
-export function itemUuid(keys, idx, system = services.system, packs = systemItemPacks(system)) {
-  const k = parseKey(keys?.[idx]);
-  if (!k || k.system !== system) return null;
-  const pack = packs.get(k.hash);
-  if (!pack) return null;
-  const coll = pack.collection ?? `${system}.${pack.metadata?.name}`;
-  return `Compendium.${coll}.Item.${k.id}`;
-}
 
 /** Item data for a compendium document, as the module's treasure (linked to its entry; a batch keeps its own quantity). */
 export function givenItemData(doc, flags) {

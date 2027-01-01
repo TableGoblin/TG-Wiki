@@ -24,17 +24,11 @@ export function normalizeTownConfig(c) {
   return {size: out.size, theme: out.theme};
 }
 
-/** FNV-1a 32-bit over UTF-8, 8 lowercase hex digits: the pack hash of a key (D3183; "" -> 811c9dc5, "a" -> e40c292c). */
+/** FNV-1a 32-bit over UTF-8, 8 lowercase hex digits ("" -> 811c9dc5, "a" -> e40c292c): seeds and region colors. */
 export function fnv1a8(text) {
   let h = 0x811c9dc5;
   for (const b of new TextEncoder().encode(String(text ?? ""))) h = Math.imul(h ^ b, 0x01000193) >>> 0;
   return h.toString(16).padStart(8, "0");
-}
-
-/** "<system>:<pack hash>.<_id>" -> {system, hash, id}, or null for anything else (a null key: a bot-built item). */
-export function parseKey(key) {
-  const m = /^(pf2e|sf2e):([0-9a-f]{8})\.([A-Za-z0-9]{16})$/.exec(String(key ?? ""));
-  return m ? {system: m[1], hash: m[2], id: m[3]} : null;
 }
 
 function forSystem(row, system) {

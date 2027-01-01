@@ -125,22 +125,11 @@ export function baseName(name) {
   return s.replace(/\s+/g, " ").trim() || "Creature";
 }
 
-/** FNV-1a 32-bit over UTF-8, 8 hex digits (the data keys' pack hash). */
-export function packHash(text) {
-  let h = 0x811c9dc5;
-  for (const b of new TextEncoder().encode(String(text ?? ""))) h = Math.imul(h ^ b, 0x01000193) >>> 0;
-  return h.toString(16).padStart(8, "0");
-}
-
-/** "Compendium.<package>.<pack>.Actor.<id>" -> "<pack hash>.<id>", else null. */
-export function sourceKey(uuid) {
-  const m = /^Compendium\.[^.]+\.([^.]+)\.(?:Actor\.)?([A-Za-z0-9]{16})$/.exec(String(uuid ?? ""));
-  return m ? `${packHash(m[1])}.${m[2]}` : null;
-}
-
 const indexes = new WeakMap();
+const TG = /^tg-n-[1-9][0-9]{5}$/;
 
-/** {rows, byKey: Map("<hash>.<id>" -> row index), byName: Map(lower name -> [row index])} for a salvage dataset (cached). */
+/** {rows, byKey: Map(creature tg id -> row index), byName: Map(lower name -> [row index])} for a salvage dataset (cached). keys.creatures
+ *  holds Table Goblin ids (data API v2); an actor's tg id comes from Table Goblin's service (facts.tgIds, set by the caller). */
 export function salvageIndex(ds) {
   if (!ds || typeof ds !== "object") return null;
   if (indexes.has(ds)) return indexes.get(ds);
@@ -148,8 +137,7 @@ export function salvageIndex(ds) {
   const rows = Array.isArray(data.creatures) ? data.creatures : [];
   const byKey = new Map();
   (ds.keys?.creatures ?? []).forEach((k, i) => {
-    const m = /^[a-z0-9]+:([0-9a-f]{8}\.[A-Za-z0-9]{16})$/.exec(String(k ?? ""));
-    if (m && !byKey.has(m[1])) byKey.set(m[1], i);
+    if (TG.test(String(k ?? "")) && !byKey.has(k)) byKey.set(k, i);
   });
   const byName = new Map();
   rows.forEach((r, i) => {
@@ -162,12 +150,12 @@ export function salvageIndex(ds) {
   return out;
 }
 
-/** The creature's row index: by its compendium source first, else by name (its own, then the base name), the nearest level. */
+/** The creature's row index: by its Table Goblin id first (facts.tgIds: its compendium sources, looked up), else by name (its own,
+ *  then the base name), the nearest level. */
 export function findCreature(index, facts) {
   if (!index) return -1;
-  for (const s of facts.sources ?? []) {
-    const k = sourceKey(s);
-    if (k && index.byKey.has(k)) return index.byKey.get(k);
+  for (const k of facts.tgIds ?? []) {
+    if (index.byKey.has(k)) return index.byKey.get(k);
   }
   for (const name of [facts.name, facts.baseName, baseName(facts.name), baseName(facts.baseName)]) {
     const hits = index.byName.get(String(name).toLowerCase());

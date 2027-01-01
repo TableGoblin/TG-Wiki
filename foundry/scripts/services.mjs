@@ -12,6 +12,7 @@
 //   setViewState(kind, s)    Promise
 //   notify(level, key, data) a ui notification (level: info | warn | error)
 //   showDeveloper() boolean: the hidden client setting that shows the General tab's Developer section
+//   ids             the tg id lookups (scripts/data/tg-ids.mjs createIdService): resolve(uuids), locate(tg ids)
 //   link()          the campaign link the gates use: {linked, premium: {character_builder, item_builder, npc_builder}, checkedAt, expired}
 
 export const services = {
@@ -27,6 +28,7 @@ export const services = {
   setViewState: async () => {},
   notify: () => {},
   showDeveloper: () => false,
+  ids: {resolve: async uuids => new Map([...uuids].map(u => [u, null])), locate: async () => new Map()},
   link: () => ({linked: false, premium: {}, checkedAt: null, expired: false}),
 };
 

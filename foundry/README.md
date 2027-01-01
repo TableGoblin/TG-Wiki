@@ -1,6 +1,6 @@
 # PF2e Table Goblin Tools
 
-Table Goblin's free GM tools inside Foundry VTT. Table Goblin is a tabletop RPG Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
+Table Goblin's free GM tools inside your VTT. Table Goblin is a tabletop RPG Discord bot and a set of web tools at [tablegoblin.com](https://tablegoblin.com); this module
 brings the web tools to your table. Questions, ideas, bugs: [join the Table Goblin Discord](https://discord.gg/ppUXmVJdTV).
 
 ## Tools
@@ -81,11 +81,11 @@ premium campaign, and a tool that needs the link shows locked with a short reaso
 
 ## Language tags
 
-In a linked world (free), end a chat line with a language tag, the same way as in Discord: `Ready your axes! | dwarven`. The long
-forms `| lang dwarvish` and `| language: elven` work too, and so do old names (Undercommon, Sylvan, Giant). `/ic` lines count; other
-chat commands are left alone.
+In a linked world (free), end a chat line with a language tag, the same way as in Discord: `Ready your axes! | kharmald`. The long
+forms `| lang kharmald` and `| language: kharmald` work too. A tag takes Table Goblin's own name for the language, or an alias the GM
+set on the Languages tab (for example dwarven). `/ic` lines count; other chat commands are left alone.
 
-- The line posts in the language, in character as the speaker, with "Spoken in Dwarven" under it. `*Stage directions*`, links,
+- The line posts in the language, in character as the speaker, with "Spoken in Kharmald" under it. `*Stage directions*`, links,
   inline rolls and HTML stay as typed.
 - The English, and how it's said aloud, is whispered to the GMs and to each player who owns a character that speaks the language. It
   is never in the public message.
@@ -99,15 +99,20 @@ chat commands are left alone.
 - The language list comes from the translator service, read once per session. The GM's browser translates with its link key; other
   browsers use the world's table key.
 
+**Languages tab** (in the Table Goblin settings window): every one of Table Goblin's languages by its own name, with a short line about
+its people and a box for aliases, the names your game uses for it (comma-separated). An alias belongs to one language. Below the table,
+your game system's languages that a tag can't use yet each have a **Link to...** menu: pick one of our languages and that name becomes
+its alias, saved at once. Saved for the world.
+
 ## Install
 
-In Foundry's setup screen: **Add-on Modules -> Install Module**, paste this manifest URL and click Install:
+In the VTT's setup screen: **Add-on Modules -> Install Module**, paste this manifest URL and click Install:
 
 ```
 https://tablegoblin.com/foundry-module/module.json
 ```
 
-Foundry VTT v14 (v13 also works). Enable the module in a world whose game system is `pf2e` or `sf2e` (the module stays idle in any
+VTT version 14 (13 also works). Enable the module in a world whose game system is `pf2e` or `sf2e` (the module stays idle in any
 other world).
 
 ## Use
@@ -147,15 +152,21 @@ other world).
 
 ## Data and privacy
 
-The module downloads public data files from `https://tablegoblin.com/api/v1/` and saves them in your browser (IndexedDB) so the
+The module downloads public data files from `https://tablegoblin.com/api/v2/` and saves them in your browser (IndexedDB) so the
 tools work offline; a copy bundled with each release is the last fallback. It needs no login and runs no code from the network
 (the tools' code ships inside the module).
 
-Nothing is sent unless a campaign is linked. When a GM links one (see **Campaign link**), that GM's browser sends the link key's
-check and the world's id to Table Goblin's translator service (`tablegoblin-translator`), at world load, when the settings window
-opens and on **Check now**. In a linked world, each browser also reads the translator's language list once per session, and a
-chat line with a language tag sends its text, the language, the world's id and the table key (or the GM's link key) to the same
-service to be translated. Nothing else about you, your world or your players is sent.
+Rules lookups need no link. Towns & Shops and the Treasure Planner send the Table Goblin ids of the items they need to Table
+Goblin's lookup service (`tablegoblin-translator`) to find them in your system's compendium, and Monster parts sends the compendium
+record id a defeated creature came from. These lookups send only record ids: no names, no key, nothing about your world. In a
+linked world the link key goes along too, only so the service allows bigger batches. If the service can't be reached, shop and
+treasure items are made without a compendium link and Monster parts goes by the creature's name.
+
+The link is needed only for campaign features. When a GM links a campaign (see **Campaign link**), that GM's browser sends the link
+key's check and the world's id to the same service, at world load, when the settings window opens and on **Check now**. In a linked
+world, each browser also reads the translator's language list once per session, and a chat line with a language tag sends its text,
+the language, the world's id and the table key (or the GM's link key) to the same service to be translated. Nothing else about you,
+your world or your players is sent.
 
 ## Credits
 

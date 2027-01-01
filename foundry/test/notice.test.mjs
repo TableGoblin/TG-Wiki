@@ -6,7 +6,7 @@ import {getTool} from "../scripts/settings/registry.mjs";
 import {W} from "./main.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
-const TEXT = "Looking for creature tokens? They've moved to a separate Table Goblin module so this module fits Foundry's listing guidelines. Grab it from the Table Goblin site!";
+const TEXT = "Looking for creature tokens? They've moved to a separate Table Goblin module so this module fits the VTT's listing guidelines. Grab it from the Table Goblin site!";
 
 test("notice: the Creature tokens tab shows only the notice, with the site link", () => {
   eq(game.i18n.localize("TGT.Tokens.Moved"), TEXT);

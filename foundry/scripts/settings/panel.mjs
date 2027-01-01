@@ -99,6 +99,10 @@ export class TGSettingsPanel extends ApplicationV2 {
       ev.preventDefault();                                  // Enter links the key; it never submits the settings form
       this.element.querySelector('[data-action="linkSave"]')?.click();
     });
+    // A menu that saves as soon as it is picked (the Languages tab's quick links): the same save as the Save button.
+    for (const el of this.element.querySelectorAll("[data-tgt-submit]")) {
+      el.addEventListener("change", () => { if (el.value) this.element.requestSubmit?.(); });
+    }
     const dev = this.element.querySelector('input[name="general.developer"]');
     dev?.addEventListener("change", () => this.element.querySelector(".tgt-dev")?.classList.toggle("tgt-hidden", !dev.checked));
   }

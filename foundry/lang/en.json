@@ -47,10 +47,10 @@
         "ApiBaseHint": "For testing unpublished data, e.g. http://127.0.0.1:8765/api/v1/ from the site's dev server. Turn developer mode off to go back to tablegoblin.com."
       },
       "Access": {
-        "Intro": "Choose which Foundry roles may open this settings window and each tool. The Game Master always may.",
+        "Intro": "Choose which roles may open this settings window and each tool. The Game Master always may.",
         "Config": "This settings window",
         "GmAlways": "Game Masters always have access, so no one can be locked out.",
-        "SaveNeeds": "Saving changes here needs Foundry's \"Modify Configuration Settings\" permission (Assistant GMs have it by default); other roles see the settings read-only."
+        "SaveNeeds": "Saving changes here needs the VTT's \"Modify Configuration Settings\" permission (Assistant GMs have it by default); other roles see the settings read-only."
       },
       "Roles": {
         "PLAYER": "Player",
@@ -428,7 +428,7 @@
     },
     "Tokens": {
       "Title": "Creature tokens",
-      "Moved": "Looking for creature tokens? They've moved to a separate Table Goblin module so this module fits Foundry's listing guidelines. Grab it from the Table Goblin site!"
+      "Moved": "Looking for creature tokens? They've moved to a separate Table Goblin module so this module fits the VTT's listing guidelines. Grab it from the Table Goblin site!"
     },
     "Link": {
       "Legend": "Table Goblin campaign link",
@@ -499,7 +499,23 @@
       "AnywayHint": "Post anyway posts it now, with each missing word written in stand-in letters.",
       "PostAnyway": "Post anyway",
       "Posted": "Posted.",
-      "PreviewGone": "This preview can't be posted anymore. Send the line again."
+      "PreviewGone": "This preview can't be posted anymore. Send the line again.",
+      "Map": {
+        "Title": "Languages",
+        "Intro": "Table Goblin's languages are its own, each with its own name. Give any of them aliases, the names your game uses for them, separated by commas (for example goblin, tengu). A chat tag then takes our name or any of your aliases: Ready your axes! | goblin. An alias belongs to one language. Saved for this world.",
+        "Language": "Language",
+        "PairsWith": "About the people",
+        "Aliases": "Your aliases",
+        "AliasPlaceholder": "e.g. goblin, tengu",
+        "AliasesFor": "Aliases for {language}",
+        "Unaliased": "Your game's languages that aren't linked yet, so a tag can't use them. Pick one of our languages to link one: its name is added as that language's alias and saved.",
+        "LinkTo": "Link to...",
+        "LinkFor": "Link {language} to one of our languages",
+        "LinkFull": "\u201c{alias}\u201d wasn't linked to {language}: it already has the most aliases a language can have.",
+        "Clash": "\u201c{alias}\u201d wasn't saved for {language}: it is already {owner}'s alias or name.",
+        "Loading": "Asking the translator for its languages...",
+        "Unreachable": "The translator can't be reached right now, so its languages can't be listed. Try again later."
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 {
- "api": 1,
+ "api": 2,
  "credit": "Rules text © Paizo Inc., used under the ORC License and the Open Game License 1.0a (tablegoblin.com/legal.html). Table Goblin is an independent product, not affiliated with Paizo Inc.",
  "datasets": {
   "crit-cards": {
@@ -14,10 +14,10 @@
    "version": 1
   },
   "gm-screen-pf2e": {
-   "bytes": 188443,
+   "bytes": 188450,
    "file": "gm-screen-pf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "aba42c816ad3",
+   "revision": "67d39a159579",
    "system": "pf2e",
    "systems": [
     "pf2e"
@@ -25,10 +25,10 @@
    "version": 1
   },
   "gm-screen-sf2e": {
-   "bytes": 183426,
+   "bytes": 183414,
    "file": "gm-screen-sf2e.json",
    "format": "tablegoblin-gm-screen",
-   "revision": "3762474a6427",
+   "revision": "32fa24e8b518",
    "system": "sf2e",
    "systems": [
     "sf2e"
@@ -36,59 +36,70 @@
    "version": 1
   },
   "npc-pf2e": {
-   "bytes": 228187,
+   "bytes": 185681,
    "file": "npc-pf2e.json",
    "format": "tablegoblin-npc",
-   "revision": "fe2c45446b56",
+   "revision": "623636aa435d",
    "system": "pf2e",
    "systems": [
     "pf2e"
    ],
-   "version": 1
+   "version": 2
   },
   "npc-sf2e": {
-   "bytes": 73310,
+   "bytes": 63050,
    "file": "npc-sf2e.json",
    "format": "tablegoblin-npc",
-   "revision": "36a2e77b9dfc",
+   "revision": "2821b9ebc522",
    "system": "sf2e",
    "systems": [
     "sf2e"
    ],
-   "version": 1
+   "version": 2
   },
   "salvage": {
-   "bytes": 365304,
+   "bytes": 323238,
    "file": "salvage.json",
    "format": "tablegoblin-salvage",
-   "revision": "fc91fb5ac9fc",
+   "revision": "af9c48c4552c",
    "system": "pf2e",
    "systems": [
     "pf2e"
    ],
-   "version": 1
+   "version": 2
   },
-  "town-loot-pf2e": {
-   "bytes": 413898,
-   "file": "town-loot-pf2e.json",
-   "format": "tablegoblin-town-loot",
-   "revision": "3d20332f4a5c",
-   "system": "pf2e",
-   "systems": [
-    "pf2e"
-   ],
-   "version": 1
-  },
-  "town-loot-sf2e": {
-   "bytes": 111759,
-   "file": "town-loot-sf2e.json",
-   "format": "tablegoblin-town-loot",
-   "revision": "f38063913268",
+  "salvage-sf2e": {
+   "bytes": 57487,
+   "file": "salvage-sf2e.json",
+   "format": "tablegoblin-salvage",
+   "revision": "ce26de811393",
    "system": "sf2e",
    "systems": [
     "sf2e"
    ],
-   "version": 1
+   "version": 2
+  },
+  "town-loot-pf2e": {
+   "bytes": 428900,
+   "file": "town-loot-pf2e.json",
+   "format": "tablegoblin-town-loot",
+   "revision": "8fefac2717bf",
+   "system": "pf2e",
+   "systems": [
+    "pf2e"
+   ],
+   "version": 2
+  },
+  "town-loot-sf2e": {
+   "bytes": 89998,
+   "file": "town-loot-sf2e.json",
+   "format": "tablegoblin-town-loot",
+   "revision": "2367cbbef151",
+   "system": "sf2e",
+   "systems": [
+    "sf2e"
+   ],
+   "version": 2
   },
   "town-tables": {
    "bytes": 189335,
@@ -114,13 +125,13 @@
   }
  },
  "format": "tablegoblin-api",
- "generated": "2026-12-13",
+ "generated": "2026-12-31",
  "libs": {
   "crit-draw": {
    "bytes": 3752,
    "file": "lib/crit-draw.mjs",
    "global": "TGCritDraw",
-   "revision": "3c0621b59be3"
+   "revision": "114e3df49492"
   },
   "tg-random": {
    "bytes": 5211,
@@ -129,10 +140,10 @@
    "revision": "4d5ebe4d2813"
   },
   "town-file": {
-   "bytes": 10193,
+   "bytes": 10512,
    "file": "lib/town-file.mjs",
    "global": "TG_TOWN_FILE",
-   "revision": "c16322bdef46"
+   "revision": "9fdcef78f03c"
   },
   "town-gen": {
    "bytes": 23369,
@@ -150,7 +161,7 @@
    "bytes": 2365,
    "file": "lib/trinket-draw.mjs",
    "global": "TGTrinketDraw",
-   "revision": "99513c2898fd"
+   "revision": "3ed0b5f5ce0d"
   }
  },
  "minModule": "0.1.0"

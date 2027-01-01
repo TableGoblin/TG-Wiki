@@ -3,10 +3,10 @@ Build the release of PF2e Table Goblin Tools: refresh the bundled data snapshot 
 API, stamp module.json, and write dist/module.json + dist/module.zip. The GitHub workflow (.github/workflows/foundry-release.yml) runs
 it on a tag module-vX.Y.Z; run it locally for a dry run (no network needed with --no-fetch).
 
-    python foundry/tools/build_release.py --version 0.1.0 [--repo TableGoblin/TG-Wiki] [--api https://tablegoblin.com/api/v1/]
+    python foundry/tools/build_release.py --version 0.1.0 [--repo TableGoblin/TG-Wiki] [--api https://tablegoblin.com/api/v2/]
                                           [--api-dir PATH] [--no-fetch] [--require-fetch] [--out foundry/dist]
 
-  --api-dir PATH   read the API from a local folder (e.g. the bot repo's docs/api/v1) instead of the site
+  --api-dir PATH   read the API from a local folder (e.g. the bot repo's docs/api/v2) instead of the site
   --no-fetch       keep the committed snapshot and vendored libraries as they are
   --require-fetch  fail when the site can't be reached (the workflow sets it; locally the committed snapshot is fine)
 
@@ -26,7 +26,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 REQUIRED = ("id", "title", "description", "version", "compatibility", "esmodules", "manifest", "download")
 SHIP = ("module.json", "README.md", "LICENSE", "ORC-NOTICE.md", "CHANGELOG.md", "scripts", "styles", "lang", "data", "assets")
-DEFAULT_API = "https://tablegoblin.com/api/v1/"
+DEFAULT_API = "https://tablegoblin.com/api/v2/"
 SKIP_DATASETS = {"creature-tokens"}                  # 0.7.0: not part of this module (never bundled)
 _IMPORT = re.compile(r"""^\s*(?:import|export)\s[^'"]*?from\s+["'](\.[^"']+)["']|^\s*import\s+["'](\.[^"']+)["']""", re.M)
 

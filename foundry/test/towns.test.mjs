@@ -1,7 +1,7 @@
-// Towns & Shops: the pack hash and key parsing (D3183), the seeded roll (the site's generator unchanged; the shelves seeded too),
+// Towns & Shops: the Table Goblin ids in the loot data (data API v2) and their lookup (a fake id service), the seeded roll (the site's generator unchanged; the shelves seeded too),
 // the settings tab, and the world writes end to end in the fake world through the real main.mjs: the window's quick roll, folders
 // (Journal: Table Goblin Towns; Actors: Table Goblin Towns > <town (Size)>), one journal per town with a page per shop, Merchant loot
-// actors stocked from a fake system compendium by the opaque keys, GM-only ownership, no duplicate on the same seed, the GM-only
+// actors stocked from a fake system compendium by the ids the (fake) service locates, GM-only ownership, no duplicate on the same seed, the GM-only
 // roll, and SF2e's loot with its null (bot-built) keys skipped.
 
 import {TOWNS_TOOL, _resetTownsTab} from "../scripts/apps/towns-tab.mjs";
@@ -10,8 +10,10 @@ import {defaultConfig, migrateConfig} from "../scripts/settings/config.mjs";
 import {readForm} from "../scripts/settings/panel-views.mjs";
 import {services} from "../scripts/services.mjs";
 import * as M from "../scripts/towns/town-model.mjs";
-import {resolveItems, systemItemPacks, writeTown} from "../scripts/towns/town-writer.mjs";
+import {isTgId} from "../scripts/data/tg-ids.mjs";
+import {itemUuids, resolveItems, writeTown} from "../scripts/towns/town-writer.mjs";
 import TGTownGen from "../scripts/vendor/town-gen.mjs";
+import {compendiumRef, fakeRecordId, installFakeIds, recordTg} from "./fake-ids.mjs";
 import {W} from "./main.test.mjs";
 import {assert, eq, test} from "./runner.mjs";
 
@@ -22,12 +24,11 @@ export const TABLES = (await snap("town-tables")).data;
 export const LOOT = await snap("town-loot-pf2e");
 export const LOOT_SF = await snap("town-loot-sf2e");
 
-/** A fake system compendium: answers for every _id the dataset's keys name (its documents carry the dataset row's name). */
+/** A fake system compendium: a document for every tg id of the dataset (under its made-up record id), named as the dataset row. */
 export function fakePack(system, name, loot) {
   const byId = new Map();
   loot.keys.items.forEach((k, i) => {
-    const p = M.parseKey(k);
-    if (p && p.hash === M.fnv1a8(name)) byId.set(p.id, i);
+    if (isTgId(k)) byId.set(fakeRecordId(k), i);
   });
   const doc = id => {
     const row = loot.data.items[byId.get(id)];
@@ -48,21 +49,25 @@ export function fakePack(system, name, loot) {
   };
 }
 
+/** Where the fake service locates each dataset's ids (a linked world's GM). */
+const PF_IDS = new Set(LOOT.keys.items.filter(Boolean));
+const SF_IDS = new Set(LOOT_SF.keys.items.filter(Boolean));
+export const FAKE_IDS = installFakeIds({where: tg => (SF_IDS.has(tg) ? "sf2e.equipment" : PF_IDS.has(tg) ? "pf2e.equipment-srd" : null)});
+export const recordOf = tg => fakeRecordId(tg);
+
 export const PF_PACK = fakePack("pf2e", "equipment-srd", LOOT);
 W.packs.push(PF_PACK);
 // A module's pack of the same name must not be used for the system's keys.
 W.packs.push({...fakePack("pf2e", "equipment-srd", LOOT), metadata: {name: "equipment-srd", type: "Item", packageType: "module", packageName: "other", system: "pf2e"}});
 
-test("towns: FNV-1a pack hash (D3183 reference values) and key parsing", () => {
+test("towns: the loot data names its items by Table Goblin ids only (data API v2); FNV-1a stays for seeds", () => {
   eq(M.fnv1a8(""), "811c9dc5");
   eq(M.fnv1a8("a"), "e40c292c");
-  eq(M.fnv1a8("equipment-srd"), "aeaaa271", "the PF2e equipment pack");
-  eq(M.fnv1a8("equipment"), "ce7228f7", "the SF2e equipment pack");
-  eq(M.parseKey("pf2e:aeaaa271.Zo5MZWVBKssVPEcv"), {system: "pf2e", hash: "aeaaa271", id: "Zo5MZWVBKssVPEcv"});
-  eq(M.parseKey(null), null);
-  eq(M.parseKey("equipment/adamantine-chunk"), null, "the old readable slug is not a key");
-  assert(LOOT.keys.items.every(k => M.parseKey(k)?.system === "pf2e"), "every PF2e loot key is opaque");
+  eq(M.parseKey, undefined, "the old record keys are gone");
+  assert(LOOT.keys.items.every(isTgId), "every PF2e loot key is a tg id");
   assert(LOOT_SF.keys.items.some(k => k === null), "SF2e carries null keys (bot-built items)");
+  assert(LOOT_SF.keys.items.every(k => k === null || isTgId(k)));
+  eq(recordTg(fakeRecordId("tg-g-230636")), "tg-g-230636", "the harness's made-up record ids round-trip");
 });
 
 test("towns: the same seed and picks roll the same town and the same shelves; the town is the site generator's own", () => {
@@ -174,11 +179,11 @@ test("towns: Roll a town with no input writes a journal and a Merchant per shop 
     a.items.forEach((it, k) => {
       const [idx, qty] = stock[k];
       eq(it.name, LOOT.data.items[idx][0]);
-      eq(it._stats.compendiumSource, `Compendium.pf2e.equipment-srd.Item.${M.parseKey(LOOT.keys.items[idx]).id}`);
+      eq(it._stats.compendiumSource, `${compendiumRef("pf2e.equipment-srd")}${fakeRecordId(LOOT.keys.items[idx])}`);
       eq(it.system.quantity, (LOOT.data.items[idx][3] === "ammo" ? 10 : 1) * qty);
       eq(it.folder, undefined, "no compendium folder on an embedded item");
     });
-    if (stock.length) assert(journal.pages[n + 1].text.content.includes("@UUID[Compendium.pf2e.equipment-srd.Item."), "item links");
+    if (stock.length) assert(journal.pages[n + 1].text.content.includes(`@UUID[${compendiumRef("pf2e.equipment-srd")}`), "item links");
     assert(journal.pages[n + 1].text.content.includes(`@UUID[${a.uuid}]`), "the page links its merchant");
   }
   assert(journal.pages[0].text.content.includes(seedNow), "the seed on the overview");
@@ -220,15 +225,21 @@ test("towns: a Player (even one let into the window) can't write documents", asy
   await game.settings.set(ID, "config", {});
 });
 
-test("towns: key resolution uses the system's own pack, one query per pack; unknown keys are missing", async () => {
-  eq(systemItemPacks("pf2e").size, 1);
-  eq(systemItemPacks("pf2e").get("aeaaa271"), PF_PACK);
+test("towns: ids are located (one call), documents come from the system's own pack (one query); unknown, other-system and old keys are missing", async () => {
   const calls = PF_PACK.calls;
-  const keys = [...LOOT.keys.items.slice(0, 3), null, "sf2e:ce7228f7.GmIZ1LISJhaYJucC", "pf2e:00000000.AAAAAAAAAAAAAAAA"];
-  const {docs, missing} = await resolveItems(keys, [0, 1, 2, 3, 4, 5], "pf2e");
+  const located = FAKE_IDS.locate;
+  const sf = LOOT_SF.keys.items.find(Boolean);
+  const keys = [...LOOT.keys.items.slice(0, 3), null, sf, "tg-g-999999", "not-a-tg-id"];
+  const {docs, missing} = await resolveItems(keys, [0, 1, 2, 3, 4, 5, 6], "pf2e");
   eq([...docs.keys()].sort(), [0, 1, 2]);
-  eq([...missing].sort(), [3, 4, 5]);
+  eq([...missing].sort(), [3, 4, 5, 6]);
   eq(PF_PACK.calls, calls + 1);
+  eq(FAKE_IDS.locate, located + 1);
+  const uuids = await itemUuids(keys, [0, 4], "pf2e");
+  eq([...uuids.keys()], [0], "another system's record gets no link");
+  const unlinked = {locate: async () => new Map(), resolve: async () => new Map()};
+  const off = await resolveItems(keys, [0, 1], "pf2e", unlinked);
+  eq([...off.missing].sort(), [0, 1], "an unlinked world: every item is built plainly");
 });
 
 test("towns: SF2e -- town-loot-sf2e's items from the sf2e pack; null keys skipped with a note on the page and the actor", async () => {
@@ -246,6 +257,6 @@ test("towns: SF2e -- town-loot-sf2e's items from the sf2e pack; null keys skippe
   assert(actor.system.details.description.includes(name), "the actor notes the skipped item");
   assert(out.journal.pages[n + 1].text.content.includes(name), "the shop page notes it");
   assert(out.journal.pages[n + 1].text.content.includes("credits") || !general.services.length, "credits for services");
-  assert(actor.items.every(it => it._stats.compendiumSource.startsWith("Compendium.sf2e.equipment.Item.")));
+  assert(actor.items.every(it => it._stats.compendiumSource.startsWith(`${compendiumRef("sf2e.equipment")}`)));
   eq(services.system, "pf2e", "the world stays PF2e (writeTown takes the system)");
 });

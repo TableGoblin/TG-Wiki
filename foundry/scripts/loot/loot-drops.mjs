@@ -18,6 +18,17 @@ import {
 } from "./loot-rules.mjs";
 import {usableRules} from "./salvage-rule.mjs";
 
+/** The Table Goblin ids of an actor's compendium sources, asked of the service (linked or not); none when it can't be reached, and names
+ *  decide (as for a creature with no compendium record). */
+async function sourceTgIds(sources) {
+  try {
+    const got = await services.ids.resolve(sources ?? []);
+    return [...got.values()].filter(Boolean).map(v => v.tg);
+  } catch {
+    return [];
+  }
+}
+
 const ICONS = {[PARTS_ID]: "🦴", [TRINKETS_ID]: "🪙"};
 const settling = new Set();                 // "<combat>:<combatant>" being settled on this client
 const unavailable = {};                       // the Starfinder parts dataset was missing (asked again after 10 minutes)
@@ -115,6 +126,7 @@ export async function addParts(actor, {combat = null, combatant = null, mode} = 
   const facts = actorFacts(actor);
   const ds = await partsData();
   if (!ds) return {items: [], reason: null, unavailable: true, facts};
+  facts.tgIds = await sourceTgIds(facts.sources);
   const cfg = lootConfig(PARTS_ID);
   const rng = rngFor(combat?.id ?? "none", combatant?.id ?? actor?.id ?? "", PARTS_ID, combat ? "" : Date.now());
   const out = partsFor(ds, facts, {mode: mode ?? cfg.mode, rng, actor, system: services.system});
