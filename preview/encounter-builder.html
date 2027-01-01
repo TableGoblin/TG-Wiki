@@ -257,15 +257,15 @@
   </div>
 </footer>
 <!-- /footer -->
-<script src="preview/data/encounter-data.js"></script>
+<script src="encounter-data.js"></script>
 <script src="legacy-content.js"></script>
-<script src="preview/data/encounter-file.js"></script>
+<script src="encounter-file.js"></script>
 <script>
 (function () {
   "use strict";
   // Owner 2026-11-11 -- the encounter builder: bestiary creatures (weak / normal / elite) and NPC builder creatures, rated by GM Core's XP
   // budget exactly as the bot's /tge begin rates them (encounter-data.js holds the bot's own tables), exported for /tge start encounter_file.
-  var D = window.TG_ENCOUNTER, STORE = "tg-preview-encounter-v1", SHOW = 40, NPC_FORMAT = "tablegoblin-npcs";
+  var D = window.TG_ENCOUNTER, STORE = "tg-encounter-v1", SHOW = 40, NPC_FORMAT = "tablegoblin-npcs";
   // The older books' alignment traits (pre-remaster) aren't shown or offered as a filter.
   var ALIGN = { lawful: 1, chaotic: 1, good: 1, evil: 1, neutral: 1 };
   D.creatures.forEach(function (c) { c[6] = c[6].filter(function (t) { return !ALIGN[t]; }); });
@@ -337,7 +337,7 @@
     if (!on) { if (state.source !== "" && +state.source >= BASE_PACKS) state.source = ""; render(); return; }
     if (legacyMerged) { render(); return; }
     $("legacyHint").textContent = "Loading the legacy creatures...";
-    TGLegacy.load("preview/data/encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
+    TGLegacy.load("encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
       if (!L) { legacyOn = false; $("legacy").checked = false; $("legacyHint").textContent = "Couldn't load the legacy creatures. Try again."; return; }
       mergeLegacy(L);
       $("legacyHint").textContent = L.creatures.length + " legacy creatures added, marked (legacy). In Discord a campaign plays them once the GM turns their book on in the rules panel.";
@@ -441,7 +441,7 @@
     if (!F.needs(state.list)) return;
     F.upgrade(state.list, D.creatures, state.system, false);
     if (!F.needs(state.list)) { renderList(); save(); return; }
-    TGLegacy.load("preview/data/encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
+    TGLegacy.load("encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
       if (!L) return;                                              // couldn't load: try again next time the page opens
       mergeLegacy(L);
       F.upgrade(state.list, D.creatures, state.system, true);

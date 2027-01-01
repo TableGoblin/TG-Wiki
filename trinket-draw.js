@@ -1,5 +1,5 @@
 /* Table Goblin -- the Pocket trinkets draw (window.TGTrinketDraw), shared by the Pocket trinkets page and the site data API
-   (api/v1/lib/trinket-draw.mjs): the bot's own filters and draw over the page's data (pocket-trinkets-data.js, window.TG_TRINKETS).
+   (api/v2/lib/trinket-draw.mjs): the bot's own filters and draw over the page's data (pocket-trinkets-data.js, window.TG_TRINKETS).
    A creature rolls the die (data.die); on data.on it carries one, half the time from its own ancestry's list when it has one.
    Pure functions: the data, the filters and an optional rng (default Math.random) are arguments. ES5.
 

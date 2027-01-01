@@ -185,6 +185,8 @@
   var picked = {}, current = null, legacyOn = TGLegacy.on(TOOL), views = [];
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  // A download is named after the token's label ("goblin_warrior.webp"), not its file's id.
+  function fileLabel(v) { return (v.label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "token") + ".webp"; }
   function typeName(t) { return t === GENERAL ? "General NPCs & animals" : t.charAt(0).toUpperCase() + t.slice(1); }
   function sysName(s) { return s === "sf2e" ? "SF2e" : "PF2e"; }
   function lvText(v) { return !v.lv ? "" : v.lv[0] === v.lv[1] ? "Level " + v.lv[0] : "Levels " + v.lv[0] + "\u2013" + v.lv[1]; }
@@ -252,7 +254,7 @@
     el.innerHTML = '<div class="dwrap"><img src="' + src + '" alt="' + esc(v.label) + ' token"><div><h2>' + esc(v.label) + "</h2>" +
       '<div class="hint">' + esc(v.types.map(typeName).join(", ")) + (v.lv ? " &middot; " + lvText(v) : "") + "</div>" +
       (items ? "<ul>" + items + "</ul>" : '<p class="hint">Not matched to a creature: use it for any NPC or animal it suits.</p>') +
-      '<div class="btns"><a class="tbtn primary" href="' + src + '" download="' + esc(v.file.split("/").pop()) + '">Download</a><button type="button" class="tbtn" id="closeDetail">Close</button></div></div></div>';
+      '<div class="btns"><a class="tbtn primary" href="' + src + '" download="' + esc(fileLabel(v)) + '">Download</a><button type="button" class="tbtn" id="closeDetail">Close</button></div></div></div>';
     el.hidden = false;
     $("closeDetail").addEventListener("click", function () { showDetail(null); renderGrid(); });
   }

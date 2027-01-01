@@ -728,7 +728,7 @@
     var bad = state.items.filter(function (it) { return checks(it).some(function (f) { return f.level === "block"; }); });
     if (bad.length) { $("fileError").textContent = "Fix first: " + bad.map(function (it) { return it.name || "(unnamed)"; }).join(", ") + "."; return; }
     var file = { format: "tablegoblin-items", version: 1, source: "Table Goblin Item builder",
-                 items: state.items.map(function (it) { return { type: it.kind, system: it.system, doc: doc(it) }; }) };
+                 items: state.items.map(function (it) { var e = { type: it.kind, system: it.system, doc: doc(it) }; if (it.id) e.id = it.id; return e; }) };
     var blob = new Blob([JSON.stringify(file, null, 1)], { type: "application/json" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     a.download = (state.items.length === 1 ? (state.items[0].name || "item").toLowerCase().replace(/[^a-z0-9]+/g, "-") : "homebrew-items") + ".items.json";
@@ -745,6 +745,7 @@
         var items = data.items.map(function (x) {
           var dd = x.doc || {}, s = dd.system || {}, kind = x.type || dd.type, sys = x.system === "sf2e" ? "sf2e" : "pf2e", it = blank(kind, sys);
           var pr = (s.price || {}).value || {};
+          if (/^tg-[eg]-[1-9][0-9]{7}$/.test(String(x.id || ""))) it.id = x.id;   // a homebrew item's own id: kept, written back on download
           it.name = dd.name || ""; it.level = (s.level || {}).value || 0; it.rarity = (s.traits || {}).rarity || "common";
           it.traits = ((s.traits || {}).value || []).concat((s.traits || {}).otherTags || []);
           if (sys === "sf2e") { it.coin = "credits"; it.price = (pr.sp || 0) + (pr.gp || 0) * 10 + (pr.pp || 0) * 100; }

@@ -304,7 +304,7 @@
 <script src="terrain-data.js"></script>
 <script src="map-walls.js"></script>
 <script src="legacy-content.js"></script>
-<script src="preview/data/encounter-file.js"></script>
+<script src="encounter-file.js"></script>
 <script>
 (function () {
   "use strict";
@@ -533,7 +533,7 @@
   }
 
   /* ---- creatures (owner 2026-11-11): an Encounter builder file, each creature placed on a square; the file goes back with `positions` ---- */
-  var ENC_FORMAT = "tablegoblin-encounter", ENC_STORE = "tg-preview-mapprep-encounter-v1";
+  var ENC_FORMAT = "tablegoblin-encounter", ENC_STORE = "tg-mapprep-encounter-v1";
   var enc = null;                                 /* {data, pick: [group, copy] or null} */
   try { var keptEnc = JSON.parse(localStorage.getItem(ENC_STORE) || "null"); if (keptEnc && keptEnc.format === ENC_FORMAT) enc = { data: keptEnc, pick: null }; } catch (e) { /* private window */ }
   function encSave() { try { if (enc) localStorage.setItem(ENC_STORE, JSON.stringify(enc.data)); else localStorage.removeItem(ENC_STORE); } catch (e) { /* storage blocked */ } }
@@ -590,12 +590,12 @@
   function encUpgrade() {
     var F = window.TGEncounterFile, data = enc && enc.data;
     if (!data || !F.needs(data.creatures)) return;
-    TGLegacy.load("preview/data/encounter-data.js", "TG_ENCOUNTER", function (D) {
+    TGLegacy.load("encounter-data.js", "TG_ENCOUNTER", function (D) {
       if (!D) return;
       F.upgrade(data.creatures, D.creatures, data.system, false);
       encSave();
       if (!F.needs(data.creatures)) return;
-      TGLegacy.load("preview/data/encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
+      TGLegacy.load("encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
         if (L) { F.upgrade(data.creatures, D.creatures.concat(L.creatures), data.system, true); encSave(); }
       });
     });

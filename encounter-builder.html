@@ -199,6 +199,7 @@
 </div>
 <script src="encounter-data.js"></script>
 <script src="legacy-content.js"></script>
+<script src="encounter-file.js"></script>
 <script>
 (function () {
   "use strict";
@@ -236,10 +237,10 @@
     $("source").innerHTML = '<option value="">All sources</option>' + Object.keys(sources).map(Number).sort(function (a, b) { return D.packs[a].localeCompare(D.packs[b]); })
       .map(function (i) { return '<option value="' + i + '"' + (String(i) === String(state.source) ? " selected" : "") + ">" + esc(D.packs[i]) + "</option>"; }).join("");
   }
-  function pick(key) { return state.picks[key] || "normal"; }
-  function seg(key) {
+  function pick(ref) { return state.picks[ref] || "normal"; }
+  function seg(ref) {
     return '<span class="seg3">' + ["weak", "normal", "elite"].map(function (a) {
-      return '<button type="button" data-seg="' + esc(key) + '" data-adj="' + a + '"' + (pick(key) === a ? ' class="on"' : "") + ">" + a.charAt(0).toUpperCase() + a.slice(1) + "</button>"; }).join("") + "</span>";
+      return '<button type="button" data-seg="' + esc(ref) + '" data-adj="' + a + '"' + (pick(ref) === a ? ' class="on"' : "") + ">" + a.charAt(0).toUpperCase() + a.slice(1) + "</button>"; }).join("") + "</span>";
   }
   function renderResults() {
     var q = state.q.trim().toLowerCase(), lo = -99, hi = 99;
@@ -255,8 +256,8 @@
     }).join("") || '<tr><td colspan="4" class="hint">No creature matches. Widen the level, or tick Uncommon / Rare.</td></tr>';
     $("resultsMore").textContent = hits.length > SHOW ? "Showing " + SHOW + " of " + hits.length + " -- search to narrow it." : "";
   }
-  var byKey = {};
-  D.creatures.forEach(function (c) { byKey[c[0]] = c; });
+  var byId = {};
+  D.creatures.forEach(function (c) { byId[c[0]] = c; });
 
   // ---------- legacy (OGL) creatures: encounter-data-legacy.js, loaded only when the tick is on (owner 2026-12-01) ----------
   var BASE_PACKS = D.packs.length, legacyOn = false, legacyMerged = false;
@@ -267,7 +268,7 @@
     legacyMerged = true;
     var off = D.packs.length;
     L.packs.forEach(function (p) { D.packs.push(p); });
-    L.creatures.forEach(function (c) { c[5] += off; c[6] = c[6].filter(function (t) { return !ALIGN[t]; }); c[7] = 1; byKey[c[0]] = c; });
+    L.creatures.forEach(function (c) { c[5] += off; c[6] = c[6].filter(function (t) { return !ALIGN[t]; }); c[7] = 1; byId[c[0]] = c; });
     D.creatures = D.creatures.concat(L.creatures).sort(function (a, b) {
       var x = a[1].toLowerCase(), y = b[1].toLowerCase(); return x < y ? -1 : x > y ? 1 : a[2] - b[2]; });
   }
@@ -302,7 +303,7 @@
 
   // ---------- the encounter ----------
   function addEntry(entry) {
-    var same = state.list.filter(function (e) { return e.source === entry.source && e.adjustment === entry.adjustment && (e.key || e.name) === (entry.key || entry.name); })[0];
+    var same = state.list.filter(function (e) { return e.source === entry.source && e.adjustment === entry.adjustment && (e.id || e.name) === (entry.id || entry.name); })[0];
     if (same) same.count = Math.min(20, same.count + 1); else state.list.push(entry);
   }
   function entryLevel(e) { return adjusted(e.level, e.adjustment); }
@@ -314,7 +315,7 @@
       if (diff > 4) warn.push(esc(e.name) + " is more than 4 levels above the party -- past what the budget can rate.");
       if (diff < -4) warn.push(esc(e.name) + " is more than 4 levels below the party: it counts at the table's lowest, " + each + " XP.");
       var adj = e.adjustment === "normal" ? "" : '<span class="rar adj">' + e.adjustment + "</span>";
-      return "<tr><td>" + esc(e.name) + legacyMark(e.legacy || isLegacy(byKey[e.key])) + adj + (e.source === "custom" ? '<span class="rar custom">custom</span>' : "") + '</td><td class="lvl">' + lvl +
+      return "<tr><td>" + esc(e.name) + legacyMark(e.legacy || isLegacy(byId[e.id])) + adj + (e.source === "custom" ? '<span class="rar custom">custom</span>' : "") + '</td><td class="lvl">' + lvl +
         '</td><td><input type="number" class="qty" min="1" max="20" data-qty="' + i + '" value="' + e.count + '"></td><td>' + each + "</td><td>" + xp +
         '</td><td><button type="button" class="x" data-del="' + i + '" aria-label="Remove">✕</button></td></tr>';
     }).join("") || '<tr><td colspan="6" class="hint">Add creatures from the bestiary or your NPC builder file.</td></tr>';
@@ -343,7 +344,7 @@
     return { format: D.format, version: D.version, name: state.name || "Encounter", system: state.system, party: { level: state.level, size: state.players },
              creatures: state.list.map(function (e) {
                var out = { source: e.source, name: e.name, level: e.level, adjustment: e.adjustment, count: e.count };
-               if (e.source === "bestiary") out.key = e.key; else out.npc = e.npc;
+               if (e.source !== "bestiary") out.npc = e.npc; else if (e.id) out.id = e.id;
                if (e.positions && e.positions.length) out.positions = e.positions.slice(0, e.count);
                return out; }) };
   }
@@ -367,18 +368,33 @@
     state.name = d.name || ""; if (d.system) state.system = d.system;
     if (d.party) { state.level = +d.party.level || state.level; state.players = +d.party.size || state.players; }
     state.list = (d.creatures || []).map(function (c) {
-      return { source: c.source, key: c.key, npc: c.npc, name: c.name || (c.npc && c.npc.name) || "?", level: +c.level || 0,
+      return { source: c.source, id: c.id, key: c.key, npc: c.npc, name: c.name || (c.npc && c.npc.name) || "?", level: +c.level || 0,
                adjustment: c.adjustment || "normal", count: Math.max(1, Math.min(20, +c.count || 1)), positions: c.positions || [] }; });
     $("fileMsg").textContent = "Opened " + state.list.length + " creature group(s).";
     render();
+    upgradeList();
+  }
+  // D7444: a creature kept or saved before Table Goblin ids has none; find it by name and level (the legacy list too, when needed).
+  function upgradeList() {
+    var F = window.TGEncounterFile;
+    state.list.forEach(function (e) { if (e.key === undefined) delete e.key; });
+    if (!F.needs(state.list)) return;
+    F.upgrade(state.list, D.creatures, state.system, false);
+    if (!F.needs(state.list)) { renderList(); save(); return; }
+    TGLegacy.load("encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
+      if (!L) return;                                              // couldn't load: try again next time the page opens
+      mergeLegacy(L);
+      F.upgrade(state.list, D.creatures, state.system, true);
+      render(); save();
+    });
   }
 
   // ---------- events ----------
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (t.dataset.seg) { state.picks[t.dataset.seg] = t.dataset.adj; renderResults(); renderCustoms(); save(); }
-    else if (t.dataset.add) { var c = byKey[t.dataset.add];
-      addEntry({ source: "bestiary", key: c[0], name: c[1], level: c[2], adjustment: pick(c[0]), count: 1, legacy: isLegacy(c) || undefined }); renderList(); save(); }
+    else if (t.dataset.add) { var c = byId[t.dataset.add];
+      addEntry({ source: "bestiary", id: c[0], name: c[1], level: c[2], adjustment: pick(c[0]), count: 1, legacy: isLegacy(c) || undefined }); renderList(); save(); }
     else if (t.dataset.addc != null) { var n = state.customs[+t.dataset.addc];
       addEntry({ source: "custom", npc: n, name: n.name, level: +n.level || 0, adjustment: pick("custom:" + t.dataset.addc), count: 1 }); renderList(); save(); }
     else if (t.dataset.del != null) { state.list.splice(+t.dataset.del, 1); renderList(); save(); }
@@ -411,7 +427,10 @@
     else return;
     render();
   });
+  // Weak / elite picks used to be remembered by the old keys (they hold a "/"); forget those.
+  Object.keys(state.picks).forEach(function (k) { if (k.indexOf("/") >= 0) delete state.picks[k]; });
   render();
+  upgradeList();
   if (TGLegacy.on("encounter")) setLegacy(true);
 })();
 </script>

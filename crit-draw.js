@@ -1,5 +1,5 @@
 /* Table Goblin -- the Critical cards draw (window.TGCritDraw), shared by the Critical cards page and the site data API
-   (api/v1/lib/crit-draw.mjs). A port of the bot's own draw over the page's data (crit-cards-data.js, window.TG_CRIT_CARDS); several
+   (api/v2/lib/crit-draw.mjs). A port of the bot's own draw over the page's data (crit-cards-data.js, window.TG_CRIT_CARDS); several
    ticked damage types mean any of them. Pure functions: the data and an optional rng (default Math.random) are arguments. ES5.
 
    A card row: [id, deck, tier, genre, title, flavor, text, types, modes, traits, damage words, needsMap, gmRun]

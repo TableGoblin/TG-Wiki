@@ -841,7 +841,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
     <li><b>Start.</b> <code>/tge start name:Ambush add_party:True add_enemies:goblin, chief</code> (or the dashboard's <b>⚔️ Start a fight</b>)
       puts the party and the creatures in the fight. Add <code>map_slot:1</code> for a saved map and <code>loot:True</code> for treasure at the end.</li>
     <li><b>Initiative.</b> <code>/tge roll</code> (<b>🎲 Roll initiative</b>) rolls for the creatures and asks each player to pick
-      Perception or a skill. <code>/tge begin</code> (<b>▶️ Begin</b>) starts round 1.</li>
+      Perception or a skill; the button asks first: <b>All</b>, or one waiting creature by name. <code>/tge begin</code> (<b>▶️ Begin</b>) starts round 1.</li>
     <li><b>Golin's turn.</b> The turn post mentions Kai and carries the buttons: <b>Stride</b>, <b>Step</b>, <b>Strike</b>, <b>Cast</b>,
       <b>Action</b>, then <b>Say &amp; act</b>, <b>Ready</b>, <b>Recall Knowledge</b>, <b>Hero Point</b>, <b>Undo</b> and <b>End turn</b>.
       Kai presses <b>Stride</b>, plans the route on the map and presses Commit. Then <b>Strike</b>: pick the chief, flanking or not,
@@ -944,7 +944,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgnpc strike_add <b>alias</b> <b>name</b> <b>to_hit</b> <b>dice</b> <b>die</b> <b>damage_type</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Give a custom creature something to hit with.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc sheet <b>alias</b> · edit · skill_set · resist · list · remove</div><span class="badge b-gm">gm only</span>
-            <div class="desc">Inspect and adjust. <code>sheet</code> replies privately — the whole point of hiding creature HP from players would be lost otherwise. When the creature has a bonus that counts only in a situation the bot can't tell (Catch Rock, "while in darkness", "against the caster"), the sheet — and the creature's Combat menu from the turn post's <b>Action</b> button — carries a situational toggles menu for the GM: tick what's true now. A creature with heads, limbs or other parts its text counts (a hydra, a chimera, a jah-tohl's brain blisters) also gets a <b>🐍 Parts</b> menu once it has joined a fight: pick a part to sever or lose it, restore it, cauterize its stump or damage it; a chimera loses a head at random; and <b>Players see the parts</b> turns off the part choice on the players' Strike target step for a creature they haven't identified. The sheet and the Combat menu also carry the <b>➕ More (GM)</b> menu: link the creature to another one, or <b>🏷️ Edit traits</b> — add or remove its traits (a redeemed creature that becomes holy, a GM's own twist). Rules that care about a trait read the creature's traits at the moment they happen.</div></div>
+            <div class="desc">Inspect and adjust. <code>sheet</code> replies privately — the whole point of hiding creature HP from players would be lost otherwise. When the creature has a bonus that counts only in a situation the bot can't tell (Catch Rock, "while in darkness", "against the caster"), the sheet — and the creature's Combat menu from the turn post's <b>Action</b> button — carries a situational toggles menu for the GM: tick what's true now. A creature with heads, limbs or other parts its text counts (a hydra, a chimera, a jah-tohl's brain blisters) also gets a <b>🐍 Parts</b> menu once it has joined a fight: pick a part to sever or lose it, restore it, cauterize its stump or damage it; a chimera loses a head at random; and <b>Players see the parts</b> turns off the part choice on the players' Strike target step for a creature they haven't identified. The sheet and the Combat menu also carry the <b>➕ More (GM)</b> menu: link the creature to another one, or <b>🏷️ Edit traits</b> — add or remove its traits (a redeemed creature that becomes holy, a GM's own twist). Rules that care about a trait read the creature's traits at the moment they happen. <code>edit newalias:</code> renames a creature's alias, as <code>/tgchar update newalias:</code> does for a character: the new one must be unused in the campaign, and a fight the creature is in carries on under the new alias.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc tags <b>alias</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">What a creature <i>is</i> for the few feats that care beyond its traits: <b>bat</b>, <b>rat</b>, <b>wolf</b>, <b>reptile</b>, <b>non-sapient dragon</b>, <b>politician</b>, <b>alghollthu</b> (and their servants). Speak with Bats, Voice of the Night, Reptile Rider, Friend of the Family and Striking Retribution then apply against it. Works on any character in the campaign, not just creatures. When you add a creature whose name sounds like one (a Giant Bat, a Dire Wolf), <code>/tgnpc add</code> offers the tag with one click &mdash; it's never applied without you.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc set_avatar <b>alias</b> <span class="opt">[image] [image_url] [form] [kind]</span></div><span class="badge b-gm">gm only</span>
@@ -1528,6 +1528,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
   <ul class="ex-list">
     <li><code>/tgm break duration:breather count:2</code><span>Two ten-minute breaks (the dashboard's <b>☕ Break</b>). Each player picks twice with <code>/tgbreak</code> or <b>Choose my activity</b> on the break post.</span></li>
     <li><code>/tgm break duration:overnight</code><span>One night's rest and daily preparations for the whole party, with no picks.</span></li>
+    <li><code>/tgm break duration:dailyprep alias:golin</code><span>Golin's daily preparations without a rest (leave <code>alias</code> out for every PC). The dashboard's <b>☕ Break</b> &rarr; <b>Daily prep</b> does the same.</span></li>
     <li><code>/tgm break duration:downtime count:7</code><span>A week of downtime; each player spends the days with <code>/tgbreak</code>.</span></li>
     <li><code>/tgm break duration:end</code><span>Closes whatever break is open.</span></li>
   </ul>
@@ -1538,6 +1539,8 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
       (Crafting), salvaging creature parts (when that campaign rule is on), or <b>Rest or keep watch</b> (a rest at full Hit Points also ends Wounded).</li>
     <li><b>overnight</b>: the whole party rests and prepares, for <code>count</code> nights. Each night restores Hit Points and lowers
       fatigued, doomed and drained; then Focus Points refill and each character's daily preparations run (spells, and the panels for daily choices).</li>
+    <li><b>dailyprep</b>: daily preparations without a rest, for one character (<code>alias</code>) or every PC. The same preparations as
+      overnight (Focus Points, spells, the day's picks and their panels), but Hit Points and conditions don't change and no break opens.</li>
     <li><b>downtime</b>: <code>count</code> days (1 to 365). Players spend days on <b>Earn Income</b>, <b>Subsist</b>, <b>Treat Disease</b>,
       <b>Long-term rest</b>, <b>Retrain</b>, <b>Craft</b>, a feat that is a downtime activity, or <b>Something else</b> (the GM handles it).
       The campaign's cost of living is charged for each day, except days spent Subsisting.</li>
@@ -1831,7 +1834,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
     Each row is one job:</p>
   <ul class="rules">
     <li><b>Running the session:</b> 📖 GM Screen, 🔍 Lookup, 🌅 New session, ☕ Break and 📜 Recap.</li>
-    <li><b>The fight</b> (it changes with the fight): ⚔️ Start a fight, ➕ Add creature, 🎲 Roll initiative, ▶️ Begin, ⏭️ Next turn,
+    <li><b>The fight</b> (it changes with the fight): ⚔️ Start a fight, ➕ Add creature, 🎲 Roll initiative (All, or one waiting creature), ▶️ Begin, ⏭️ Next turn,
       ⚠️ Apply condition, 💥 Damage and 🧭 Enc Mgmt.</li>
     <li><b>Creatures and the scene:</b> 👹 NPCs, ⚠️ Manage Conditions, 🏷️ Traits, 🎚️ Creature toggles and 🌲 Environment.</li>
     <li><b>Rewards and the world:</b> 🎁 Give, 💎 Loot &amp; Treasure, 🏘️ Towns &amp; Shops, 🏆 Challenges and 🗺️ Maps.</li>

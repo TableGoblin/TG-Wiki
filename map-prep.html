@@ -245,6 +245,8 @@
 
 <script src="terrain-data.js"></script>
 <script src="map-walls.js"></script>
+<script src="legacy-content.js"></script>
+<script src="encounter-file.js"></script>
 <script>
 (function () {
   "use strict";
@@ -526,6 +528,20 @@
         return '<button type="button" class="pal' + (on ? " pal-current" : "") + '" data-pick="' + s.g + ":" + s.i + '" aria-pressed="' + on + '">' + s.label.replace(/[&<>]/g, "") +
           (s.pos ? " · " + cellLabel(s.pos[0], s.pos[1]) : "") + "</button>"; }).join("") + "</div>";
   }
+  /* D7444: a file from before Table Goblin ids -- find each creature by name and level in the builder's lists (loaded only then). */
+  function encUpgrade() {
+    var F = window.TGEncounterFile, data = enc && enc.data;
+    if (!data || !F.needs(data.creatures)) return;
+    TGLegacy.load("encounter-data.js", "TG_ENCOUNTER", function (D) {
+      if (!D) return;
+      F.upgrade(data.creatures, D.creatures, data.system, false);
+      encSave();
+      if (!F.needs(data.creatures)) return;
+      TGLegacy.load("encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
+        if (L) { F.upgrade(data.creatures, D.creatures.concat(L.creatures), data.system, true); encSave(); }
+      });
+    });
+  }
   $("encFile").addEventListener("change", function () {
     var f = this.files && this.files[0], input = this; if (!f) return;
     var rd = new FileReader();
@@ -533,7 +549,7 @@
       try {
         var d = JSON.parse(rd.result);
         if (!d || d.format !== ENC_FORMAT || !Array.isArray(d.creatures)) throw new Error("That isn't an encounter file from the Encounter builder.");
-        enc = { data: d, pick: null }; enc.pick = nextUnplaced(); $("encError").textContent = ""; encSave(); renderEnc(); draw();
+        enc = { data: d, pick: null }; enc.pick = nextUnplaced(); $("encError").textContent = ""; encSave(); renderEnc(); draw(); encUpgrade();
       } catch (e) { $("encError").textContent = e.message || "That file couldn't be read."; }
       input.value = "";
     };
@@ -547,7 +563,7 @@
   $("encClear").addEventListener("click", function () { if (!enc) return; enc.data.creatures.forEach(function (c) { c.positions = []; }); enc.pick = nextUnplaced(); encSave(); renderEnc(); draw(); });
   $("encDownload").addEventListener("click", function () {
     if (!enc) return;
-    var out = JSON.parse(JSON.stringify(enc.data));
+    var out = window.TGEncounterFile.outgoing(enc.data);
     out.creatures.forEach(function (c) { c.positions = (c.positions || []).filter(Boolean); if (!c.positions.length) delete c.positions; });
     var blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }), a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -555,6 +571,7 @@
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
   });
   renderEnc();
+  encUpgrade();
 
   /* ---- painting ---- */
   var drag = null;
