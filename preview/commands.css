@@ -37,12 +37,14 @@
 .gm-tag .icon { width: 13px; height: 13px; }
 .tag-key { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; color: var(--ink-2); font-size: 16px; }
 .tag-key li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.cmd-item.is-gm { border-left: 4px solid var(--gm); }
+/* GM-only commands: a faint brass tint and border (with the GM Only tag), no colored left edge */
+.cmd-item.is-gm { border-color: color-mix(in srgb, var(--gm) 40%, var(--line)); background: color-mix(in srgb, var(--gm-wash) 45%, var(--card)); }
+.root .cmd-item.is-gm { background: color-mix(in srgb, var(--gm-wash) 45%, var(--paper)); }
 
 /* ---------- quick navigation: one row per band ---------- */
 .quick-nav { display: grid; gap: 8px; margin: 22px 0 10px; }
 .qn-row { display: grid; grid-template-columns: 250px 1fr; gap: 6px 14px; align-items: center; padding: 10px 14px; border-radius: var(--radius-m);
-  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--acc); }
+  background: color-mix(in srgb, var(--acc-wash) 35%, var(--card)); border: 1px solid color-mix(in srgb, var(--acc) 30%, var(--line)); }
 .qn-head { display: inline-flex; align-items: center; gap: 8px; font: 700 15px/1.2 var(--display); color: var(--acc); }
 .qn-head .icon { width: 18px; height: 18px; }
 .qn-links { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -82,7 +84,7 @@
 .group-head p { color: var(--ink-2); margin: 4px 0 0; }
 
 /* ---------- a command group: collapsible ---------- */
-.root { padding: 0; margin: 0 0 12px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--acc);
+.root { padding: 0; margin: 0 0 12px; background: var(--card); border: 1px solid color-mix(in srgb, var(--acc) 30%, var(--line));
   border-radius: var(--radius-m); }
 .root[hidden], .cmd-group[hidden] { display: none; }
 .root > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto auto; gap: 14px; align-items: center;
@@ -113,10 +115,10 @@
 .root .worked h4::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); transform: rotate(45deg); flex: none; }
 .root .worked h4 + p, .root .worked > p { color: var(--ink-2); margin: 0 0 12px; max-width: 78ch; }
 .root .worked h5 { font: 700 15px/1.2 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--acc); margin: 0 0 8px; }
-.root .worked .ex-list code { background: var(--card); border-color: transparent; border-left: 3px solid var(--acc); }
+.root .worked .ex-list code { background: var(--card); border-color: color-mix(in srgb, var(--acc) 30%, transparent); }
 .root .worked .rules { margin-bottom: 12px; }
 .root .worked h4:not(:first-child) { margin-top: 20px; }
 .ex-list span code, .worked p code, .rules code { display: inline; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px;
   background: var(--card); font-size: .92em; }
-.root .worked .ex-list span code { border-left: 1px solid var(--line); }
+.root .worked .ex-list span code { border-color: var(--line); }
 .root, .cmd-group, .worked h4[id], .worked[id] { scroll-margin-top: 150px; }

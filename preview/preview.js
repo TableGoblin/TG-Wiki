@@ -7,9 +7,9 @@
   // ---- theme: follows the system until the visitor picks one; the pick is remembered ----
   function systemDark() { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function current() { return root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light'); }
-  function label(btn) {
-    var next = current() === 'dark' ? 'light' : 'dark';
-    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  function label(btn) {                          // the name says the mode now on and the one a press switches to
+    var now = current(), next = now === 'dark' ? 'light' : 'dark';
+    btn.setAttribute('aria-label', 'Color theme: ' + now + '. Switch to ' + next);
     btn.setAttribute('title', 'Switch to ' + next + ' mode');
   }
   document.querySelectorAll('.theme-btn').forEach(function (btn) {
@@ -21,6 +21,12 @@
       document.querySelectorAll('.theme-btn').forEach(label);
     });
   });
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var relabel = function () { document.querySelectorAll('.theme-btn').forEach(label); };
+    if (mq.addEventListener) mq.addEventListener('change', relabel); else if (mq.addListener) mq.addListener(relabel);
+  }
 
   // ---- header: dropdowns (click or keyboard; Escape closes) and the mobile menu ----
   var drops = Array.prototype.slice.call(document.querySelectorAll('.nav-drop'));

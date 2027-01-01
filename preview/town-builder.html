@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Table Goblin — Town Builder (preview)</title>
+<meta name="description" content="Roll up a settlement for your table: its name, its shops, the merchant behind each counter, and what is on the shelves. It runs the same generator and tables as /tgtown generate: t">
+<link rel="icon" href="table-goblin.png">
+<script>
+  // Theme before first paint: the visitor's saved pick, else the system setting (no attribute).
+  try { var t = localStorage.getItem('tg-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="preview/preview.css">
+<link rel="stylesheet" href="preview/tools-skin.css">
+<link rel="stylesheet" href="preview/tool.css">
+<script src="events.js"></script>
+<style>
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  .grid2.tight { gap: 0 8px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12px; }
+  @media (max-width: 640px) { .grid2, .grid4 { grid-template-columns: 1fr; } .grid2.tight { grid-template-columns: 1fr 1fr; } }
+  .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
+  .rollrow { display: flex; gap: 6px; margin-top: 3px; }
+  .rollrow input { flex: 1; min-width: 0; }
+  .die { border: 1px solid var(--line-strong); background: var(--ground); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 15px; line-height: 1.2; }
+  .die:hover { border-color: var(--accent); }
+  .card-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .card-head b { font: 600 16px var(--display); }
+  .x { border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+  .x:hover { color: var(--danger); border-color: var(--danger); }
+  .table-scroll { overflow-x: auto; }
+  table.stock { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  table.stock th, table.stock td { text-align: left; padding: 5px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.stock th { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); border-top: 0; }
+  table.stock td:nth-child(n+2) { white-space: nowrap; }
+  .rar { font: 600 10.5px var(--mono); text-transform: uppercase; border-radius: 3px; padding: 1px 5px; margin-left: 4px; border: 1px solid var(--line-strong); color: var(--text-2); }
+  .rar.uncommon { border-color: #c45f24; color: #c45f24; }
+  .rar.rare { border-color: #0b4f8a; color: #3b82c4; }
+  .rar.est { text-transform: none; }
+  .controls .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 10px; }
+  .controls .checks label { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 13.5px; color: var(--text); }
+  @media print { .rail, .topnav, .controls, .die, .x, .tbtn, .steps, .site-footer { display: none !important; } .panel { box-shadow: none; break-inside: avoid; } }
+</style>
+</head>
+<body>
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="M12 8v8M8.5 11.5h7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 10l-6 1.8-2.3 6.2z"/><path d="m12.6 11.9 5.4 5.6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5 16.5 15h-9z"/><path d="M3.5 7.3 7.5 15M20.5 7.3 16.5 15M12 21.5 7.5 15M12 21.5l4.5-6.5M12 2.5v5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z"/><path d="M8.5 4v13.5M15.5 6.5V20"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c.7-4 3.5-6.5 7-6.5 1.6 0 3 .5 4.2 1.4"/><path d="M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-horns" viewBox="0 0 24 24"><path d="M5 4c0 3 1 4.5 2.5 5.5M19 4c0 3-1 4.5-2.5 5.5"/><path d="M6 13a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0z"/><path d="M9.5 13.5h.01M14.5 13.5h.01M10 17.5h4"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5H20.5V9.5L9.5 20.5 3.5 14.5z"/><path d="M6 12l6 6M3 21l2.5-2.5"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 21h8l-1-4H9z"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.5 10a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v9.5h-17z"/><path d="M3.5 11.5h17M10.5 10h3v4h-3z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M2.5 6 8 4.5v15L2.5 18zM21.5 6 16 4.5v15l5.5-1.5zM8 4.5h8v15H8z"/><path d="M10.5 9h3M10.5 12h3"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M10 11h.01M14 11h.01M10.5 13.8c.9.6 2.1.6 3 0"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.8" r="1.8"/><circle cx="15.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="10.5" r="1.8"/><path d="M8.5 17.5c0-3 2-5.5 4.5-5.5s4 2.2 4 4.5-1.6 3.5-3.5 3.5c-1.4 0-2-.6-3-.6s-2 .6-2 .6"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="15" rx="2" transform="rotate(8 13.5 11)"/><path d="M6.5 6.5 4 7.2l3 13.5 7.3-1.6"/><path d="m13.7 8.7 1 2.6 2.6.4-2 1.8.5 2.7-2.4-1.4-2.4 1.3.6-2.7-2-1.8 2.7-.3z"/></symbol>
+  <symbol id="i-pebble" viewBox="0 0 24 24"><path d="M5 14c0-4.5 3.5-8 8-8 3.5 0 6 2.4 6 6 0 4-3.3 7-7.5 7S5 17.5 5 14z"/><path d="M10 11.5c1-1.5 2.5-2 4-1.6"/></symbol>
+  <symbol id="i-speech" viewBox="0 0 24 24"><path d="M3.5 5h11v8H8l-4.5 3.5z"/><path d="M14.5 9h6v8.5L17 15h-6.5v-2"/><path d="M6.5 8h5M6.5 10.5h3"/></symbol>
+  <symbol id="i-claw" viewBox="0 0 24 24"><path d="M6 20c-1-5 0-10 4-15-.5 4 0 7 2 9"/><path d="M11 20c0-4 1.5-8 5.5-11.5-1 3.5-.8 6 .5 8"/><path d="M15.5 20c.5-2 1.5-3.5 4-5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+  <symbol id="i-reddit" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><circle cx="18.5" cy="5" r="1.5"/><path d="M12 7l1.3-4 5.2 2M9 13h.01M15 13h.01M9.5 16.5c1.5 1 3.5 1 5 0"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+</svg>
+<a class="skip" href="preview/town-builder.html#main">Skip to content</a>
+
+<!-- header -->
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="preview/home.html"><img src="tg-banner-2.png" width="760" height="260" alt="Table Goblin home"></a>
+    <nav class="nav" id="site-nav" aria-label="Site">
+      <a href="preview/wiki.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></svg>Handbook</a>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-guides">Learn<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-guides">
+          <h2>Start here</h2>
+          <a href="preview/wiki.html#start">Getting started</a>
+          <a href="preview/guide-building-a-character.html">Building a character</a>
+          <a href="preview/guide-campaign-rules.html">Campaign rules</a>
+          <a href="preview/guide-plan-an-encounter.html">Plan an encounter</a>
+          <a href="preview/guide-chat-triggers.html">Chat triggers</a>
+          <a href="preview/guide-character-commands.html">More character commands</a>
+          <h2>Reference</h2>
+          <a href="preview/commands.html">Commands</a>
+          <a href="preview/class-commands.html">Class Commands</a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-tools">Tools<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel wide" id="drop-tools">
+          <div>
+            <h2><svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free tools</h2>
+            <a href="preview/gm-screen.html">GM Screen</a>
+            <a href="preview/town-builder.html">Town builder</a>
+            <a href="preview/treasure.html">Treasure planner</a>
+            <a href="preview/token-creator.html">Token creator</a>
+            <a href="preview/creature-tokens.html">Creature tokens</a>
+            <a href="preview/crit-cards.html">Critical cards</a>
+            <a href="preview/pocket-trinkets.html">Pocket trinkets</a>
+            <a href="preview/monster-parts.html">Monster Parts</a>
+            <a href="preview/challenge-builder.html">Challenge builder</a>
+            <a href="preview/translator.html">Translator</a>
+          </div>
+          <div>
+            <h2><svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></svg>Premium tools</h2>
+            <a href="preview/builder.html">Character builder</a>
+            <a href="preview/npc-builder.html">NPC builder</a>
+            <a href="preview/item-builder.html">Item builder</a>
+            <a href="preview/encounter-builder.html">Encounter builder</a>
+            <a href="preview/map-prep.html">Map prep</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-logs">What's new<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-logs">
+          <a href="preview/changelog.html">Bot change log</a>
+          <a href="preview/changelog-foundry.html">VTT module change log</a>
+        </div>
+      </div>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-go btn-sm" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Add Table Goblin to Discord</a>
+      <button class="theme-btn" type="button" aria-label="Switch color theme"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="round-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /header -->
+<main id="main" class="tool-page tp" data-kind="free">
+<section class="tp-hero"><div class="wrap">
+  <div class="crumbs tp-crumbs"><nav aria-label="Breadcrumb"><a href="preview/home.html#tools">Tools</a><span aria-hidden="true">/</span><span>Free tools</span></nav>
+    <a class="tp-jump" href="preview/town-builder.html#tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Jump to the tool</a></div>
+  <div class="tp-title"><span class="tp-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg></span><div class="tp-name"><span class="tp-kind">GM tool</span><h1>Town builder</h1></div></div>
+  <div class="tp-intro">
+<p class="lede">Roll up a settlement for your table: its name, its shops, the merchant behind each counter, and what is on the shelves. It runs the same generator and tables as <code>/tgtown generate</code>: the same seed, level, theme, biome, people and acceptance give the same town, shops, merchants and hooks here and in Discord. The town's level sets what can legally be sold, a bigger place has more and more specialist shops, and the shelves lean toward the best things the shop is allowed to carry.</p>
+        <ol class="steps" data-n="5"><li><strong>Pick the game system</strong>: fantasy towns, sci-fi stations and colonies, or both.</li><li><strong>Set the level</strong> (and the size, or let the level choose it), pick a <strong>theme</strong>, <strong>biome</strong>, <strong>people</strong> and <strong>acceptance</strong> if you like, type a <strong>seed</strong> or leave it blank, then press <strong>Roll a town</strong>.</li><li><strong>Press 🎲</strong> beside any name, ancestry, manner or hook to roll just that again, or type your own.</li><li><strong>Give a shop a level bonus</strong> to let it stock above the town's level, then <strong>Restock</strong>.</li><li><strong>Copy as text</strong>, <strong>Print</strong>, or <strong>Export town</strong> and import the file in Discord (🏘️ Towns &amp; Shops → 📥 Import a town; free). Your town is kept in this browser.</li></ol>
+  </div>
+</div></section>
+<div class="wrap tp-work" id="tool">
+
+
+      <div class="tool-body">
+        <div class="panel controls">
+        <div class="checks" id="sysChecks" role="group" aria-label="Game systems"><span class="tiny-label">Game system</span>
+          <label><input type="checkbox" value="pf2e"> fantasy</label><label><input type="checkbox" value="sf2e"> sci-fi</label><span class="hint" id="sysMsg" role="status"></span></div>
+        <div class="grid4">
+          <label>Town level<input type="number" id="level" min="0" max="25"></label>
+          <label>Size<select id="size"><option value="">From the level</option><option value="village">Village</option><option value="town">Town</option><option value="city">City</option><option value="metropolis">Metropolis</option></select><span class="hint" id="sizeHint"></span></label>
+          <label>Shop level bonus<input type="number" id="bonus" min="0" max="10"><span class="hint">For specialist shops; the general store stays at the town's level.</span></label>
+          <div><span class="tiny-label">Stock</span><div class="checks"><label><input type="checkbox" id="uncommon"> Uncommon items</label><label><input type="checkbox" id="rare"> Rare items</label></div></div>
+        </div>
+        <div class="grid4">
+          <label>Theme<select id="theme"></select></label>
+          <label>Biome<select id="biome"></select></label>
+          <label>People<select id="people"></select></label>
+          <label>Acceptance<select id="acceptance"></select></label>
+        </div>
+        <div class="grid2">
+          <label>Seed<span class="rollrow"><input type="text" id="seed" maxlength="40" placeholder="Blank: a new one" spellcheck="false"><button type="button" class="die" id="newSeed" title="A new seed, and roll" aria-label="A new seed, and roll">🎲</button></span>
+            <span class="hint">The same seed and picks give the same town as <code>/tgtown generate seed:</code> in Discord. The shelf is not part of the seed: shelves are rolled fresh each time.</span></label>
+          <div><span class="tiny-label">Rolled from</span><p class="hint" id="seedLine" role="status">Nothing rolled yet.</p></div>
+        </div>
+        <div class="btns"><button type="button" class="tbtn primary" id="rollTown">Roll a town</button><button type="button" class="tbtn" id="restockAll">Restock every shop</button>
+          <button type="button" class="tbtn" id="copyText">Copy as text</button><button type="button" class="tbtn" id="printTown">Print</button>
+          <button type="button" class="tbtn" id="exportTown">Export town</button>
+          <label class="tbtn" for="loadTown">Load town</label><input type="file" id="loadTown" accept=".json,application/json" hidden>
+          <span class="hint" id="copyHint" role="status"></span></div>
+        <p class="hint">Table Goblin in Discord keeps the real town. This page is for preparing one: <b>Export town</b> saves a file to import
+          there, and <b>Load town</b> reads back a file this page or the bot (📤 Export town) made. Nothing on this page is sent anywhere.</p></div>
+        <div id="town"></div>
+      </div>
+</div>
+</main>
+<!-- footer -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="banner-transparent.png" width="1024" height="576" alt="Table Goblin" loading="lazy">
+        <p>Your tabletop RPG table in Discord, for fantasy and sci-fi tabletop RPGs, with site tools to prepare your campaign.</p>
+      </div>
+      <div><h2>Handbook</h2><ul>
+        <li><a href="preview/wiki.html">Handbook</a></li><li><a href="preview/wiki.html#start">Getting started</a></li>
+        <li><a href="preview/commands.html">Commands</a></li><li><a href="preview/class-commands.html">Class Commands</a></li></ul></div>
+      <div><h2>What's new</h2><ul>
+        <li><a href="preview/changelog.html">Bot change log</a></li><li><a href="preview/changelog-foundry.html">VTT module change log</a></li>
+        <li><a href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener">Table Goblin Tools for Foundry</a></li>
+        <li><a href="preview/creature-tokens.html#vtt-module">Creature Tokens for Foundry</a></li></ul></div>
+      <div><h2>Community</h2><ul>
+        <li><a href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Add Table Goblin to Discord</a></li>
+        <li><a href="https://discord.gg/ppUXmVJdTV" target="_blank" rel="noopener">Community server</a></li>
+        <li><a href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">r/TableGoblin</a></li></ul></div>
+    </div>
+    <div class="legal">
+      A reference, not a rules substitute: when in doubt, check the rulebooks.
+      <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+      <a href="preview/legal.html">Legal</a> &middot; <a href="preview/terms.html">Terms of Service</a> &middot; <a href="preview/privacy.html">Privacy Policy</a>
+      <p class="credit">Site layout design suggested by Quilox Ward.</p>
+    </div>
+  </div>
+</footer>
+<!-- /footer -->
+<script src="town-loot-data.js"></script>
+<script src="tg-random.js"></script>
+<script src="town-tables.js"></script>
+<script src="town-gen.js"></script>
+<script src="town-file.js"></script>
+<script>
+(function () {
+  "use strict";
+  // D1048 -- the town / shop builder. Master step 146 (TG 13): the names, shops, merchants and hooks come from the shared generator
+  // (town-gen.js on town-tables.js, seeded by tg-random.js) -- the same town /tgtown generate gives for a seed; the shelves are still
+  // this page's own Math.random draw (settlement_repo.restock's rules, the sub-category membership from town-loot-data.js).
+  var PF = window.TG_TOWN, TABLES = window.TG_TOWN_TABLES, G = window.TGTownGen, R = window.TGRandom, TF = window.TG_TOWN_FILE;
+  function $(id) { return document.getElementById(id); }
+  if (!PF || !PF.items || !PF.subcategories || !TABLES || !G || !G.rollPiece || !R || !TF || !TF.fromRoll) {
+    $("town").innerHTML = '<p class="hint">This page’s files are out of date in your browser. Reload the page.</p>';
+    return;
+  }
+  var T = PF.town, ITEMS = PF.items, PF_COUNT = PF.items.length, SF_ONLY = false, STORE = "tg-town-builder-v2", OLD_STORE = "tg-town-builder-v1";
+  var KINDS = ["general", "weaponsmith", "armorer", "alchemist", "jeweller", "magic", "services"];
+  var KIND_LABEL = { general: "General store", weaponsmith: "Weaponsmith", armorer: "Armorer", alchemist: "Alchemist", jeweller: "Jeweler", magic: "Magic shop",
+                     services: "Services (inn, stable, yard)" };
+  var UNITS = ["each", "night", "day", "week", "meal", "mug", "pot", "bottle", "keg", "hour", "use", "job", "trip", "crossing", "5 miles", "mile",
+               "person", "dose", "spell (plus its cost)"];
+  var SUB_BIT = {};
+  PF.subcategories.forEach(function (row, i) { SUB_BIT[row[0]] = i; });
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function randint(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+  function cap1(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function hasBit(mask, i) { return Math.floor((+mask || 0) / Math.pow(2, i)) % 2 === 1; }
+  // D1050/D1052: ammunition is sold in stacks of 10, or as single rounds when the source prices it each (it[5] is 1); the source price is
+  // for it[5] rounds, so a unit costs price x size / it[5].
+  function isAmmo(it) { return it[3] === "ammo"; }
+  function unitSize(it) { return (it[5] || 1) > 1 ? 10 : 1; }
+  function unitName(it) { return unitSize(it) > 1 ? "stack of 10" : "single round"; }
+  function unitPrice(it) { return isAmmo(it) ? Math.round(it[2] * unitSize(it) / (it[5] || 1)) : it[2]; }
+  // D1053: Starfinder prices are credits (1 credit = 1 sp, so 10 copper); shown in credits when Starfinder is the only system.
+  function gp(cp) { if (SF_ONLY) return Math.round(cp / 10).toLocaleString() + " credits"; if (cp >= 100) return (cp / 100).toLocaleString(undefined, { maximumFractionDigits: 2 }) + " gp"; if (cp >= 10) return (cp / 10) + " sp"; return cp + " cp"; }
+  function sizeFor(level) {
+    for (var name in T.sizes) { var b = T.sizes[name]; if (level >= b[0] && level <= b[1]) return name; }
+    return level > 20 ? "metropolis" : "village";
+  }
+
+  // ---------- the generator's vocabulary, filtered by the ticked systems ----------
+  function forSystems(row) { return !row.sys || !row.sys.length || row.sys.some(function (x) { return state.systems.indexOf(x) >= 0; }); }
+  function vocab(kind) { return ((TABLES.vocab || {})[kind] || []).filter(forSystems); }
+  function label(kind, key) {
+    if (kind === "buckets") return ((TABLES.buckets || {})[key] || {}).label || key;
+    var row = ((TABLES.vocab || {})[kind] || []).filter(function (r) { return r.key === key; })[0];
+    return row ? row.label : key;
+  }
+  function bucketHere(key, hops) {
+    var row = (TABLES.buckets || {})[key];
+    if (!row || hops > 5) return false;
+    if (state.systems.some(function (x) { return (row[x] || []).length; })) return true;
+    return !!row.fallback && bucketHere(row.fallback, hops + 1);
+  }
+  function subcats(kind) { return (TABLES.subcategories || []).filter(function (r) { return r.kind === kind && forSystems(r); }); }
+  function wealthRow(key) { return ((TABLES.vocab || {}).wealth || []).filter(function (w) { return w.key === key; })[0] || null; }
+
+  // ---------- game systems (D1053) ----------
+  // Starfinder's items load when first ticked (the generator's tables hold both systems). Starfinder alone prices in credits.
+  function sfReady() { return !!window.TG_TOWN_SF2E; }
+  function loadScript(src) { return new Promise(function (ok, fail) { var el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = fail; document.head.appendChild(el); }); }
+  function applySystems() {
+    var sys = state.systems, sf = sys.indexOf("sf2e") >= 0 && sfReady(), pf = sys.indexOf("pf2e") >= 0 || !sf, S2 = window.TG_TOWN_SF2E;
+    SF_ONLY = sf && !pf;
+    if (SF_ONLY) { ITEMS = S2.items; PF_COUNT = 0; }
+    else { ITEMS = sf ? PF.items.concat(S2.items) : PF.items; PF_COUNT = PF.items.length; }
+    byName = null;
+    var boxes = document.querySelectorAll("#sysChecks input");
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = sys.indexOf(boxes[i].value) >= 0;
+  }
+  function setSystems(list, restockShops) {
+    state.systems = list.length ? list : ["pf2e"];
+    function done() { applySystems(); if (restockShops) state.shops.forEach(restock); render(); }
+    if (state.systems.indexOf("sf2e") < 0 || sfReady()) { done(); return; }
+    $("sysMsg").textContent = "Loading the Starfinder 2e options…";
+    loadScript("town-loot-data-sf2e.js").then(function () { $("sysMsg").textContent = ""; done(); }, function () {
+      $("sysMsg").textContent = "Couldn't load the Starfinder 2e options. Check your connection and try again.";
+      state.systems = state.systems.filter(function (x) { return x !== "sf2e"; }); if (!state.systems.length) state.systems = ["pf2e"];
+      applySystems(); if (restockShops) state.shops.forEach(restock); render();
+    });
+  }
+  function aon(i) { return i >= PF_COUNT || SF_ONLY ? "https://2e.aonsrd.com" : "https://2e.aonprd.com"; }
+
+  // ---------- stock (settlement_repo.restock: level cap, rarity, sub-category with the thin-pool rule, the wealth tier's shelf) ----------
+  function allowedRarity(r, shop) { return r === "common" || (r === "uncommon" && (state.uncommon || shop.uncommon)) || (r === "rare" && state.rare); }
+  function stockSize(cap) { return Math.max(4, Math.min(24, 4 + cap * 2)); }
+  function restock(shop) {
+    if (shop.kind === "services" || KINDS.indexOf(shop.kind) < 0) { shop.stock = []; return; }      // a services place sells no goods
+    var cap = state.level + (+shop.bonus || 0), cats = T.shopStock[shop.kind] || T.shopStock.general, bit = SUB_BIT[shop.subkind];
+    var wanted = stockSize(cap), pct = (wealthRow(shop.wealth) || {}).shelf_pct || 100;
+    if (pct < 100) wanted = Math.max(4, Math.round(wanted * pct / 100));
+    var kindPool = [], narrowed = [];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i];
+      if (it[1] > cap || !allowedRarity(it[4], shop)) continue;
+      if (cats.indexOf(it[3]) >= 0) kindPool.push(i);
+      if (bit !== undefined && hasBit(it[7], bit)) narrowed.push(i);
+    }
+    var pool = narrowed.length >= 2 * wanted ? narrowed : kindPool;
+    var staples = pool.filter(function (j) { return ITEMS[j][1] <= 1; });
+    var stapleCount = staples.length ? Math.min(staples.length, Math.round(wanted * 0.6)) : 0;
+    var picked = [], seen = {};
+    function take(cands, weightOf, quota) {
+      if (!cands.length) return;
+      var total = cands.reduce(function (sum, j) { return sum + weightOf(j); }, 0);
+      for (var tries = 0; tries < quota * 6 && quota > 0; tries++) {
+        var r = Math.random() * total, k = 0;
+        for (; k < cands.length; k++) { r -= weightOf(cands[k]); if (r < 0) break; }
+        var idx = cands[Math.min(k, cands.length - 1)];
+        if (seen[idx]) continue;
+        seen[idx] = 1; picked.push(idx); quota--;
+      }
+    }
+    take(staples, function () { return 1; }, stapleCount);
+    take(pool, function (j) { return 1 + Math.max(0, ITEMS[j][1]); }, wanted - picked.length);
+    shop.stock = picked.map(function (j) { return [j, ITEMS[j][1] >= 1 ? 1 : randint(1, 5)]; })
+      .sort(function (a, b) { return ITEMS[a[0]][1] - ITEMS[b[0]][1] || (ITEMS[a[0]][0] < ITEMS[b[0]][0] ? -1 : ITEMS[a[0]][0] > ITEMS[b[0]][0] ? 1 : 0); });
+  }
+
+  // ---------- state ----------
+  var state = { name: "", region: "", notes: "", level: 3, size: "", bonus: 0, uncommon: false, rare: false, shops: [], systems: ["pf2e"],
+                seed: "", theme: "", biome: "", people: "", acceptance: "", seedChanged: false, adds: 0 };
+  function migrate(old) {                    // a town saved by the page before the shared generator: its Discord-only keys become fields
+    var town = old.carryTown || {};
+    ["theme", "biome", "people", "acceptance", "seed"].forEach(function (k) { if (old[k] === undefined) old[k] = town[k] || ""; });
+    delete old.carryTown;
+    (old.shops || []).forEach(function (s) {
+      var c = s.carry || {};
+      ["subkind", "wealth"].forEach(function (k) { if (s[k] === undefined) s[k] = c[k] || ""; delete c[k]; });
+      if (s.services === undefined) s.services = c.services || [];
+      delete c.services;
+      if (s.uncommon === undefined) s.uncommon = !!old.uncommon;
+    });
+    old.seedChanged = !!old.seed;            // whatever it holds was not rolled from its seed on this page
+    old.adds = old.adds || 0;
+    return old;
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE) || "null");
+    if (!saved) { saved = JSON.parse(localStorage.getItem(OLD_STORE) || "null"); if (saved && saved.shops) saved = migrate(saved); }
+    if (saved && saved.shops) state = saved;
+  } catch (e) { /* private window */ }
+  if (!state.systems || !state.systems.length) state.systems = ["pf2e"];
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage blocked */ } }
+  function size() { return state.size || sizeFor(state.level); }
+  function surnames() { return state.shops.map(function (s) { return (s.merchant || "").split(" ").slice(-1)[0]; }); }
+  function townCtx() { return { systems: state.systems, level: state.level, size: size(), theme: state.theme, biome: state.biome,
+                                people: state.people, acceptance: state.acceptance }; }
+  function changed() { if (state.seed) state.seedChanged = true; }
+
+  function rollTown() {
+    var seed = R.canonicalSeed($("seed").value) || R.freshSeed();
+    var rolled = G.rollTown(TABLES, seed, { systems: state.systems, level: state.level, size: state.size, theme: state.theme,
+                                            biome: state.biome, people: state.people, acceptance: state.acceptance });
+    var keep = { bonus: state.bonus, uncommon: state.uncommon, rare: state.rare, people: state.people, acceptance: state.acceptance };
+    state = TF.fromRoll(rolled, state.level, state.size);
+    state.bonus = keep.bonus; state.uncommon = keep.uncommon; state.rare = keep.rare;
+    state.people = keep.people; state.acceptance = keep.acceptance || "";     // "from the theme" stays a pick, not the theme's value
+    state.acceptanceRolled = rolled.acceptance;
+    state.shops.forEach(function (s) { if (s.kind !== "general" && s.kind !== "services") s.bonus += +state.bonus || 0; restock(s); });
+  }
+  function newVendor() { return G.rollVendor(TABLES, R.freshSeed(), townCtx(), { used_family: surnames() }); }
+  function addShop(kind) {
+    var rolled = G.rollShop(TABLES, state.seed || R.freshSeed(), townCtx(), { kind: kind, n: state.adds || 0, used_family: surnames(),
+                                                                                taken_names: state.shops.map(function (s) { return s.name; }) });
+    state.adds = (state.adds || 0) + 1;
+    var shop = TF.fromRoll({ shops: [rolled] }, state.level, "").shops[0];
+    if (kind !== "general" && kind !== "services") shop.bonus += +state.bonus || 0;
+    restock(shop);
+    changed();
+    return shop;
+  }
+
+  // ---------- render ----------
+  function options(rows, current) {
+    return rows.map(function (r) { return '<option value="' + esc(r[0]) + '"' + (r[0] === current ? " selected" : "") + ">" + esc(r[1]) + "</option>"; }).join("");
+  }
+  function renderPickers() {
+    var themes = [["", "No theme"]].concat(vocab("themes").map(function (r) { return [r.key, r.label]; }));
+    var biomes = [["", "Any biome"]].concat(vocab("biomes").map(function (r) { return [r.key, r.label]; }));
+    var people = [["", "From the theme"], ["mixed", "Mixed people"]].concat(Object.keys(TABLES.buckets || {}).filter(function (k) { return bucketHere(k, 0); })
+      .map(function (k) { return [k, label("buckets", k)]; }));
+    var accs = [["", "From the theme"]].concat(vocab("acceptance").map(function (r) { return [r.key, r.label]; }));
+    [["theme", themes], ["biome", biomes], ["people", people], ["acceptance", accs]].forEach(function (pair) {
+      var cur = state[pair[0]] || "", rows = pair[1];
+      if (cur && !rows.some(function (r) { return r[0] === cur; })) rows = rows.concat([[cur, (pair[0] === "people" ? cur.split(",").map(function (p) { return label("buckets", p); }).join(", ") : label(pair[0] === "theme" ? "themes" : pair[0] === "biome" ? "biomes" : "acceptance", cur)) + " (from the file)"]]);
+      $(pair[0]).innerHTML = options(rows, cur);
+    });
+    $("seed").value = state.seed || "";
+    $("seedLine").textContent = TF.seedLine(state, label) || "Nothing rolled yet.";
+  }
+  function dice(attr, lbl) { return '<button type="button" class="die" ' + attr + ' title="Roll a new ' + lbl + '" aria-label="Roll a new ' + lbl + '">🎲</button>'; }
+  function field(lbl, value, attr, dieAttr, dieLabel) {
+    return '<label>' + esc(lbl) + '<span class="rollrow"><input type="text" ' + attr + ' value="' + esc(value) + '">' + dice(dieAttr, dieLabel) + "</span></label>";
+  }
+  function servicesBlock(s, i) {
+    var rows = (s.services || []).map(function (r, j) {
+      return "<tr><td><input type=\"text\" maxlength=\"60\" data-sv=\"label\" data-i=\"" + i + '" data-j="' + j + '" value="' + esc(r.label) + '" aria-label="Service"></td>' +
+        '<td><input type="number" min="0" data-sv="price_cp" data-i="' + i + '" data-j="' + j + '" value="' + (r.price_cp == null ? "" : r.price_cp) + '" aria-label="Price in copper" style="width:7em"></td>' +
+        '<td><select data-sv="unit" data-i="' + i + '" data-j="' + j + '" aria-label="Unit">' + options(UNITS.map(function (u) { return [u, u]; }), r.unit || "each") + "</select></td>" +
+        '<td><button type="button" class="x" data-svdel="' + j + '" data-i="' + i + '">Remove</button></td></tr>';
+    }).join("");
+    return '<p class="hint">Services: what this place charges for (prices in copper; blank = the GM names a price). They are paid for in Discord with 🛎️ Pay for a service.</p>' +
+      (rows ? '<div class="table-scroll"><table class="stock"><thead><tr><th>Service</th><th>Price (cp)</th><th>Per</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>" : "") +
+      '<div class="btns"><button type="button" class="tbtn" data-svadd="' + i + '">Add a service</button></div>';
+  }
+  function render() {
+    $("level").value = state.level; $("size").value = state.size; $("bonus").value = state.bonus;
+    $("uncommon").checked = state.uncommon; $("rare").checked = state.rare;
+    $("sizeHint").textContent = state.size ? "" : "From the level: " + cap1(sizeFor(state.level)) + ".";
+    renderPickers();
+    if (!state.shops.length) { $("town").innerHTML = '<p class="hint">Set the level and press <b>Roll a town</b>.</p>'; save(); return; }
+    var carried = TF.carriedCount(state);
+    var h = ['<div class="panel"><div class="grid2">' +
+      field("Town name", state.name, 'data-t="name"', 'data-roll="name"', "town name") +
+      field("Region", state.region, 'data-t="region"', 'data-roll="region"', "region") + "</div>" +
+      '<label>Description<span class="rollrow"><textarea data-t="notes" maxlength="1000" rows="2">' + esc(state.notes || "") + "</textarea>" + dice('data-roll="townNotes"', "description") + "</span></label>" +
+      (carried ? '<p class="hint">' + carried + " thing" + (carried === 1 ? "" : "s") +
+        " from Discord are kept but can't be changed here (more vendors, attitudes, relationships, changed prices).</p>" : "") +
+      '<p class="hint">Level ' + state.level + " " + cap1(size()) + " &middot; " + state.shops.length + " shop" + (state.shops.length === 1 ? "" : "s") + ".</p></div>"];
+    state.shops.forEach(function (s, i) {
+      var capLevel = state.level + (+s.bonus || 0), value = 0, w = wealthRow(s.wealth), subs = subcats(s.kind);
+      if (s.subkind && !subs.some(function (r) { return r.key === s.subkind; })) subs = subs.concat([{ key: s.subkind, label: s.subkind }]);
+      var rows = (s.stock || []).map(function (st) {
+        var it = ITEMS[st[0]]; if (!it) return "";
+        value += unitPrice(it) * st[1];
+        return "<tr><td><a href=\"" + aon(st[0]) + "/Search.aspx?q=" + encodeURIComponent(it[0]) + '" target="_blank" rel="noopener">' + esc(it[0]) + "</a>" +
+          (it[4] !== "common" ? ' <span class="rar ' + it[4] + '">' + it[4] + "</span>" : "") + (isAmmo(it) ? ' <span class="rar">' + unitName(it) + "</span>" : "") +
+          "</td><td>" + it[1] + "</td><td>" + gp(unitPrice(it)) + "</td><td>" + st[1] + "</td></tr>";
+      }).join("");
+      h.push('<div class="panel shop"><div class="card-head"><b>' + esc(KIND_LABEL[s.kind] || s.kind) + "</b>" +
+        (w ? '<span class="rar est">' + esc(w.label) + (w.bonus ? " (+" + w.bonus + " level)" : "") + "</span>" : "") +
+        '<span class="btns">' + (s.kind === "services" ? "" : '<button type="button" class="tbtn" data-restock="' + i + '">Restock</button>') +
+        '<button type="button" class="x" data-remove="' + i + '">Remove</button></span></div>' +
+        '<div class="grid2">' + field("Shop name", s.name, 'data-s="name" data-i="' + i + '"', 'data-roll="shop" data-i="' + i + '"', "shop name") +
+        '<div class="grid2 tight"><label>Kind<select data-s="kind" data-i="' + i + '">' + options(KINDS.concat(KINDS.indexOf(s.kind) < 0 ? [s.kind] : []).map(function (k) { return [k, KIND_LABEL[k] || k]; }), s.kind) + "</select></label>" +
+        '<label>Type<select data-s="subkind" data-i="' + i + '">' + options([["", "Any"]].concat(subs.map(function (r) { return [r.key, r.label]; })), s.subkind || "") + "</select></label></div>" +
+        field("Merchant", s.merchant, 'data-s="merchant" data-i="' + i + '"', 'data-roll="merchant" data-i="' + i + '"', "merchant name") +
+        field("Ancestry", s.ancestry, 'data-s="ancestry" data-i="' + i + '"', 'data-roll="ancestry" data-i="' + i + '"', "ancestry") +
+        "</div>" +
+        field("Manner", s.personality, 'data-s="personality" data-i="' + i + '"', 'data-roll="personality" data-i="' + i + '"', "manner") +
+        field("Hook (GM only)", s.notes, 'data-s="notes" data-i="' + i + '"', 'data-roll="notes" data-i="' + i + '"', "hook") +
+        (s.kind === "services" ? "" : '<label>Level bonus<input type="number" min="0" max="10" data-s="bonus" data-i="' + i + '" value="' + (+s.bonus || 0) + '"></label>') +
+        '<label>Shop description<textarea data-s="desc" data-i="' + i + '" maxlength="1000" rows="2">' + esc(s.desc || "") + "</textarea></label>" +
+        ((s.carry && s.carry.rows && s.carry.rows.length) ? '<p class="hint">Also on the shelf (from Discord): ' +
+          s.carry.rows.map(function (r) { return esc(r.name) + (r.qty > 1 ? " x" + r.qty : ""); }).join(", ") + ".</p>" : "") +
+        (s.kind === "services" ? servicesBlock(s, i) :
+          '<p class="hint">Stock up to level ' + capLevel + " &middot; " + s.stock.length + " items &middot; worth " + gp(value) + " on the shelves.</p>" +
+          (rows ? '<div class="table-scroll"><table class="stock"><thead><tr><th>Item</th><th>Lvl</th><th>Price</th><th>Qty</th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+                : '<p class="hint">Nothing this shop could sell at this level.</p>')) + "</div>");
+    });
+    h.push('<div class="btns"><select id="addKind" aria-label="Kind of shop to add">' + options(KINDS.map(function (k) { return [k, KIND_LABEL[k]]; }), "general") +
+      '</select><button type="button" class="tbtn" id="addShop">Add a shop</button></div>');
+    $("town").innerHTML = h.join("");
+    save();
+  }
+
+  function asText() {
+    var out = [state.name + " (" + state.region + ") — level " + state.level + " " + size()];
+    if (TF.seedLine(state, label)) out.push(TF.seedLine(state, label));
+    if (state.notes) out.push(state.notes);
+    out.push("");
+    state.shops.forEach(function (s) {
+      var w = wealthRow(s.wealth);
+      out.push(s.name + " — " + (KIND_LABEL[s.kind] || s.kind) + (s.subkind ? ", " + label("subcategories", s.subkind) : "") + (w ? ", " + w.label : "") +
+               (s.kind === "services" ? "" : " (stock to level " + (state.level + (+s.bonus || 0)) + ")"));
+      out.push("  " + s.merchant + ", " + s.ancestry + ". " + s.personality);
+      if (s.notes) out.push("  Hook (GM only): " + s.notes);
+      if (s.desc) out.push("  " + s.desc);
+      (s.services || []).forEach(function (r) { out.push("  - " + r.label + (r.price_cp == null ? " (the GM names a price)" : " (" + gp(r.price_cp) + " per " + r.unit + ")")); });
+      (s.stock || []).forEach(function (st) { var it = ITEMS[st[0]]; if (!it) return; out.push("  - " + it[0] + (isAmmo(it) ? " (" + unitName(it) + ")" : "") + " (level " + it[1] + ", " + gp(unitPrice(it)) + (isAmmo(it) ? (unitSize(it) > 1 ? " per stack" : " each") : "") + ")" + (st[1] > 1 ? " x" + st[1] : "") + (it[4] !== "common" ? " [" + it[4] + "]" : "")); });
+      out.push("");
+    });
+    return out.join("\n");
+  }
+
+  // ---------- the Table Goblin file (master step 144) ----------
+  var byName = null;
+  function findItem(name) {
+    if (!byName) { byName = {}; ITEMS.forEach(function (it, i) { if (byName[it[0].toLowerCase()] == null) byName[it[0].toLowerCase()] = i; }); }
+    var i = byName[String(name).toLowerCase()];
+    return i == null ? -1 : i;
+  }
+  function exportTown() {
+    if (!state.shops.length) { $("copyHint").textContent = "Roll a town first."; return; }
+    var blob = new Blob([JSON.stringify(TF.toFile(state, ITEMS, size()), null, 1)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = TF.fileName(state.name);
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    $("copyHint").textContent = "Saved " + TF.fileName(state.name) + ". Import it in Discord: 🏘️ Towns & Shops → 📥 Import a town.";
+  }
+  function loadTown(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var loaded = TF.fromFile(JSON.parse(String(reader.result)), findItem);
+        if (state.shops.length && !window.confirm("Replace the town you have open?")) return;
+        loaded.bonus = state.bonus; loaded.rare = state.rare;
+        loaded.seedChanged = !!loaded.seed;          // a town from a file is whatever Discord made of it, not its seed's roll
+        state = loaded;
+        $("copyHint").textContent = "Loaded " + (state.name || "the town") + ".";
+        if (state.systems.indexOf("sf2e") >= 0) setSystems(state.systems, false); else { applySystems(); render(); }
+      } catch (err) { $("copyHint").textContent = "Couldn't load that file: " + err.message; }
+    };
+    reader.readAsText(file);
+  }
+
+  // ---------- events ----------
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    var d = t.dataset, s = d.i != null ? state.shops[+d.i] : null, v;
+    if (t.id === "rollTown") { rollTown(); render(); }
+    else if (t.id === "newSeed") { $("seed").value = R.freshSeed(); rollTown(); render(); }
+    else if (t.id === "restockAll") { state.shops.forEach(restock); render(); }
+    else if (t.id === "copyText") { navigator.clipboard && navigator.clipboard.writeText(asText()).then(function () { $("copyHint").textContent = "Copied."; }); }
+    else if (t.id === "printTown") { window.print(); }
+    else if (t.id === "exportTown") { exportTown(); }
+    else if (t.id === "addShop") { state.shops.push(addShop($("addKind").value)); render(); }
+    else if (d.restock != null) { restock(state.shops[+d.restock]); render(); }
+    else if (d.remove != null) { state.shops.splice(+d.remove, 1); changed(); render(); }
+    else if (d.svadd != null) { s = state.shops[+d.svadd]; s.services = (s.services || []).concat([{ key: "", label: "New service", price_cp: null, unit: "each", note: "" }]); render(); }
+    else if (s && d.svdel != null) { s.services.splice(+d.svdel, 1); render(); }
+    else if (d.roll === "name") { state.name = G.rollPiece(TABLES, R.freshSeed(), townCtx(), "townName"); changed(); render(); }
+    else if (d.roll === "region") { state.region = G.rollPiece(TABLES, R.freshSeed(), townCtx(), "region"); changed(); render(); }
+    else if (d.roll === "townNotes") { state.notes = G.rollPiece(TABLES, R.freshSeed(), townCtx(), "notes"); changed(); render(); }
+    else if (s && d.roll === "shop") {
+      s.name = G.rollPiece(TABLES, R.freshSeed(), townCtx(), "shopName", { kind: s.kind, subkind: s.subkind, wealth: s.wealth, owner: s.merchant,
+        taken_names: state.shops.filter(function (o) { return o !== s; }).map(function (o) { return o.name; }) });
+      changed(); render();
+    }
+    else if (s && d.roll === "merchant") {
+      s.merchant = G.rollVendor(TABLES, R.freshSeed(), townCtx(), { ancestry: String(s.ancestry || "").toLowerCase(), used_family: surnames() }).name;
+      changed(); render();
+    }
+    else if (s && d.roll === "ancestry") { s.ancestry = cap1(newVendor().ancestry); changed(); render(); }
+    else if (s && d.roll === "personality") { v = TF.splitPersonality(newVendor().personality); s.personality = v[0]; changed(); render(); }
+    else if (s && d.roll === "notes") { v = TF.splitPersonality(newVendor().personality); s.notes = v[1] || v[0]; changed(); render(); }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target, d = t.dataset;
+    if (t.id === "loadTown") { if (t.files && t.files[0]) loadTown(t.files[0]); t.value = ""; return; }
+    if (t.id === "level") { state.level = Math.max(0, Math.min(25, +t.value || 0)); state.shops.forEach(restock); render(); }
+    else if (t.id === "size") { state.size = t.value; render(); }
+    else if (t.id === "seed") { state.seed = R.canonicalSeed(t.value); state.seedChanged = !!state.shops.length; render(); }
+    else if (t.id === "theme" || t.id === "biome" || t.id === "people" || t.id === "acceptance") { state[t.id] = t.value; if (state.shops.length) changed(); render(); }
+    else if (t.id === "bonus") {
+      var old = state.bonus; state.bonus = Math.max(0, Math.min(10, +t.value || 0));
+      state.shops.forEach(function (s) { if (s.kind !== "general" && s.kind !== "services") { s.bonus = Math.max(0, (+s.bonus || 0) - old + state.bonus); restock(s); } });
+      render();
+    }
+    else if (t.closest && t.closest("#sysChecks")) {
+      var list = [], boxes = document.querySelectorAll("#sysChecks input");
+      for (var b = 0; b < boxes.length; b++) if (boxes[b].checked) list.push(boxes[b].value);
+      setSystems(list, true);
+    }
+    else if (t.id === "uncommon" || t.id === "rare") { state[t.id] = t.checked; state.shops.forEach(restock); render(); }
+    else if (d.t) { state[d.t] = t.value; changed(); save(); $("seedLine").textContent = TF.seedLine(state, label) || "Nothing rolled yet."; }
+    else if (d.sv) {
+      var row = state.shops[+d.i].services[+d.j];
+      row[d.sv] = d.sv === "price_cp" ? (t.value === "" ? null : Math.max(0, Math.round(+t.value || 0))) : t.value;
+      save();
+    }
+    else if (d.s) {
+      var s = state.shops[+d.i];
+      if (d.s === "bonus") { s.bonus = Math.max(0, Math.min(10, +t.value || 0)); restock(s); render(); }
+      else if (d.s === "kind") {
+        s.kind = t.value; var first = subcats(s.kind)[0]; s.subkind = first ? first.key : "";
+        s.services = s.kind === "services" ? G.rollPiece(TABLES, R.freshSeed(), townCtx(), "services", { subkind: s.subkind, wealth: s.wealth }) : [];
+        if (s.kind === "general" || s.kind === "services") s.bonus = 0;
+        changed(); restock(s); render();
+      }
+      else if (d.s === "subkind") {
+        s.subkind = t.value;
+        if (s.kind === "services") s.services = G.rollPiece(TABLES, R.freshSeed(), townCtx(), "services", { subkind: s.subkind, wealth: s.wealth });
+        changed(); restock(s); render();
+      }
+      else { s[d.s] = t.value; changed(); save(); $("seedLine").textContent = TF.seedLine(state, label) || "Nothing rolled yet."; }
+    }
+  });
+  if (state.systems.indexOf("sf2e") >= 0) { applySystems(); $("town").innerHTML = '<p class="hint">Loading…</p>'; setSystems(state.systems, false); }
+  else { applySystems(); render(); }
+  window.TG_TOWN_PAGE = { rollTown: function (seed, picks) {          // for the page's own checks: the town a seed and picks give here
+    picks = picks || {};
+    ["level", "size", "theme", "biome", "people", "acceptance"].forEach(function (k) { if (picks[k] !== undefined) state[k] = picks[k]; });
+    if (picks.systems) { state.systems = picks.systems; applySystems(); }
+    $("seed").value = seed; rollTown(); render();
+    return TF.toFile(state, ITEMS, size());
+  } };
+})();
+</script>
+<script src="preview/preview.js"></script>
+</body>
+</html>

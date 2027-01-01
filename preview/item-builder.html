@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Table Goblin — Item Builder (preview)</title>
+<meta name="description" content="Make homebrew weapons, armor, shields and equipment for your campaign, and see at once how each one compares with the printed items: die sizes, traits, Armor Class, Hardness, item ">
+<link rel="icon" href="table-goblin.png">
+<script>
+  // Theme before first paint: the visitor's saved pick, else the system setting (no attribute).
+  try { var t = localStorage.getItem('tg-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="preview/preview.css">
+<link rel="stylesheet" href="preview/tools-skin.css">
+<link rel="stylesheet" href="preview/tool.css">
+<script src="events.js"></script>
+<style>
+  .item-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 14px; }
+  .item-tabs .pill { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sys { display: inline-block; font: 600 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; border-radius: 4px;
+         padding: 2px 6px; margin-left: 6px; vertical-align: 1px; color: #fff; }
+  .sys.pf2e { background: #8A5CB8; }
+  .sys.sf2e { background: #3F7FB0; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .grid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .grid3, .grid4, .grid5 { grid-template-columns: 1fr 1fr; } }
+  .panel textarea { width: 100%; min-height: 80px; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--ground);
+                    color: var(--text); font: inherit; font-size: 14px; resize: vertical; box-sizing: border-box; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 4px 2px 9px;
+          margin: 2px 3px 2px 0; font-size: 12.5px; background: var(--surface); }
+  .chip.invented { border-style: dashed; }
+  .chip button { border: 0; background: none; color: var(--text-3); cursor: pointer; font-size: 13px; padding: 0 3px; }
+  .chip button:hover { color: var(--danger); }
+  .tdefs { margin: 4px 0 8px; padding: 0; list-style: none; }
+  .tdefs li { font-size: 12.5px; color: var(--text-2); padding: 3px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .tdefs li:last-child { border-bottom: 0; }
+  .tdefs b { color: var(--text); }
+  .warns { margin: 0; padding: 0; list-style: none; }
+  .warns li { font-size: 13px; padding: 5px 0 5px 22px; position: relative; border-bottom: 1px solid var(--line); color: var(--text-2); overflow-wrap: anywhere; }
+  .warns li:last-child { border-bottom: 0; }
+  .warns li::before { position: absolute; left: 0; top: 5px; }
+  .warns li.block::before { content: "\274C"; }
+  .warns li.warn::before { content: "\26A0\FE0F"; }
+  .warns li.info::before { content: "\2139\FE0F"; }
+  .warns li.ok::before { content: "\2705"; }
+  .warns .src { display: block; font: 500 10.5px var(--mono); color: var(--text-3); letter-spacing: .03em; }
+  .closest { font-size: 12.5px; color: var(--text-2); margin: 6px 0 0; padding-left: 16px; }
+  .closest li { margin: 2px 0; overflow-wrap: anywhere; }
+  .card-prev { font-size: 13px; line-height: 1.45; }
+  .card-prev h3 { font: 600 17px var(--display); margin: 0 0 4px; }
+  .card-prev .traits { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0 6px; }
+  .card-prev .traits span { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; border: 1px solid var(--line-strong);
+                            border-radius: 3px; padding: 1px 5px; }
+  .card-prev p { margin: 0 0 3px; overflow-wrap: anywhere; }
+  .scorebar { position: relative; height: 10px; background: var(--surface-2); border-radius: 3px; margin: 4px 0 2px; }
+  .scorebar .fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; background: var(--accent); }
+  .scorebar .mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-3); }
+  .scorecap { display: flex; justify-content: space-between; font: 500 10.5px var(--mono); color: var(--text-3); }
+  .inline-checks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 8px; }
+  .inline-checks label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--text); }
+  .tiny { font-size: 12px; color: var(--text-3); }
+  .cmd { font: 500 12.5px var(--mono); background: var(--surface-2); border-radius: 6px; padding: 6px 8px; margin: 6px 0 0; overflow-wrap: anywhere; }
+  .coming { opacity: .55; }
+  #editor, .layout > .side { min-width: 0; }
+  #editor select, #editor input { max-width: 100%; }
+</style>
+</head>
+<body>
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="M12 8v8M8.5 11.5h7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 10l-6 1.8-2.3 6.2z"/><path d="m12.6 11.9 5.4 5.6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5 16.5 15h-9z"/><path d="M3.5 7.3 7.5 15M20.5 7.3 16.5 15M12 21.5 7.5 15M12 21.5l4.5-6.5M12 2.5v5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z"/><path d="M8.5 4v13.5M15.5 6.5V20"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c.7-4 3.5-6.5 7-6.5 1.6 0 3 .5 4.2 1.4"/><path d="M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-horns" viewBox="0 0 24 24"><path d="M5 4c0 3 1 4.5 2.5 5.5M19 4c0 3-1 4.5-2.5 5.5"/><path d="M6 13a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0z"/><path d="M9.5 13.5h.01M14.5 13.5h.01M10 17.5h4"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5H20.5V9.5L9.5 20.5 3.5 14.5z"/><path d="M6 12l6 6M3 21l2.5-2.5"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 21h8l-1-4H9z"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.5 10a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v9.5h-17z"/><path d="M3.5 11.5h17M10.5 10h3v4h-3z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M2.5 6 8 4.5v15L2.5 18zM21.5 6 16 4.5v15l5.5-1.5zM8 4.5h8v15H8z"/><path d="M10.5 9h3M10.5 12h3"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M10 11h.01M14 11h.01M10.5 13.8c.9.6 2.1.6 3 0"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.8" r="1.8"/><circle cx="15.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="10.5" r="1.8"/><path d="M8.5 17.5c0-3 2-5.5 4.5-5.5s4 2.2 4 4.5-1.6 3.5-3.5 3.5c-1.4 0-2-.6-3-.6s-2 .6-2 .6"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="15" rx="2" transform="rotate(8 13.5 11)"/><path d="M6.5 6.5 4 7.2l3 13.5 7.3-1.6"/><path d="m13.7 8.7 1 2.6 2.6.4-2 1.8.5 2.7-2.4-1.4-2.4 1.3.6-2.7-2-1.8 2.7-.3z"/></symbol>
+  <symbol id="i-pebble" viewBox="0 0 24 24"><path d="M5 14c0-4.5 3.5-8 8-8 3.5 0 6 2.4 6 6 0 4-3.3 7-7.5 7S5 17.5 5 14z"/><path d="M10 11.5c1-1.5 2.5-2 4-1.6"/></symbol>
+  <symbol id="i-speech" viewBox="0 0 24 24"><path d="M3.5 5h11v8H8l-4.5 3.5z"/><path d="M14.5 9h6v8.5L17 15h-6.5v-2"/><path d="M6.5 8h5M6.5 10.5h3"/></symbol>
+  <symbol id="i-claw" viewBox="0 0 24 24"><path d="M6 20c-1-5 0-10 4-15-.5 4 0 7 2 9"/><path d="M11 20c0-4 1.5-8 5.5-11.5-1 3.5-.8 6 .5 8"/><path d="M15.5 20c.5-2 1.5-3.5 4-5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+  <symbol id="i-reddit" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><circle cx="18.5" cy="5" r="1.5"/><path d="M12 7l1.3-4 5.2 2M9 13h.01M15 13h.01M9.5 16.5c1.5 1 3.5 1 5 0"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+</svg>
+<a class="skip" href="preview/item-builder.html#main">Skip to content</a>
+
+<!-- header -->
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="preview/home.html"><img src="tg-banner-2.png" width="760" height="260" alt="Table Goblin home"></a>
+    <nav class="nav" id="site-nav" aria-label="Site">
+      <a href="preview/wiki.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></svg>Handbook</a>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-guides">Learn<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-guides">
+          <h2>Start here</h2>
+          <a href="preview/wiki.html#start">Getting started</a>
+          <a href="preview/guide-building-a-character.html">Building a character</a>
+          <a href="preview/guide-campaign-rules.html">Campaign rules</a>
+          <a href="preview/guide-plan-an-encounter.html">Plan an encounter</a>
+          <a href="preview/guide-chat-triggers.html">Chat triggers</a>
+          <a href="preview/guide-character-commands.html">More character commands</a>
+          <h2>Reference</h2>
+          <a href="preview/commands.html">Commands</a>
+          <a href="preview/class-commands.html">Class Commands</a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-tools">Tools<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel wide" id="drop-tools">
+          <div>
+            <h2><svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free tools</h2>
+            <a href="preview/gm-screen.html">GM Screen</a>
+            <a href="preview/town-builder.html">Town builder</a>
+            <a href="preview/treasure.html">Treasure planner</a>
+            <a href="preview/token-creator.html">Token creator</a>
+            <a href="preview/creature-tokens.html">Creature tokens</a>
+            <a href="preview/crit-cards.html">Critical cards</a>
+            <a href="preview/pocket-trinkets.html">Pocket trinkets</a>
+            <a href="preview/monster-parts.html">Monster Parts</a>
+            <a href="preview/challenge-builder.html">Challenge builder</a>
+            <a href="preview/translator.html">Translator</a>
+          </div>
+          <div>
+            <h2><svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></svg>Premium tools</h2>
+            <a href="preview/builder.html">Character builder</a>
+            <a href="preview/npc-builder.html">NPC builder</a>
+            <a href="preview/item-builder.html">Item builder</a>
+            <a href="preview/encounter-builder.html">Encounter builder</a>
+            <a href="preview/map-prep.html">Map prep</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-logs">What's new<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-logs">
+          <a href="preview/changelog.html">Bot change log</a>
+          <a href="preview/changelog-foundry.html">VTT module change log</a>
+        </div>
+      </div>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-go btn-sm" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Add Table Goblin to Discord</a>
+      <button class="theme-btn" type="button" aria-label="Switch color theme"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="round-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /header -->
+<main id="main" class="tool-page tp" data-kind="prem">
+<section class="tp-hero"><div class="wrap">
+  <div class="crumbs tp-crumbs"><nav aria-label="Breadcrumb"><a href="preview/home.html#tools">Tools</a><span aria-hidden="true">/</span><span>Premium tools</span></nav>
+    <a class="tp-jump" href="preview/item-builder.html#tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Jump to the tool</a></div>
+  <div class="tp-title"><span class="tp-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5H20.5V9.5L9.5 20.5 3.5 14.5z"/><path d="M6 12l6 6M3 21l2.5-2.5"/></svg></span><div class="tp-name"><span class="tp-kind">GM tool</span><h1>Item builder</h1></div></div>
+  <div class="tp-intro">
+<p class="lede">Make homebrew weapons, armor, shields and equipment for your campaign, and see at once how each one compares with the printed items: die sizes, traits, Armor Class, Hardness, item bonuses and price for its level. The checks are advice, not rules. The rules' tables are labeled as such (sci-fi has no item-building chapter of its own, so its items use "the rules (applies to sci-fi)"), and every comparison worked out from the printed items is marked [derived]. Nothing here is uploaded; your work is kept in this browser until you download the file.</p>
+<p class="prem-soon"><span class="prem-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>Premium coming</span><span>When subscriptions start, <code>/tgm homebrew add</code>, <code>edit</code> and <code>import</code> will need a campaign subscription (free while we test).</span></p>
+        <ol class="steps" data-n="4">
+          <li><strong>Add an item</strong> and pick its system and type. Start from a printed item, or from scratch.</li>
+          <li><strong>Set its stats.</strong> Damage, traits, AC or Hardness, an equipment item's bonuses, level and price.</li>
+          <li><strong>Read the checks</strong> on the right, along with the three closest printed items. Only a broken item or a printed item's name is refused; everything else is your call.</li>
+          <li><strong>Download the file</strong> and run <code>/tgm homebrew import</code> in your campaign with it attached.</li>
+        </ol>
+        <p class="hint">A quick one? <code>/tgm homebrew add</code> makes a simple item in Discord, and this page can copy that command for you. Equipment (worn and held items) can give a bonus to Perception, a skill or Lore, saves, AC or attack rolls -- the kinds a printed item worn or held the same way gives -- and resistance to a damage type, which work while a character has it invested; spell activations are coming.</p>
+  </div>
+</div></section>
+<div class="wrap tp-work" id="tool">
+
+
+      <div class="tool-body">
+        <div class="inline-checks" id="sysChecks" role="group" aria-label="Game systems">
+          <span class="tiny">My campaign uses:</span>
+          <label><input type="checkbox" value="pf2e"> fantasy</label>
+          <label><input type="checkbox" value="sf2e"> sci-fi</label>
+          <span class="tiny" id="sysMsg" role="status"></span>
+        </div>
+        <div class="inline-checks" id="legacyChecks">
+          <label><input type="checkbox" id="legacyOn"> Include legacy (OGL) items</label>
+          <span class="tiny" id="legacyMsg" role="status">Off by default: also start from weapons, armor, shields and worn items printed only in the older books, marked (legacy).</span>
+        </div>
+        <div class="item-tabs" id="tabs"></div>
+        <div class="layout">
+          <div id="editor"></div>
+          <div class="side">
+            <div class="panel">
+              <h2>Preview</h2>
+              <div class="card-prev" id="preview"></div>
+              <h3>Checks</h3>
+              <div id="score"></div>
+              <ul class="warns" id="warns"></ul>
+              <h3>Closest printed items</h3>
+              <ul class="closest" id="closest"></ul>
+              <div class="btns" style="margin-top:10px">
+                <button class="tbtn primary" id="download" type="button">Download file</button>
+                <label class="tbtn" style="margin:0;cursor:pointer">Open a file<input type="file" id="openFile" accept=".json,application/json" hidden></label>
+                <button class="tbtn" id="copyCmd" type="button">Copy command</button>
+              </div>
+              <div class="cmd" id="cmd" hidden></div>
+              <p class="hint" id="fileHint"></p>
+              <div class="error" id="fileError" role="alert"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+</div>
+</main>
+<!-- footer -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="banner-transparent.png" width="1024" height="576" alt="Table Goblin" loading="lazy">
+        <p>Your tabletop RPG table in Discord, for fantasy and sci-fi tabletop RPGs, with site tools to prepare your campaign.</p>
+      </div>
+      <div><h2>Handbook</h2><ul>
+        <li><a href="preview/wiki.html">Handbook</a></li><li><a href="preview/wiki.html#start">Getting started</a></li>
+        <li><a href="preview/commands.html">Commands</a></li><li><a href="preview/class-commands.html">Class Commands</a></li></ul></div>
+      <div><h2>What's new</h2><ul>
+        <li><a href="preview/changelog.html">Bot change log</a></li><li><a href="preview/changelog-foundry.html">VTT module change log</a></li>
+        <li><a href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener">Table Goblin Tools for Foundry</a></li>
+        <li><a href="preview/creature-tokens.html#vtt-module">Creature Tokens for Foundry</a></li></ul></div>
+      <div><h2>Community</h2><ul>
+        <li><a href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Add Table Goblin to Discord</a></li>
+        <li><a href="https://discord.gg/ppUXmVJdTV" target="_blank" rel="noopener">Community server</a></li>
+        <li><a href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">r/TableGoblin</a></li></ul></div>
+    </div>
+    <div class="legal">
+      A reference, not a rules substitute: when in doubt, check the rulebooks.
+      <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+      <a href="preview/legal.html">Legal</a> &middot; <a href="preview/terms.html">Terms of Service</a> &middot; <a href="preview/privacy.html">Privacy Policy</a>
+      <p class="credit">Site layout design suggested by Quilox Ward.</p>
+    </div>
+  </div>
+</footer>
+<!-- /footer -->
+<script src="item-builder-data.js"></script>
+<script src="builder-items.js"></script>
+<script src="legacy-content.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = { pf2e: window.TG_ITEMB, sf2e: window.TG_ITEMB_SF2E || null };
+  var NAMES = { pf2e: window.TG_ITEMS || [], sf2e: window.TG_ITEMS_SF2E || null };
+  var STORE = "tg-item-builder-v1";
+  var DIES = ["d4", "d6", "d8", "d10", "d12"];
+  var SYSLABEL = { pf2e: "Pathfinder 2e", sf2e: "Starfinder 2e" };
+  var HANDS = { "1": "held-in-one-hand", "1+": "held-in-one-plus-hands", "2": "held-in-two-hands" };
+  var RARITIES = ["common", "uncommon", "rare", "unique"];
+  var NAME_MAX = 60, LEVEL_MAX = 25;
+  var USAGES = { "worn": "Worn", "wornamulet": "Worn: amulet", "wornanklets": "Worn: anklets", "wornarmbands": "Worn: armbands", "wornbelt": "Worn: belt",
+                 "wornbracers": "Worn: bracers", "worncirclet": "Worn: circlet", "worncloak": "Worn: cloak", "wornclothing": "Worn: clothing",
+                 "worncollar": "Worn: collar", "worneyepiece": "Worn: eyepiece", "worngarment": "Worn: garment", "worngloves": "Worn: gloves",
+                 "wornheadwear": "Worn: headwear", "wornmask": "Worn: mask", "wornnecklace": "Worn: necklace", "wornring": "Worn: ring",
+                 "wornshoes": "Worn: shoes", "tattooed-on-the-body": "Tattooed on the body", "held-in-one-hand": "Held in one hand",
+                 "held-in-two-hands": "Held in two hands" };
+  var BONUS_MAX = 4, RESIST_MAX = 30;
+  // D1512: a bonus to Perception, a skill or Lore, a save, AC or attack rolls; its type; what printed items of the slot give
+  var SAVE_SELS = ["saving-throw", "fortitude", "reflex", "will"], ATK_SELS = ["attack-roll", "strike-attack-roll", "spell-attack-roll"];
+  var BTYPES = ["item", "circumstance", "status", "untyped"], KINDS = ["perception", "skill", "save", "ac", "attack"];
+  var KIND_TEXT = { perception: "Perception", skill: "a skill", save: "saving throws", ac: "AC", attack: "attack rolls" };
+  var KIND_PLURAL = { perception: "Perception", skill: "skills", save: "saves", ac: "AC", attack: "attack rolls" };
+  var STAT_LABELS = { perception: "Perception", ac: "AC", "saving-throw": "all saves", "attack-roll": "attack rolls", "strike-attack-roll": "Strike attack rolls", "spell-attack-roll": "spell attack rolls" };
+  var STACKING = {
+    ac: "An item bonus to AC: armor's own AC bonus and its potency rune are item bonuses to AC too, and item bonuses don't stack -- a wearer in armor gets only the higher one (this item helps only someone whose armor gives less).",
+    save: "An item bonus to saves: resilient runes on armor give item bonuses to saves too, and item bonuses don't stack -- only the higher one counts.",
+    attack: "An item bonus to attack rolls: a weapon's potency rune (and handwraps) give item bonuses to attack rolls too, and item bonuses don't stack -- only the higher one counts." };
+  function statLabel(sel) { return STAT_LABELS[sel] || String(sel).split("-").map(cap).join(" "); }
+  function bonusKind(sel) {
+    if (sel === "perception") return "perception";
+    if (SAVE_SELS.indexOf(sel) >= 0) return "save";
+    if (sel === "ac") return "ac";
+    if (ATK_SELS.indexOf(sel) >= 0 || sel === "attack" || sel === "impulse-attack-roll") return "attack";
+    return "skill";
+  }
+  function statOptions(sys) { return ["ac", "saving-throw", "fortitude", "reflex", "will", "attack-roll", "strike-attack-roll", "spell-attack-roll"].concat(D(sys).bonusSelectors || [], ["lore"]); }
+  function effSel(e) { if (e.sel !== "lore") return e.sel; var l = slugTrait(e.lore || "").replace(/-lore$/, ""); return l ? l + "-lore" : ""; }
+  function selOk(sys, sel) { return (D(sys).bonusSelectors || []).indexOf(sel) >= 0 || SAVE_SELS.indexOf(sel) >= 0 || sel === "ac" || ATK_SELS.indexOf(sel) >= 0 || /^[a-z][a-z0-9]*(-[a-z0-9]+)*-lore$/.test(sel); }
+  function usageLabel(u) { return (USAGES[u] || u || "worn").toLowerCase().replace(": ", " "); }
+  function usagePlural(u) { var l = usageLabel(u); if (l === "worn") return "worn items"; if (/^(held|tattooed)/.test(l)) return "items " + l; return /s$/.test(l) ? l : l + "s"; }
+  function slotComp(it) {
+    var d = D(it.system), own = (d.slotBonuses || {})[it.usage] || {};
+    if (Object.keys(own).length || it.system === "pf2e") return { comp: own, fb: false };
+    return { comp: (d.slotFallback || {})[it.usage] || {}, fb: true };
+  }
+  function slotAllows(comp) {
+    var parts = KINDS.filter(function (k) { return comp[k]; }).map(function (k) { return KIND_PLURAL[k] + " (" + BTYPES.filter(function (t) { return comp[k][t]; }).join(", ") + ")"; });
+    if (!parts.length) return "no bonuses at all";
+    return parts.length === 1 ? parts[0] : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function step(die) { return DIES.indexOf(die); }
+  function slugTrait(t) { return String(t || "").trim().toLowerCase().replace(/\s*ft\.?$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+  function loadScript(src) { return new Promise(function (ok, fail) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }); }
+
+  // ---------- state ----------
+  function blank(kind, system) {
+    var it = { kind: kind, system: system, name: "", level: 0, price: 0, coin: system === "sf2e" ? "credits" : "gp", bulk: kind === "armor" ? "1" : "L",
+               rarity: "common", traits: [], description: "" };
+    if (kind === "weapon") { it.category = "martial"; it.group = ""; it.hands = "1"; it.range = 0; it.die = "d6"; it.dtype = "slashing"; it.reload = ""; }
+    if (kind === "armor") { it.category = "light"; it.group = ""; it.ac = 1; it.dex = "4"; it.check = -1; it.speed = 0; it.strength = "0"; }
+    if (kind === "shield") { it.ac = 2; it.hardness = 5; it.hp = 20; it.speed = 0; }
+    if (kind === "equipment") { it.usage = "worn"; it.effects = [{ sel: "athletics", value: 1, type: "item" }]; it.resist = []; it.level = 3; }
+    return it;
+  }
+  var state = { systems: ["pf2e"], items: [blank("weapon", "pf2e")], current: 0, party: "" };
+  try { var saved = JSON.parse(localStorage.getItem(STORE) || "null"); if (saved && saved.items && saved.items.length) state = saved; } catch (e) { /* a private window */ }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage blocked */ } }
+  function item() { return state.items[Math.min(state.current, state.items.length - 1)]; }
+  function D(sys) { return DATA[sys] || DATA.pf2e; }
+
+  // ---------- legacy (OGL) items (owner 2026-12-01) ----------
+  // item-builder-data-legacy(-sf2e).js loads only when the tick is on: its rows are extra "Start from a printed ..." choices, marked
+  // (legacy); the comparisons and the bucket statistics stay the ORC items'. builder-items-legacy.js adds their names to the printed-name check.
+  var legacyOn = TGLegacy.on("items"), NOLEG = { weapons: [], armor: [], shields: [], equipment: [] };
+  function LD(sys) { return (legacyOn && window[sys === "sf2e" ? "TG_ITEMB_LEGACY_SF2E" : "TG_ITEMB_LEGACY"]) || NOLEG; }
+  function ensureLegacy() {
+    if (!legacyOn) return Promise.resolve();
+    var need = [["builder-items-legacy.js", "TG_ITEMS_LEGACY"], ["item-builder-data-legacy.js", "TG_ITEMB_LEGACY"]];
+    if (state.systems.indexOf("sf2e") >= 0) need.push(["item-builder-data-legacy-sf2e.js", "TG_ITEMB_LEGACY_SF2E"]);
+    if (need.every(function (f) { return !!window[f[1]]; })) return Promise.resolve();
+    $("legacyMsg").textContent = "Loading the legacy items…";
+    return Promise.all(need.map(function (f) { return new Promise(function (ok) { TGLegacy.load(f[0], f[1], ok); }); })).then(function (got) {
+      if (got.some(function (x) { return !x; })) { legacyOn = false; $("legacyOn").checked = false; $("legacyMsg").textContent = "Couldn't load the legacy items. Check your connection and try again."; }
+      else $("legacyMsg").textContent = "Legacy weapons, armor, shields and worn items added to Start from a printed item, marked (legacy).";
+    });
+  }
+
+  // ---------- game systems ----------
+  function sfReady() { return !!(window.TG_ITEMB_SF2E && window.TG_ITEMS_SF2E); }
+  function ensureSystem(sys) {
+    if (sys !== "sf2e" || sfReady()) { DATA.sf2e = window.TG_ITEMB_SF2E || null; NAMES.sf2e = window.TG_ITEMS_SF2E || null; return Promise.resolve(); }
+    $("sysMsg").textContent = "Loading the Starfinder 2e items…";
+    return Promise.all([loadScript("item-builder-data-sf2e.js"), loadScript("builder-items-sf2e.js")]).then(function () {
+      DATA.sf2e = window.TG_ITEMB_SF2E; NAMES.sf2e = window.TG_ITEMS_SF2E; $("sysMsg").textContent = "";
+    }, function () { $("sysMsg").textContent = "Couldn't load the Starfinder 2e items. Check your connection and try again."; throw new Error("sf2e"); });
+  }
+  function setSystems(list) {
+    state.systems = list.length ? list : ["pf2e"];
+    var boxes = document.querySelectorAll("#sysChecks input");
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = state.systems.indexOf(boxes[i].value) >= 0;
+    save();
+    if (state.systems.indexOf("sf2e") >= 0) ensureSystem("sf2e").then(ensureLegacy).then(render, function () {
+      state.systems = state.systems.filter(function (s) { return s !== "sf2e"; }); if (!state.systems.length) state.systems = ["pf2e"]; render();
+    });
+    else render();
+  }
+
+  // ---------- traits ----------
+  function family(kind, sys, slug) {
+    var m = /^([a-z][a-z-]*?)-(d\d+|\d+(?:-ft)?|[a-z]{1,2}|[a-z]+-[a-z]+)$/.exec(slug);
+    var fams = (D(sys).families || {})[kind] || [];
+    return m && fams.indexOf(m[1]) >= 0 ? m[1] : slug;
+  }
+  function known(kind, sys, slug) {
+    var defs = (D(sys).traits || {})[kind] || {};
+    if (defs[slug]) return true;
+    var fam = family(kind, sys, slug), fams = (D(sys).families || {})[kind] || [];
+    return fam !== slug && fams.indexOf(fam) >= 0;
+  }
+  function traitDef(kind, sys, slug) {
+    var defs = (D(sys).traits || {})[kind] || {};
+    if (defs[slug]) return defs[slug];
+    var fam = family(kind, sys, slug);
+    for (var k in defs) if (family(kind, sys, k) === fam && defs[k][1]) return [slug.replace(/-/g, " "), defs[k][1]];
+    return null;
+  }
+  function isTag(sys, slug) { return (D(sys).tags || []).indexOf(slug) >= 0; }
+  function mechanical(it) { return it.traits.filter(function (t) { return known(it.kind, it.system, t) && !isTag(it.system, t); }); }
+
+  // ---------- the document (the file the bot imports) ----------
+  function pricePurse(it) {
+    var n = Math.max(0, Math.floor(+it.price || 0));
+    if (!n) return {};
+    if (it.coin === "credits") return { sp: n };
+    var o = {}; o[it.coin] = n; return o;
+  }
+  function priceCp(it) { var p = pricePurse(it); return (p.pp || 0) * 1000 + (p.gp || 0) * 100 + (p.sp || 0) * 10 + (p.cp || 0); }
+  function bulkValue(it) { return it.bulk === "L" ? 0.1 : (it.bulk === "-" ? 0 : +it.bulk || 0); }
+  function doc(it) {
+    var knownT = it.traits.filter(function (t) { return known(it.kind, it.system, t); });
+    var other = it.traits.filter(function (t) { return !known(it.kind, it.system, t); });
+    var s = { level: { value: +it.level || 0 }, price: { value: pricePurse(it) }, bulk: { value: bulkValue(it) },
+              traits: { rarity: it.rarity, value: knownT, otherTags: other },
+              description: { value: it.description.split(/\n+/).filter(function (p) { return p.trim(); }).map(function (p) { return "<p>" + esc(p.trim()) + "</p>"; }).join("") },
+              publication: { title: "Homebrew", license: "user-supplied", remaster: true, authors: "" }, rules: [], baseItem: null };
+    if (it.kind === "weapon") {
+      s.category = it.category; s.group = it.group || null; s.damage = { dice: 1, die: it.die, damageType: it.dtype };
+      s.usage = { value: HANDS[it.hands] || HANDS["1"] }; s.range = +it.range > 0 ? +it.range : null; s.reload = { value: +it.range > 0 ? (it.reload || null) : null };
+    } else if (it.kind === "armor") {
+      s.category = it.category; s.group = it.group || null; s.acBonus = +it.ac || 0; s.dexCap = it.dex === "" || it.dex === "-" ? null : +it.dex;
+      s.checkPenalty = +it.check || 0; s.speedPenalty = +it.speed || 0; s.strength = it.strength === "" || it.strength === "-" ? null : +it.strength;
+      s.usage = { value: "wornarmor" };
+    } else if (it.kind === "equipment") {
+      var best = bonuses(it);
+      s.usage = { value: it.usage || "worn" };
+      var rs = resists(it);
+      s.rules = Object.keys(best).sort().map(function (k) { var p = k.split("|"); return { key: "FlatModifier", selector: p[0], type: p[1], value: best[k] }; })
+        .concat(Object.keys(rs).sort().map(function (k) { return { key: "Resistance", type: k, value: rs[k] }; }));
+      if (s.rules.length && s.traits.value.indexOf("invested") < 0) { s.traits.value.push("invested"); s.traits.otherTags = s.traits.otherTags.filter(function (t) { return t !== "invested"; }); }
+    } else {
+      var hp = Math.max(0, +it.hp || 0);
+      s.acBonus = +it.ac || 0; s.hardness = +it.hardness || 0; s.hp = { max: hp, value: hp, brokenThreshold: Math.floor(hp / 2) }; s.speedPenalty = +it.speed || 0;
+      s.usage = { value: "held-in-one-hand" };
+    }
+    return { name: it.name.trim(), type: it.kind, system: s };
+  }
+
+  // the highest bonus per statistic and type ("athletics|item": 1; bonuses of one type don't stack): Perception, a skill or Lore, a save, AC, attacks
+  function bonuses(it) {
+    var out = {};
+    (it.effects || []).forEach(function (e) {
+      var v = Math.floor(+e.value || 0), sel = effSel(e), t = BTYPES.indexOf(e.type) >= 0 ? e.type : "item", k = sel + "|" + t;
+      if (selOk(it.system, sel) && v >= 1 && v <= BONUS_MAX) out[k] = Math.max(out[k] || 0, v);
+    });
+    return out;
+  }
+  function itemBonuses(it) { var bb = bonuses(it), out = {}; Object.keys(bb).forEach(function (k) { var p = k.split("|"); if (p[1] === "item") out[p[0]] = bb[k]; }); return out; }
+  function resists(it) {
+    var out = {}, types = D(it.system).damageTypes || [];
+    (it.resist || []).forEach(function (e) { var v = Math.floor(+e.value || 0); if (types.indexOf(e.type) >= 0 && v >= 1 && v <= RESIST_MAX) out[e.type] = Math.max(out[e.type] || 0, v); });
+    return out;
+  }
+  function usageGroup(u) { return String(u || "").indexOf("held") === 0 ? "held" : "worn"; }
+
+  // ---------- the checks (the bot's item_balance.py, run here as advice; the bot's copy decides) ----------
+  function guide(sys) { return D(sys).label || "GM Core"; }
+  function printedName(name) {
+    var low = String(name || "").trim().toLowerCase();
+    if (!low) return null;
+    var lists = [NAMES.pf2e, NAMES.sf2e, window.TG_ITEMS_LEGACY];
+    for (var l = 0; l < lists.length; l++) for (var i = 0; lists[l] && i < lists[l].length; i++) if (String(lists[l][i][0]).toLowerCase() === low) return lists[l][i][0];
+    return null;
+  }
+  function bucketOf(it) { return (+it.range > 0 ? "ranged" : "melee") + "-" + it.category + "-" + (it.hands === "2" ? 2 : 1) + "h"; }
+  function score(it) { return Math.max(0, step(it.die)) + mechanical(it).length; }
+  function checks(it) {
+    var out = [], d = D(it.system), T = d.tables, g = guide(it.system), lvl = +it.level || 0;
+    function add(level, code, text, src) { out.push({ level: level, code: code, text: text, src: src }); }
+    // broken: refused by the bot
+    var name = it.name.trim();
+    if (!name) add("block", "B1", "The item needs a name.", "broken");
+    else if (name.length > NAME_MAX) add("block", "B1", "The name is longer than " + NAME_MAX + " characters.", "broken");
+    var hit = printedName(name);
+    if (hit) add("block", "X1", hit + " is a printed item's name; give the homebrew item its own.", "collision");
+    if (!(lvl >= 0 && lvl <= LEVEL_MAX && Math.floor(lvl) === lvl)) add("block", "B3", "Item level is 0 to " + LEVEL_MAX + ".", "broken");
+    if (it.description.length > 4000) add("block", "B7", "The description is longer than 4,000 characters.", "broken");
+    var invented = it.traits.filter(function (t) { return !known(it.kind, it.system, t); });
+    if (invented.length) add("info", "W7", "GM-invented trait" + (invented.length > 1 ? "s " : " ") + invented.join(", ") + ": shown on the item, display only (no rules attached).", "owner ruling");
+    var closest = [];
+    if (it.kind === "weapon") {
+      var b = bucketOf(it), st = d.buckets[b], ma = d.buckets[b.replace(it.category, "martial")], melee = !(+it.range > 0), hands = it.hands === "2" ? 2 : 1;
+      var where = (melee ? "melee " : "ranged ") + it.category + " " + hands + "-handed", sc = score(it);
+      if (st) {
+        var ceiling = st.die;
+        if (it.category === "advanced" && ma && step(ma.die) > step(ceiling)) ceiling = ma.die;
+        if (step(it.die) > step(ceiling)) add("warn", "W1", "A " + it.die + " is bigger than any printed " + where + " weapon's die (largest " + ceiling + ").", "[derived]");
+        var top = st.max;
+        if (it.category === "advanced" && ma) top = Math.max(top, ma.max + 1);
+        if (sc > top) add("warn", "W2", "Score " + sc + " (die steps + mechanical traits) is above every printed " + where + " weapon (highest " + st.max + (it.category === "advanced" ? "; advanced may go one over martial" : "") + ").", "[derived]");
+        else if (sc > st.p90) add("info", "W3", "Score " + sc + " is in the top tenth of printed " + where + " weapons (90th percentile " + st.p90 + ", median " + st.median + ").", "[derived]");
+      }
+      if (melee && hands === 1 && step(it.die) >= step("d10")) add("warn", "W4", "No printed one-handed melee weapon has a d10 or d12 die.", "[derived]");
+      it.traits.forEach(function (t) {
+        var m = /^two-hand-(d\d+)$/.exec(t);
+        if (m) { var diff = step(m[1]) - step(it.die); if (!(diff > 0 && diff <= 2)) add("warn", "W4", "Two-hand " + m[1] + ": printed weapons go up one or two die sizes from their " + it.die + ".", "[derived]"); }
+        m = /^(deadly|fatal)-(d\d+)$/.exec(t);
+        if (m && step(m[2]) < step(it.die)) add("warn", "W5", cap(m[1]) + " " + m[2] + " is smaller than the weapon's own " + it.die + " (the trait does nothing useful).", "Player Core (trait rules)");
+        if (m && m[1] === "fatal" && step(it.die) >= step("d10")) add("warn", "W5", "Fatal on a " + it.die + " weapon: printed fatal weapons start at d4-d8.", "[derived]");
+      });
+      if (it.system === "sf2e") { var at = it.traits.filter(function (t) { return t === "analog" || t === "tech"; }); if (at.length !== 1) add("warn", "W6", "A Starfinder weapon is either analog or tech (exactly one).", "Player Core (SF2e)"); }
+      var pool = d.weapons.filter(function (w) { return w[11] === b; });
+      if (lvl === 0 && pool.length) {
+        var near = pool.slice().sort(function (x, y) { return Math.abs(x[10] - sc) - Math.abs(y[10] - sc); })[0];
+        if (near[9] && priceCp(it) > 2 * near[9]) add("info", "W8", "Priced over twice the nearest printed weapon (" + near[0] + ").", "[derived]");
+      }
+      closest = (pool.length ? pool : d.weapons).slice().sort(function (x, y) {
+        return (Math.abs(x[10] - sc) + Math.abs(step(x[4]) - step(it.die))) - (Math.abs(y[10] - sc) + Math.abs(step(y[4]) - step(it.die))) || (x[0] < y[0] ? -1 : 1);
+      }).slice(0, 3).map(function (w) { return w[0] + " (" + w[4] + " " + w[5] + "; " + (w[8].join(", ") || "no traits") + ")"; });
+      out.score = { score: sc, stats: st };
+    } else if (it.kind === "armor") {
+      var ac = +it.ac || 0, dex = it.dex === "" || it.dex === "-" ? null : +it.dex, total = T.armor_totals[it.category] || 5;
+      if (ac + (dex == null ? 5 : dex) > total) add("warn", "A1", "AC +" + ac + " with Dex cap " + (dex == null ? "none" : dex) + " is over the " + total + " every printed " + it.category + " armor totals.", "[derived]");
+      var mild = T.armor_mildest[it.category];
+      if (mild) {
+        var softer = [];
+        if ((+it.check || 0) > mild.check) softer.push("check penalty " + (+it.check || 0) + " (printed " + mild.check + ")");
+        if ((+it.speed || 0) > mild.speed) softer.push("Speed penalty " + (+it.speed || 0) + " (printed " + mild.speed + ")");
+        if (it.strength !== "" && it.strength !== "-" && +it.strength < mild.strength) softer.push("Strength " + it.strength + " (printed " + mild.strength + ")");
+        if (softer.length) add("warn", "A2", "Milder than every printed " + it.category + " armor: " + softer.join(", ") + ".", "[derived]");
+      }
+      var need = +T.bonus_min_level.ac["1"];
+      if (ac > total && lvl < need) add("warn", "A3", "An AC bonus above the category's printed total acts like an item bonus to AC: " + g + " puts a permanent +1 at level " + need + " or higher.", g);
+      var apool = d.armor.filter(function (a) { return a[1] === it.category; });
+      closest = (apool.length ? apool : d.armor).slice().sort(function (x, y) {
+        function dist(a) { return Math.abs(a[2] - ac) + Math.abs((a[3] == null ? 5 : a[3]) - (dex == null ? 5 : dex)); }
+        return dist(x) - dist(y) || (x[0] < y[0] ? -1 : 1);
+      }).slice(0, 3).map(function (a) { return a[0] + " (AC +" + a[2] + ", Dex cap " + (a[3] == null ? "-" : a[3]) + ", check " + a[4] + ", Speed " + a[5] + ", Str " + (a[6] == null ? "-" : a[6]) + ")"; });
+    } else if (it.kind === "equipment") {
+      var typed = bonuses(it), bb = itemBonuses(it), sels = Object.keys(bb).sort(), es = d.equipmentStats || { bonus: {}, skillsMax: 0 };
+      (it.effects || []).forEach(function (e) { var v = +e.value || 0; if (v < 1 || v > BONUS_MAX) add("block", "B24", "A bonus is +1 to +" + BONUS_MAX + ".", "broken");
+        if (e.sel === "lore" && !effSel(e)) add("block", "B24", "Name the Lore (e.g. Sailing).", "broken"); });
+      var sc0 = slotComp(it), comp = sc0.comp, where = "printed " + usagePlural(it.usage) + (sc0.fb ? " (Pathfinder's: Starfinder prints none with a bonus there)" : ""), seenK = {};
+      Object.keys(typed).forEach(function (k) {
+        var p = k.split("|"), kind = bonusKind(p[0]), key2 = kind + "|" + p[1];
+        if (seenK[key2]) return; seenK[key2] = 1;
+        if (!comp[kind]) add("block", "B26", "A " + usageLabel(it.usage) + " item can't give a bonus to " + KIND_TEXT[kind] + ": no " + where + " do. They give " + slotAllows(comp) + ".", "printed comparables");
+        else if (p[1] !== "item" && !comp[kind][p[1]]) add("block", "B27", "A " + p[1] + " bonus to " + KIND_TEXT[kind] + " on a " + usageLabel(it.usage) + " item: " + where + " give that only as " + BTYPES.filter(function (t) { return comp[kind][t]; }).join(" or ") + " bonuses (an item bonus is always allowed).", "printed comparables");
+      });
+      Object.keys(typed).sort().forEach(function (k) {
+        var p = k.split("|"), sel = p[0], bt = p[1], kind = bonusKind(sel), v = typed[k];
+        var row = T.bonus_min_level[kind === "save" ? "saves" : kind], need = row[String(v)], code = (kind === "perception" || kind === "skill") ? "E1" : "E2";
+        var what = "+" + v + " " + bt + " bonus to " + statLabel(sel);
+        if (need == null) add("warn", code, "A " + what + ": " + g + "'s table of permanent item bonuses stops at +3 (level " + row["3"] + "); a +4 is above anything printed (the GM may balance it with a drawback).", g);
+        else if (lvl < +need) add("warn", code, "A " + what + " at level " + lvl + ": " + g + " puts a permanent +" + v + " to " + KIND_TEXT[kind] + " at level " + need + " or higher.", g);
+        var rows = []; Object.keys(comp[kind] || {}).forEach(function (t) { rows = rows.concat(comp[kind][t]); });
+        if (!rows.length) return;
+        var upto = rows.filter(function (r) { return r[0] <= lvl; });
+        if (!upto.length) {
+          var first = rows.slice().sort(function (x, y) { return x[0] - y[0] || y[1] - x[1]; })[0];
+          add("warn", "E2", "A " + what + " at level " + lvl + ": printed " + usagePlural(it.usage) + " give " + KIND_TEXT[kind] + " a bonus from level " + first[0] + " (" + first[3] + ", +" + first[1] + ").", "[derived]");
+        } else {
+          var top = upto.slice().sort(function (x, y) { return y[1] - x[1] || x[0] - y[0]; })[0];
+          if (v > top[1]) add("warn", "E2", "A " + what + " at level " + lvl + ": printed " + usagePlural(it.usage) + " give at most +" + top[1] + " to " + KIND_TEXT[kind] + " by this level (" + top[3] + ", level " + top[0] + ").", "[derived]");
+        }
+        if (rows.every(function (r) { return r[2]; })) add("info", "E2", "Every " + usagePlural(it.usage) + " bonus to " + KIND_TEXT[kind] + " is conditional (e.g. " + rows[0][3] + "); this one always works.", "[derived]");
+      });
+      ["ac", "attack", "save"].forEach(function (kind) { if (sels.some(function (k) { return bonusKind(k) === kind; })) add("warn", "E9", STACKING[kind], "Player Core / GM Core (item bonuses don't stack)"); });
+      var rr = resists(it), rtypes = Object.keys(rr).sort(), rrows = (T.resistance_benchmark || { rows: [[0, 3]] }).rows;
+      (it.resist || []).forEach(function (e) { var v = +e.value || 0; if (v < 1 || v > RESIST_MAX) add("block", "B25", "A resistance is 1 to " + RESIST_MAX + ".", "broken"); });
+      var most = Math.max.apply(null, rrows.filter(function (r) { return r[0] <= lvl; }).map(function (r) { return r[1]; }));
+      rtypes.forEach(function (k) {
+        if (rr[k] > most) {
+          var nxt = rrows.filter(function (r) { return r[1] >= rr[k]; })[0];
+          add("warn", "E3", "Resistance " + rr[k] + " to " + k + " at level " + lvl + ": printed permanent items give at most " + most + " at this level" + (nxt ? " (the energy-resistant runes: 5 at level 8, 10 at 12; " + rr[k] + " from about level " + nxt[0] + ")" : " (15 from level 17 is the most)") + ".", "[derived]");
+        }
+      });
+      if (rtypes.length > 1) add("info", "E3", "Resistance to " + rtypes.length + " damage types: most printed items resist one.", "[derived]");
+      if (Object.keys(typed).length || rtypes.length) add("info", "E8", "Invested: its effects work while a character has the item invested (as with printed items).", "Player Core (investing)");
+      var skills = sels.filter(function (k) { return bonusKind(k) === "skill"; }), sk = sels.filter(function (k) { return bonusKind(k) === "skill" || k === "perception"; });
+      if (skills.length > Math.max(1, es.skillsMax)) add("info", "E1", "Item bonuses to " + skills.length + " skills: no printed item boosts more than " + es.skillsMax + ".", "[derived]");
+      if (sk.length) {
+        var topv = Math.max.apply(null, sk.map(function (k) { return bb[k]; })), stt = es.bonus[String(topv)];
+        if (stt && lvl < stt.min) add("info", "E1", "No printed worn or held item gives a +" + topv + " item bonus below level " + stt.min + " (median level " + stt.median + ").", "[derived]");
+        if (bb.perception) add("info", "E1", g + ": a Perception bonus is worth more than a skill bonus of the same size.", g);
+      }
+      var grp = usageGroup(it.usage), top0 = sels.length ? Math.max.apply(null, sels.map(function (k) { return bb[k]; })) : 0;
+      closest = (d.equipment || []).slice().sort(function (x, y) {
+        function key(r) {
+          var ks = Object.keys(r[4]), shared = ks.filter(function (k) { return bb[k]; }).length + Object.keys(r[5]).filter(function (k) { return rr[k]; }).length, rtop = ks.length ? Math.max.apply(null, ks.map(function (k) { return r[4][k]; })) : 0;
+          return [r[2] !== it.usage ? 1 : 0, usageGroup(r[2]) !== grp ? 1 : 0, Math.abs(r[1] - lvl), -shared, Math.abs(rtop - top0)];
+        }
+        var a = key(x), b2 = key(y);
+        for (var i = 0; i < a.length; i++) if (a[i] !== b2[i]) return a[i] - b2[i];
+        return x[0] < y[0] ? -1 : 1;
+      }).slice(0, 3).map(function (r) {
+        var bits = Object.keys(r[4]).sort().map(function (k) { return "+" + r[4][k] + " " + statLabel(k); }).concat(Object.keys(r[5]).sort().map(function (k) { return "resist " + k + " " + r[5][k]; }));
+        return r[0] + " (level " + r[1] + ", " + (USAGES[r[2]] || r[2] || "other").toLowerCase() + "; " + bits.join(", ") + ")";
+      });
+    } else {
+      var sac = +it.ac || 0, hard = +it.hardness || 0, hp = +it.hp || 0;
+      if (hard < 1) add("block", "B17", "A shield's Hardness is at least 1.", "broken");
+      if (hp < 1) add("block", "B18", "A shield's Hit Points are at least 1.", "broken");
+      var sturdy = T.sturdy_shields.rows.filter(function (r) { return r[0] <= lvl; });
+      if (sturdy.length) {
+        var c = sturdy[sturdy.length - 1];
+        if (hard > c[1] || hp > c[2]) add("warn", "S1", "Hardness " + hard + " / HP " + hp + " is above the sturdy shield of level " + c[0] + " (Hardness " + c[1] + ", HP " + c[2] + "), " + g + "'s ceiling for a shield at level " + lvl + ".", g);
+      } else {
+        var base = d.shields.filter(function (s) { return s[1] <= 3 && s[2] === sac && !s[6]; });
+        var th = base.length ? Math.max.apply(null, base.map(function (s) { return s[3]; })) : 5, thp = base.length ? Math.max.apply(null, base.map(function (s) { return s[4]; })) : 24;
+        if (hard > th || hp > thp) add("warn", "S1", "Hardness " + hard + " / HP " + hp + " is above every printed AC +" + sac + " shield of level 3 or lower (Hardness " + th + ", HP " + thp + ").", "[derived]");
+      }
+      if (sac >= 3 && !it.traits.some(function (t) { return t.indexOf("hefty") === 0; })) add("warn", "S2", "AC +3 or more: printed shields need the hefty trait for that.", "[derived]");
+      add("info", "S3", "Broken Threshold set to half its HP (" + Math.floor(hp / 2) + ").", "Player Core (shield rules)");
+      closest = d.shields.slice().sort(function (x, y) {
+        return Math.abs(x[1] - lvl) - Math.abs(y[1] - lvl) || Math.abs(x[2] - sac) - Math.abs(y[2] - sac) || Math.abs(x[3] - hard) - Math.abs(y[3] - hard) || (x[0] < y[0] ? -1 : 1);
+      }).slice(0, 3).map(function (s) { return s[0] + " (level " + s[1] + ", AC +" + s[2] + ", Hardness " + s[3] + ", HP " + s[4] + ")"; });
+    }
+    if (lvl >= 1) {
+      var band = T.permanent_price_gp[String(Math.min(lvl, 20))], gp = priceCp(it) / 100;
+      if (band && !(gp >= band[0] && gp <= band[1])) {
+        var sf = it.system === "sf2e";
+        add("warn", "P1", "Price " + (sf ? Math.round(gp * 10).toLocaleString() + " credits" : gp + " gp") + " is outside " + (sf ? (band[0] * 10).toLocaleString() + "-" + (band[1] * 10).toLocaleString() + " credits" : band[0].toLocaleString() + "-" + band[1].toLocaleString() + " gp") + " for a level " + lvl + " permanent item.", g);
+      }
+    }
+    if (state.party !== "" && lvl > +state.party + T.party_level_margin) add("info", "P2", "Level " + lvl + " is more than " + T.party_level_margin + " above the party (level " + state.party + ").", g);
+    out.closest = closest;
+    return out;
+  }
+
+  // ---------- rendering ----------
+  function opts(list, value, labels) { return list.map(function (v) { return '<option value="' + esc(v) + '"' + (String(v) === String(value) ? " selected" : "") + ">" + esc(labels ? labels(v) : v) + "</option>"; }).join(""); }
+  function renderTabs() {
+    var html = state.items.map(function (it, i) {
+      return '<button class="pill" type="button" data-tab="' + i + '" aria-pressed="' + (i === state.current) + '">' + esc(it.name || "(unnamed)") + '<span class="sys ' + it.system + '">' + (it.system === "sf2e" ? "SF2e" : "PF2e") + "</span></button>";
+    }).join("");
+    html += '<button class="tbtn" type="button" data-addkind="weapon">+ Weapon</button><button class="tbtn" type="button" data-addkind="armor">+ Armor</button>'
+          + '<button class="tbtn" type="button" data-addkind="shield">+ Shield</button><button class="tbtn" type="button" data-addkind="equipment">+ Equipment</button>';
+    if (state.items.length > 1) html += '<button class="tbtn" type="button" id="delItem">Remove this item</button>';
+    $("tabs").innerHTML = html;
+  }
+  function baseOptions(it) {
+    var key = it.kind === "weapon" ? "weapons" : it.kind === "armor" ? "armor" : it.kind === "equipment" ? "equipment" : "shields";
+    var list = D(it.system)[key] || [], legacy = LD(it.system)[key] || [];
+    return '<option value="">Start from scratch</option>' + list.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0]) + "</option>"; }).join("")
+      + (legacy.length ? '<optgroup label="Legacy (OGL)">' + legacy.map(function (r, i) { return '<option value="L' + i + '">' + esc(r[0]) + TGLegacy.TAG + "</option>"; }).join("") + "</optgroup>" : "");
+  }
+  function renderEditor() {
+    var it = item(), d = D(it.system), sysBtns = ["pf2e", "sf2e"].map(function (s) {
+      var on = state.systems.indexOf(s) >= 0;
+      return '<button type="button" data-sys="' + s + '" aria-pressed="' + (it.system === s) + '"' + (on ? "" : " disabled") + ">" + SYSLABEL[s] + "</button>";
+    }).join("");
+    var h = '<div class="panel"><h2><span class="num">1</span> ' + cap(it.kind) + '<span class="sys ' + it.system + '">' + SYSLABEL[it.system] + "</span></h2>"
+      + '<div class="seg" role="group" aria-label="System">' + sysBtns + "</div>"
+      + '<label>Start from a printed ' + it.kind + '<select data-base>' + baseOptions(it) + "</select></label>"
+      + '<label>Name<input type="text" data-f="name" maxlength="60" value="' + esc(it.name) + '"></label>'
+      + '<div class="grid3"><label>Level<input type="number" min="0" max="25" data-f="level" value="' + esc(it.level) + '"></label>'
+      + '<label>Price<input type="number" min="0" data-f="price" value="' + esc(it.price) + '"></label>'
+      + '<label>Coin<select data-f="coin">' + (it.system === "sf2e" ? opts(["credits"], it.coin) : opts(["gp", "sp", "cp", "pp"], it.coin)) + "</select></label></div>"
+      + '<div class="grid2"><label>Bulk<select data-f="bulk">' + opts(["-", "L", "1", "2", "3", "4", "5", "6"], it.bulk) + "</select></label>"
+      + '<label>Rarity<select data-f="rarity">' + opts(RARITIES, it.rarity, cap) + "</select></label></div></div>";
+    h += '<div class="panel"><h2><span class="num">2</span> Stats</h2>';
+    if (it.kind === "weapon") {
+      h += '<div class="grid3"><label>Category<select data-f="category">' + opts(["simple", "martial", "advanced"], it.category, cap) + "</select></label>"
+        + '<label>Hands<select data-f="hands">' + opts(["1", "1+", "2"], it.hands) + "</select></label>"
+        + '<label>Group<input type="text" list="wgroups" data-f="group" value="' + esc(it.group) + '"></label></div>'
+        + '<datalist id="wgroups">' + (d.groups.weapon || []).map(function (g) { return '<option value="' + esc(g) + '">'; }).join("") + "</datalist>"
+        + '<div class="grid3"><label>Damage die<select data-f="die">' + opts(DIES, it.die) + "</select></label>"
+        + '<label>Damage type<select data-f="dtype">' + opts(d.damageTypes, it.dtype, cap) + "</select></label>"
+        + '<label>Range increment (ft, 0 = melee)<input type="number" min="0" max="500" step="5" data-f="range" value="' + esc(it.range) + '"></label></div>'
+        + (+it.range > 0 ? '<label>Reload<select data-f="reload">' + opts(["", "-", "0", "1", "2"], it.reload, function (v) { return v === "" ? "none" : v; }) + "</select></label>" : "");
+    } else if (it.kind === "armor") {
+      h += '<div class="grid2"><label>Category<select data-f="category">' + opts(["unarmored", "light", "medium", "heavy"], it.category, cap) + "</select></label>"
+        + '<label>Group<input type="text" list="agroups" data-f="group" value="' + esc(it.group) + '"></label></div>'
+        + '<datalist id="agroups">' + (d.groups.armor || []).map(function (g) { return '<option value="' + esc(g) + '">'; }).join("") + "</datalist>"
+        + '<div class="grid5"><label>AC bonus<input type="number" min="0" max="10" data-f="ac" value="' + esc(it.ac) + '"></label>'
+        + '<label>Dex cap<input type="text" data-f="dex" value="' + esc(it.dex) + '" placeholder="-"></label>'
+        + '<label>Check<input type="number" min="-10" max="0" data-f="check" value="' + esc(it.check) + '"></label>'
+        + '<label>Speed (ft)<input type="number" min="-30" max="0" step="5" data-f="speed" value="' + esc(it.speed) + '"></label>'
+        + '<label>Strength<input type="text" data-f="strength" value="' + esc(it.strength) + '" placeholder="-"></label></div>';
+    } else if (it.kind === "equipment") {
+      var sel = statOptions(it.system);
+      h += '<label>Worn or held<select data-f="usage">' + opts(Object.keys(USAGES), it.usage, function (v) { return USAGES[v]; }) + "</select></label>"
+        + '<p class="tiny">Bonuses (the bot applies them while the item is invested; only the highest bonus of one type to a statistic counts). A kind of bonus is allowed only if a printed item worn or held the same way gives it: ' + esc(slotAllows(slotComp(it).comp)) + '.</p>'
+        + (it.effects || []).map(function (e, i) {
+            return '<div class="grid4"><label>Statistic<select data-eff="' + i + '" data-k="sel">' + opts(sel, e.sel, function (v) { return v === "lore" ? "Lore (name it)" : statLabel(v); }) + "</select></label>"
+              + (e.sel === "lore" ? '<label>Lore<input type="text" maxlength="40" data-eff="' + i + '" data-k="lore" value="' + esc(e.lore || "") + '" placeholder="Sailing"></label>' : "")
+              + '<label>Bonus<select data-eff="' + i + '" data-k="value">' + opts([1, 2, 3, 4], e.value, function (v) { return "+" + v; }) + "</select></label>"
+              + '<label>Type<select data-eff="' + i + '" data-k="type">' + opts(BTYPES, e.type || "item", cap) + "</select></label>"
+              + '<div style="align-self:end"><button class="tbtn" type="button" data-uneff="' + i + '">Remove</button></div></div>';
+          }).join("")
+        + '<button class="tbtn" type="button" id="addEff">+ Add a bonus</button>'
+        + '<p class="tiny">Resistances (also while invested).</p>'
+        + (it.resist || []).map(function (e, i) {
+            return '<div class="grid3"><label>Damage type<select data-res="' + i + '" data-k="type">' + opts(d.damageTypes, e.type, cap) + "</select></label>"
+              + '<label>Resistance<input type="number" min="1" max="' + RESIST_MAX + '" data-res="' + i + '" data-k="value" value="' + esc(e.value) + '"></label>'
+              + '<div style="align-self:end"><button class="tbtn" type="button" data-unres="' + i + '">Remove</button></div></div>';
+          }).join("")
+        + ' <button class="tbtn" type="button" id="addRes">+ Add a resistance</button>';
+    } else {
+      h += '<div class="grid2"><label>AC bonus<input type="number" min="0" max="5" data-f="ac" value="' + esc(it.ac) + '"></label>'
+        + '<label>Speed penalty (ft)<input type="number" min="-30" max="0" step="5" data-f="speed" value="' + esc(it.speed) + '"></label></div>'
+        + '<div class="grid2"><label>Hardness<input type="number" min="1" max="50" data-f="hardness" value="' + esc(it.hardness) + '"></label>'
+        + '<label>Hit Points (Broken Threshold ' + Math.floor((+it.hp || 0) / 2) + ')<input type="number" min="1" max="500" data-f="hp" value="' + esc(it.hp) + '"></label></div>';
+    }
+    h += "</div>";
+    var defs = (d.traits || {})[it.kind] || {};
+    h += '<div class="panel"><h2><span class="num">3</span> Traits and text</h2>'
+      + '<div>' + it.traits.map(function (t, i) { return '<span class="chip' + (known(it.kind, it.system, t) ? "" : " invented") + '">' + esc(t) + '<button type="button" data-untrait="' + i + '" aria-label="Remove ' + esc(t) + '">&times;</button></span>'; }).join("") + "</div>"
+      + '<label>Add a trait (a printed one, or your own: shown, display only)<input type="text" list="tlist" id="traitIn" placeholder="e.g. agile, deadly-d10, versatile-p"></label>'
+      + '<datalist id="tlist">' + Object.keys(defs).filter(function (k) { return !isTag(it.system, k) || k === "analog" || k === "tech"; }).map(function (k) { return '<option value="' + esc(k) + '">' + esc(defs[k][0]) + "</option>"; }).join("") + "</datalist>"
+      + '<ul class="tdefs">' + it.traits.map(function (t) { var td = traitDef(it.kind, it.system, t); return "<li><b>" + esc(td ? td[0] : t) + "</b> " + esc(td ? td[1] : "Your own trait: display only.") + "</li>"; }).join("") + "</ul>"
+      + '<label>Description (shown as written; the bot never reads it as rules)<textarea data-f="description" maxlength="4000">' + esc(it.description) + "</textarea></label>"
+      + '<label>Party level (optional, for the level check)<input type="number" min="1" max="20" id="partyIn" value="' + esc(state.party) + '"></label></div>';
+    $("editor").innerHTML = h;
+  }
+  function renderSide() {
+    var it = item(), c = checks(it), doc_ = doc(it), s = doc_.system;
+    var stats;
+    if (it.kind === "weapon") stats = cap(it.category) + " " + (it.group || "weapon") + ", " + ({ "1": "1 hand", "1+": "1+ hands", "2": "2 hands" })[it.hands] + ", 1" + it.die + " " + it.dtype + (+it.range > 0 ? ", range " + it.range + " ft" + (it.reload ? ", reload " + it.reload : "") : ", melee");
+    else if (it.kind === "armor") stats = cap(it.category) + " armor" + (it.group ? " (" + it.group + ")" : "") + ": AC +" + s.acBonus + ", Dex cap " + (s.dexCap == null ? "-" : s.dexCap) + ", check " + s.checkPenalty + ", Speed " + s.speedPenalty + " ft, Strength " + (s.strength == null ? "-" : s.strength);
+    else if (it.kind === "equipment") {
+      var eb = bonuses(it), korder = { ac: 0, save: 1, attack: 2, perception: 3, skill: 4 };
+      var er = resists(it), parts2 = [];
+      BTYPES.forEach(function (bt) {
+        var ek = Object.keys(eb).filter(function (k) { return k.split("|")[1] === bt; }).map(function (k) { return k.split("|")[0]; })
+          .sort(function (a, b) { return korder[bonusKind(a)] - korder[bonusKind(b)] || (a < b ? -1 : 1); });
+        if (ek.length) parts2.push((bt === "untyped" ? "bonus " : bt + " bonus ") + ek.map(function (k) { return "+" + eb[k + "|" + bt] + " " + statLabel(k); }).join(", "));
+      });
+      if (Object.keys(er).length) parts2.push("resistance " + Object.keys(er).sort().map(function (k) { return k + " " + er[k]; }).join(", "));
+      stats = (USAGES[it.usage] || "Worn") + ": " + (parts2.length ? parts2.join("; ") + " (while invested)" : "no effects the bot applies");
+    }
+    else stats = "Shield: AC +" + s.acBonus + ", Hardness " + s.hardness + ", HP " + s.hp.max + " (BT " + s.hp.brokenThreshold + ")" + (s.speedPenalty ? ", Speed " + s.speedPenalty + " ft" : "");
+    var price = it.coin === "credits" ? (Math.floor(+it.price || 0)).toLocaleString() + " credits" : ((+it.price || 0) ? (+it.price) + " " + it.coin : "free");
+    $("preview").innerHTML = "<h3>" + esc(it.name || "(unnamed)") + '<span class="sys ' + it.system + '">' + SYSLABEL[it.system] + "</span></h3>"
+      + '<div class="traits">' + (it.rarity !== "common" ? "<span>" + esc(it.rarity) + "</span>" : "") + it.traits.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>"
+      + "<p><b>Homebrew " + it.kind + "</b>, level " + esc(it.level) + " &middot; " + esc(price) + " &middot; Bulk " + esc(it.bulk) + "</p><p>" + esc(stats) + "</p>"
+      + (it.description ? "<p>" + esc(it.description).replace(/\n/g, "<br>") + "</p>" : "");
+    var sc = c.score;
+    $("score").innerHTML = sc && sc.stats ? '<div class="tiny">Weapon score ' + sc.score + " (median " + sc.stats.median + ", 90th percentile " + sc.stats.p90 + ", highest " + sc.stats.max + ") [derived]</div>"
+      + '<div class="scorebar"><div class="fill" style="width:' + Math.min(100, sc.score / Math.max(1, sc.stats.max + 2) * 100) + '%"></div><div class="mark" style="left:' + (sc.stats.p90 / Math.max(1, sc.stats.max + 2) * 100) + '%"></div>'
+      + '<div class="mark" style="left:' + (sc.stats.max / Math.max(1, sc.stats.max + 2) * 100) + '%"></div></div><div class="scorecap"><span>0</span><span>' + (sc.stats.max + 2) + "</span></div>" : "";
+    var lis = c.map(function (f) { return '<li class="' + f.level + '">' + esc(f.text) + '<span class="src">' + esc(f.code + " · " + f.src) + "</span></li>"; });
+    if (!c.some(function (f) { return f.level !== "info"; })) lis.unshift('<li class="ok">Nothing out of line with the printed items.</li>');
+    $("warns").innerHTML = lis.join("");
+    $("closest").innerHTML = c.closest.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    var blocked = c.some(function (f) { return f.level === "block"; });
+    $("fileHint").textContent = blocked ? "Fix the items marked with a cross: the bot refuses a broken item or a printed item's name." : state.items.length + " item(s) in the file.";
+  }
+  function render() { renderTabs(); renderEditor(); renderSide(); save(); }
+
+  // ---------- events ----------
+  function fromBase(it, idx) {
+    var d = D(it.system), r;
+    if (idx === "") return;
+    if (String(idx).charAt(0) === "L") { d = LD(it.system); idx = String(idx).slice(1); }
+    if (it.kind === "weapon") { r = d.weapons[+idx]; it.category = r[1]; it.hands = r[2] === 2 ? "2" : "1"; it.die = r[4]; it.dtype = r[5] || it.dtype; it.group = r[6] || ""; it.range = r[7] || 0; it.traits = r[8].slice(); it.price = Math.round(r[9] / (it.system === "sf2e" ? 10 : 100)) || 0; }
+    else if (it.kind === "armor") { r = d.armor[+idx]; it.category = r[1]; it.ac = r[2]; it.dex = r[3] == null ? "" : String(r[3]); it.check = r[4]; it.speed = r[5]; it.strength = r[6] == null ? "" : String(r[6]); it.bulk = r[7] === 0.1 ? "L" : String(r[7] || "-"); it.group = r[8] || ""; it.traits = r[9].slice(); }
+    else if (it.kind === "equipment") { r = d.equipment[+idx]; it.level = r[1]; it.usage = USAGES[r[2]] ? r[2] : (usageGroup(r[2]) === "held" ? "held-in-one-hand" : "worn");
+      it.effects = Object.keys(r[4]).map(function (k) { return /-lore$/.test(k) ? { sel: "lore", lore: statLabel(k).replace(/ Lore$/, ""), value: r[4][k], type: "item" } : { sel: k, value: r[4][k], type: "item" }; });
+      it.resist = Object.keys(r[5]).map(function (k) { return { type: k, value: r[5][k] }; });
+      it.price = Math.round(r[6] / (it.system === "sf2e" ? 10 : 100)) || 0; }
+    else { r = d.shields[+idx]; it.level = r[1]; it.ac = r[2]; it.hardness = r[3]; it.hp = r[4]; it.traits = r[5].filter(function (t) { return t !== "magical"; }); }
+    if (!it.name) it.name = "Homebrew " + r[0];
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    var d = t.dataset;
+    if (d.tab != null) { state.current = +d.tab; render(); }
+    else if (d.addkind) { var sys = state.systems[0] || "pf2e"; state.items.push(blank(d.addkind, sys)); state.current = state.items.length - 1; render(); }
+    else if (t.id === "delItem") { state.items.splice(state.current, 1); state.current = Math.max(0, state.current - 1); render(); }
+    else if (d.sys) { var it = item(); ensureSystem(d.sys).then(function () { it.system = d.sys; it.coin = d.sys === "sf2e" ? "credits" : "gp"; render(); }, function () {}); }
+    else if (d.untrait != null) { item().traits.splice(+d.untrait, 1); render(); }
+    else if (t.id === "addEff") { var ie = item(); ie.effects = ie.effects || []; ie.effects.push({ sel: (D(ie.system).bonusSelectors || ["perception"])[0], value: 1, type: "item" }); render(); }
+    else if (d.uneff != null) { item().effects.splice(+d.uneff, 1); render(); }
+    else if (t.id === "addRes") { var ir = item(); ir.resist = ir.resist || []; ir.resist.push({ type: "fire", value: 3 }); render(); }
+    else if (d.unres != null) { item().resist.splice(+d.unres, 1); render(); }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target, d = t.dataset, it = item();
+    if (t.id === "traitIn") { var sl = slugTrait(t.value); if (sl && it.traits.indexOf(sl) < 0) it.traits.push(sl); render(); var again = $("traitIn"); if (again) again.focus(); return; }
+    if (t.id === "partyIn") { state.party = t.value; renderSide(); save(); return; }
+    if (d.base != null) { fromBase(it, t.value); render(); return; }
+    if (d.eff != null) { it.effects[+d.eff][d.k] = d.k === "value" ? +t.value : t.value; render(); if (d.k === "lore") { var lf = document.querySelector('[data-eff="' + d.eff + '"][data-k="lore"]'); if (lf) lf.focus(); } return; }
+    if (d.res != null) { it.resist[+d.res][d.k] = d.k === "value" ? +t.value : t.value; render(); return; }
+    if (d.f) { it[d.f] = t.value; render(); }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target, d = t.dataset;
+    if (d.f && (t.type === "text" || t.tagName === "TEXTAREA" || t.type === "number")) { item()[d.f] = t.value; renderSide(); renderTabs(); save(); }
+  });
+  $("sysChecks").addEventListener("change", function () {
+    var list = [], boxes = document.querySelectorAll("#sysChecks input");
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) list.push(boxes[i].value);
+    setSystems(list);
+  });
+  $("download").addEventListener("click", function () {
+    $("fileError").textContent = "";
+    var bad = state.items.filter(function (it) { return checks(it).some(function (f) { return f.level === "block"; }); });
+    if (bad.length) { $("fileError").textContent = "Fix first: " + bad.map(function (it) { return it.name || "(unnamed)"; }).join(", ") + "."; return; }
+    var file = { format: "tablegoblin-items", version: 1, source: "Table Goblin Item builder",
+                 items: state.items.map(function (it) { var e = { type: it.kind, system: it.system, doc: doc(it) }; if (it.id) e.id = it.id; return e; }) };
+    var blob = new Blob([JSON.stringify(file, null, 1)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = (state.items.length === 1 ? (state.items[0].name || "item").toLowerCase().replace(/[^a-z0-9]+/g, "-") : "homebrew-items") + ".items.json";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  $("openFile").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      $("fileError").textContent = "";
+      try {
+        var data = JSON.parse(reader.result);
+        if (!data || data.format !== "tablegoblin-items" || !Array.isArray(data.items)) throw new Error("not an Item builder file");
+        var items = data.items.map(function (x) {
+          var dd = x.doc || {}, s = dd.system || {}, kind = x.type || dd.type, sys = x.system === "sf2e" ? "sf2e" : "pf2e", it = blank(kind, sys);
+          var pr = (s.price || {}).value || {};
+          if (/^tg-[eg]-[1-9][0-9]{7}$/.test(String(x.id || ""))) it.id = x.id;   // a homebrew item's own id: kept, written back on download
+          it.name = dd.name || ""; it.level = (s.level || {}).value || 0; it.rarity = (s.traits || {}).rarity || "common";
+          it.traits = ((s.traits || {}).value || []).concat((s.traits || {}).otherTags || []);
+          if (sys === "sf2e") { it.coin = "credits"; it.price = (pr.sp || 0) + (pr.gp || 0) * 10 + (pr.pp || 0) * 100; }
+          else { it.coin = pr.gp ? "gp" : pr.sp ? "sp" : pr.pp ? "pp" : pr.cp ? "cp" : "gp"; it.price = pr[it.coin] || 0; }
+          var bv = (s.bulk || {}).value; it.bulk = bv === 0.1 ? "L" : (bv ? String(bv) : "-");
+          it.description = String((s.description || {}).value || "").replace(/<\/p>\s*<p>/g, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+          if (kind === "weapon") { var dm = s.damage || {}; it.category = s.category || "martial"; it.group = s.group || ""; it.die = dm.die || "d6"; it.dtype = dm.damageType || "slashing";
+            it.hands = ({ "held-in-two-hands": "2", "held-in-one-plus-hands": "1+" })[(s.usage || {}).value] || "1"; it.range = s.range || 0; it.reload = (s.reload || {}).value || ""; }
+          else if (kind === "armor") { it.category = s.category || "light"; it.group = s.group || ""; it.ac = s.acBonus || 0; it.dex = s.dexCap == null ? "" : String(s.dexCap);
+            it.check = s.checkPenalty || 0; it.speed = s.speedPenalty || 0; it.strength = s.strength == null ? "" : String(s.strength); }
+          else if (kind === "equipment") { it.usage = USAGES[(s.usage || {}).value] ? s.usage.value : "worn";
+            it.effects = (s.rules || []).filter(function (r) { return r && r.key === "FlatModifier" && BTYPES.indexOf(r.type || "item") >= 0 && typeof r.value === "number" && !r.predicate; })
+              .map(function (r) { var sl = String(r.selector); return /-lore$/.test(sl) ? { sel: "lore", lore: statLabel(sl).replace(/ Lore$/, ""), value: r.value, type: r.type || "item" } : { sel: sl, value: r.value, type: r.type || "item" }; });
+            it.resist = (s.rules || []).filter(function (r) { return r && r.key === "Resistance" && typeof r.value === "number" && !r.predicate; })
+              .map(function (r) { return { type: String(r.type), value: r.value }; });
+            it.traits = it.traits.filter(function (t) { return t !== "invested"; }); }
+          else { it.ac = s.acBonus || 0; it.hardness = s.hardness || 0; it.hp = (s.hp || {}).max || 0; it.speed = s.speedPenalty || 0; }
+          return it;
+        }).filter(function (it) { return ["weapon", "armor", "shield", "equipment"].indexOf(it.kind) >= 0; });
+        if (!items.length) throw new Error("no weapons, armor, shields or equipment in it");
+        var needSf = items.some(function (it) { return it.system === "sf2e"; });
+        (needSf ? ensureSystem("sf2e") : Promise.resolve()).then(function () {
+          if (needSf && state.systems.indexOf("sf2e") < 0) state.systems.push("sf2e");
+          state.items = items; state.current = 0; setSystems(state.systems);
+        });
+      } catch (err) { $("fileError").textContent = "Couldn't open that file: " + err.message + "."; }
+      e.target.value = "";
+    };
+    reader.readAsText(f);
+  });
+  $("copyCmd").addEventListener("click", function () {
+    var it = item(), parts = ["/tgm homebrew add", "type:" + cap(it.kind), "name:" + it.name.trim(), "level:" + (+it.level || 0),
+                               "price:" + ((+it.price || 0) ? (+it.price) + " " + it.coin : "0")];
+    if (it.kind === "weapon") {
+      parts.push("stats:1" + it.die + " " + it.dtype, "category:" + cap(it.category), "hands:" + it.hands);
+      if (+it.range > 0) parts.push("range:" + it.range);
+      if (it.group) parts.push("group:" + it.group);
+    }
+    if (it.kind === "armor") { parts.push("stats:" + it.ac + "/" + (it.dex === "" ? "-" : it.dex) + "/" + it.check + "/" + it.speed + "/" + (it.strength === "" ? "-" : it.strength), "category:" + cap(it.category)); if (it.group) parts.push("group:" + it.group); }
+    if (it.kind === "shield") parts.push("stats:" + it.ac + "/" + it.hardness + "/" + it.hp);
+    if (it.kind === "equipment") {
+      var cb = bonuses(it), ck = Object.keys(cb).sort(), WORDS = { "saving-throw": "saves", "attack-roll": "attacks", "strike-attack-roll": "strikes", "spell-attack-roll": "spell attacks" };
+      var cr = resists(it), effs = ck.map(function (k) { var p = k.split("|"); return (WORDS[p[0]] || p[0].replace(/-/g, " ")) + " +" + cb[k] + (p[1] === "item" ? "" : " " + p[1]); }).concat(Object.keys(cr).sort().map(function (k) { return "resist " + k + " " + cr[k]; }));
+      parts.push("stats:" + (effs.length ? effs.join(", ") : "-"));
+      if (it.usage === "held-in-one-hand" || it.usage === "held-in-two-hands") parts.push("hands:" + (it.usage === "held-in-two-hands" ? "2" : "1"));
+      else if (it.usage && it.usage !== "worn") parts.push("group:" + (it.usage.indexOf("tattooed") === 0 ? "tattoo" : it.usage.slice(4)));
+    }
+    if (it.traits.length) parts.push("traits:" + it.traits.join(", "));
+    parts.push("bulk:" + it.bulk);
+    if (it.rarity !== "common") parts.push("rarity:" + cap(it.rarity));
+    if (state.systems.length > 1) parts.push("system:" + SYSLABEL[it.system]);
+    if (it.description && it.description.length <= 1000 && it.description.indexOf("\n") < 0) parts.push("description:" + it.description);
+    var text = parts.join(" ");
+    $("cmd").hidden = false; $("cmd").textContent = text;
+    try { navigator.clipboard.writeText(text); } catch (err) { /* the text is shown to copy by hand */ }
+  });
+
+  setSystems(state.systems && state.systems.length ? state.systems : ["pf2e"]);
+  $("legacyOn").checked = legacyOn;
+  $("legacyOn").addEventListener("change", function (e) {
+    legacyOn = e.target.checked; TGLegacy.remember("items", legacyOn);
+    if (!legacyOn) $("legacyMsg").textContent = "Off: only ORC printed items to start from.";
+    ensureLegacy().then(render);
+  });
+  if (legacyOn) ensureLegacy().then(render);
+})();
+</script>
+<script src="preview/preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Table Goblin — Character Builder (preview)</title>
+<meta name="description" content="Plan a character and its starting gear here, where searching for equipment is easy, then download a recipe file. Already have a recipe? Open it first to add the next level. In Disc">
+<link rel="icon" href="table-goblin.png">
+<script>
+  // Theme before first paint: the visitor's saved pick, else the system setting (no attribute).
+  try { var t = localStorage.getItem('tg-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="preview/preview.css">
+<link rel="stylesheet" href="preview/tools-skin.css">
+<link rel="stylesheet" href="preview/tool.css">
+<script src="events.js"></script>
+</head>
+<body>
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="M12 8v8M8.5 11.5h7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 10l-6 1.8-2.3 6.2z"/><path d="m12.6 11.9 5.4 5.6"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 7.5 16.5 15h-9z"/><path d="M3.5 7.3 7.5 15M20.5 7.3 16.5 15M12 21.5 7.5 15M12 21.5l4.5-6.5M12 2.5v5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6.5 8.5 4l7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z"/><path d="M8.5 4v13.5M15.5 6.5V20"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c.7-4 3.5-6.5 7-6.5 1.6 0 3 .5 4.2 1.4"/><path d="M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-horns" viewBox="0 0 24 24"><path d="M5 4c0 3 1 4.5 2.5 5.5M19 4c0 3-1 4.5-2.5 5.5"/><path d="M6 13a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0z"/><path d="M9.5 13.5h.01M14.5 13.5h.01M10 17.5h4"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5H20.5V9.5L9.5 20.5 3.5 14.5z"/><path d="M6 12l6 6M3 21l2.5-2.5"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 21h8l-1-4H9z"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3.5 10a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5v9.5h-17z"/><path d="M3.5 11.5h17M10.5 10h3v4h-3z"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M2.5 6 8 4.5v15L2.5 18zM21.5 6 16 4.5v15l5.5-1.5zM8 4.5h8v15H8z"/><path d="M10.5 9h3M10.5 12h3"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M10 11h.01M14 11h.01M10.5 13.8c.9.6 2.1.6 3 0"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="5.8" r="1.8"/><circle cx="15.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="10.5" r="1.8"/><path d="M8.5 17.5c0-3 2-5.5 4.5-5.5s4 2.2 4 4.5-1.6 3.5-3.5 3.5c-1.4 0-2-.6-3-.6s-2 .6-2 .6"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="8" y="3.5" width="11" height="15" rx="2" transform="rotate(8 13.5 11)"/><path d="M6.5 6.5 4 7.2l3 13.5 7.3-1.6"/><path d="m13.7 8.7 1 2.6 2.6.4-2 1.8.5 2.7-2.4-1.4-2.4 1.3.6-2.7-2-1.8 2.7-.3z"/></symbol>
+  <symbol id="i-pebble" viewBox="0 0 24 24"><path d="M5 14c0-4.5 3.5-8 8-8 3.5 0 6 2.4 6 6 0 4-3.3 7-7.5 7S5 17.5 5 14z"/><path d="M10 11.5c1-1.5 2.5-2 4-1.6"/></symbol>
+  <symbol id="i-speech" viewBox="0 0 24 24"><path d="M3.5 5h11v8H8l-4.5 3.5z"/><path d="M14.5 9h6v8.5L17 15h-6.5v-2"/><path d="M6.5 8h5M6.5 10.5h3"/></symbol>
+  <symbol id="i-claw" viewBox="0 0 24 24"><path d="M6 20c-1-5 0-10 4-15-.5 4 0 7 2 9"/><path d="M11 20c0-4 1.5-8 5.5-11.5-1 3.5-.8 6 .5 8"/><path d="M15.5 20c.5-2 1.5-3.5 4-5"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></symbol>
+  <symbol id="i-reddit" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7"/><circle cx="18.5" cy="5" r="1.5"/><path d="M12 7l1.3-4 5.2 2M9 13h.01M15 13h.01M9.5 16.5c1.5 1 3.5 1 5 0"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></symbol>
+</svg>
+<a class="skip" href="preview/builder.html#main">Skip to content</a>
+
+<!-- header -->
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="preview/home.html"><img src="tg-banner-2.png" width="760" height="260" alt="Table Goblin home"></a>
+    <nav class="nav" id="site-nav" aria-label="Site">
+      <a href="preview/wiki.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></svg>Handbook</a>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-guides">Learn<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-guides">
+          <h2>Start here</h2>
+          <a href="preview/wiki.html#start">Getting started</a>
+          <a href="preview/guide-building-a-character.html">Building a character</a>
+          <a href="preview/guide-campaign-rules.html">Campaign rules</a>
+          <a href="preview/guide-plan-an-encounter.html">Plan an encounter</a>
+          <a href="preview/guide-chat-triggers.html">Chat triggers</a>
+          <a href="preview/guide-character-commands.html">More character commands</a>
+          <h2>Reference</h2>
+          <a href="preview/commands.html">Commands</a>
+          <a href="preview/class-commands.html">Class Commands</a>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-tools">Tools<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel wide" id="drop-tools">
+          <div>
+            <h2><svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free tools</h2>
+            <a href="preview/gm-screen.html">GM Screen</a>
+            <a href="preview/town-builder.html">Town builder</a>
+            <a href="preview/treasure.html">Treasure planner</a>
+            <a href="preview/token-creator.html">Token creator</a>
+            <a href="preview/creature-tokens.html">Creature tokens</a>
+            <a href="preview/crit-cards.html">Critical cards</a>
+            <a href="preview/pocket-trinkets.html">Pocket trinkets</a>
+            <a href="preview/monster-parts.html">Monster Parts</a>
+            <a href="preview/challenge-builder.html">Challenge builder</a>
+            <a href="preview/translator.html">Translator</a>
+          </div>
+          <div>
+            <h2><svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></svg>Premium tools</h2>
+            <a href="preview/builder.html">Character builder</a>
+            <a href="preview/npc-builder.html">NPC builder</a>
+            <a href="preview/item-builder.html">Item builder</a>
+            <a href="preview/encounter-builder.html">Encounter builder</a>
+            <a href="preview/map-prep.html">Map prep</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-drop">
+        <button type="button" aria-expanded="false" aria-controls="drop-logs">What's new<svg class="icon caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-logs">
+          <a href="preview/changelog.html">Bot change log</a>
+          <a href="preview/changelog-foundry.html">VTT module change log</a>
+        </div>
+      </div>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-go btn-sm" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L9.1 3a19.7 19.7 0 0 0-4.4 1.4C1.7 8.8.9 13 1.3 17.2a19.9 19.9 0 0 0 6 3c.5-.6.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1l.5-.4c3.9 1.8 8.1 1.8 12 0l.5.4c-.6.4-1.3.7-2 1 .4.7.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-4.9-.8-9.1-3.5-12.8ZM8.7 14.8c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.3 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Add Table Goblin to Discord</a>
+      <button class="theme-btn" type="button" aria-label="Switch color theme"><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="round-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /header -->
+<main id="main" class="tool-page tp" data-kind="prem">
+<section class="tp-hero"><div class="wrap">
+  <div class="crumbs tp-crumbs"><nav aria-label="Breadcrumb"><a href="preview/home.html#tools">Tools</a><span aria-hidden="true">/</span><span>Premium tools</span></nav>
+    <a class="tp-jump" href="preview/builder.html#tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Jump to the tool</a></div>
+  <div class="tp-title"><span class="tp-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c.7-4 3.5-6.5 7-6.5 1.6 0 3 .5 4.2 1.4"/><path d="M18 14v6M15 17h6"/></svg></span><div class="tp-name"><span class="tp-kind">Player tool</span><h1>Character builder</h1></div></div>
+  <div class="tp-intro">
+<p class="lede">Plan a character and its starting gear here, where searching for equipment is easy, then download a recipe file. Already have a recipe? Open it first to add the next level. In Discord, give it to <code>/tgchar create build</code> as <code>tg_file</code>: the bot checks every choice against your campaign's rules, works out the sheet itself, and asks you for anything this page doesn't cover. Nothing you choose here is uploaded anywhere.</p>
+<p class="prem-soon"><span class="prem-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>Premium coming</span><span>When subscriptions start, using a recipe file in Discord will need a campaign subscription (free while we test).</span></p>
+  </div>
+</div></section>
+<div class="wrap tp-work" id="tool">
+
+
+      <div class="tool-body">
+        <div class="layout">
+      <div>
+        <div class="panel" id="openPanel">
+          <h2>Open a saved character</h2>
+          <p class="hint" style="margin-top:0">Already have a recipe? Open it here to see every pick, add the next level, and download it again. Get one in Discord with <code>/tgchar export</code> (choose the recipe format), or from the level-up message your GM sends. The file stays in your browser.</p>
+          <label>Recipe file <input type="file" id="openRecipe" accept=".json,application/json"></label>
+          <div class="error" id="openMsg" role="status"></div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">1</span>Your campaign's rules</h2>
+          <label>Campaign code <input type="text" id="code" placeholder="TG-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false"></label>
+          <div class="error" id="codeMsg" role="alert"></div>
+          <p class="hint">Your GM can give you the code (it is pinned in the character channel). Or tick the rules by hand:</p>
+          <h3>Game systems</h3>
+          <div class="checks" id="systemChecks"></div>
+          <div class="error" id="sysMsg" role="status"></div>
+          <p class="hint">Which game's ancestries, classes, feats and gear this campaign offers. Tick both to use them together. A campaign code sets this for you.</p>
+          <div class="checks"><label><input type="checkbox" id="legacyOn"> Include legacy (OGL) options</label></div>
+          <p class="hint" id="legacyMsg" role="status">Off by default: heritages, backgrounds, feats, spells and gear printed only in the older books, tagged legacy. Tick it if your GM has turned those books on for your campaign; the bot leaves out a legacy feat whose book the campaign hasn't turned on.</p>
+          <div class="checks" id="ruleChecks"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="allowUncommon"> Uncommon options allowed</label>
+            <label><input type="checkbox" id="allowRare"> Rare options allowed</label>
+          </div>
+          <label style="margin-top:8px">Party level: the highest level your campaign allows <input type="number" id="levelCap" min="1" max="20" placeholder="No limit"></label>
+          <p class="hint">A campaign code fills this in. Without one, set it yourself (leave it blank for no limit); it travels in the file so the bot knows how far your campaign has got, and the bot enforces the party level when you import anyway.</p>
+          <label>Build this character up to level <input type="number" id="buildLevel" min="1" max="20" value="1"></label>
+          <p class="hint">Up to your party level, or the level you give here. Levels 2 and up appear in their own section below.</p>
+          <p class="hint" id="exceptionHint"></p>
+          <h3>Books you own</h3>
+          <p class="hint">Tick the books you own and the builder offers only their content (anything with no book is always offered). Nothing ticked means every book; the list of books your build needs then appears in the summary. Your ticks stay in this browser and travel in the recipe.</p>
+          <details id="bookBox"><summary id="bookSummary">Every book</summary>
+            <div style="margin:6px 0"><button class="tbtn" id="bookClear" type="button">Every book (untick all)</button></div>
+            <div id="bookChecks"></div>
+          </details>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">2</span>Character</h2>
+          <label>Name <input type="text" id="charName" maxlength="60" placeholder="Rurik"></label>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">3</span>Ancestry</h2>
+          <div class="picker"><input type="text" id="ancestryFilter" placeholder="Search ancestries…"><div class="plist" id="ancestryList"></div></div>
+          <div class="chosen" id="ancestryChosen"></div>
+          <div id="ancestryDetail" hidden></div>
+          <div id="heritageBox" hidden>
+            <h3>Heritage</h3>
+            <div class="picker"><input type="text" id="heritageFilter" placeholder="Search heritages…"><div class="plist" id="heritageList"></div></div>
+            <div id="heritageAsk" class="lorepick" hidden></div>
+            <div id="heritageDetail" hidden></div>
+          </div>
+          <div id="arrayBox" hidden>
+            <h3>Attribute boosts</h3>
+            <div class="pills" id="arrayPills"></div>
+            <div id="ancestryFree"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">4</span>Background</h2>
+          <div class="filterbox">
+            <p class="filter-title">Narrow the list by attribute</p>
+            <p class="filter-sub">Pick the attribute you want your background to boost and only matching backgrounds are listed. <span id="bgCount"></span></p>
+            <div class="pills" id="bgAttrFilter"></div>
+          </div>
+          <div class="picker"><input type="text" id="bgFilter" placeholder="Search backgrounds…"><div class="plist" id="bgList"></div></div>
+          <div class="chosen" id="bgChosen"></div>
+          <div id="bgDetail" hidden></div>
+          <div id="bgBoosts"></div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">5</span>Class</h2>
+          <div class="picker"><input type="text" id="classFilter" placeholder="Search classes…"><div class="plist" id="classList"></div></div>
+          <div class="chosen" id="classChosen"></div>
+          <div id="keyBox" hidden><h3>Key attribute</h3><div class="pills" id="keyPills"></div></div>
+          <div id="groupBox"></div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">6</span>Attribute boosts</h2>
+          <p class="hint" style="margin-top:0">Four free boosts, each on a different attribute.</p>
+          <div class="pills" id="freePills"></div>
+          <div id="vfBox" hidden>
+            <h3>Voluntary flaws (legacy)</h3>
+            <p class="hint" style="margin-top:0">Optional, a campaign rule: take two extra attribute flaws and gain one extra free boost. The flaws go on different attributes, except one your ancestry boosts by a fixed boost, which can take both. The extra boost can't go on an attribute your ancestry boosts (unless a voluntary flaw went there).</p>
+            <div class="pills" id="vfFlaws"></div>
+            <div class="pills" id="vfBoost"></div>
+          </div>
+          <div class="mods" id="mods"></div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">7</span>Skills</h2>
+          <div id="skillInfo" class="hint" style="margin-top:0"></div>
+          <div class="pills" id="skillPills"></div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">8</span>1st-level feats</h2>
+          <div id="featBoxes"></div>
+          <p class="hint">Prerequisites are checked by the bot when you import; a feat you don't qualify for is removed and you are asked to choose again.</p>
+        </div>
+
+        <div class="panel" id="spellPanel" hidden>
+          <h2><span class="num">9</span>Spells</h2>
+          <div id="spellBox"></div>
+        </div>
+
+        <div class="panel" id="levelsPanel">
+          <h2><span class="num">10</span>Levels</h2>
+          <div id="levelsBox"></div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="num">11</span>Starting gear</h2>
+          <p class="hint" style="margin-top:0">You start with 15 gp. Search the catalog, add what you want, and what's left is saved as your coins.</p>
+          <p class="hint" id="gearNote"></p>
+          <div class="picker"><input type="text" id="itemFilter" placeholder="Search equipment (e.g. longsword, backpack, healing potion)…"><div class="plist" id="itemList"></div></div>
+          <div class="row2" style="margin-top:8px">
+            <label>Show <select id="itemKind"><option value="">Everything</option><option value="weapon">Weapons</option><option value="armor">Armor</option><option value="gear">Gear</option><option value="consumable">Consumables</option><option value="ammo">Ammunition</option></select></label>
+            <label>Up to level <select id="itemLevel"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>5</option><option>10</option><option>20</option></select></label>
+          </div>
+          <table class="gear" id="gearTable"><tbody></tbody></table>
+          <div class="chosen" id="gearTotal"></div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <h2>Summary</h2>
+          <div class="sum" id="summary"></div>
+          <div class="hint" id="neededBooks" aria-live="polite"></div>
+          <div class="error" id="problems" role="alert"></div>
+          <div style="margin-top:12px"><button class="tbtn primary" id="download" type="button">Download recipe</button></div>
+          <p class="hint">Then, in Discord: <code>/tgchar create build tg_file:</code> and attach it.</p>
+        </div>
+      </aside>
+    </div>
+      </div>
+</div>
+</main>
+<!-- footer -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="banner-transparent.png" width="1024" height="576" alt="Table Goblin" loading="lazy">
+        <p>Your tabletop RPG table in Discord, for fantasy and sci-fi tabletop RPGs, with site tools to prepare your campaign.</p>
+      </div>
+      <div><h2>Handbook</h2><ul>
+        <li><a href="preview/wiki.html">Handbook</a></li><li><a href="preview/wiki.html#start">Getting started</a></li>
+        <li><a href="preview/commands.html">Commands</a></li><li><a href="preview/class-commands.html">Class Commands</a></li></ul></div>
+      <div><h2>What's new</h2><ul>
+        <li><a href="preview/changelog.html">Bot change log</a></li><li><a href="preview/changelog-foundry.html">VTT module change log</a></li>
+        <li><a href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener">Table Goblin Tools for Foundry</a></li>
+        <li><a href="preview/creature-tokens.html#vtt-module">Creature Tokens for Foundry</a></li></ul></div>
+      <div><h2>Community</h2><ul>
+        <li><a href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Add Table Goblin to Discord</a></li>
+        <li><a href="https://discord.gg/ppUXmVJdTV" target="_blank" rel="noopener">Community server</a></li>
+        <li><a href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">r/TableGoblin</a></li></ul></div>
+    </div>
+    <div class="legal">
+      A reference, not a rules substitute: when in doubt, check the rulebooks.
+      <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+      <a href="preview/legal.html">Legal</a> &middot; <a href="preview/terms.html">Terms of Service</a> &middot; <a href="preview/privacy.html">Privacy Policy</a>
+      <p class="credit">Site layout design suggested by Quilox Ward.</p>
+    </div>
+  </div>
+</footer>
+<!-- /footer -->
+<script src="builder-data.js"></script>
+<script src="builder-items.js"></script>
+<script src="builder-books.js"></script>
+<script src="campaign-code.js"></script>
+<script src="legacy-content.js"></script>
+<script>
+(function () {
+  "use strict";
+  var BASE = { b: window.TG_BUILDER, i: window.TG_ITEMS }, EXTRA = {};                 /* Pathfinder 2e loads with the page; Starfinder 2e loads the first time it is ticked */
+  var D = BASE.b, ITEMS = BASE.i;
+  /* Owner 2026-12-01: the legacy (OGL) tick -- builder-data-legacy.js + builder-items-legacy.js (and the feats / text files when needed) load only
+     when it is on; their rows join the Pathfinder 2e lists after the ORC ones and are tagged "legacy" (LEG holds their names). */
+  var legacyOn = TGLegacy.on("builder"), LEG = {};
+  var SYS_NAMES = { pf2e: "Pathfinder 2e", sf2e: "Starfinder 2e" }, SYS_FILES = { sf2e: ["builder-data-sf2e.js", "builder-items-sf2e.js"] };
+  var $ = function (id) { return document.getElementById(id); };
+  var RULE_LABELS = { free_archetype: "Free Archetype", ancestry_paragon: "Ancestry Paragon", dual_class: "Dual Class", skill_paragon: "Skill Paragon",
+                      automatic_bonus_progression: "Automatic Bonus Progression", gradual_ability_boosts: "Gradual Ability Boosts",
+                      voluntary_flaws: "Voluntary Flaws (legacy)", mythic: "Mythic" };
+  var ATTR = D.attributes, NAMES = D.attributeNames;
+  var byName = function (list, name) { for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i]; return null; };
+
+  var S = {
+    systems: ["pf2e"],
+    rules: { free_archetype: false, ancestry_paragon: false, dual_class: false, skill_paragon: false, automatic_bonus_progression: false, gradual_ability_boosts: false, voluntary_flaws: false, mythic: false },
+    vf: { flaws: [], boost: "" },                                             /* D1471: the legacy Voluntary Flaws rule's two flaws and extra boost */
+    allowUncommon: false, allowRare: false, exceptions: {}, levelCap: null, code: "",
+    name: "", ancestry: "", heritage: "", heritageAns: [], arrayKey: "", ancestryFree: [], background: "", bgBoosts: {}, cls: "", keyAttr: "", groups: {},
+    free: [], skills: [], feats: {}, gear: [], spells: {}, bgAttr: "", buildLevel: 1, lvlTouched: false, levels: {}, open: {},
+    books: []                                                                 /* D988: the family ids of the books the reader owns; empty = every book */
+  };
+
+  /* ---------------------------------------------------------------- books (D988) */
+  var BOOK_COVERS = window.TG_BOOK_COVERS || {};                             /* family -> families it brings along (a hardcover's volumes, a book's web supplements), one way */
+  var BOOKS = window.TG_BOOKS || [];                                         /* docs/builder-books.js: [family, name, category, edition, system] */
+  var BOOK_KEY = "tg-builder-books", BOOK_CATS = { rulebook: "Rulebooks", "lost-omens": "Lost Omens", "adventure-path": "Adventure Paths", adventure: "Adventures", society: "Society", other: "Blogs and other" };
+  function loadBooks() { try { var v = JSON.parse(window.localStorage.getItem(BOOK_KEY) || "[]"); return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string"; }) : []; } catch (e) { return []; } }
+  function saveBooks() { try { window.localStorage.setItem(BOOK_KEY, JSON.stringify(S.books)); } catch (e) { /* private window or blocked storage: the ticks just don't persist */ } }
+  S.books = loadBooks();
+  function srcList(b) { return b === undefined || b === null ? [] : (Array.isArray(b) ? b : [b]); }
+  function bookOk(b) {                                                        /* no ticks = every book; no source = always; printed in several books = any one owned */
+    if (!S.books.length) return true;
+    var l = srcList(b), rows = BOOKS, owned = {};
+    if (!l.length) return true;
+    S.books.forEach(function (f) { owned[f] = 1; (BOOK_COVERS[f] || []).forEach(function (c) { owned[c] = 1; }); });
+    for (var i = 0; i < l.length; i++) { var r = rows[l[i]]; if (!r || owned[r[0]]) return true; }
+    return false;
+  }
+  function notOwnedTag(b) { return S.books.length && !bookOk(b) ? " · ⚠ not in your books" : ""; }   /* D991 (M Q12): a choice made before the ticks stays, flagged */
+
+  /* ---------------------------------------------------------------- rarity */
+  function allowed(rarity, ancestryName, src) {
+    if (!bookOk(src)) return false;                                           /* D988: the reader's books */
+    if (rarity === "common" || !rarity) return true;
+    if (ancestryName && S.exceptions[ancestryName]) return true;
+    return rarity === "uncommon" ? S.allowUncommon : rarity === "rare" ? S.allowRare : false;
+  }
+  function mythicOk(traits) { return !!S.rules.mythic || (traits || []).indexOf("mythic") < 0; }       /* D1622: the Mythic rule (off = no mythic feats, spells or gear) */
+
+
+  /* ---------------------------------------------------------------- the full text of a selected choice */
+  var TEXT_FILES = { origins: [["builder-text.js", "TG_TEXT", "pf2e"], ["builder-text-sf2e.js", "TG_TEXT_SF2E", "sf2e"]],
+                     feats: [["builder-text-feats.js", "TG_TEXT_FEATS", "pf2e"], ["builder-text-feats-sf2e.js", "TG_TEXT_FEATS_SF2E", "sf2e"]] }, textWaiting = {}, textMerged = {};
+  function loadScript(src, ok, bad) { var sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc); }
+  function mergeText(files) {                                                /* the first system listed wins a name both have */
+    var out = {};
+    files.forEach(function (f) {
+      var t = window[f[1]] || {};
+      Object.keys(t).forEach(function (k) {
+        var v = t[k];
+        if (v && typeof v === "object") { out[k] = out[k] || {}; Object.keys(v).forEach(function (n) { if (!(n in out[k])) out[k][n] = v[n]; }); }
+        else if (!(k in out)) out[k] = v;
+      });
+    });
+    return out;
+  }
+  function withText(kind, done) {                                            /* the text files are large, so they load the first time a choice needs one */
+    var files = TEXT_FILES[kind].filter(function (f) { return S.systems.indexOf(f[2]) >= 0; }), key = kind + ":" + S.systems.join(",") + (legacyData() ? ":legacy" : "");
+    if (legacyData()) files = files.concat([kind === "feats" ? ["builder-text-feats-legacy.js", "TG_TEXT_FEATS_LEGACY", "pf2e"] : ["builder-text-legacy.js", "TG_TEXT_LEGACY", "pf2e"]]);
+    if (textMerged[key]) { done(textMerged[key]); return; }
+    if (textWaiting[key]) { textWaiting[key].push(done); return; }
+    textWaiting[key] = [done];
+    var left = files.length, failed = false;
+    function finish() { var q = textWaiting[key]; textWaiting[key] = null; var t = failed ? null : mergeText(files); if (t) textMerged[key] = t; q.forEach(function (f) { f(t); }); }
+    files.forEach(function (f) {
+      if (window[f[1]]) { if (--left === 0) finish(); return; }
+      loadScript(f[0], function () { if (--left === 0) finish(); }, function () { failed = true; if (--left === 0) finish(); });
+    });
+  }
+  /* Fills `box` with a title, some facts and the choice's full text. `lookup(table)` finds the text; `facts` is a line of what the lists already show. */
+  function showDetail(box, title, kind, lookup, facts) {
+    box.textContent = ""; box.className = "detail"; if (!title) { box.hidden = true; return; }
+    box.hidden = false;
+    box.appendChild(el("h4", "", title));
+    if (facts) box.appendChild(el("p", "dfacts", facts));
+    var body = el("div", "dbody", "Loading the full text…"); box.appendChild(body);
+    withText(kind, function (table) {
+      body.textContent = "";
+      var text = table ? lookup(table) : "";
+      if (!text) { body.appendChild(el("p", "dnone", table ? "No further text for this one." : "Couldn't load the full text.")); return; }
+      text.split("\n").forEach(function (para) { if (para.trim()) body.appendChild(el("p", "", para)); });
+    });
+  }
+  function detailFor(parent, title, kind, lookup, facts) { var box = el("div", "detail"); parent.appendChild(box); showDetail(box, title, kind, lookup, facts); return box; }
+  function featFacts(name) {
+    var f = FEAT_BY[name] || (D.feats.ancestry.concat(D.feats.class, D.feats.skill).filter(function (x) { return x.name === name; })[0]);
+    if (!f) return "";
+    var bits = ["Level " + f.level]; if (f.prereq) bits.push("Needs " + f.prereq); return bits.join(" · ");
+  }
+
+  /* ---------------------------------------------------------------- generic picker */
+  function renderPicker(listEl, filterEl, entries, selected, onPick, limit) {
+    var q = filterEl.value.trim().toLowerCase(), shown = 0, hidden = 0;
+    listEl.textContent = "";
+    entries.forEach(function (e) {
+      if (q && e.name.toLowerCase().indexOf(q) < 0) return;
+      if (shown >= (limit || 80)) { hidden++; return; }
+      shown++;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.setAttribute("aria-pressed", e.name === selected ? "true" : "false");
+      var t = document.createElement("span"); t.textContent = e.label || e.name; b.appendChild(t);
+      if (LEG[e.name]) { var lg = document.createElement("span"); lg.className = "tag"; lg.textContent = "legacy"; b.appendChild(lg); }
+      if (e.rarity && e.rarity !== "common") { var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = e.rarity; b.appendChild(tag); }
+      if (e.note) { var s = document.createElement("small"); s.textContent = e.note; b.appendChild(s); }
+      b.addEventListener("click", function () { onPick(e.name); });
+      listEl.appendChild(b);
+    });
+    if (!shown) { var none = document.createElement("div"); none.className = "opt"; none.textContent = "Nothing matches."; listEl.appendChild(none); }
+    if (hidden) { var more = document.createElement("div"); more.className = "opt"; more.textContent = hidden + " more not shown: type in the search box to narrow the list."; listEl.appendChild(more); }
+  }
+
+  function pills(el, options, picked, max, onToggle, labelOf) {
+    el.textContent = "";
+    options.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pill"; b.textContent = labelOf ? labelOf(o) : o;
+      var on = picked.indexOf(o) >= 0; b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (!on && picked.length >= max) b.disabled = true;
+      b.addEventListener("click", function () { onToggle(o); });
+      el.appendChild(b);
+    });
+  }
+  function toggle(list, value) { var i = list.indexOf(value); if (i >= 0) list.splice(i, 1); else list.push(value); }
+
+  /* ---------------------------------------------------------------- derived */
+  function curAncestry() { return byName(D.ancestries, S.ancestry); }
+  function curBackground() { return byName(D.backgrounds, S.background); }
+  function curClass() { return byName(D.classes, S.cls); }
+  function curArray() {
+    var a = curAncestry(); if (!a) return null;
+    for (var i = 0; i < a.arrays.length; i++) if (a.arrays[i].key === S.arrayKey) return a.arrays[i];
+    return a.arrays[0] || null;
+  }
+  function isFree(slot) { return slot.length === ATTR.length; }
+  function fixedAncestry(array) { var out = []; (array ? array.boosts : []).forEach(function (s) { if (!isFree(s)) out.push(s[0]); }); return out; }
+  function freeSlots(array) { var n = 0; (array ? array.boosts : []).forEach(function (s) { if (isFree(s)) n++; }); return n; }
+  function bgPicks() {
+    var bg = curBackground(), out = [];
+    (bg ? bg.groups : []).forEach(function (g) { (S.bgBoosts[g.subkey] || []).forEach(function (a) { out.push(a); }); });
+    return out;
+  }
+  /* D1471 -- the legacy Voluntary Flaws rule, as the official attribute rules have it (voluntary_flaws.py is the bot's copy): two flaws, on different
+     attributes unless the ancestry boosts it by a fixed boost; then one extra boost, on any attribute the ancestry step doesn't net-boost. */
+  function lockedBoosts(array) { var out = []; (array ? array.boosts : []).forEach(function (s) { if (s.length === 1) out.push(s[0]); }); return out; }
+  function vfOn() { return !!(S.rules.voluntary_flaws && curAncestry()); }
+  function vfFlawsOk(flaws, array) {
+    if (flaws.length > 2) return false;
+    var locked = lockedBoosts(array);
+    return flaws.every(function (a, i) { return flaws.indexOf(a) === i || locked.indexOf(a) >= 0; });
+  }
+  function vfBoostChoices(flaws, array, ancestrySet) {
+    if (flaws.length !== 2 || !vfFlawsOk(flaws, array)) return [];
+    var flawed = (array ? array.flaws : []).concat(flaws);
+    var net = ancestrySet.filter(function (a) { return flawed.indexOf(a) < 0; });
+    return ATTR.filter(function (a) { return net.indexOf(a) < 0; });
+  }
+  function vfApplied(array, ancestrySet) {
+    if (!vfOn() || !S.vf.flaws.length || !vfFlawsOk(S.vf.flaws, array)) return { flaws: [], boost: [] };
+    var ok = S.vf.boost && vfBoostChoices(S.vf.flaws, array, ancestrySet).indexOf(S.vf.boost) >= 0;
+    return { flaws: S.vf.flaws.slice(), boost: ok ? [S.vf.boost] : [] };
+  }
+  function boostSets() {
+    var array = curArray(), cls = curClass();
+    var sets = { ancestry: fixedAncestry(array).concat(S.ancestryFree), background: bgPicks(), cls: cls ? (cls.keys.length === 1 ? cls.keys : (S.keyAttr ? [S.keyAttr] : [])) : [], free: S.free };
+    var vf = vfApplied(array, sets.ancestry);
+    sets.voluntary = vf.boost;
+    return { sets: sets, flaws: (array ? array.flaws : []).concat(vf.flaws) };
+  }
+  function mods() {
+    var b = boostSets(), m = {};
+    ATTR.forEach(function (a) { m[a] = 0; });
+    ["ancestry", "voluntary", "background", "cls", "free"].forEach(function (k) { b.sets[k].forEach(function (a) { m[a] += 1; }); });
+    b.flaws.forEach(function (a) { m[a] -= 1; });
+    return m;
+  }
+  function l1FeatNames() { return ["ancestry", "ancestry2", "class", "skill", "calling"].map(function (k) { return S.feats[k]; }).filter(Boolean); }
+  function grantList() {                                                      /* every skill something trains outright at 1st level, repeats included: class, background, and 1st-level feats (Dwarven Lore trains Crafting and Religion) */
+    var out = [], cls = curClass(), bg = curBackground();
+    if (cls) cls.skills.forEach(function (s) { out.push(s); });
+    if (bg) bg.skills.forEach(function (s) { out.push(s); });
+    chosenOptions().forEach(function (o) { (o[4] || []).forEach(function (s) { out.push(s); }); });     /* D2242: a Leaf Order's Diplomacy, a bloodline's two skills */
+    l1FeatNames().concat(bg ? (bg.feats || []) : []).concat(optionGrants()).forEach(function (n) { var f = featInfo(n); if (f) (f.trains || []).forEach(function (s) { out.push(s); }); });
+    return out;
+  }
+  function fixedSkills() { var g = grantList(); return g.filter(function (s, i) { return g.indexOf(s) === i; }); }
+  function loreNames() {                                                      /* the Lores the background and any feat chosen so far train */
+    var out = [], bg = curBackground();
+    function add(n) { n = String(n || "").trim(); if (!n) return; if (!/lore$/i.test(n)) n += " Lore"; if (out.indexOf(n) < 0) out.push(n); }
+    if (bg) bg.lores.forEach(add);
+    l1FeatNames().concat(typeof pickedAt === "function" ? pickedAt(targetLevel()) : []).forEach(function (n) { var f = featInfo(n); if (f) add(f.lore); });
+    loreAnswers(targetLevel()).forEach(function (a) { add(a.lore); });
+    return out;
+  }
+  /* D986 (J8 item 7): the Lores a level's feat answers name -- [{lore, feat, level}] -- and how each Lore's rank grows on its own (the bot's lore_ranks):
+     an ancestry / dedication Lore with a level rule and Additional Lore by D.loreFormula, Dongun Education by its own schedule; any other Lore is
+     trained and only a skill increase raises it. */
+  function loreAnswers(T) {
+    var out = [];
+    for (var l = 2; l <= T; l++) { var st = S.levels[l]; if (!st || !st.answers) continue;
+      Object.keys(st.feats).forEach(function (id) { var f = st.feats[id]; (st.answers[id] || []).forEach(function (a) { if (a) out.push({ lore: a, feat: f, level: l }); }); }); }
+    return out;
+  }
+  function scheduleRank(schedule, level) { for (var i = 0; i < schedule.length; i++) if (level >= schedule[i][0]) return schedule[i][1]; return 1; }
+  function loreSchedule(name) {
+    var auto = D.autoLoreFeats || {}, sched = null;
+    l1FeatNames().concat(pickedAt(targetLevel())).forEach(function (n) { var f = featInfo(n); if (f && f.lore === name && auto[n]) sched = D.loreFormula; });
+    loreAnswers(targetLevel()).forEach(function (a) { if (a.lore === name) { var s = (D.loreSchedules || {})[a.feat]; if (s) sched = s; } });
+    return sched;
+  }
+  function loreRank(name, level, upto) {                                     /* the rank at `level`: its own schedule, then the increases taken at levels 2..upto */
+    var s = loreSchedule(name), r = s ? scheduleRank(s, level) : 1;
+    for (var l = 2; l <= upto; l++) { var st = S.levels[l]; if (st && st.skill === "lore:" + name) r = Math.max(r, Math.min(4, (s ? scheduleRank(s, l) : r) + 1)); }
+    return r;
+  }
+  function skillPool() {                                                     /* Computers and Piloting are skills of a Starfinder class only (D980) */
+    var cls = curClass(), sf = D.sf2eSkills || [];
+    return D.skills.filter(function (s) { return sf.indexOf(s) < 0 || (cls && cls.sys === "sf2e"); });
+  }
+  function skillAllowance() {
+    var cls = curClass(); if (!cls) return 0;
+    var overlap = grantList().length - fixedSkills().length;                  /* a skill granted twice hands one pick back */
+    return Math.max(0, cls.freeSkills + mods().int + overlap);
+  }
+
+  /* ---------------------------------------------------------------- rules */
+  /* ---------------------------------------------------------------- game systems */
+  function systemSource(sys) { return sys === "pf2e" ? BASE : EXTRA[sys]; }
+  function tagAll(list, sys) { list.forEach(function (x) { if (!x.sys) x.sys = sys; }); return list; }
+  function mergeNamed(lists, keyOf) {
+    var seen = {}, out = [];
+    lists.forEach(function (l) { (l || []).forEach(function (x) { var k = keyOf(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }); });
+    return out;
+  }
+  function legacyData() { return legacyOn && S.systems.indexOf("pf2e") >= 0 && window.TG_BUILDER_LEGACY ? window.TG_BUILDER_LEGACY : null; }
+  function addLegacy() {
+    LEG = {};
+    var L = legacyData(); if (!L) return;
+    var mark = function (list) { (list || []).forEach(function (x) { LEG[x.name] = 1; if (!x.sys) x.sys = "pf2e"; }); return list || []; };
+    var copy = function (o) { var c = {}; Object.keys(o).forEach(function (k) { c[k] = o[k]; }); return c; };
+    var m = copy(D), versatile = mark(L.versatile);
+    m.ancestries = D.ancestries.map(function (a) {
+      if (a.sys && a.sys !== "pf2e") return a;
+      var add = mark(L.heritages[a.name]).concat(versatile); if (!add.length) return a;
+      var c = copy(a); c.heritages = a.heritages.concat(add); return c;
+    }).concat(mark(L.ancestries).map(function (a) { mark(a.heritages); return a; }));
+    m.backgrounds = D.backgrounds.concat(mark(L.backgrounds));
+    m.feats = {}; Object.keys(D.feats).forEach(function (k) { m.feats[k] = D.feats[k].concat(mark(L.feats[k])); });
+    m.spells = {};
+    Object.keys(D.spells).forEach(function (t) {
+      m.spells[t] = {};
+      Object.keys(D.spells[t]).forEach(function (r) { var add = ((L.spells[t] || {})[r]) || []; add.forEach(function (x) { LEG[x[0]] = 1; }); m.spells[t][r] = D.spells[t][r].concat(add); });
+    });
+    var items = window.TG_ITEMS_LEGACY || []; items.forEach(function (x) { LEG[x[0]] = 1; });
+    D = m; ITEMS = ITEMS.concat(items);
+  }
+  function setLegacy(on) {
+    legacyOn = on; $("legacyOn").checked = on; TGLegacy.remember("builder", on);
+    if (!on) { $("legacyMsg").textContent = "Off: only ORC options. A legacy pick you had made is left out."; afterSystems(); return; }
+    var need = [["builder-data-legacy.js", "TG_BUILDER_LEGACY"], ["builder-items-legacy.js", "TG_ITEMS_LEGACY"]], left = need.length, failed = false;
+    $("legacyMsg").textContent = "Loading the legacy options…";
+    need.forEach(function (f) { TGLegacy.load(f[0], f[1], function (got) {
+      if (!got) failed = true;
+      if (--left) return;
+      if (failed) { legacyOn = false; $("legacyOn").checked = false; $("legacyMsg").textContent = "Couldn't load the legacy options. Check your connection and try again."; return; }
+      $("legacyMsg").textContent = "Legacy heritages, backgrounds, feats, spells and gear added, tagged legacy (Pathfinder 2e; Starfinder 2e has none). The bot keeps a legacy feat only if your campaign has its book turned on.";
+      afterSystems();
+    }); });
+  }
+  function mergeData() { mergeSystems(); addLegacy(); }
+  function mergeSystems() {                                                  /* D and ITEMS become what the ticked systems offer together; the first ticked system wins a name both have */
+    var parts = S.systems.filter(systemSource).map(function (s) {
+      var src = systemSource(s);
+      ["ancestries", "backgrounds", "classes"].forEach(function (k) { tagAll(src.b[k], s); });
+      Object.keys(src.b.feats).forEach(function (k) { tagAll(src.b.feats[k], s); });
+      return src;
+    });
+    if (!parts.length) parts = [BASE];
+    if (parts.length === 1) { D = parts[0].b; ITEMS = parts[0].i; return; }
+    var m = {}, first = parts[0].b, name = function (x) { return x.name; };
+    Object.keys(first).forEach(function (k) { m[k] = first[k]; });
+    ["ancestries", "backgrounds", "classes"].forEach(function (k) { m[k] = mergeNamed(parts.map(function (p) { return p.b[k]; }), name); });
+    m.feats = {}; ["ancestry", "class", "skill"].forEach(function (k) { m.feats[k] = mergeNamed(parts.map(function (p) { return p.b.feats[k]; }), name); });
+    m.spells = {};
+    ["arcane", "divine", "occult", "primal"].forEach(function (t) {
+      m.spells[t] = {};
+      ["0", "1"].forEach(function (r) { m.spells[t][r] = mergeNamed(parts.map(function (p) { return ((p.b.spells[t] || {})[r]) || []; }), function (x) { return x[0]; }); });
+    });
+    m.featureNames = mergeNamed(parts.map(function (p) { return p.b.featureNames; }), function (x) { return x; });
+    m.skillAbility = {}; parts.slice().reverse().forEach(function (p) { Object.keys(p.b.skillAbility).forEach(function (k) { m.skillAbility[k] = p.b.skillAbility[k]; }); });
+    m.skills = mergeNamed(parts.map(function (p) { return p.b.skills; }), function (x) { return x; });                       /* D986: Computers / Piloting come with Starfinder */
+    m.sf2eSkills = mergeNamed(parts.map(function (p) { return p.b.sf2eSkills || []; }), function (x) { return x; });
+    ["loreChoiceFeats", "autoLoreFeats", "loreSchedules"].forEach(function (k) { m[k] = {}; parts.slice().reverse().forEach(function (p) { Object.keys(p.b[k] || {}).forEach(function (n) { m[k][n] = p.b[k][n]; }); }); });
+    D = m; ITEMS = mergeNamed(parts.map(function (p) { return p.i; }), function (x) { return x[0]; });
+  }
+  function afterSystems() {
+    mergeData(); FEATS = null; FEAT_BY = {}; featsLoading = false; ALL_NAMES = null;
+    var dropped = false;                                                      /* a choice the ticked systems don't offer goes, with what hangs on it */
+    if (S.ancestry && !curAncestry()) { S.ancestry = ""; S.heritage = ""; S.heritageAns = []; S.arrayKey = ""; S.ancestryFree = []; dropped = true; }
+    if (S.heritage && curAncestry() && !byName(curAncestry().heritages, S.heritage)) { S.heritage = ""; S.heritageAns = []; }          /* a legacy heritage with the tick off */
+    if (S.background && !curBackground()) { S.background = ""; S.bgBoosts = {}; dropped = true; }
+    if (S.cls && !curClass()) { S.cls = ""; S.keyAttr = ""; S.groups = {}; S.free = []; S.skills = []; S.spells = {}; dropped = true; }
+    if (dropped) { S.feats = {}; S.levels = {}; }
+    syncRuleChecks(); renderBookChecks(); refresh(); renderItems();
+  }
+  function setSystems(list, done) {
+    var want = SYS_NAMES && list.filter(function (s) { return SYS_NAMES[s]; });
+    S.systems = want && want.length ? want : ["pf2e"];
+    var need = S.systems.filter(function (s) { return !systemSource(s); });
+    var finish = function () { $("sysMsg").textContent = ""; afterSystems(); if (done) done(); };
+    if (!need.length) { finish(); return; }
+    $("sysMsg").textContent = "Loading the " + SYS_NAMES[need[0]] + " options…";
+    var files = SYS_FILES[need[0]], left = files.length, failed = false;
+    files.forEach(function (f) {
+      loadScript(f, function () {
+        if (--left === 0 && !failed) { EXTRA[need[0]] = { b: window.TG_BUILDER_SF2E, i: window.TG_ITEMS_SF2E }; finish(); }
+      }, function () {
+        if (failed) return; failed = true;
+        S.systems = ["pf2e"]; $("sysMsg").textContent = "Couldn't load the " + SYS_NAMES[need[0]] + " options. Reload the page to try again."; afterSystems(); if (done) done();
+      });
+    });
+  }
+  function recipeSystem() { var c = curClass(); return (c && c.sys) || S.systems[0]; }
+
+  function buildRuleChecks() {
+    Object.keys(SYS_NAMES).forEach(function (k) {
+      var l = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.dataset.sys = k;
+      c.addEventListener("change", function () {
+        var on = Array.prototype.filter.call($("systemChecks").querySelectorAll("input"), function (x) { return x.checked; }).map(function (x) { return x.dataset.sys; });
+        S.code = ""; setSystems(on.length ? on : ["pf2e"]);
+      });
+      l.appendChild(c); l.appendChild(document.createTextNode(" " + SYS_NAMES[k])); $("systemChecks").appendChild(l);
+    });
+    var box = $("ruleChecks");
+    Object.keys(RULE_LABELS).forEach(function (k) {
+      var l = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.dataset.rule = k;
+      c.addEventListener("change", function () { S.rules[k] = c.checked; S.code = ""; refresh(); });
+      l.appendChild(c); l.appendChild(document.createTextNode(" " + RULE_LABELS[k])); box.appendChild(l);
+    });
+    $("allowUncommon").addEventListener("change", function () { S.allowUncommon = this.checked; refresh(); });
+    $("allowRare").addEventListener("change", function () { S.allowRare = this.checked; refresh(); });
+  }
+  function syncRuleChecks() {
+    Array.prototype.forEach.call($("systemChecks").querySelectorAll("input"), function (c) { c.checked = S.systems.indexOf(c.dataset.sys) >= 0; });
+    Array.prototype.forEach.call($("ruleChecks").querySelectorAll("input"), function (c) { c.checked = !!S.rules[c.dataset.rule]; });
+    $("allowUncommon").checked = S.allowUncommon; $("allowRare").checked = S.allowRare;
+    if (document.activeElement !== $("levelCap")) $("levelCap").value = S.levelCap || "";
+    if (S.levelCap && S.buildLevel > S.levelCap) S.buildLevel = S.levelCap;
+    if (document.activeElement !== $("buildLevel")) $("buildLevel").value = targetLevel();
+    $("buildLevel").max = S.levelCap || 20;
+    var names = Object.keys(S.exceptions);
+    $("exceptionHint").textContent = names.length ? "Your campaign makes an exception for: " + names.join(", ") + "." : "";
+  }
+  $("levelCap").addEventListener("input", function () {
+    var n = parseInt(this.value, 10);
+    S.levelCap = n >= 1 && n <= 20 ? n : null; S.code = "";                              /* a hand-set cap no longer matches the code that was typed */
+    if (S.levelCap && !S.lvlTouched) S.buildLevel = S.levelCap;                          /* build to the party level unless a level was asked for */
+    refresh();
+  });
+  $("buildLevel").addEventListener("input", function () {
+    var n = parseInt(this.value, 10); S.lvlTouched = true;
+    S.buildLevel = n >= 1 && n <= 20 ? n : 1; refresh();
+  });
+  $("code").addEventListener("input", function () {
+    var v = this.value.trim(); $("codeMsg").textContent = "";
+    if (!v) { S.code = ""; return; }
+    if (!window.crypto || !crypto.subtle) { $("codeMsg").textContent = "This browser can't read a code here; tick the rules by hand."; return; }
+    TGCampaignCode.decode(v).then(function (c) {
+      Object.keys(RULE_LABELS).forEach(function (k) { S.rules[k] = !!c.rules[k]; });
+      S.allowUncommon = c.allowUncommon; S.allowRare = c.allowRare; S.levelCap = c.levelCap; S.code = v.toUpperCase();
+      if (S.levelCap && !S.lvlTouched) S.buildLevel = S.levelCap;
+      S.variants = c.rules; S.exceptions = {};
+      return new Promise(function (resolve) { setSystems(c.systems || ["pf2e"], resolve); }).then(function () { return Promise.all(D.ancestries.map(function (a) { return TGCampaignCode.nameHash(a.name).then(function (h) { if (c.exceptionHashes.indexOf(h) >= 0) S.exceptions[a.name] = true; }); })); });
+    }).then(function () { syncRuleChecks(); refresh(); $("codeMsg").textContent = ""; })
+      .catch(function (e) { $("codeMsg").textContent = e.message; });
+  });
+
+  /* ---------------------------------------------------------------- sections */
+  function ancestryEntries() {
+    return D.ancestries.filter(function (a) { return allowed(a.rarity, a.name, a.b); }).map(function (a) { return { name: a.name, rarity: a.rarity, note: a.summary }; });
+  }
+  function heritageEntries() {
+    var a = curAncestry(); if (!a) return [];
+    return a.heritages.filter(function (h) { return allowed(h.rarity, a.name, h.b); }).map(function (h) { return { name: h.name, rarity: h.rarity, note: (h.versatile ? "versatile — " : "") + h.summary }; });
+  }
+  function backgroundEntries() {
+    return D.backgrounds.filter(function (b) {
+      if (!allowed(b.rarity, "", b.b)) return false;
+      /* the boost a background lets you choose between ("Charisma or Strength"); its free boost goes anywhere, so it can't tell backgrounds apart */
+      return !S.bgAttr || b.groups.some(function (g) { return g.label !== "free" && g.options.indexOf(S.bgAttr) >= 0; });
+    }).map(function (b) { return { name: b.name, rarity: b.rarity, note: b.summary }; });
+  }
+  function renderBgAttrFilter() {
+    var box = $("bgAttrFilter"); box.textContent = "";
+    [""].concat(ATTR).forEach(function (a) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = a ? NAMES[a] : "Any"; b.setAttribute("aria-pressed", S.bgAttr === a ? "true" : "false");
+      b.addEventListener("click", function () { S.bgAttr = a; refresh(); }); box.appendChild(b);
+    });
+  }
+  function classEntries() { return D.classes.filter(function (c) { return bookOk(c.b); }).map(function (c) { return { name: c.name, note: c.hp + " HP · trains " + c.skills.length + "+" + c.freeSkills + " skills · key " + c.keys.map(function (k) { return NAMES[k]; }).join("/") }; }); }
+
+  function renderAncestry() {
+    renderPicker($("ancestryList"), $("ancestryFilter"), ancestryEntries(), S.ancestry, function (n) {
+      if (n !== S.ancestry) { S.ancestry = n; S.heritage = ""; S.heritageAns = []; S.arrayKey = ""; S.ancestryFree = []; S.vf = { flaws: [], boost: "" }; S.feats.ancestry = ""; S.feats.ancestry2 = ""; S.levels = {}; }
+      refresh();
+    });
+    var a = curAncestry();
+    $("ancestryChosen").innerHTML = a ? "<strong></strong> · " + a.hp + " HP · " + a.size + " · " + a.speed + " ft" : "";
+    if (a) { $("ancestryChosen").firstChild.textContent = a.name; $("ancestryChosen").appendChild(document.createTextNode(notOwnedTag(a.b))); var hh = byName(a.heritages, S.heritage); if (hh && notOwnedTag(hh.b)) $("ancestryChosen").appendChild(document.createTextNode(" · heritage " + hh.name + notOwnedTag(hh.b))); }
+    showDetail($("ancestryDetail"), a ? a.name : "", "origins", function (t) { return t.ancestry[a.name]; }, "");
+    $("heritageBox").hidden = !a;
+    if (a) renderPicker($("heritageList"), $("heritageFilter"), heritageEntries(), S.heritage, function (n) { if (n !== S.heritage) S.heritageAns = []; S.heritage = n; dropStaleAncestryFeats(); refresh(); });
+    renderHeritageAsk();
+    showDetail($("heritageDetail"), a && S.heritage ? S.heritage : "", "origins", function (t) { return t.heritage[a.name + "|" + S.heritage]; }, "");
+    $("arrayBox").hidden = !a;
+    if (!a) return;
+    var arrays = a.arrays, array = curArray();
+    var box = $("arrayPills"); box.textContent = "";
+    arrays.forEach(function (arr) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = arr.label;
+      b.setAttribute("aria-pressed", arr === array ? "true" : "false");
+      b.addEventListener("click", function () { S.arrayKey = arr.key; S.ancestryFree = []; S.vf = { flaws: [], boost: "" }; refresh(); });
+      box.appendChild(b);
+    });
+    var n = freeSlots(array), fixed = fixedAncestry(array);
+    var opts = ATTR.filter(function (x) { return fixed.indexOf(x) < 0; });
+    var holder = $("ancestryFree"); holder.textContent = "";
+    var info = document.createElement("p"); info.className = "hint";
+    info.textContent = "Fixed: " + (fixed.map(function (x) { return NAMES[x]; }).join(", ") || "none") + (array && array.flaws.length ? " · flaw: " + array.flaws.map(function (x) { return NAMES[x]; }).join(", ") : "") + (n ? " · choose " + n + " free:" : "");
+    holder.appendChild(info);
+    if (n) { var p = document.createElement("div"); p.className = "pills"; holder.appendChild(p);
+      pills(p, opts, S.ancestryFree, n, function (o) { toggle(S.ancestryFree, o); refresh(); }, function (o) { return NAMES[o]; }); }
+  }
+
+  function renderBackground() {
+    renderBgAttrFilter();
+    $("bgCount").textContent = backgroundEntries().length + " backgrounds match.";
+    renderPicker($("bgList"), $("bgFilter"), backgroundEntries(), S.background, function (n) { if (n !== S.background) { S.background = n; S.bgBoosts = {}; } refresh(); }, Infinity);
+    var bg = curBackground();
+    $("bgChosen").textContent = bg ? bg.name + (bg.skills.length ? " · trains " + bg.skills.join(", ") : "") + (bg.lores.length ? " · Lore: " + bg.lores.join(", ") : "") + ((bg.feats && bg.feats.length) ? " · feat: " + bg.feats.join(", ") : "") + (bg.freeLores ? " · and a Lore you name in Discord" : "") + notOwnedTag(bg.b) : "";
+    showDetail($("bgDetail"), bg ? bg.name : "", "origins", function (t) { return t.background[bg.name]; }, bg ? bg.summary : "");
+    var box = $("bgBoosts"); box.textContent = "";
+    if (!bg) return;
+    var taken = [];
+    bg.groups.forEach(function (g) {
+      var h = document.createElement("h3"); h.textContent = "Background boost (" + g.label + (g.count > 1 ? ", pick " + g.count : "") + ")"; box.appendChild(h);
+      var p = document.createElement("div"); p.className = "pills"; box.appendChild(p);
+      var picked = S.bgBoosts[g.subkey] = (S.bgBoosts[g.subkey] || []).filter(function (a) { return g.options.indexOf(a) >= 0; });
+      var others = taken.slice(), opts = g.options.filter(function (o) { return others.indexOf(o) < 0; });
+      pills(p, opts, picked, g.count, function (o) { toggle(S.bgBoosts[g.subkey], o); refresh(); }, function (o) { return NAMES[o]; });
+      taken = taken.concat(picked);
+    });
+    if (bg.choices) { var n = document.createElement("p"); n.className = "hint"; n.textContent = "This background has a choice of its own; the bot asks you in Discord."; box.appendChild(n); }
+  }
+
+  function renderClass() {
+    renderPicker($("classList"), $("classFilter"), classEntries(), S.cls, function (n) { if (n !== S.cls) { S.cls = n; S.keyAttr = ""; S.groups = {}; S.skills = []; S.feats.class = ""; S.feats.skill = ""; S.levels = {}; S.spells = {}; } refresh(); });
+    var c = curClass();
+    $("classChosen").textContent = c ? c.name + " · " + c.hp + " HP" + (c.casts ? " · casts spells (the bot asks for them in Discord)" : "") + (c.deity ? " · needs a deity (asked in Discord)" : "") + notOwnedTag(c.b) : "";
+    $("keyBox").hidden = !(c && c.keys.length > 1);
+    if (c && c.keys.length > 1) pills($("keyPills"), c.keys, S.keyAttr ? [S.keyAttr] : [], 1, function (o) { S.keyAttr = S.keyAttr === o ? "" : o; refresh(); }, function (o) { return NAMES[o]; });
+    var box = $("groupBox"); box.textContent = "";
+    if (!c) return;
+    var autoFeats = optionGrants();
+    if (autoFeats.length) { var gp = document.createElement("p"); gp.className = "hint"; gp.textContent = "Granted automatically: " + autoFeats.join(", ") + "."; box.appendChild(gp); }
+    c.groups.forEach(function (g) {
+      var h = document.createElement("h3"); h.textContent = g.feature; box.appendChild(h);
+      var p = document.createElement("div"); p.className = "pills"; box.appendChild(p);
+      g.options.forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = o[0]; b.title = o[1];
+        b.setAttribute("aria-pressed", S.groups[g.feature] === o[0] ? "true" : "false");
+        b.addEventListener("click", function () { if (S.groups[g.feature] === o[0]) delete S.groups[g.feature]; else S.groups[g.feature] = o[0]; refresh(); });
+        p.appendChild(b);
+      });
+      var picked = g.options.filter(function (o) { return S.groups[g.feature] === o[0]; })[0];
+      if (picked) detailFor(box, picked[0], "origins", function (t) { return t.option[c.name + "|" + g.feature + "|" + picked[0]] || picked[1]; }, optionDetail(picked));
+    });
+  }
+
+  function optionDetail(o) {                                                 /* D2242: what a chosen option gives outright -- feats, trained skills, focus spells */
+    var bits = [];
+    if (o[3] && o[3].length) bits.push("Grants: " + o[3].join(", "));
+    if (o[4] && o[4].length) bits.push("Trained in: " + o[4].map(cap1).join(", "));
+    if (o[5] && o[5].length) bits.push("Focus spell" + (o[5].length > 1 ? "s" : "") + ": " + o[5].join(", "));
+    return bits.join(" · ");
+  }
+
+  function renderVoluntary() {
+    var box = $("vfBox"); box.hidden = !vfOn();
+    if (!vfOn()) return;
+    var array = curArray(), locked = lockedBoosts(array), opts = ATTR.slice();
+    locked.forEach(function (a) { opts.push(a + ":2"); });
+    var picked = []; S.vf.flaws.forEach(function (a) { picked.push(picked.indexOf(a) >= 0 ? a + ":2" : a); });
+    pills($("vfFlaws"), opts, picked, 2, function (o) {
+      var a = o.replace(":2", ""), i;
+      if (picked.indexOf(o) >= 0) { i = S.vf.flaws.lastIndexOf(a); S.vf.flaws.splice(i, 1); }
+      else if (o.indexOf(":2") > 0 && S.vf.flaws.indexOf(a) < 0) return;                    /* the second flaw needs the first */
+      else S.vf.flaws.push(a);
+      if (S.vf.flaws.length < 2) S.vf.boost = "";
+      refresh();
+    }, function (o) { return o.indexOf(":2") > 0 ? NAMES[o.replace(":2", "")] + " (second flaw)" : "Flaw: " + NAMES[o]; });
+    var choices = vfBoostChoices(S.vf.flaws, array, fixedAncestry(array).concat(S.ancestryFree));
+    if (S.vf.boost && choices.indexOf(S.vf.boost) < 0) S.vf.boost = "";
+    pills($("vfBoost"), choices, S.vf.boost ? [S.vf.boost] : [], 1, function (o) { S.vf.boost = S.vf.boost === o ? "" : o; refresh(); }, function (o) { return "Extra boost: " + NAMES[o]; });
+  }
+  function renderFree() {
+    pills($("freePills"), ATTR, S.free, D.freeBoosts, function (o) { toggle(S.free, o); refresh(); }, function (o) { return NAMES[o]; });
+    renderVoluntary();
+    var m = mods(), box = $("mods"); box.textContent = "";
+    ATTR.forEach(function (a) { var d = document.createElement("div"); d.innerHTML = NAMES[a].slice(0, 3) + "<b></b>"; d.querySelector("b").textContent = (m[a] >= 0 ? "+" : "") + m[a]; box.appendChild(d); });
+  }
+
+  function renderSkills() {
+    var cls = curClass(), fixed = fixedSkills(), allow = skillAllowance();
+    S.skills = S.skills.filter(function (s) { return fixed.indexOf(s) < 0; });
+    $("skillInfo").textContent = !cls ? "Choose a class first." : "Trained already: " + (fixed.join(", ") || "none") + ". Choose " + allow + " more (" + cls.freeSkills + " from your class plus Intelligence).";
+    var opts = skillPool().filter(function (s) { return fixed.indexOf(s) < 0; });
+    pills($("skillPills"), opts, S.skills, allow, function (o) { toggle(S.skills, o); refresh(); }, function (o) { return o.charAt(0).toUpperCase() + o.slice(1); });
+  }
+
+  function featSlots() {
+    var slots = [], c = curClass();
+    if (curAncestry()) { slots.push({ key: "ancestry", label: "Ancestry feat", cat: "ancestry" }); if (S.rules.ancestry_paragon) slots.push({ key: "ancestry2", label: "Second ancestry feat (Ancestry Paragon)", cat: "ancestry" }); }
+    if (c && c.classFeat) slots.push({ key: "class", label: c.classFeatLabel || "Class feat", cat: "class" });          /* D7422: a Summoner's Evolution Feat */
+    if (c && c.skillFeat) slots.push({ key: "skill", label: "Skill feat", cat: "skill" });
+    if (c && S.rules.mythic) slots.push({ key: "calling", label: "Mythic calling", cat: "calling" });          /* D1628: the Mythic rule's calling */
+    return slots;
+  }
+  /* D7420: what the heritage asks (Dragonblood's dragon, Skilled Human's skill, Versatile Human's feat...): the bot's own questions, in its order, one answer each */
+  function heritageSteps() {                                                 /* [{node, answer}] down the question tree, as far as it is answered (plus the next open question) */
+    var out = [], node = S.heritage && (D.heritageQuestions || {})[S.heritage], i = 0;
+    while (node) {
+      var ans = S.heritageAns[i] || ""; out.push({ node: node, answer: ans });
+      if (!ans || !node.next) break;
+      node = node.next[node.text ? "" : ans]; i++;
+    }
+    return out;
+  }
+  function heritageOptions(node) {
+    var opts = node.cantrips ? (((D.spells || {})[node.cantrips] || {})["0"] || []).filter(function (p) { return bookOk(p[2]); }).map(function (p) { return [p[0], p[0]]; }) : node.options;
+    var own = S.cls ? S.cls + " Dedication" : "";                            /* Ancient Elf: a multiclass dedication for a class other than your own */
+    return opts.filter(function (o) { return o[1] !== own; });
+  }
+  function heritageAnswersByKey() {                                          /* {heritage_chain: [...], heritage_chain_spell: [...], heritage_chain_choice: [...]} -- where the bot keeps each answer */
+    var out = {};
+    heritageSteps().forEach(function (st) { if (st.answer) (out[st.node.key] = out[st.node.key] || []).push(st.answer); });
+    return out;
+  }
+  function heritageOpen() { var steps = heritageSteps(); return steps.length && !steps[steps.length - 1].answer ? steps[steps.length - 1].node : null; }
+  function renderHeritageAsk() {
+    var box = $("heritageAsk"), steps = heritageSteps(); box.textContent = ""; box.hidden = !steps.length;
+    steps.forEach(function (st, i) {
+      var lab = document.createElement("label"); lab.textContent = st.node.prompt + ": ";
+      var set = function (v) { S.heritageAns = S.heritageAns.slice(0, i); if (v) S.heritageAns.push(v); refresh(); };   /* changing an answer re-asks what follows it */
+      if (st.node.text) {
+        var input = document.createElement("input"); input.type = "text"; input.maxLength = 40; input.placeholder = "Type the Lore skill's name"; input.value = st.answer;
+        input.addEventListener("change", function () { var v = String(input.value || "").trim(); if (v && !/ lore$/i.test(v)) v += " Lore"; set(v.replace(/\b\w/g, function (c) { return c.toUpperCase(); })); });
+        lab.appendChild(input);
+      } else {
+        var sel = document.createElement("select"), blank = document.createElement("option"); blank.value = ""; blank.textContent = "Choose…"; sel.appendChild(blank);
+        heritageOptions(st.node).forEach(function (o) { var op = document.createElement("option"); op.value = o[1]; op.textContent = o[0]; if (o[1] === st.answer) op.selected = true; sel.appendChild(op); });
+        sel.addEventListener("change", function () { set(sel.value); });
+        lab.appendChild(sel);
+      }
+      box.appendChild(lab);
+    });
+  }
+  function loadHeritageAnswers(st) {                                         /* a file's per-key answers back into the one ordered list */
+    var used = {}, node = S.heritage && (D.heritageQuestions || {})[S.heritage]; S.heritageAns = [];
+    while (node) {
+      var list = st[node.key] || [], k = used[node.key] || 0, ans = list[k]; if (!ans) break;
+      used[node.key] = k + 1; S.heritageAns.push(String(ans)); node = node.next ? node.next[node.text ? "" : ans] : null;
+    }
+  }
+  function dropStaleAncestryFeats() {                                        /* changing the heritage takes its feats with it */
+    var keep = ancTraits(), stale = function (n) { var f = n && featInfo(n); return !!f && !f.traits.some(function (t) { return keep.indexOf(t) >= 0; }); };
+    ["ancestry", "ancestry2"].forEach(function (k) { if (stale(S.feats[k])) S.feats[k] = ""; });
+    if (!curClass()) return;
+    Object.keys(S.levels).forEach(function (L) {
+      var st = S.levels[L];
+      levelSlots(parseInt(L, 10)).forEach(function (slot) { if (slot.kind === "ancestry" && stale(st.feats[slot.id])) delete st.feats[slot.id]; });
+    });
+  }
+  function ancTraits() {                                                     /* the ancestry's traits, plus its versatile heritage's own name, which opens that heritage's feats in every ancestry feat slot */
+    var a = curAncestry(), out = a ? a.traits.slice() : [];
+    if (a && S.heritage) a.heritages.forEach(function (h) { if (h.versatile && h.name === S.heritage) (h.featTraits || []).forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); }); });
+    return out;
+  }
+  var ALL_NAMES = null;
+  function nameKey(n) { return String(n).toLowerCase().replace(/[’']/g, "'"); }
+  function featNamePrereqMet(prereq, held) {                                /* "Brine May, Snow May, Veil May, or Virga May": met by holding one of them; anything that isn't a list of feat names is the bot's to check */
+    if (!ALL_NAMES) { ALL_NAMES = {}; ["ancestry", "class", "skill", "calling"].forEach(function (c) { (D.feats[c] || []).forEach(function (f) { ALL_NAMES[nameKey(f.name)] = true; }); }); if (FEATS) FEATS.forEach(function (f) { ALL_NAMES[nameKey(f.name)] = true; }); }
+    var have = {}; Object.keys(held).forEach(function (n) { have[nameKey(n)] = true; });
+    return String(prereq || "").split("; ").every(function (part) {
+      var alts = part.trim().split(/,\s*(?:or\s+)?|\s+or\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      var readable = alts.length > 0 && alts.every(function (a) { return ALL_NAMES[nameKey(a)]; });
+      return !readable || alts.some(function (a) { return have[nameKey(a)]; });
+    });
+  }
+  function heldAtFirst(slot) {                                              /* what the character has at 1st level, for a feat that needs another feat first */
+    var t = {}; grantedFeats().forEach(function (n) { t[n] = true; });
+    ["ancestry", "ancestry2", "class", "skill", "calling"].forEach(function (k) { if (S.feats[k] && k !== slot.key) t[S.feats[k]] = true; });
+    return t;
+  }
+  function featEntries(slot) {
+    var a = curAncestry(), c = curClass(), traits = ancTraits(), ranks = {}, granted = grantedFeats(), held = heldAtFirst(slot);
+    var otherInfo = null;
+    fixedSkills().concat(S.skills).forEach(function (s) { ranks[s] = 1; });
+    var other = slot.key === "ancestry" ? S.feats.ancestry2 : slot.key === "ancestry2" ? S.feats.ancestry : "";
+    return (D.feats[slot.cat] || []).filter(function (f) {
+      var rar = slot.cat === "calling" && f.rarity === "uncommon" ? "common" : f.rarity;    /* D1628: the Mythic rule is the access to an uncommon calling */
+      if (f.level > 1 || !allowed(rar, slot.cat === "ancestry" && a ? a.name : "", f.b) || !mythicOk(f.traits)) return false;
+      if (!skillPrereqMet(f.prereq, ranks) || !featureGateMet(f.prereq) || !featNamePrereqMet(f.prereq, held) || granted.indexOf(f.name) >= 0) return false;
+      if (slot.cat === "ancestry") {
+        var hit = f.traits.some(function (t) { return traits.indexOf(t) >= 0; }); if (!hit) return false;
+        if (f.traits.indexOf("lineage") >= 0 && other && (featInfo(other) || { traits: [] }).traits.indexOf("lineage") >= 0) return false;      /* a character has one lineage feat */
+      }
+      if (slot.cat === "class") { if (!c || f.traits.indexOf(c.name.toLowerCase()) < 0 || (c.classFeatTraits || []).some(function (t) { return f.traits.indexOf(t) < 0; })) return false; }
+      if (other && f.name === other && !f.repeatable) return false;
+      return true;
+    }).map(function (f) { return { name: f.name, label: f.display || f.name, rarity: f.rarity, note: (f.prereq ? "Needs " + f.prereq + " — " : "") + f.summary }; });
+  }
+  function renderFeats() {
+    var box = $("featBoxes"); box.textContent = "";
+    var slots = featSlots();
+    if (!slots.length) { box.innerHTML = '<p class="hint" style="margin-top:0">Choose an ancestry and a class to see your feats.</p>'; return; }
+    slots.forEach(function (slot) {
+      var h = document.createElement("h3"); h.textContent = slot.label; h.style.marginTop = "6px"; box.appendChild(h);
+      var wrap = document.createElement("div"); wrap.className = "picker";
+      var f = document.createElement("input"); f.type = "text"; f.placeholder = "Search…"; var list = document.createElement("div"); list.className = "plist";
+      wrap.appendChild(f); wrap.appendChild(list); box.appendChild(wrap);
+      var pickedName = function () { return S.feats[slot.key] || ""; };
+      var draw = function () { renderPicker(list, f, featEntries(slot), pickedName(), function (n) { S.feats[slot.key] = pickedName() === n ? "" : n; refresh(); }, Infinity); };
+      f.addEventListener("input", draw); draw();
+      var cur = document.createElement("div"); cur.className = "chosen"; cur.textContent = pickedName() ? "Chosen: " + pickedName() + notOwnedTag((featInfo(pickedName()) || {}).b) : "Nothing chosen yet."; box.appendChild(cur);
+      if (pickedName()) detailFor(box, pickedName(), "feats", function (t) { return t[pickedName()]; }, featFacts(pickedName()));
+    });
+  }
+
+  /* ---------------------------------------------------------------- gear */
+  var KIND = { weapon: "weapon", armor: "armor" };
+  function fmtPrice(cp) { if (S.systems.length === 1 && S.systems[0] === "sf2e") return cp ? Math.floor(cp / 10).toLocaleString("en-US") + " credits" : "free"; /* Starfinder: 1 credit = 1 sp */ var gp = Math.floor(cp / 100), sp = Math.floor((cp % 100) / 10), c = cp % 10, out = []; if (gp) out.push(gp + " gp"); if (sp) out.push(sp + " sp"); if (c) out.push(c + " cp"); return out.join(" ") || "free"; }
+  function gearCost() { var t = 0; S.gear.forEach(function (g) { t += g.price * g.qty; }); return t; }
+  /* D1050/D1052: ammunition is sold in stacks of 10, or as single rounds when priced each (the row's ninth field: rounds per unit) -- its
+     price and Bulk in the item list are one unit's; the recipe carries rounds (what the sheet holds). */
+  function itemRow(name) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i][0] === name) return ITEMS[i]; return null; }
+  function unitOf(it) { return it && it[4] === "ammo" ? (it[8] || 10) : 1; }
+  function isAmmo(name) { var it = itemRow(name); return !!it && it[4] === "ammo"; }
+  function unitLabel(it) { return unitOf(it) > 1 ? "stack of " + unitOf(it) : "round"; }
+  function roundsNote(name, qty) { var n = unitOf(itemRow(name)); return n > 1 ? " (stack" + (qty > 1 ? "s" : "") + " of " + n + ": " + qty * n + " rounds)" : " (" + qty + " round" + (qty > 1 ? "s" : "") + ")"; }
+  function renderItems() {
+    var q = $("itemFilter").value.trim().toLowerCase(), kind = $("itemKind").value, maxLevel = parseInt($("itemLevel").value, 10);
+    var list = $("itemList"); list.textContent = ""; var shown = 0;
+    for (var i = 0; i < ITEMS.length && shown < 60; i++) {
+      var it = ITEMS[i];
+      if (it[1] > maxLevel || (kind && it[4] !== kind) || !allowed(it[5], "", it[7]) || !mythicOk(it[6])) continue;
+      if (S.rules.automatic_bonus_progression && D.abp.runes.indexOf(it[0].toLowerCase()) >= 0) continue;                        /* potency, striking and resilient come with your level */
+      if (q && it[0].toLowerCase().indexOf(q) < 0) continue;
+      shown++;
+      (function (it) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt";
+        var t = document.createElement("span"); t.textContent = it[0] + (LEG[it[0]] ? TGLegacy.TAG : ""); b.appendChild(t);
+        var s = document.createElement("small"); s.textContent = it[4] + " · level " + it[1] + " · " + fmtPrice(it[2]) + (it[4] === "ammo" ? " per " + unitLabel(it) : "") + (it[3] ? " · bulk " + it[3] : ""); b.appendChild(s);
+        b.addEventListener("click", function () {
+          var have = S.gear.filter(function (g) { return g.name === it[0]; })[0];
+          if (have) have.qty++; else S.gear.push({ name: it[0], kind: KIND[it[4]] || "gear", qty: 1, price: it[2], equipped: false });
+          renderGear();
+        });
+        list.appendChild(b);
+      }(it));
+    }
+    if (!shown) { var none = document.createElement("div"); none.className = "opt"; none.textContent = q ? "Nothing matches." : "Search for an item."; list.appendChild(none); }
+  }
+  function renderGear() {
+    var tb = $("gearTable").querySelector("tbody"); tb.textContent = "";
+    S.gear.forEach(function (g, idx) {
+      var tr = document.createElement("tr");
+      var name = document.createElement("td"); name.textContent = g.name + (isAmmo(g.name) ? roundsNote(g.name, g.qty) : ""); tr.appendChild(name);
+      var q = document.createElement("td"); var qi = document.createElement("input"); qi.type = "number"; qi.min = 1; qi.value = g.qty;
+      qi.addEventListener("change", function () { g.qty = Math.max(1, parseInt(qi.value, 10) || 1); renderGear(); }); q.appendChild(qi); tr.appendChild(q);
+      var cost = document.createElement("td"); cost.textContent = fmtPrice(g.price * g.qty); tr.appendChild(cost);
+      var eq = document.createElement("td");
+      if (g.kind === "weapon" || g.kind === "armor") { var l = document.createElement("label"); l.style.margin = 0; var c = document.createElement("input"); c.type = "checkbox"; c.checked = g.equipped;
+        c.addEventListener("change", function () { g.equipped = c.checked; renderSummary(); }); l.appendChild(c); l.appendChild(document.createTextNode(g.kind === "armor" ? " worn" : " wielded")); eq.appendChild(l); }
+      tr.appendChild(eq);
+      var rm = document.createElement("td"); var x = document.createElement("button"); x.type = "button"; x.className = "tbtn"; x.textContent = "✕"; x.setAttribute("aria-label", "Remove " + g.name);
+      x.addEventListener("click", function () { S.gear.splice(idx, 1); renderGear(); }); rm.appendChild(x); tr.appendChild(rm);
+      tb.appendChild(tr);
+    });
+    $("gearNote").textContent = (S.rules.automatic_bonus_progression ? "Automatic Bonus Progression is on, so potency, striking and resilient runes aren't sold here. " : "") + (targetLevel() > 1 ? "The bot doesn't carry gear and coin over from a recipe above 1st level (a file can't vouch for them); your GM sets what a higher-level character has. They're saved in the file anyway." : "");
+    var left = 1500 - gearCost();
+    $("gearTotal").textContent = (S.gear.length ? "Spent " + fmtPrice(gearCost()) + ". " : "") + (left >= 0 ? "Left: " + fmtPrice(left) + "." : "Over budget by " + fmtPrice(-left) + ".");
+    renderSummary();
+  }
+  ["itemFilter", "itemKind", "itemLevel"].forEach(function (id) { $(id).addEventListener("input", renderItems); });
+
+
+
+  /* ---------------------------------------------------------------- spells (1st level) */
+  function spellPlan() {
+    var cls = curClass(); if (!cls || !cls.spell) return null;
+    var info = cls.spell, trad = info.tradition, need = { "0": info.cantrips }, waiting = "";
+    Object.keys(info.slots).forEach(function (r) { need[r] = info.slots[r]; });
+    if (trad === null) {                                                     /* the tradition comes from a choice: a bloodline, a patron, a doctrine */
+      Object.keys(info.choices).forEach(function (feature) { var pick = S.groups[feature]; if (pick && info.choices[feature][pick] !== undefined) trad = info.choices[feature][pick]; });
+      if (trad === null) waiting = Object.keys(info.choices).length ? "Choose your " + Object.keys(info.choices).join(" / ") + " (or, for some, the bot asks for the spells in Discord)." : "The bot asks for this class's spells in Discord.";
+    }
+    return { trad: trad, need: need, type: info.type, waiting: waiting };
+  }
+  function spellRanks(plan) { return Object.keys(plan.need).filter(function (r) { return plan.need[r] > 0; }).sort(); }
+  function renderSpells() {
+    var box = $("spellBox"), plan = spellPlan(); box.textContent = "";
+    $("spellPanel").hidden = !plan;
+    if (!plan) { S.spells = {}; return; }
+    if (plan.waiting) { var w = document.createElement("p"); w.className = "hint"; w.style.marginTop = "0"; w.textContent = plan.waiting; box.appendChild(w); return; }
+    var note = document.createElement("p"); note.className = "hint"; note.style.marginTop = "0";
+    note.textContent = (plan.type === "prepared" ? "A prepared caster picks the spells it knows now; which ones are prepared each day is chosen in play. " : "A spontaneous caster's repertoire. ") + "Spells for later levels are chosen in Discord after each level-up.";
+    box.appendChild(note);
+    spellRanks(plan).forEach(function (rank) {
+      var need = plan.need[rank], pool = ((D.spells[plan.trad] || {})[rank] || []).filter(function (p) { return bookOk(p[2]) && (S.rules.mythic || !/mythic/.test(p[1] || "")); }), picked = S.spells[rank] = (S.spells[rank] || []).filter(function (n) { return pool.some(function (p) { return p[0] === n; }); });
+      var h = document.createElement("h3"); h.textContent = (rank === "0" ? "Cantrips" : "Rank " + rank + " spells") + " (" + picked.length + "/" + need + ")"; box.appendChild(h);
+      var wrap = document.createElement("div"), input = document.createElement("input"), list = document.createElement("div");
+      wrap.className = "picker"; input.type = "text"; input.placeholder = "Search…"; list.className = "plist"; wrap.appendChild(input); wrap.appendChild(list); box.appendChild(wrap);
+      var draw = function () {
+        var q = input.value.trim().toLowerCase(); list.textContent = "";
+        pool.forEach(function (p) {
+          if (q && p[0].toLowerCase().indexOf(q) < 0) return;
+          var on = picked.indexOf(p[0]) >= 0, b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.setAttribute("aria-pressed", on ? "true" : "false");
+          var t = document.createElement("span"); t.textContent = p[0] + (LEG[p[0]] ? TGLegacy.TAG : ""); b.appendChild(t); var s = document.createElement("small"); s.textContent = p[1]; b.appendChild(s);
+          b.addEventListener("click", function () { if (on) picked.splice(picked.indexOf(p[0]), 1); else if (picked.length < need) picked.push(p[0]); refresh(); });
+          list.appendChild(b);
+        });
+      };
+      input.addEventListener("input", draw); draw();
+    });
+  }
+  function spellProblems() {
+    var plan = spellPlan(), out = []; if (!plan || plan.waiting) return out;
+    spellRanks(plan).forEach(function (r) { var have = (S.spells[r] || []).length; if (have < plan.need[r]) out.push("Choose " + (plan.need[r] - have) + " more " + (r === "0" ? "cantrip(s)" : "rank " + r + " spell(s)") + "."); });
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- levels 2 and up */
+  var FEATS = null, FEAT_BY = {}, featsLoading = false;
+  function targetLevel() { return Math.max(1, Math.min(parseInt(S.buildLevel, 10) || 1, S.levelCap || 20)); }
+  function loadFeats(done) {
+    if (FEATS) { done(); return; }
+    if (featsLoading) return;
+    featsLoading = true;
+    var files = [["builder-feats.js", "TG_FEATS", "pf2e"], ["builder-feats-sf2e.js", "TG_FEATS_SF2E", "sf2e"]].filter(function (f) { return S.systems.indexOf(f[2]) >= 0; });
+    if (legacyData()) files.push(["builder-feats-legacy.js", "TG_FEATS_LEGACY", "legacy"]);
+    var left = files.length, failed = false, rows = [];
+    function finish() {
+      featsLoading = false;
+      if (failed) { $("levelsBox").textContent = "Couldn't load the feat list. Reload the page to try again."; return; }
+      files.forEach(function (f) { (window[f[1]] || []).forEach(function (r) { rows.push({ name: r[0], display: r[1] || r[0], level: r[2], cat: r[3], rarity: r[4], traits: r[5], arch: r[6], ded: !!r[7], prereq: r[8], summary: r[9], rep: !!r[10], trains: r[11] || [], lore: r[12] || "", first: !!r[13], b: r[14], extra: r[15] || [], sys: f[2] === "legacy" ? "pf2e" : f[2] }); if (f[2] === "legacy") LEG[r[0]] = 1; }); });
+      FEATS = mergeNamed([rows], function (f) { return f.name; });
+      FEATS.forEach(function (f) { FEAT_BY[f.name] = f; });
+      ALL_NAMES = null; done();
+    }
+    files.forEach(function (f) {
+      if (window[f[1]]) { if (--left === 0) finish(); return; }
+      loadScript(f[0], function () { if (--left === 0) finish(); }, function () { failed = true; if (--left === 0) finish(); });
+    });
+  }
+  function boostCount(L) {                                                    /* four at 5/10/15/20, or with Gradual Ability Boosts one at each level of the tier */
+    var cls = curClass(), info = cls && cls.levels[String(L)]; if (!info) return 0;
+    return S.rules.gradual_ability_boosts ? info.gradualBoosts : info.boosts;
+  }
+  function tierOf(L) { return D.gradualTiers.filter(function (t) { return L >= t[0] && L <= t[1]; })[0] || null; }
+  function tierBoosts(L) {                                                    /* attributes already boosted at the other levels of this level's tier (Gradual Ability Boosts) */
+    var tier = S.rules.gradual_ability_boosts ? tierOf(L) : null, out = [];
+    if (tier) for (var l = tier[0]; l <= tier[1]; l++) if (l !== L && S.levels[l]) S.levels[l].boosts.forEach(function (a) { out.push(a); });
+    return out;
+  }
+  function levelState(L) { var st = S.levels[L] || (S.levels[L] = { feats: {}, src: {}, skill: "", boosts: [], answers: {} }); if (!st.answers) st.answers = {}; return st; }
+  function levelSlots(L) {
+    var cls = curClass(), info = cls && cls.levels[String(L)], seen = {}, out = [];
+    if (!info) return out;
+    info.slots.forEach(function (s) {
+      if (s[2] && !S.rules[s[2]]) return;                                   /* a slot only some campaigns have */
+      var base = s[0] + "|" + s[1]; seen[base] = (seen[base] || 0) + 1;
+      out.push({ id: L + "|" + base + "|" + seen[base], kind: s[0], label: s[1] });
+    });
+    return out;
+  }
+  function pickedAt(L) {                                                    /* every feat chosen at levels 2..L, as {name, level} */
+    var out = [];
+    for (var l = 2; l <= L; l++) { var st = S.levels[l]; if (!st) continue; Object.keys(st.feats).forEach(function (id) { if (st.feats[id]) out.push(st.feats[id]); }); }
+    return out;
+  }
+  function takenNames(L) {
+    var t = {}; ["ancestry", "ancestry2", "class", "skill", "calling"].forEach(function (k) { if (S.feats[k]) t[S.feats[k]] = true; });
+    grantedFeats().forEach(function (n) { t[n] = true; });
+    pickedAt(L).forEach(function (n) { t[n] = true; });
+    return t;
+  }
+  function takenArchetypes(L) {
+    var out = [];
+    pickedAt(L).concat(["ancestry", "ancestry2", "class", "skill"].map(function (k) { return S.feats[k]; })).forEach(function (n) { var f = FEAT_BY[n]; if (f && f.ded && out.indexOf(f.arch) < 0) out.push(f.arch); });
+    return out;
+  }
+  function defaultSource(L, slot) {
+    if (slot.kind === "archetype") return takenArchetypes(L).length && L > 2 ? "arch" : "new";
+    return "class";
+  }
+  function sourceOf(L, slot) { var st = levelState(L); return st.src[slot.id] || defaultSource(L, slot); }
+  function poolFor(L, slot, source, query) {
+    var a = curAncestry(), cls = curClass(), taken = takenNames(L), arches = takenArchetypes(L), q = query.trim().toLowerCase(), cname = cls.name.toLowerCase(), out = [], ranks = ranksBefore(L);
+    FEATS.forEach(function (f) {
+      if (f.level > L || (q && f.display.toLowerCase().indexOf(q) < 0 && f.name.toLowerCase().indexOf(q) < 0)) return;
+      if (!skillPrereqMet(f.prereq, ranks) || !featureGateMet(f.prereq) || !featNamePrereqMet(f.prereq, taken)) return;
+      var k = slot.kind, mythicSlot = k === "mythic" || k === "destiny";
+      if (!allowed(mythicSlot && f.rarity === "uncommon" ? "common" : f.rarity, f.cat === "ancestry" && a ? a.name : "", f.b)) return;   /* D1628: the rule is the access to uncommon mythic feats */
+      if (!mythicOk(f.traits)) return;                                     /* D1622: the Mythic rule */
+      if (taken[f.name] && !f.rep) return;
+      if (mythicSlot) { if (f.cat !== "class" || f.traits.indexOf("mythic") < 0 || (f.traits.indexOf("destiny") >= 0) !== (k === "destiny")) return; }   /* D1628: a mythic feat; the 12th-level slot a destiny dedication */
+      else if (k === "ancestry") { if (f.cat !== "ancestry" || !a || f.first || !f.traits.some(function (t) { return ancTraits().indexOf(t) >= 0; })) return; }
+      else if (k === "skill") { if (f.cat !== "skill") return; }
+      else if (k === "general") { if (f.cat !== "general") return; }
+      else {                                                                /* a class slot, or the free archetype slot */
+        var extraOk = source === "arch" && f.extra.some(function (e) { return arches.indexOf(e[0]) >= 0 && e[1] <= L; });   /* D7411: a held archetype's Additional Feats, from the level each counts as */
+        if (f.cat !== "class" && !extraOk) return;
+        if (source === "class") { if (k === "archetype" || f.arch || f.traits.indexOf(cname) < 0) return; }
+        else if (source === "arch") { if (!extraOk && (!f.arch || f.ded || arches.indexOf(f.arch) < 0)) return; }
+        else if (source === "new") { if (!f.ded) return; }
+      }
+      out.push(f);
+    });
+    return out;
+  }
+  function ranksBefore(L) {
+    var r = {}; fixedSkills().concat(S.skills).forEach(function (s) { r[s] = 1; });
+    for (var l = 2; l < L; l++) {
+      var st = S.levels[l]; if (!st) continue;
+      Object.keys(st.feats).forEach(function (id) { var f = featInfo(st.feats[id]); if (f) (f.trains || []).forEach(function (s) { if (!(r[s] > 0)) r[s] = 1; }); });   /* a feat taken at a level trains what it says */
+      if (st.skill) r[st.skill] = (r[st.skill] || 0) + 1;
+    }
+    return r;
+  }
+  var RANK_NAMES = ["trained", "expert", "master", "legendary"], RANK_AT = [1, 3, 7, 15];
+  function skillOptions(L) {
+    var r = ranksBefore(L), out = [];
+    skillPool().forEach(function (s) { var cur = r[s] || 0; if (cur < 4 && L >= RANK_AT[cur]) out.push({ skill: s, to: RANK_NAMES[cur], tier: "Skills" }); });
+    loreNames().forEach(function (n) {                                       /* D986: a Lore is raised like any skill; one that rises on its own at L isn't offered a wasted increase */
+      var own = loreSchedule(n), cur = loreRank(n, L, L - 1);
+      if (own && scheduleRank(own, L) > scheduleRank(own, L - 1)) return;
+      if (cur < 4 && L >= RANK_AT[cur]) out.push({ skill: "lore:" + n, label: n, to: RANK_NAMES[cur], tier: "Lores" });
+    });
+    return out;
+  }
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function chosenOptions() {                                                /* [option, aliases, grants] for each specialisation chosen */
+    var cls = curClass(), out = [];
+    if (cls) cls.groups.forEach(function (g) { g.options.forEach(function (o) { if (S.groups[g.feature] === o[0]) out.push(o); }); });
+    return out;
+  }
+  function focusSpells() {                                                   /* D2242: the class's own focus spells and the chosen options' (Cornucopia) */
+    var cls = curClass(), out = []; if (!cls) return out;
+    (cls.focus || []).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); });
+    chosenOptions().forEach(function (o) { (o[5] || []).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); }); });
+    return out;
+  }
+  function focusPoints() { return Math.min(3, focusSpells().filter(function (n) { return !/ \(cantrip\)$/.test(n); }).length); }
+  function optionGrants() { var out = []; chosenOptions().forEach(function (o) { (o[3] || []).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); }); }); return out; }
+  function grantedFeats() {                                                  /* the feats chosen options and the background hand over outright (Lingering Composition, Hobnobber) */
+    var out = optionGrants(), bg = curBackground();
+    if (bg) (bg.feats || []).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); });
+    return out;
+  }
+  var FEATURE_NAMES = null;
+  function featureGateMet(prereq) {                                          /* "maestro muse", "animal instinct", "unbreakable goblin heritage": met only by that choice */
+    FEATURE_NAMES = FEATURE_NAMES || new Set(D.featureNames);
+    var have = new Set(); chosenOptions().forEach(function (o) { (o[2] || []).forEach(function (a) { have.add(a); }); });
+    if (S.heritage) { var h = S.heritage.toLowerCase(); have.add(h); have.add(h + " heritage"); }
+    return String(prereq || "").split("; ").every(function (part) {
+      var alts = part.trim().toLowerCase().split(" or ");                     /* "X heritage or Y heritage", "irongut goblin or razortooth goblin heritage" */
+      var readable = alts.every(function (a) { return FEATURE_NAMES.has(a) || FEATURE_NAMES.has(a + " heritage"); });
+      return !readable || alts.some(function (a) { return have.has(a) || have.has(a + " heritage"); });
+    });
+  }
+  var L1_BY = null;
+  function featInfo(name) {
+    if (FEAT_BY[name]) return FEAT_BY[name];
+    if (!L1_BY) { L1_BY = {}; ["ancestry", "class", "skill"].forEach(function (c) { D.feats[c].forEach(function (f) { L1_BY[f.name] = f; }); }); }
+    return L1_BY[name] || null;
+  }
+  var RANK_WORDS = { trained: 1, expert: 2, master: 3, legendary: 4 };
+  function skillPrereqMet(prereq, ranks) {                                  /* only "trained in Medicine" style requirements; the bot checks the rest on import */
+    return String(prereq || "").split("; ").every(function (part) {
+      var m = /^(trained|expert|master|legendary) in ([A-Za-z]+)$/i.exec(part.trim());
+      if (!m || D.skills.indexOf(m[2].toLowerCase()) < 0) return true;
+      return (ranks[m[2].toLowerCase()] || 0) >= RANK_WORDS[m[1].toLowerCase()];
+    });
+  }
+  function levelDone(L) {
+    var cls = curClass(), info = cls && cls.levels[String(L)], st = levelState(L); if (!info) return true;
+    var ok = levelSlots(L).every(function (s) { return st.feats[s.id]; });
+    if (info.skillIncrease && !st.skill) ok = false;
+    if (boostCount(L) && st.boosts.length < boostCount(L)) ok = false;
+    return ok;
+  }
+  function pruneLevels() {
+    var T = targetLevel(), cls = curClass();
+    Object.keys(S.levels).forEach(function (key) {
+      var L = parseInt(key, 10), st = S.levels[key];
+      if (!cls || L > T) { delete S.levels[key]; return; }
+      var ids = levelSlots(L).map(function (s) { return s.id; });
+      Object.keys(st.feats).forEach(function (id) { if (ids.indexOf(id) < 0) delete st.feats[id]; });
+      var taken = tierBoosts(L);                                              /* a rule switched on or off can leave boosts that no longer fit */
+      st.boosts = st.boosts.filter(function (a) { return taken.indexOf(a) < 0; }).slice(0, boostCount(L));
+    });
+  }
+  function renderLevels() {
+    var box = $("levelsBox"), T = targetLevel(), cls = curClass();
+    box.textContent = "";
+    var note = document.createElement("p"); note.className = "hint"; note.style.marginTop = "0"; box.appendChild(note);
+    if (T < 2) { note.textContent = "Set “Build up to level” in the rules above to plan this character's later levels. Your party level (if you set one) is the most you can plan."; return; }
+    if (!cls) { note.textContent = "Choose a class first."; return; }
+    note.textContent = "Levels 2 to " + T + (S.levelCap ? " (the party level is " + S.levelCap + ")" : "") + ". Prerequisites are checked by the bot when you import: a feat you don't qualify for is left out and you're asked to choose again.";
+    note.hidden = false;
+    loadFeats(function () { pruneLevels(); drawLevels(box, T, cls); });
+  }
+  function drawLevels(box, T, cls) {
+    var firstOpen = 0;
+    for (var l = 2; l <= T; l++) { if (!levelDone(l)) { firstOpen = l; break; } }
+    for (var L = 2; L <= T; L++) { box.appendChild(drawLevel(L, cls, firstOpen)); }
+  }
+  function drawLevel(L, cls, firstOpen) {
+    var info = cls.levels[String(L)], st = levelState(L), det = document.createElement("details"), sum = document.createElement("summary");
+    det.className = "lvl"; det.open = S.open[L] !== undefined ? S.open[L] : L === firstOpen;
+    det.addEventListener("toggle", function () { S.open[L] = det.open; });
+    sum.textContent = "Level " + L + (levelDone(L) ? " ✓" : "") + (info.features.length ? " — " + info.features.join(", ") : "");
+    det.appendChild(sum);
+    levelSlots(L).forEach(function (slot) { det.appendChild(drawSlot(L, slot, st)); });
+    if (info.skillIncrease) {
+      var h = document.createElement("h3"); h.textContent = "Skill increase"; det.appendChild(h);
+      var opts = skillOptions(L);
+      ["Skills", "Lores"].forEach(function (tier) {                           /* D986: the bot's tiers -- Skills, then Lores; nothing is left out */
+        var mine = opts.filter(function (o) { return o.tier === tier; }); if (!mine.length) return;
+        var th = document.createElement("h4"); th.textContent = tier; th.className = "tier"; det.appendChild(th);
+        var p = document.createElement("div"); p.className = "pills"; det.appendChild(p);
+        mine.forEach(function (o) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = (o.label || cap1(o.skill)) + " → " + o.to; b.setAttribute("aria-pressed", st.skill === o.skill ? "true" : "false");
+          b.addEventListener("click", function () { st.skill = st.skill === o.skill ? "" : o.skill; refresh(); }); p.appendChild(b);
+        });
+      });
+    }
+    if (boostCount(L)) {
+      var hb = document.createElement("h3"); hb.textContent = "Attribute boosts (" + st.boosts.length + "/" + boostCount(L) + ")" + (S.rules.gradual_ability_boosts ? ", not one you boosted earlier in levels " + tierOf(L)[0] + "–" + tierOf(L)[1] : ""); det.appendChild(hb);
+      var pb = document.createElement("div"); pb.className = "pills"; det.appendChild(pb);
+      var taken = tierBoosts(L);
+      pills(pb, ATTR.filter(function (a) { return taken.indexOf(a) < 0; }), st.boosts, boostCount(L), function (o) { toggle(st.boosts, o); refresh(); }, function (o) { return NAMES[o]; });
+    }
+    return det;
+  }
+  function drawSlot(L, slot, st) {
+    var wrap = document.createElement("div"), h = document.createElement("h3"); h.textContent = slot.label; wrap.appendChild(h);
+    var source = sourceOf(L, slot);
+    if (slot.kind === "class" || slot.kind === "archetype") {
+      var seg = document.createElement("div"); seg.className = "pills";
+      (slot.kind === "class" ? [["class", "Class feats"], ["arch", "Archetype feats"], ["new", "New archetype"]] : [["arch", "Archetype feats"], ["new", "New archetype (dedication)"]]).forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = o[1]; b.setAttribute("aria-pressed", source === o[0] ? "true" : "false");
+        b.addEventListener("click", function () { if (source !== o[0]) { st.src[slot.id] = o[0]; st.feats[slot.id] = ""; refresh(); } }); seg.appendChild(b);
+      });
+      wrap.appendChild(seg);
+    }
+    var picker = document.createElement("div"), input = document.createElement("input"), list = document.createElement("div");
+    picker.className = "picker"; input.type = "text"; input.placeholder = "Search…"; list.className = "plist"; picker.appendChild(input); picker.appendChild(list); wrap.appendChild(picker);
+    var draw = function () {
+      var entries = poolFor(L, slot, source, input.value).map(function (f) { return { name: f.name, label: f.display + " (level " + f.level + ")", rarity: f.rarity, note: (f.prereq ? "Needs " + f.prereq + " — " : "") + f.summary }; });
+      renderPicker(list, input, entries, st.feats[slot.id] || "", function (n) { st.feats[slot.id] = st.feats[slot.id] === n ? "" : n; st.src[slot.id] = source; refresh(); }, Infinity);
+    };
+    input.addEventListener("input", draw); draw();
+    var cur = document.createElement("div"); cur.className = "chosen"; cur.textContent = st.feats[slot.id] ? "Chosen: " + st.feats[slot.id] + notOwnedTag((featInfo(st.feats[slot.id]) || {}).b) : "Nothing chosen yet."; wrap.appendChild(cur);
+    var ask = st.feats[slot.id] && (D.loreChoiceFeats || {})[st.feats[slot.id]];
+    if (ask) wrap.appendChild(lorePicker(ask, st, slot.id));
+    if (st.feats[slot.id]) detailFor(wrap, st.feats[slot.id], "feats", function (t) { return t[st.feats[slot.id]]; }, featFacts(st.feats[slot.id]));
+    return wrap;
+  }
+  function lorePicker(ask, st, id) {                                         /* D991 (J9 item 1): every Lore question is a plain text box -- the player types the name; nothing is suggested */
+    var box = document.createElement("div"); box.className = "lorepick";
+    var answers = st.answers[id] || (st.answers[id] = []);
+    for (var i = 0; i < ask.count; i++) (function (i) {
+      var lab = document.createElement("label"); lab.textContent = (ask.count > 1 ? "Lore " + (i + 1) : "Lore") + ": ";
+      var input = document.createElement("input"); input.type = "text"; input.maxLength = 40; input.placeholder = "Type the Lore skill's name";
+      input.value = answers[i] || "";
+      input.addEventListener("change", function () {
+        var v = String(input.value || "").trim(); if (v && !/ lore$/i.test(v)) v += " Lore";
+        v = v.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        answers[i] = v; st.answers[id] = answers.slice(0, ask.count); refresh();
+      });
+      lab.appendChild(input); box.appendChild(lab);
+    })(i);
+    return box;
+  }
+  function levelSource(L, slot) {                                          /* what the bot's picker calls the source: class:Fighter, arch:<name>, new */
+    var st = levelState(L), name = st.feats[slot.id], f = FEAT_BY[name], source = sourceOf(L, slot);
+    if (slot.kind === "class" || slot.kind === "archetype") {
+      if (source === "new") return "new";
+      if (source === "arch") return f && f.arch ? "arch:" + f.arch : null;
+      return "class:" + curClass().name;
+    }
+    return null;
+  }
+  function levelBlocks() {
+    var out = [], T = targetLevel();
+    for (var L = 2; L <= T; L++) {
+      var st = levelState(L), info = curClass().levels[String(L)], feats = [];
+      levelSlots(L).forEach(function (slot, index) {
+        if (!st.feats[slot.id]) return;
+        feats.push({ index: index, kind: slot.kind, label: slot.label, name: st.feats[slot.id], source: levelSource(L, slot), answers: ((st.answers || {})[slot.id] || []).filter(Boolean) });
+      });
+      var payload = {};
+      if (feats.length) payload.feats = feats;
+      if (info.skillIncrease && st.skill) payload.skill_increase = st.skill;
+      if (st.boosts.length) payload.boosts = st.boosts.slice();
+      out.push({ kind: "level", level: L, payload: payload });
+    }
+    return out;
+  }
+  function scoreMods(T) {
+    var b = boostSets(), score = {};
+    ATTR.forEach(function (a) { score[a] = 10; });
+    b.flaws.forEach(function (a) { score[a] -= 2; });
+    function boost(a) { score[a] += score[a] >= 18 ? 1 : 2; }
+    ["ancestry", "voluntary", "background", "cls", "free"].forEach(function (k) { b.sets[k].forEach(boost); });
+    for (var L = 2; L <= T; L++) { var st = S.levels[L]; if (st) st.boosts.forEach(boost); }
+    var m = {}; ATTR.forEach(function (a) { m[a] = Math.floor((score[a] - 10) / 2); });
+    return m;
+  }
+
+  /* ---------------------------------------------------------------- summary & problems */
+  function problems() {
+    var p = [], c = curClass(), a = curAncestry(), array = curArray();
+    if (!S.name.trim()) p.push("Name your character.");
+    if (!a) p.push("Choose an ancestry."); else { if (!S.heritage) p.push("Choose a heritage."); else if (heritageOpen()) p.push("Answer your heritage's question (" + heritageOpen().prompt + ")."); if (array && S.ancestryFree.length < freeSlots(array)) p.push("Spend your ancestry's free boost."); }
+    var bg = curBackground(); if (!bg) p.push("Choose a background."); else bg.groups.forEach(function (g) { if ((S.bgBoosts[g.subkey] || []).length < g.count) p.push("Spend your background boost."); });
+    if (!c) p.push("Choose a class."); else { if (c.keys.length > 1 && !S.keyAttr) p.push("Choose a key attribute."); c.groups.forEach(function (g) { if (!S.groups[g.feature] && g.feature.indexOf("Class Archetype") < 0) p.push("Choose your " + g.feature + "."); }); }
+    if (S.free.length < D.freeBoosts) p.push("Spend your " + D.freeBoosts + " free boosts.");
+    if (c && S.skills.length < skillAllowance()) p.push("Choose " + (skillAllowance() - S.skills.length) + " more skill(s).");
+    featSlots().forEach(function (s) { if (!S.feats[s.key]) p.push("Choose a feat: " + s.label.toLowerCase() + "."); });
+    spellProblems().forEach(function (x) { p.push(x); });
+    if (c) for (var L = 2; L <= targetLevel(); L++) {
+      var info = c.levels[String(L)], st = S.levels[L] || { feats: {}, skill: "", boosts: [] };
+      if (!levelSlots(L).every(function (s) { return st.feats[s.id]; })) p.push("Choose the feats for level " + L + ".");
+      if (info && info.skillIncrease && !st.skill) p.push("Choose the skill increase for level " + L + ".");
+      if (info && boostCount(L) && st.boosts.length < boostCount(L)) p.push("Spend the " + (boostCount(L) === 1 ? "boost" : boostCount(L) + " boosts") + " for level " + L + ".");
+    }
+    if (gearCost() > 1500) p.push("Your gear costs more than 15 gp.");
+    return p.filter(function (x, i) { return p.indexOf(x) === i; });
+  }
+  var RANK_LETTER = ["U", "T", "E", "M", "L"], RANK_TITLE = ["Untrained", "Trained", "Expert", "Master", "Legendary"];
+  function chip(rank) {                                                      /* a filled circle with the rank's letter */
+    var s = document.createElement("span"); s.className = "rank r" + rank; s.textContent = RANK_LETTER[rank] || "?"; s.title = RANK_TITLE[rank] || ""; return s;
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function sign(n) { return (n >= 0 ? "+" : "") + n; }
+  function profBonus(rank, level) { return rank ? level + 2 * rank : 0; }
+  function summarySection(title) { var d = el("div", "ssec"); d.appendChild(el("h4", "", title)); return d; }
+  function profTable(rows) {                                                 /* [[label, rank, detail]] */
+    var t = el("div", "ptable");
+    rows.forEach(function (r) { var line = el("div", "prow"); line.appendChild(chip(r[1])); line.appendChild(el("span", "pname", r[0])); if (r[2] !== undefined) line.appendChild(el("span", "pnum", r[2])); t.appendChild(line); });
+    return t;
+  }
+  function renderSummary() {
+    var box = $("summary"), T = targetLevel(), cls = curClass(), a = curAncestry(), m = scoreMods(T); box.textContent = "";
+    var head = el("div", "shead"); head.appendChild(el("b", "", S.name || "Unnamed"));
+    head.appendChild(el("span", "", "Level " + T + (S.ancestry ? " " + S.ancestry : "") + (S.cls ? " " + S.cls : ""))); box.appendChild(head);
+
+    var attrs = el("div", "mods"); ATTR.forEach(function (x) { var d = el("div", "", NAMES[x].slice(0, 3)); d.appendChild(el("b", "", sign(m[x]))); attrs.appendChild(d); }); box.appendChild(attrs);
+
+    if (cls) {
+      var prof = cls.prof[String(T)] || {}, ranks = ranksBefore(T + 1), keyMod = m[S.keyAttr || cls.keys[0]] || 0;
+      var sk = summarySection("Skills");
+      sk.appendChild(profTable(skillPool().map(function (s) { var r = ranks[s] || 0, mod = m[D.skillAbility[s]] || 0; return [cap1(s), r, sign(profBonus(r, T) + mod)]; })
+        .concat(loreNames().map(function (n) { var r = loreRank(n, T, T); return [n, r, sign(profBonus(r, T) + m.int)]; }))));
+      box.appendChild(sk);
+      var sv = summarySection("Saves and Perception");
+      sv.appendChild(profTable([["Fortitude", prof.fortitude || 0, sign(profBonus(prof.fortitude || 0, T) + m.con)], ["Reflex", prof.reflex || 0, sign(profBonus(prof.reflex || 0, T) + m.dex)],
+        ["Will", prof.will || 0, sign(profBonus(prof.will || 0, T) + m.wis)], ["Perception", prof.perception || 0, sign(profBonus(prof.perception || 0, T) + m.wis)]]));
+      box.appendChild(sv);
+      if (S.rules.automatic_bonus_progression) {
+        var tierAt = function (table) { var v = 0; table.forEach(function (r) { if (T >= r[0]) v = r[1]; }); return v; };
+        var ab = summarySection("Automatic Bonus Progression");
+        ab.appendChild(line("Attack", "+" + tierAt(D.abp.attack) + " item bonus")); ab.appendChild(line("Damage dice", "+" + tierAt(D.abp.dice) + " (striking)"));
+        ab.appendChild(line("Armor", "+" + tierAt(D.abp.defense) + " item bonus to AC")); ab.appendChild(line("Saves", "+" + tierAt(D.abp.saves) + " item bonus"));
+        box.appendChild(ab);
+      }
+      var wp = summarySection("Weapons and armor");
+      wp.appendChild(profTable([["Simple weapons", prof.simple || 0], ["Martial weapons", prof.martial || 0], ["Advanced weapons", prof.advanced || 0], ["Unarmed", prof.unarmed || 0],
+        ["Unarmored", prof.unarmored || 0], ["Light armor", prof.light || 0], ["Medium armor", prof.medium || 0], ["Heavy armor", prof.heavy || 0]]));
+      box.appendChild(wp);
+      var dcs = [["Class DC", prof.class_dc || 0, String(10 + profBonus(prof.class_dc || 0, T) + keyMod)]];
+      if (prof.spell !== undefined) dcs.push(["Spellcasting", prof.spell, "DC " + (10 + profBonus(prof.spell, T) + (m[spellAbility(cls)] || 0))]);
+      var dc = summarySection("Class and spell DC"); dc.appendChild(profTable(dcs)); box.appendChild(dc);
+    }
+
+    box.appendChild(summaryByLevel(T, cls));
+    showProblems($("problems"), problems());
+  }
+  /* a missed step is a link back to the section that needs it */
+  var PROBLEM_SECTIONS = [[/^Name your/, "2"], [/level \d/, "10"], [/ancestry|heritage/i, "3"], [/background/i, "4"], [/^Choose a feat/, "8"], [/class|key attribute|^Choose your /i, "5"],
+    [/free boosts/, "6"], [/more skill/, "7"], [/cantrip|spell/i, "9"], [/gear/i, "11"]];
+  function panelNumbered(num) {
+    var found = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".panel"), function (panel) { var n = panel.querySelector(":scope > h2 .num"); if (n && n.textContent === num) found = panel; });
+    return found;
+  }
+  function showProblems(box, list) {
+    box.textContent = "";
+    list.forEach(function (text) {
+      var link = document.createElement("button"); link.type = "button"; link.className = "problem-link"; link.textContent = text;
+      var hit = PROBLEM_SECTIONS.filter(function (r) { return r[0].test(text); })[0], panel = hit ? panelNumbered(hit[1]) : null;
+      if (panel) {
+        link.title = "Go to that section";
+        link.addEventListener("click", function () {
+          panel.classList.remove("collapsed"); var b = panel.querySelector(":scope > .collapse-btn"); if (b) b.setAttribute("aria-expanded", "true");
+          panel.hidden = false; panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          var h = panel.querySelector(":scope > h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+          panel.classList.add("flash"); setTimeout(function () { panel.classList.remove("flash"); }, 1600);
+        });
+      } else { link.disabled = true; }
+      box.appendChild(link); box.appendChild(document.createTextNode(" "));
+    });
+  }
+  function spellAbility(cls) { var a = { bard: "cha", sorcerer: "cha", oracle: "cha", summoner: "cha", wizard: "int", witch: "int", magus: "int", necromancer: "int", psychic: "int", cleric: "wis", druid: "wis", animist: "wis" }; return a[cls.name.toLowerCase()] || cls.keys[0]; }
+  function line(label, value, rankChips) {
+    var d = el("div", "sline"); d.appendChild(el("span", "slabel", label));
+    var v = el("span", "sval"); if (typeof value === "string") v.textContent = value; else value.forEach(function (n) { v.appendChild(n); }); d.appendChild(v); return d;
+  }
+  function skillLine(skill, from, to) {                                      /* Occultism (T) to (E) */
+    var s = el("span", "skillchg"); s.appendChild(document.createTextNode(cap1(skill) + " ")); s.appendChild(chip(from));
+    if (to !== undefined) { s.appendChild(document.createTextNode(" → ")); s.appendChild(chip(to)); } return s;
+  }
+  function summaryByLevel(T, cls) {
+    var wrap = summarySection("By level"), l1 = el("div", "slevel"); l1.appendChild(el("h5", "", "Level 1")); wrap.appendChild(l1);
+    if (S.ancestry) l1.appendChild(line("Ancestry", S.ancestry + (S.heritage ? " · " + S.heritage : "")));
+    if (S.background) l1.appendChild(line("Background", S.background));
+    if (cls) l1.appendChild(line("Class", cls.name + (S.keyAttr ? " (key " + NAMES[S.keyAttr] + ")" : "")));
+    Object.keys(S.groups).forEach(function (f) { l1.appendChild(line(f, S.groups[f])); });
+    var auto = grantedFeats(); if (auto.length) l1.appendChild(line("Granted", auto.join(", ")));
+    var focus = focusSpells(); if (focus.length) l1.appendChild(line("Focus spells", focus.join(", ") + (focusPoints() ? " (focus pool " + focusPoints() + ")" : "")));
+    var trained = fixedSkills().concat(S.skills);
+    if (trained.length) { var sc = trained.map(function (s) { return skillLine(s, 1); }); var wrapSk = el("span", "chips"); sc.forEach(function (n) { wrapSk.appendChild(n); }); l1.appendChild(line("Trained", [wrapSk])); }
+    [["ancestry", "Ancestry feat"], ["ancestry2", "Ancestry feat (paragon)"], ["class", (curClass() || {}).classFeatLabel || "Class feat"], ["skill", "Skill feat"], ["calling", "Mythic calling"]].forEach(function (p) { if (S.feats[p[0]]) l1.appendChild(line(p[1], S.feats[p[0]])); });
+    var plan = spellPlan();
+    if (plan && !plan.waiting) spellRanks(plan).forEach(function (r) { if ((S.spells[r] || []).length) l1.appendChild(line(r === "0" ? "Cantrips" : "Rank " + r + " spells", S.spells[r].join(", "))); });
+    if (S.gear.length) l1.appendChild(line("Gear", S.gear.map(function (g) { return (g.qty > 1 ? g.qty + "× " : "") + g.name; }).join(", ")));
+    if (!cls) return wrap;
+    var ranks = {}; fixedSkills().concat(S.skills).forEach(function (s) { ranks[s] = 1; });
+    for (var L = 2; L <= T; L++) {
+      var st = S.levels[L], sec = el("div", "slevel"), any = false; sec.appendChild(el("h5", "", "Level " + L));
+      if (st) {
+        levelSlots(L).forEach(function (slot) { if (st.feats[slot.id]) { sec.appendChild(line(slot.label, st.feats[slot.id])); any = true; } });
+        if (st.skill && st.skill.indexOf("lore:") === 0) { sec.appendChild(line("Skill increase", st.skill.slice(5) + " (Lore)")); any = true; }
+        else if (st.skill) { var from = ranks[st.skill] || 0; ranks[st.skill] = from + 1; sec.appendChild(line("Skill increase", [skillLine(st.skill, from, from + 1)])); any = true; }
+        if (st.boosts.length) { sec.appendChild(line("Boosts", st.boosts.map(function (b) { return NAMES[b]; }).join(", "))); any = true; }
+      }
+      if (!any) sec.appendChild(el("div", "sempty", "Nothing chosen yet."));
+      wrap.appendChild(sec);
+    }
+    return wrap;
+  }
+
+  function bookFamilies() {                                                  /* one row per family with content in the ticked systems, by category */
+    var seen = {}, out = [];
+    BOOKS.forEach(function (r) { if (S.systems.indexOf(r[4]) >= 0 && !seen[r[0]]) { seen[r[0]] = 1; out.push(r); } });
+    return out;
+  }
+  function renderBookChecks() {
+    var box = $("bookChecks"); box.textContent = "";
+    var rows = bookFamilies();
+    S.systems.forEach(function (sys) {
+      Object.keys(BOOK_CATS).forEach(function (cat) {
+        var mine = rows.filter(function (r) { return r[4] === sys && r[2] === cat; });
+        if (!mine.length) return;
+        var det = document.createElement("details"), sum = document.createElement("summary"), grid = el("div", "checks");
+        if (cat === "rulebook" || cat === "lost-omens") det.open = true;
+        sum.textContent = (S.systems.length > 1 ? SYS_NAMES[sys] + " · " : "") + BOOK_CATS[cat] + " (" + mine.length + ")";
+        det.appendChild(sum);
+        mine.forEach(function (r) {
+          var l = document.createElement("label"), c = document.createElement("input");
+          c.type = "checkbox"; c.checked = S.books.indexOf(r[0]) >= 0; c.dataset.fam = r[0];
+          c.addEventListener("change", function () { if (c.checked) { if (S.books.indexOf(r[0]) < 0) S.books.push(r[0]); } else toggleOff(r[0]); saveBooks(); refresh(); renderItems(); });
+          l.appendChild(c); l.appendChild(document.createTextNode(" " + r[1]));
+          l.title = r[3] || "";
+          grid.appendChild(l);
+        });
+        det.appendChild(grid); box.appendChild(det);
+      });
+    });
+  }
+  function toggleOff(fam) { var i = S.books.indexOf(fam); if (i >= 0) S.books.splice(i, 1); }
+  function spellSrc(name) {
+    var found;
+    Object.keys(D.spells || {}).some(function (t) { return Object.keys(D.spells[t]).some(function (r) { return D.spells[t][r].some(function (p) { if (p[0] === name) { found = p[2]; return true; } return false; }); }); });
+    return found;
+  }
+  function neededBooks(onlyMissing) {                                         /* {book index: [names]} for every choice made so far (D991: or only those not in the ticked books) */
+    var need = {}, order = [];
+    function add(b, what) {                                                   /* a choice printed in several books lists them all ("Feybound or Lost Omens Ancestry Guide"): any one covers it */
+      var l = srcList(b).filter(function (i) { return BOOKS[i]; }); if (!l.length) return; if (onlyMissing && bookOk(b)) return;
+      var key = l.join(","); if (!need[key]) { need[key] = []; order.push(key); } if (need[key].indexOf(what) < 0) need[key].push(what);
+    }
+    var a = curAncestry(), bg = curBackground(), c = curClass();
+    if (a) { add(a.b, a.name); var h = byName(a.heritages, S.heritage); if (h) add(h.b, h.name); }
+    if (bg) add(bg.b, bg.name);
+    if (c) add(c.b, c.name);
+    l1FeatNames().concat(pickedAt(targetLevel())).forEach(function (n) { var f = featInfo(n); if (f) add(f.b, f.display || n); });
+    Object.keys(S.spells).forEach(function (r) { (S.spells[r] || []).forEach(function (n) { add(spellSrc(n), n); }); });
+    S.gear.forEach(function (g) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i][0] === g.name) { add(ITEMS[i][7], g.name); break; } });
+    function label(key) { return key.split(",").map(function (i) { return BOOKS[i][1]; }).join(" or "); }
+    return order.sort(function (x, y) { return label(x) < label(y) ? -1 : 1; }).map(function (k) { return { label: label(k), names: need[k] }; });
+  }
+  function renderBooks() {
+    $("bookSummary").textContent = S.books.length ? S.books.length + " book" + (S.books.length === 1 ? "" : "s") + " ticked: only their content is offered" : "Every book (nothing ticked)";
+    var box = $("neededBooks"); box.textContent = "";
+    if (S.books.length) {                                                     /* D991 (M Q12): flag, never drop, what was chosen before the ticks */
+      var missing = neededBooks(true);
+      if (!missing.length) return;
+      box.appendChild(el("b", "", "⚠ Chosen but not in your books (kept; change them if you like)"));
+      missing.forEach(function (n) { box.appendChild(el("div", "", n.label + ": " + n.names.slice(0, 6).join(", ") + (n.names.length > 6 ? " and " + (n.names.length - 6) + " more" : ""))); });
+      return;
+    }
+    var list = neededBooks();
+    if (!list.length) return;
+    box.appendChild(el("b", "", "Books this build uses"));
+    list.forEach(function (n) { box.appendChild(el("div", "", n.label + ": " + n.names.slice(0, 6).join(", ") + (n.names.length > 6 ? " and " + (n.names.length - 6) + " more" : ""))); });
+  }
+  $("bookClear").addEventListener("click", function () { S.books = []; saveBooks(); renderBookChecks(); refresh(); renderItems(); });
+
+  function refresh() { syncRuleChecks(); renderAncestry(); renderBackground(); renderClass(); renderFree(); renderSkills(); renderFeats(); renderSpells(); renderLevels(); renderSummary(); renderBooks(); }
+
+  /* ---------------------------------------------------------------- the file */
+  function stable(v) {
+    if (Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+    if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + stable(v[k]); }).join(",") + "}";
+    return JSON.stringify(v);
+  }
+  function sha256(text) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+
+  function buildState() {
+    var array = curArray(), boosts = { free: S.free.slice() };
+    if (S.ancestryFree.length) boosts.ancestry_free = S.ancestryFree.slice();
+    Object.keys(S.bgBoosts).forEach(function (k) { if (S.bgBoosts[k].length) boosts[k] = S.bgBoosts[k].slice(); });
+    var st = { ancestry: S.ancestry, heritage: S.heritage, background: S.background, "class": S.cls, boosts: boosts, skills: S.skills.slice(), variants: { free_archetype: !!S.rules.free_archetype, ancestry_paragon: !!S.rules.ancestry_paragon, dual_class: !!S.rules.dual_class, skill_paragon: !!S.rules.skill_paragon,
+      automatic_bonus_progression: !!S.rules.automatic_bonus_progression, gradual_ability_boosts: !!S.rules.gradual_ability_boosts, voluntary_flaws: !!S.rules.voluntary_flaws,
+      mythic: !!S.rules.mythic } };
+    if (array && curAncestry().arrays.length > 1) st.boost_array = array.key;
+    if (vfOn()) {                                                             /* D1471: always answered when the rule is on; no flaws = not taken */
+      var vf = vfApplied(array, fixedAncestry(array).concat(S.ancestryFree));
+      st.voluntary_flaws = vf.flaws.length === 2 && vf.boost.length ? { flaws: vf.flaws, boost: vf.boost[0] } : { flaws: [], boost: "" };
+    }
+    var hq = heritageAnswersByKey(); Object.keys(hq).forEach(function (k) { st[k] = hq[k]; });          /* D7420 */
+    if (S.keyAttr) st.key_attribute = S.keyAttr;
+    if (Object.keys(S.groups).length) st.subclass = JSON.parse(JSON.stringify(S.groups));
+    if (S.feats.ancestry) st.ancestry_feat = S.feats.ancestry;
+    if (S.feats.ancestry2 && S.rules.ancestry_paragon) st.ancestry_feat_2 = S.feats.ancestry2;
+    if (S.feats["class"]) st.class_feat = S.feats["class"];
+    if (S.feats.skill) st.skill_feat = S.feats.skill;
+    if (S.feats.calling && S.rules.mythic) st.mythic_calling = S.feats.calling;        /* D1628 */
+    var plan = spellPlan();
+    if (plan && !plan.waiting) { var sp = {}; spellRanks(plan).forEach(function (r) { if ((S.spells[r] || []).length) sp[r] = S.spells[r].slice(); }); if (Object.keys(sp).length) st.spells = sp; }
+    return st;
+  }
+  function coins() { var left = Math.max(0, 1500 - gearCost()); return { cp: left % 10, sp: Math.floor((left % 100) / 10), gp: Math.floor(left / 100), pp: 0 }; }
+  function usedRules() {
+    var fa = false, ap = !!(S.rules.ancestry_paragon && S.feats.ancestry2), my = false;
+    if (curClass()) levelBlocks().forEach(function (b) { (b.payload.feats || []).forEach(function (f) { if (f.label.toLowerCase().indexOf("free archetype") >= 0) fa = true; if (f.label.toLowerCase().indexOf("paragon") >= 0) ap = true;
+      var row = FEAT_BY[f.name]; if (row && (row.traits || []).indexOf("mythic") >= 0) my = true; if (f.kind === "mythic" || f.kind === "destiny") my = true; }); });          /* D1622, D1628 */
+    var st = buildState();
+    if (st.mythic_calling) my = true;
+    return { free_archetype: fa, ancestry_paragon: ap, dual_class: false, skill_paragon: false, voluntary_flaws: !!(st.voluntary_flaws && st.voluntary_flaws.flaws.length), mythic: my };
+  }
+
+
+  /* ---------------------------------------------------------------- opening a saved recipe */
+  var LOADED = null;                                                                    /* { doc, build, levels } while a file is open: what the page would write back unchanged, to tell an edit from an untouched block */
+  function sourceWord(src) { return !src ? null : src === "new" ? "new" : String(src).indexOf("arch:") === 0 ? "arch" : "class"; }
+  function readRecipe(text) {
+    var doc; try { doc = JSON.parse(text); } catch (e) { throw new Error("That isn't a recipe file (it isn't JSON)."); }
+    if (!doc || doc.format !== "tablegoblin-recipe") throw new Error("That isn't a Table Goblin recipe file.");
+    if (doc.format_version !== 1) throw new Error("This recipe is a newer version than this page understands.");
+    if (!Array.isArray(doc.blocks) || !doc.blocks.length || doc.blocks[0].kind !== "build" || !doc.blocks[0].payload || !doc.blocks[0].payload.state) throw new Error("The recipe has no build block to open.");
+    return doc;
+  }
+  function applyRecipe(doc) {
+    var build = doc.blocks[0].payload, st = build.state || {}, boosts = st.boosts || {}, skipped = [];
+    S.name = build.name && build.name !== "Unnamed" ? build.name : "";
+    S.ancestry = st.ancestry || ""; S.heritage = st.heritage || ""; S.background = st.background || ""; S.cls = st["class"] || "";
+    loadHeritageAnswers(st);                                                  /* D7420 */
+    S.arrayKey = st.boost_array || ""; S.keyAttr = st.key_attribute || ""; S.groups = JSON.parse(JSON.stringify(st.subclass || {}));
+    S.free = (boosts.free || []).slice(); S.ancestryFree = (boosts.ancestry_free || []).slice();
+    var vfs = st.voluntary_flaws || {};                                       /* D1471 */
+    S.vf = { flaws: (Array.isArray(vfs.flaws) ? vfs.flaws : []).filter(function (a) { return ATTR.indexOf(a) >= 0; }).slice(0, 2), boost: ATTR.indexOf(vfs.boost) >= 0 ? vfs.boost : "" };
+    S.bgBoosts = {}; Object.keys(boosts).forEach(function (k) { if (k !== "free" && k !== "ancestry_free") S.bgBoosts[k] = boosts[k].slice(); });
+    S.skills = (st.skills || []).slice(); S.spells = JSON.parse(JSON.stringify(st.spells || {}));
+    S.feats = { ancestry: st.ancestry_feat || "", ancestry2: st.ancestry_feat_2 || "", "class": st.class_feat || "", skill: st.skill_feat || "", calling: st.mythic_calling || "" };
+    S.levels = {}; S.gear = [];
+    doc.blocks.slice(1).forEach(function (b) {
+      if (b.kind !== "level" || !b.payload) return;
+      var L = b.level, lv = levelState(L), slots = levelSlots(L), used = {};
+      (b.payload.feats || []).forEach(function (f) {
+        var slot = slots[f.index];
+        if (!slot || slot.kind !== f.kind || slot.label !== f.label || used[slot.id]) slot = slots.filter(function (x) { return x.kind === f.kind && x.label === f.label && !used[x.id]; })[0];
+        if (!slot) { skipped.push("level " + L + " " + f.label + " (" + f.name + ")"); return; }
+        used[slot.id] = true; lv.feats[slot.id] = f.name; if (f.answers && f.answers.length) lv.answers[slot.id] = f.answers.slice();
+        var w = sourceWord(f.source); if (w) lv.src[slot.id] = w;
+      });
+      if (b.payload.skill_increase) lv.skill = b.payload.skill_increase;
+      if (b.payload.boosts) lv.boosts = b.payload.boosts.slice();
+    });
+    ((doc.state && doc.state.equipment) || []).forEach(function (g) {
+      var it = null; for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i][0] === g.name) { it = ITEMS[i]; break; }
+      if (!it) { skipped.push(g.name); return; }
+      var q = g.qty || 1; if (it[4] === "ammo") q = Math.max(1, Math.ceil(q / unitOf(it)));               /* the recipe holds rounds; the page counts units */
+      S.gear.push({ name: it[0], kind: KIND[it[4]] || "gear", qty: q, price: it[2], equipped: !!g.equipped });
+    });
+    var last = doc.blocks[doc.blocks.length - 1].level || 1;
+    S.buildLevel = Math.min(20, Math.max(1, last)); S.lvlTouched = true;
+    $("charName").value = S.name; $("code").value = S.code || "";
+    LOADED = { doc: doc, build: null, levels: {} };
+    refresh(); renderItems(); renderGear();
+    LOADED.build = stable({ name: S.name.trim() || "Unnamed", level: 1, state: buildState() });
+    if (curClass()) levelBlocks().forEach(function (b) { LOADED.levels[b.level] = stable(b.payload); });
+    return skipped;
+  }
+  $("openRecipe").addEventListener("change", function () {
+    var file = this.files && this.files[0], msg = $("openMsg"), input = this; msg.textContent = "";
+    if (!file) return;
+    if (file.size > 2000000) { msg.textContent = "That file is too big to be a recipe."; return; }
+    file.text().then(function (text) {
+      var doc = readRecipe(text), r = doc.rules || {};
+      S.rules = { free_archetype: false, ancestry_paragon: false, dual_class: false, skill_paragon: false, automatic_bonus_progression: false, gradual_ability_boosts: false, voluntary_flaws: false, mythic: false };
+      Object.keys(r.variants || {}).forEach(function (k) { if (k in S.rules) S.rules[k] = !!r.variants[k]; });
+      S.allowUncommon = !!r.allow_uncommon; S.allowRare = !!r.allow_rare; S.levelCap = r.level_cap || null; S.code = r.campaign_code || ""; S.exceptions = {};
+      (r.exceptions || []).forEach(function (n) { S.exceptions[n] = true; });
+      if (Array.isArray(r.owned_books)) { S.books = r.owned_books.filter(function (x) { return typeof x === "string"; }); saveBooks(); }   /* D988 */
+      var systems = r.systems && r.systems.length ? r.systems : [doc.system || "pf2e"];
+      return new Promise(function (resolve) { setSystems(systems, resolve); }).then(function () {
+        renderBookChecks();
+        var skipped = applyRecipe(doc);
+        msg.textContent = "Opened " + (S.name || "the recipe") + ", level " + (doc.level || 1) + "." + (skipped.length ? " Not found in this page's lists, so left out: " + skipped.join(", ") + "." + (legacyOn ? "" : " If any are legacy (OGL) options, tick Include legacy (OGL) options and open the file again.") : "")
+          + (doc.reconstructed ? " This recipe was worked out from the character's sheet (no build history was recorded): check the boosts, skills and feats." : "");
+      });
+    }).catch(function (e) { LOADED = null; msg.textContent = e.message || "Couldn't open that file."; }).then(function () { input.value = ""; });
+  });
+
+  $("download").addEventListener("click", function () {
+    var errs = problems();
+    if (errs.length && !window.confirm("Some choices are missing:\n\n" + errs.join("\n") + "\n\nDownload anyway? The bot will ask you for the rest in Discord.")) return;
+    if (!window.crypto || !crypto.subtle) { $("problems").textContent = "This browser can't make the file here (it needs a secure page)."; return; }
+    var payload = { name: S.name.trim() || "Unnamed", level: 1, state: buildState() };
+    var blocks = [{ kind: "build", level: 1, payload: payload }].concat(curClass() ? levelBlocks() : []);
+    if (LOADED) {                                                                        /* a block left as it was opened goes back exactly as the bot recorded it, so its hash chain still matches */
+      var edited = [];
+      blocks.forEach(function (b, i) {
+        var orig = LOADED.doc.blocks[i], base = b.kind === "build" ? LOADED.build : LOADED.levels[b.level];
+        if (!orig || orig.kind !== b.kind || orig.level !== b.level) return;
+        if (base === stable(b.payload)) b.payload = orig.payload; else edited.push(b.level);
+      });
+      if (edited.length && LOADED.doc.source !== "wiki-builder" && !LOADED.doc.reconstructed && !window.confirm("You changed level " + edited.join(", ") + ", which the bot has already recorded. /tgchar levelup will refuse a file that rewrites earlier levels; it only suits a new character.\n\nDownload anyway?")) return;
+    }
+    var chain = Promise.resolve(""), hashes = [];
+    blocks.forEach(function (b) {                                                        /* each block's hash covers the one before it, as the bot works it out */
+      chain = chain.then(function (prev) { return sha256(prev + "|" + stable({ kind: b.kind, level: b.level, payload: b.payload })).then(function (h) { hashes.push(h); b.chain_hash = h; return h; }); });
+    });
+    chain.then(function (hash) {
+      var doc = {
+        format: "tablegoblin-recipe", format_version: 1, system: recipeSystem(), exported_at: new Date().toISOString().replace(/\.\d+Z$/, "+00:00"),
+        name: payload.name, level: blocks[blocks.length - 1].level, source: "wiki-builder",
+        rules: { campaign_code: S.code || null, systems: S.systems.slice(), variants: S.rules, allow_uncommon: S.allowUncommon, allow_rare: S.allowRare, exceptions: Object.keys(S.exceptions), level_cap: S.levelCap, used: usedRules(), owned_books: S.books.slice() },
+        blocks: blocks, head: hash,
+        state: { coins: coins(), equipment: S.gear.map(function (g) { var o = { name: g.name, kind: g.kind, qty: isAmmo(g.name) ? g.qty * unitOf(itemRow(g.name)) : g.qty }; if (g.equipped) o.equipped = true; return o; }) }
+      };
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 1)], { type: "application/json" }));
+      var slug = payload.name.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "character";
+      a.download = slug + ".recipe.json"; document.body.appendChild(a); a.click(); a.remove();
+      tgEvent("recipe-downloaded");
+    });
+  });
+
+  $("charName").addEventListener("input", function () { S.name = this.value; renderSummary(); });
+  ["ancestryFilter", "heritageFilter", "bgFilter", "classFilter"].forEach(function (id) { $(id).addEventListener("input", function () { renderAncestry(); renderBackground(); renderClass(); }); });
+
+  /* a collapse/expand button in the corner of every section, to hand back the screen to what is still being decided */
+  Array.prototype.forEach.call(document.querySelectorAll(".panel"), function (panel) {
+    var head = panel.querySelector(":scope > h2"); if (!head) return;
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "collapse-btn";
+    var set = function (collapsed) {
+      panel.classList.toggle("collapsed", collapsed); btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      var title = head.textContent.replace(/^\d+/, "").trim(); btn.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + title); btn.title = collapsed ? "Expand this section" : "Collapse this section";
+    };
+    btn.addEventListener("click", function () { set(!panel.classList.contains("collapsed")); });
+    head.addEventListener("click", function () { if (panel.classList.contains("collapsed")) set(false); });
+    set(false); panel.insertBefore(btn, head.nextSibling);
+  });
+  buildRuleChecks(); renderBookChecks(); refresh(); renderItems(); renderGear();
+  $("legacyOn").checked = legacyOn;
+  $("legacyOn").addEventListener("change", function () { setLegacy(this.checked); });
+  if (legacyOn) setLegacy(true);
+}());
+</script>
+<script src="preview/preview.js"></script>
+</body>
+</html>

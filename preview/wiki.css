@@ -31,7 +31,9 @@
 .root-body li { margin-bottom: 6px; }
 .root-body > h4 { font-size: 21px; margin: 30px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink); }
 .root-body > h4:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.root-body > h5 { font: 700 17px/1.3 var(--display); margin: 20px 0 8px; color: var(--ink); }
+.root-body > h5, .root-body > h4.h5-look { font: 700 17px/1.3 var(--display); margin: 20px 0 8px; color: var(--ink); }
+.root-body > h4.h5-look, .root-body > h4.h5-look:first-child { padding-top: 0; border-top: 0; }
+.root-body h5.h6-look { font-size: 16px; }
 .root-body code { overflow-wrap: anywhere; }
 .root-body p code, .root-body li code, .root-body td code, .cmd-row .desc code {
   padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font-size: .9em; }
@@ -66,13 +68,13 @@
 .b-player { background: var(--goblin-wash); color: var(--goblin); }
 
 /* ---------- notes, hints, warnings ---------- */
-.note, .warn, .hint { margin: 14px 0 18px; padding: 12px 16px; border-radius: var(--radius-s); border-left: 4px solid var(--acc);
-  background: var(--acc-wash); color: var(--ink-2); max-width: 86ch; }
+.note, .warn, .hint { margin: 14px 0 18px; padding: 12px 16px; border-radius: var(--radius-s);
+  border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); background: var(--acc-wash); color: var(--ink-2); max-width: 86ch; }
 .note p, .warn p { margin: 0 0 8px; }
 .note p:last-child, .warn p:last-child { margin-bottom: 0; }
 .note strong, .warn strong { color: var(--ink); }
-.warn { border-left-color: var(--acc-fight); background: var(--acc-fight-wash); }
-.hint { border-left: 0; border: 1px dashed var(--line-2); background: var(--card); }
+.warn { border-color: color-mix(in srgb, var(--acc-fight) 35%, transparent); background: var(--acc-fight-wash); }
+.hint { border: 1px dashed var(--line-2); background: var(--card); }
 
 /* ---------- tables, code, channels, the ladder ---------- */
 .t-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--card); }
@@ -95,9 +97,9 @@ pre .k { color: var(--acc); font-weight: 600; }
 .chan .why { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
 .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 18px; }
 .rung { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--paper); border: 1px solid var(--line);
-  border-top: 4px solid var(--line-2); }
-.rung.crit-s, .rung.succ { border-top-color: var(--goblin); }
-.rung.crit-f { border-top-color: var(--acc-fight); }
+}
+.rung.crit-s, .rung.succ { background: var(--goblin-wash); border-color: color-mix(in srgb, var(--goblin) 35%, transparent); }
+.rung.crit-f { background: var(--acc-fight-wash); border-color: color-mix(in srgb, var(--acc-fight) 35%, transparent); }
 .rung b { color: var(--ink); }
 .rung span { color: var(--ink-2); font-size: 14px; }
 @media (max-width: 700px) { .ladder { grid-template-columns: 1fr 1fr; } }

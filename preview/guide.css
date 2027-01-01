@@ -1,0 +1,116 @@
+/* Table Goblin guide and legal page previews (owner 2027-01-01). Loaded after preview.css, commands.css and wiki.css by the pages
+   tools/preview_guide_pages.py writes. wiki.css styles the guides' blocks (command rows, notes, tables, screenshots); this file adds the
+   page around them: a guide's deep-green title band and its reading column with a sidebar of the other guides, and the legal pages'
+   quiet document layout with a contents list. Colors are the preview tokens only. */
+
+/* ---------- guide: the title band ---------- */
+.guide-hero { background: var(--hood); color: var(--on-hood); padding: 38px 0 46px; position: relative; overflow: hidden; }
+.guide-hero::before { content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background: radial-gradient(640px 320px at 92% -20%, var(--hood-2), transparent 70%), radial-gradient(420px 240px at -6% 120%, var(--hood-2), transparent 70%); }
+.guide-hero .wrap { position: relative; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15.5px; color: var(--on-hood-2); margin-bottom: 22px; }
+.crumbs a { color: var(--on-hood); font-weight: 700; }
+.crumbs a:hover { color: var(--brass-fill); }
+.guide-title { display: flex; align-items: center; gap: 20px; }
+.guide-ico { flex: none; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-fill);
+  color: #1A1F19; box-shadow: 0 0 0 6px var(--hood-2); }
+.guide-ico .icon { width: 32px; height: 32px; stroke-width: 1.9; }
+.guide-hero h1 { color: var(--on-hood); font-size: clamp(36px, 5.2vw, 60px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.guide-lede { color: var(--on-hood-2); font-size: 19px; margin-top: 18px; max-width: 60ch; }
+.guide-lede a { color: var(--on-hood); font-weight: 700; }
+.guide-lede a:hover { color: var(--brass-fill); }
+
+/* ---------- guide: reading column and sidebar ---------- */
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 56px; align-items: start; padding-top: 44px; padding-bottom: 72px; }
+.guide-body { padding: 0; min-width: 0; max-width: 860px; }
+.root-body.guide-body { padding: 0; }
+.guide-body > p:first-child, .guide-body > .note:first-child { margin-top: 0; }
+.guide-body > h2 { scroll-margin-top: 92px; }
+/* a guide's parts are <h2> (they sit right under the h1) with the handbook's part-heading look */
+.guide-body > h2 { font: 700 21px/1.6 var(--body); letter-spacing: normal; text-wrap: wrap; margin: 30px 0 10px; padding-top: 18px;
+  border-top: 1px solid var(--line); color: var(--ink); }
+.guide-body > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.guide-body > h3 { font: 700 17px/1.3 var(--display); margin: 20px 0 8px; color: var(--ink); }
+.guide-body .cmds { margin: 16px 0 22px; }
+.guide-body .plan-steps { padding-left: 24px; margin: 10px 0 16px; max-width: 80ch; }
+.guide-body .plan-steps li { margin: 0 0 9px; line-height: 1.55; color: var(--ink-2); }
+.guide-body .plan-steps li::marker { color: var(--acc); font: 800 17px var(--display); }
+.guide-body .eg { margin: 16px 0 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--card);
+  max-width: 86ch; }
+.guide-body .eg-label { display: block; font: 700 14px/1 var(--body); color: var(--acc); margin-bottom: 10px; }
+.guide-body .eg code { display: block; padding: 8px 11px; border-radius: var(--radius-s); border: 1px solid var(--line); background: var(--paper);
+  color: var(--ink); overflow-wrap: anywhere; margin-bottom: 6px; }
+.guide-body .eg p { margin: 0 0 14px; color: var(--ink-2); }
+.guide-body .t-wrap code { overflow-wrap: break-word; }
+.guide-body .t-wrap td:first-child code { white-space: nowrap; overflow-wrap: normal; }   /* a trigger's name never splits */
+.guide-body .eg p:last-child { margin-bottom: 0; }
+
+.guide-side, .legal-side { position: sticky; top: 96px; display: grid; gap: 16px; max-height: calc(100vh - 112px); overflow-y: auto;
+  overscroll-behavior: contain; }
+.side-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 16px 14px 14px; }
+.side-card h2 { font: 700 15px/1.2 var(--body); color: var(--ink-3); margin: 0 6px 10px; }
+.side-card ul, .side-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.shelf a { display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: var(--radius-s); color: var(--ink);
+  text-decoration: none; font: 700 15.5px/1.25 var(--body); }
+.shelf a:hover { background: var(--paper-2); color: var(--ink); }
+.shelf-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--acc-wash); color: var(--acc); }
+.shelf-ico .icon { width: 19px; height: 19px; }
+.shelf a[aria-current="page"] { background: var(--acc-wash); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 30%, transparent); }
+.shelf a[aria-current="page"] .shelf-ico { background: var(--acc); color: var(--card); }
+.page-toc a { display: block; padding: 6px 8px; border-radius: var(--radius-s); color: var(--ink-2); text-decoration: none; font-size: 15px; line-height: 1.35; }
+.page-toc a:hover { background: var(--paper-2); color: var(--ink); }
+
+/* ---------- legal: a quiet document ---------- */
+.legal-doc { --acc: var(--goblin); --acc-wash: var(--goblin-wash); }
+.legal-hero { padding: 40px 0 10px; }
+.legal-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 30px; }
+.legal-tabs-label { font: 700 15px/1 var(--body); color: var(--ink-3); margin-right: 4px; }
+.legal-tabs a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  text-decoration: none; font: 700 15px/1.1 var(--body); }
+.legal-tabs a:hover { border-color: var(--ink); color: var(--ink); }
+.legal-tabs a[aria-current="page"] { background: var(--goblin-fill); border-color: var(--goblin-fill); color: var(--on-goblin); }
+.legal-hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; letter-spacing: -.02em; }
+.legal-hero .updated { margin-top: 12px; color: var(--ink-3); font-size: 15.5px; }
+.legal-lede { margin-top: 20px; color: var(--ink-2); font-size: 18.5px; max-width: 66ch; }
+
+.legal-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 56px; align-items: start; padding-top: 18px; padding-bottom: 72px; }
+.legal-body { min-width: 0; max-width: 780px; }
+.legal-sec { padding: 30px 0 14px; border-top: 1px solid var(--line); scroll-margin-top: 92px; }
+.legal-sec:first-child { border-top: 0; }
+.legal-sec h2 { font-size: clamp(23px, 2.4vw, 28px); font-weight: 800; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.legal-sec h2 .num, .legal-toc .num { font: 600 14px/1 var(--mono); color: var(--brass); flex: none; }
+.legal-sec h3 { font-size: 19px; margin: 24px 0 10px; }
+.legal-sec p, .legal-sec li { color: var(--ink-2); }
+.legal-sec p { margin: 0 0 14px; max-width: 72ch; }
+.legal-sec ul, .legal-sec ol { margin: 0 0 14px; padding-left: 22px; max-width: 72ch; }
+.legal-sec li { margin-bottom: 6px; }
+.legal-sec li::marker { color: var(--brass); }
+.legal-sec strong { color: var(--ink); }
+.legal-sec .credits, .legal-sec .s15 { list-style: none; padding: 0; max-width: none; columns: 2 300px; column-gap: 36px; font-size: 14.5px; line-height: 1.5; }
+.legal-sec .credits li, .legal-sec .s15 li { break-inside: avoid; margin-bottom: 8px; }
+.legal-sec .ogl { font-size: 15.5px; }
+.legal-sec .ogl p { max-width: 80ch; }
+.legal-sec .note { max-width: 72ch; }
+.legal-sec .t-wrap { max-width: 72ch; }
+.legal-sec thead th { font-size: 14px; }
+.legal-toc a { display: grid; grid-template-columns: 30px 1fr; gap: 4px; align-items: baseline; padding: 6px 8px; border-radius: var(--radius-s);
+  color: var(--ink-2); text-decoration: none; font-size: 15px; line-height: 1.35; }
+.legal-toc a:hover { background: var(--paper-2); color: var(--ink); }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 1000px) {
+  .guide-layout, .legal-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .guide-side, .legal-side { position: static; max-height: none; overflow: visible; }
+  .legal-side { order: -1; }
+  .guide-side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+}
+@media (max-width: 560px) {
+  .guide-hero { padding: 28px 0 34px; }
+  .guide-title { gap: 14px; align-items: flex-start; }
+  .guide-ico { width: 50px; height: 50px; box-shadow: 0 0 0 4px var(--hood-2); }
+  .guide-ico .icon { width: 25px; height: 25px; }
+  .guide-lede, .legal-lede { font-size: 17.5px; }
+  .guide-layout { padding-top: 28px; }
+  .root-body.guide-body { padding: 0; }
+  .legal-sec h2 { gap: 10px; }
+}

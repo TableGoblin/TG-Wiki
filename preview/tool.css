@@ -1,0 +1,151 @@
+/* Table Goblin tool and reference page previews (owner 2027-01-01). Loaded after preview.css (and tools-skin.css, the live tool styles
+   with the preview's fonts) by the pages tools/preview_tool_pages.py writes.
+
+   1. The live token names (site.css) mapped onto the preview palette, so each tool's own styles and scripts keep working unchanged
+      and follow light, dark and "follow the system" like the rest of the preview.
+   2. The handful of base rules the live tools took from site.css (paragraph spacing, tables, code, notes), scoped to the tool area.
+   3. The page around a tool: a workbench title band drawn on a faint battle-map grid, the steps as a numbered track, then the tool. */
+
+/* ---------- 1. live token names -> preview palette ---------- */
+:root {
+  --ground: var(--paper); --ground-2: var(--paper-2); --surface: var(--card); --surface-2: var(--paper-2);
+  --line-strong: var(--line-2); --text: var(--ink); --text-2: var(--ink-2); --text-3: var(--ink-3);
+  --accent: var(--goblin); --on-accent: var(--on-goblin); --accent-wash: var(--goblin-wash);
+  --danger: #A3381F; --danger-wash: #F8E3DC; --code-bg: var(--paper-2);
+  --grid-line: rgba(26, 31, 25, .075);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --danger: #F2967C; --danger-wash: #3A1E18; --grid-line: rgba(236, 239, 232, .06); }
+}
+:root[data-theme="dark"] { --danger: #F2967C; --danger-wash: #3A1E18; --grid-line: rgba(236, 239, 232, .06); }
+[hidden]:not([hidden=until-found]) { display: none !important; }      /* the tools show and hide parts with the hidden attribute */
+
+/* ---------- 2. base rules inside the tool area ---------- */
+:where(.tp-work, .ref-body) p { margin: 0 0 14px; }
+:where(.tp-work, .ref-body) :is(ul, ol) { margin: 0 0 14px; padding-left: 22px; }
+:where(.tp-work, .ref-body) li { margin-bottom: 6px; }
+:where(.tp-work, .ref-body) li::marker { color: var(--goblin); }
+:where(.tp-work, .ref-body) img { display: revert; }
+:where(.tp-work, .ref-body) h2 { font: 800 clamp(23px, 2.4vw, 28px)/1.15 var(--display); letter-spacing: -.01em; margin: 0 0 12px; }
+:where(.tp-work, .ref-body) h3 { font: 700 19px/1.2 var(--display); margin: 26px 0 10px; }
+:where(.tp-work, .ref-body) h4 { font: 700 16px/1.3 var(--body); margin: 20px 0 8px; color: var(--ink); }
+:where(.tp-work, .ref-body) table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card); }
+:where(.tp-work, .ref-body) :is(th, td) { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+:where(.tp-work, .ref-body) th { font: 700 14px/1.3 var(--body); color: var(--ink-3); background: var(--paper-2); }
+:where(.tp-work, .ref-body) tr:last-child td { border-bottom: 0; }
+:where(.tp-work, .ref-body) .t-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--line); border-radius: var(--radius-s); }
+:where(.tp-work, .ref-body) code:not(.cmd) { background: var(--paper-2); border: 1px solid var(--line); padding: 1px 5px; border-radius: 5px;
+  font-size: .86em; color: var(--ink); overflow-wrap: anywhere; }
+:where(.tp-work, .ref-body) pre { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 14px 16px;
+  overflow-x: auto; font: 500 13.5px/1.6 var(--mono); }
+:where(.tp-work, .ref-body) :is(.note, .warn) { margin: 14px 0 18px; padding: 12px 16px; border-radius: var(--radius-s);
+  border: 1px solid color-mix(in srgb, var(--goblin) 30%, transparent); background: var(--goblin-wash); color: var(--ink-2); max-width: 86ch; }
+:where(.tp-work, .ref-body) .warn { border-color: color-mix(in srgb, var(--danger) 35%, transparent); background: var(--danger-wash); }
+:where(.tp-work, .ref-body) :is(.note, .warn) p:last-child { margin-bottom: 0; }
+:where(.tp-work, .ref-body) :is(.note, .warn):empty { display: none; }     /* a tool's status line before it has anything to say */
+:where(.tp-work, .ref-body) summary { cursor: pointer; }
+/* preview.css classes that share a name with a tool's own: the tool's meaning wins inside the tool */
+:where(.tp-work) .tag { display: inline; padding: 0; border-radius: 0; gap: 0; }
+:where(.tp-work) .tier, :where(.tp-work) .tier + .tier { margin-top: 0; }
+
+/* ---------- 3a. the workbench title band ---------- */
+main.tool-page .wrap { max-width: var(--wrap); padding: 0 24px; }
+.tp { --kind: var(--goblin); --kind-wash: var(--goblin-wash); }
+.tp[data-kind="prem"] { --kind: var(--d20); --kind-wash: var(--d20-wash); }
+.tp-hero { position: relative; background: var(--paper-2); border-bottom: 1px solid var(--line); padding: 30px 0 34px; overflow: hidden; }
+.tp-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px; background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(105deg, transparent 30%, #000 85%); mask-image: linear-gradient(105deg, transparent 30%, #000 85%); }
+.tp-hero .wrap { position: relative; }
+.tp-crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; color: var(--ink-3); margin-bottom: 20px; }
+.tp-crumbs a { font-weight: 700; }
+.tp-crumbs > nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tp-crumbs .tp-jump { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; min-height: 40px;
+  background: var(--goblin-fill); color: var(--on-goblin); text-decoration: none; font: 700 15px/1.1 var(--body); }
+.tp-crumbs .tp-jump:hover { color: var(--on-goblin); filter: brightness(1.08); }
+.tp-crumbs .tp-jump .icon { width: 17px; height: 17px; transform: rotate(90deg); }
+.tp-title { display: flex; align-items: center; gap: 18px; }
+.tp-ico { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--kind-wash);
+  color: var(--kind); border: 1px solid color-mix(in srgb, var(--kind) 22%, transparent); }
+.tp-ico .icon { width: 32px; height: 32px; stroke-width: 1.8; }
+.tp-name { display: grid; gap: 8px; justify-items: start; }
+.tp-kind { font: 700 13.5px/1 var(--body); color: var(--ink-2); background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 10px; }
+.tp-hero h1 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.tp-intro { margin-top: 18px; }
+.tp-intro > p, .tp-intro .lede { color: var(--ink-2); font-size: 18px; line-height: 1.55; max-width: 72ch; margin: 0 0 10px; }
+.tp-intro strong, .tp-intro b { color: var(--ink); }
+.tp-intro .hint { font-size: 15px; color: var(--ink-3); margin: 8px 0 0; max-width: 80ch; }
+.tp-intro .tr-disclaimer { font-size: 15px; color: var(--ink-3); }
+.tp-intro > p.prem-soon { font-size: 16.5px; margin: 14px 0 0; }
+.tp-work .panel input[type=file] { font-size: 15px; }
+
+/* the steps: a real sequence, so they are numbered */
+.tp-hero ol.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 22px 0 0; padding: 0;
+  list-style: none; counter-reset: s; }
+/* Even rows (owner 2027-01-01): wide cards, two to a row, so a long step adds a line or two rather than leaving its neighbors as tall
+   empty boxes; three short steps share one row; an odd last step spans the row. One column on phones. */
+@media (min-width: 701px) {
+  .tp-hero ol.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tp-hero ol.steps > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1001px) {
+  .tp-hero ol.steps[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tp-hero ol.steps[data-n="3"] > li:last-child { grid-column: auto; }
+}
+.tp-hero ol.steps li { position: relative; margin: 0; padding: 14px 16px 14px 58px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius-m); font-size: 15.5px; line-height: 1.5; color: var(--ink-2); counter-increment: s; }
+.tp-hero ol.steps li::before { content: counter(s); position: absolute; left: 14px; top: 13px; display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%; margin: 0; background: var(--brass-fill); color: #1A1F19; font: 800 15px/1 var(--display); }
+.tp-hero ol.steps strong { color: var(--ink); }
+
+/* ---------- 3b. the tool ---------- */
+.tp-work { padding-top: 26px; padding-bottom: 56px; }
+.tp-work .tool-body { padding-top: 0; }
+.tp-work .panel { border-radius: var(--radius-m); padding: 16px; }
+.tp-work :is(button.tbtn, label.tbtn, a.tbtn) { border-radius: var(--radius-s); padding: 8px 14px; font-size: 15px; font-weight: 700; }
+.tp-work .panel input[type=text], .tp-work .panel input[type=number], .tp-work .panel select { border-radius: var(--radius-s); font-size: 15px; }
+/* form fields: a darker border (3:1 or more) and a fill that stands apart from the white card */
+.tp-work :is(input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=button], [type=submit]), select, textarea) {
+  border-color: var(--field-line); background-color: var(--field-bg); color: var(--ink); }
+.tp-work :is(input, select, textarea):focus-visible { border-color: var(--focus); }
+/* text: the site's small size (15 px) for hints, labels and instructions in the tool panels; data (tables, tiles, chips) keeps its size */
+.tp-work :is(.hint, .panel label, .checks label, .filter-sub, .filter-title, .status, .counts, .chosen, .error, .tiny, .detail .dbody p, .detail .dfacts,
+  .panel > p, .panel li, .tool-body > p, .sempty, label.hint, .tr-disclaimer, .more, label:has(> input:is([type=checkbox], [type=radio]))) {
+  font-size: 15px; line-height: 1.5; }
+.tp-work :is(.hint, .filter-sub, .detail .dfacts, .sempty, label.hint, .more) { color: var(--ink-3); }
+/* no colored left edges on rounded boxes: a full, faintly tinted border instead (the live tool styles' stripes) */
+.tp-work .filterbox { border-left-width: 1px; border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.tp-work .detail { border-left: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.tp-work .opt[aria-pressed="true"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+.tp-work .pw-head { border-left: 0; border: 1px solid var(--line); }
+.tp-work tr.pick.on td { box-shadow: none; background: var(--accent-wash); }
+.tp-intro .tr-disclaimer { border-left: 0; padding-left: 0; }
+.tp-work > .tool-body > .hint, .tp-work > .hint { max-width: 90ch; }
+
+/* ---------- reference pages (Class Commands) ---------- */
+.ref-body h2.cc-sub { font: 700 15px/1.3 var(--body); letter-spacing: normal; margin: 14px 0 8px; color: var(--text-2); text-wrap: wrap; }
+.ref-body { padding-top: 34px; padding-bottom: 64px; }
+.ref-body > .note:first-child { margin-top: 0; }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 560px) {
+  main.tool-page .wrap { padding: 0 18px; }
+  .tp-hero { padding: 24px 0 26px; }
+  .tp-title { gap: 14px; align-items: flex-start; }
+  .tp-ico { width: 50px; height: 50px; border-radius: 14px; }
+  .tp-ico .icon { width: 26px; height: 26px; }
+  .tp-intro > p, .tp-intro .lede { font-size: 17px; }
+}
+
+/* ---------- phones: roomier controls inside the tools ---------- */
+@media (max-width: 640px) {
+  .tp-work :is(.seg button, .pill, .opt, .collapse-btn, .tbtn) { min-height: 44px; }
+  .tp-work .collapse-btn { min-width: 44px; top: 4px; right: 4px; }
+  .tp-crumbs .tp-jump { min-height: 44px; }
+}
+
+/* ---------- Creature token catalog: Show more under the grid (preview/creature-tokens-paging.js) ---------- */
+.tok-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin: 20px 0 8px; }
+.tok-more .hint { margin: 0; }

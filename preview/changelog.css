@@ -1,0 +1,87 @@
+/* Table Goblin Change Log previews (owner 2027-01-01). Loaded after preview.css, guide.css and tool.css by the pages
+   tools/preview_tool_pages.py writes. Layout only: the entries are the live page's markup, word for word. Each update is a row of a
+   ledger: its version and date stay pinned in the left column while you read its changes on the right. */
+
+.cl-page { --acc: var(--goblin); --acc-wash: var(--goblin-wash); }
+
+/* ---------- title band ---------- */
+.cl-hero { padding: 30px 0 40px; }
+.cl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.cl-tabs a { padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); color: var(--on-hood); text-decoration: none;
+  font: 700 15px/1.1 var(--body); background: rgba(255, 255, 255, .06); }
+.cl-tabs a:hover { background: rgba(255, 255, 255, .14); color: var(--on-hood); }
+.cl-tabs a[aria-current="page"] { background: var(--brass-fill); border-color: var(--brass-fill); color: #1A1F19; }
+.cl-hero h1 { color: var(--on-hood); font-size: clamp(36px, 5.2vw, 60px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.cl-hero .guide-lede { max-width: 70ch; }
+.cl-hero .guide-lede code { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: 5px; padding: 1px 5px;
+  color: var(--on-hood); overflow-wrap: anywhere; }
+
+/* ---------- layout ---------- */
+.cl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 48px; align-items: start; padding-top: 30px; padding-bottom: 72px; }
+.cl-body { min-width: 0; }
+.cl-side { position: sticky; top: 96px; display: grid; gap: 16px; max-height: calc(100vh - 112px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* ---------- a month ---------- */
+.cl-month { scroll-margin-top: 92px; }
+.cl-month + .cl-month { margin-top: 30px; }
+.cl-month .new-head { font: 800 clamp(26px, 3vw, 34px)/1.1 var(--display); letter-spacing: -.015em; color: var(--ink); margin: 0 0 6px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+
+/* ---------- an update: meta column + changes ---------- */
+.cl-entry, .cl-entry .new-date[id] { scroll-margin-top: 92px; }
+.cl-entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 28px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.cl-entry > .new-date { position: sticky; top: 92px; align-self: start; grid-column: 1; margin: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font: 700 15px/1.35 var(--body); color: var(--ink-2); }
+.cl-entry > .new-date .new-ver { font: 700 14px/1 var(--mono); padding: 6px 9px; border-radius: 7px; background: var(--goblin-wash);
+  color: var(--goblin); }
+.cl-entry > .new-date .new-ver-site { background: var(--d20-wash); color: var(--d20); font-family: var(--body); }
+.cl-entry > .new-date .new-count { font-weight: 400; font-size: 14px; color: var(--ink-3); }
+.cl-entry > .cl-changes { grid-column: 2; min-width: 0; }
+.cl-changes > p { color: var(--ink-2); margin: 0 0 12px; max-width: 76ch; }
+
+.cl-entry .new-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.cl-entry .new-list > li { min-width: 0; }
+.cl-entry .dmock { max-width: min(560px, 100%); }
+.cl-entry .new-list > li { margin: 0; padding: 0 0 16px; }
+.cl-entry .new-list > li + li { padding-top: 16px; border-top: 1px dashed var(--line); }
+.cl-entry .new-list > li > strong:first-child { display: block; font: 700 18px/1.3 var(--display); color: var(--ink); margin-bottom: 4px; }
+.cl-entry .new-list li p { color: var(--ink-2); margin: 0 0 8px; max-width: 76ch; }
+.cl-entry .new-list li p:last-child { margin-bottom: 0; }
+.cl-entry .new-list ul, .cl-entry .new-list ol { margin: 6px 0 8px; padding-left: 22px; color: var(--ink-2); max-width: 76ch; }
+.cl-entry .new-list ul li, .cl-entry .new-list ol li { margin-bottom: 4px; }
+.cl-entry li::marker { color: var(--brass); }
+.cl-entry code { font-size: .86em; padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-2); color: var(--ink);
+  overflow-wrap: anywhere; }
+.cl-entry a { font-weight: 700; }
+.cl-entry img { max-width: 100%; height: auto; }
+.cl-entry .dmock img { display: block; }
+
+/* ---------- sidebar ---------- */
+.cl-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cl-months a { display: block; padding: 7px 8px; border-radius: var(--radius-s); color: var(--ink); text-decoration: none; font: 700 15.5px/1.25 var(--body); }
+.cl-months a:hover { background: var(--paper-2); color: var(--ink); }
+.cl-months a[aria-current="page"] { background: var(--goblin-wash); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--goblin) 30%, transparent); }
+.cl-toc a { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: var(--radius-s);
+  color: var(--ink-2); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
+.cl-toc a:hover { background: var(--paper-2); color: var(--ink); }
+.cl-toc .ver { font-size: 12.5px; padding: 4px 6px; }
+.cl-toc .when { color: var(--ink-3); }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 1000px) {
+  .cl-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .cl-side { position: static; max-height: none; overflow: visible; order: -1; }
+  .cl-toc { display: none; }                      /* 30+ updates: on a narrow screen the months are the jump list */
+  .cl-side:not(:has(.cl-months)) .cl-toc { display: block; }
+  .cl-side:not(:has(.cl-months)) .cl-toc ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .cl-months ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cl-months a { border: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .cl-entry { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+  .cl-entry > .new-date { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .cl-entry > .cl-changes { grid-column: 1; }
+}
+
+/* the Discord mockups' captions: the site's small text, full contrast (the live page draws them at 12 px and 75% opacity) */
+.cl-entry .dmock-cap { font-size: 14px; opacity: 1; color: var(--ink-3); }

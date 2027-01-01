@@ -64,49 +64,49 @@
       <div class="nav-drop">
         <button type="button" aria-expanded="false" aria-controls="drop-guides">Learn<svg class="icon caret"><use href="#i-caret"/></svg></button>
         <div class="drop-panel" id="drop-guides">
-          <h3>Start here</h3>
-          <a href="../wiki.html#start">Getting started</a>
-          <a href="../guide-building-a-character.html">Building a character</a>
-          <a href="../guide-campaign-rules.html">Campaign rules</a>
-          <a href="../guide-plan-an-encounter.html">Plan an encounter</a>
-          <a href="../guide-chat-triggers.html">Chat triggers</a>
-          <a href="../guide-character-commands.html">More character commands</a>
-          <h3>Reference</h3>
+          <h2>Start here</h2>
+          <a href="wiki.html#start">Getting started</a>
+          <a href="guide-building-a-character.html">Building a character</a>
+          <a href="guide-campaign-rules.html">Campaign rules</a>
+          <a href="guide-plan-an-encounter.html">Plan an encounter</a>
+          <a href="guide-chat-triggers.html">Chat triggers</a>
+          <a href="guide-character-commands.html">More character commands</a>
+          <h2>Reference</h2>
           <a href="commands.html">Commands</a>
-          <a href="../class-commands.html">Class Commands</a>
+          <a href="class-commands.html">Class Commands</a>
         </div>
       </div>
       <div class="nav-drop">
         <button type="button" aria-expanded="false" aria-controls="drop-tools">Tools<svg class="icon caret"><use href="#i-caret"/></svg></button>
         <div class="drop-panel wide" id="drop-tools">
           <div>
-            <h3><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>Free tools</h3>
-            <a href="../gm-screen.html">GM Screen</a>
-            <a href="../town-builder.html">Town builder</a>
-            <a href="../treasure.html">Treasure planner</a>
-            <a href="../token-creator.html">Token creator</a>
-            <a href="../creature-tokens.html">Creature tokens</a>
-            <a href="../crit-cards.html">Critical cards</a>
-            <a href="../pocket-trinkets.html">Pocket trinkets</a>
-            <a href="../monster-parts.html">Monster Parts</a>
-            <a href="../translator.html">Translator</a>
+            <h2><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>Free tools</h2>
+            <a href="gm-screen.html">GM Screen</a>
+            <a href="town-builder.html">Town builder</a>
+            <a href="treasure.html">Treasure planner</a>
+            <a href="token-creator.html">Token creator</a>
+            <a href="creature-tokens.html">Creature tokens</a>
+            <a href="crit-cards.html">Critical cards</a>
+            <a href="pocket-trinkets.html">Pocket trinkets</a>
+            <a href="monster-parts.html">Monster Parts</a>
+            <a href="challenge-builder.html">Challenge builder</a>
+            <a href="translator.html">Translator</a>
           </div>
           <div>
-            <h3><svg class="icon" style="width:14px;height:14px"><use href="#i-gem"/></svg>Premium tools</h3>
-            <a href="../builder.html">Character builder</a>
-            <a href="../npc-builder.html">NPC builder</a>
-            <a href="../item-builder.html">Item builder</a>
-            <a href="../encounter-builder.html">Encounter builder</a>
-            <a href="../challenge-builder.html">Challenge builder</a>
-            <a href="../map-prep.html">Map prep</a>
+            <h2><svg class="icon" style="width:14px;height:14px"><use href="#i-gem"/></svg>Premium tools</h2>
+            <a href="builder.html">Character builder</a>
+            <a href="npc-builder.html">NPC builder</a>
+            <a href="item-builder.html">Item builder</a>
+            <a href="encounter-builder.html">Encounter builder</a>
+            <a href="map-prep.html">Map prep</a>
           </div>
         </div>
       </div>
       <div class="nav-drop">
         <button type="button" aria-expanded="false" aria-controls="drop-logs">What's new<svg class="icon caret"><use href="#i-caret"/></svg></button>
         <div class="drop-panel" id="drop-logs">
-          <a href="../changelog.html">Bot change log</a>
-          <a href="../changelog-foundry.html">VTT module change log</a>
+          <a href="changelog.html">Bot change log</a>
+          <a href="changelog-foundry.html">VTT module change log</a>
         </div>
       </div>
     </nav>
@@ -124,11 +124,12 @@
   <p>For new players and GMs: what each part of the bot does and how to use it, with worked examples. New here? Follow the four steps
   below. Every slash command and option is listed on the <a data-cmd="" href="../preview/commands.html">Commands</a> page.</p>
 </div></section>
-<section class="sec start wiki-start" aria-label="Start here"><div class="wrap">
+<section class="sec start wiki-start" aria-labelledby="start-h"><div class="wrap">
+<h2 class="sr-only" id="start-h">Start here</h2>
 <ol class="trail wiki-trail">
   <li class="step"><span class="pip"><b>1</b></span><h3>Add the bot</h3><p>One invite button gives it every permission it needs.</p><a class="more" href="#start">How to add it</a></li>
   <li class="step"><span class="pip"><b>2</b></span><h3>Set up a campaign</h3><p>One command builds the channels and roles, then you pick your table's rules.</p><a class="more" href="#ex-campaign">The worked example</a></li>
-  <li class="step"><span class="pip"><b>3</b></span><h3>Make a character</h3><p>Build one in Discord or import it from Pathbuilder.</p><a class="more" href="#chars">Make or import one</a></li>
+  <li class="step"><span class="pip"><b>3</b></span><h3>Make a character</h3><p>Build one in Discord, or import one from other popular character builder sites.</p><a class="more" href="#chars">Make or import one</a></li>
   <li class="step"><span class="pip"><b>4</b></span><h3>Play</h3><p>Talk in character, roll checks and run your first fight.</p><a class="more" href="#first-session">Your first session</a></li>
 </ol>
 </div></section>
@@ -182,15 +183,15 @@ channels, which is how the bot knows which game you mean.</p>
           <div class="cmd-row">
             <div class="cmd">/tgm campaign_create <b>name</b> <span class="opt">[notes] [system] [is_society] [use_category] [new_category] [gm] [create_channels_default] [include_voice] [include_dice]</span></div>
             <span class="badge b-gm">admin only</span>
-            <div class="desc">Everything in one go: registers the campaign, makes its GM (you, or the member you name in <code>gm</code>, who gets the GM role) and builds its roles and channels. <code>include_voice</code> adds a voice channel and <code>include_dice</code> a dice rolls channel (a society game always gets its dice thread). <code>is_society</code> marks a Pathfinder Society or Starfinder Society game (one system), whose GM, sheets and dice channels are threads of the out-of-character forum. <code>use_category</code> picks an existing category and <code>new_category</code> names a new one. With <code>create_channels_default</code> off, a picker lets you create, reuse or skip each channel. Run it from any channel that isn't already part of a campaign. The name only has to be new on this server. <code>system</code> is Pathfinder 2e (the default), Starfinder 2e, or both; the GM can change it later in <code>/tgm campaign_rules edit</code>. It then opens your campaign's rules panel, and says so, so the private message isn't a surprise.</div>
+            <div class="desc">Everything in one go: registers the campaign, makes its GM (you, or the member you name in <code>gm</code>, who gets the GM role) and builds its roles and channels. <code>include_voice</code> adds a voice channel and <code>include_dice</code> a dice rolls channel (a society game always gets its dice thread). <code>is_society</code> marks a fantasy or sci-fi society game (one system), whose GM, sheets and dice channels are threads of the out-of-character forum. <code>use_category</code> picks an existing category and <code>new_category</code> names a new one. With <code>create_channels_default</code> off, a picker lets you create, reuse or skip each channel. Run it from any channel that isn't already part of a campaign. The name only has to be new on this server. <code>system</code> is fantasy (the default), sci-fi, or both; the GM can change it later in <code>/tgm campaign_rules edit</code>. It then opens your campaign's rules panel, and says so, so the private message isn't a surprise.</div>
           </div>
           <div class="cmd-row">
             <div class="cmd">/tgm setup_channels <b>campaign_name</b> <span class="opt">[layout] [mode] [include_voice] [category] [include_dice]</span></div>
             <span class="badge b-gm">gm only</span>
             <div class="desc">Only needed when <code>campaign_create</code> didn't build the channels (you skipped them, or the campaign is older). Builds the two roles and the channels, then binds them. This is the only <code>/tgm</code> command that takes a campaign name, because the campaign has no channels yet to identify it by.
-              <b>Layout:</b> <em>Sandbox</em> is a category with an IC forum and OOC, GM-only, character-sheet and dice channels. <em>PFS</em> has no category: a private IC forum (GM and Members) and a private OOC forum (GM only) whose threads are GM, Character sheets and Dice rolls; players are added to the sheet and dice threads by <code>/tgm player action:Add</code>.
+              <b>Layout:</b> <em>Sandbox</em> is a category with an IC forum and OOC, GM-only, character-sheet and dice channels. <em>Society</em> has no category: a private IC forum (GM and Members) and a private OOC forum (GM only) whose threads are GM, Character sheets and Dice rolls; players are added to the sheet and dice threads by <code>/tgm player action:Add</code>.
               <b>Manual</b> mode opens a prompt where each piece can be created, bound to a channel you already have, or skipped.
-              <b>Category:</b> pick an existing category to build in. A Sandbox game uses it instead of making one; a PFS game puts its two forums inside it (for example a shared <em>Society Campaigns</em> category) instead of at the root of the server.</div>
+              <b>Category:</b> pick an existing category to build in. A Sandbox game uses it instead of making one; a society game puts its two forums inside it (for example a shared <em>Society Campaigns</em> category) instead of at the root of the server.</div>
           </div>
           <div class="cmd-row">
             <div class="cmd">/tgm campaign_rules edit</div>
@@ -213,12 +214,12 @@ channels, which is how the bot knows which game you mean.</p>
     <li><b>Add the players.</b> From one of the campaign's channels: <code>/tgm player action:Add players:@Kai, @Mira</code>. That gives
       them the Members role, so they can see and post in the campaign. A second GM joins with <code>/tgm gm action:Add players:@Sam</code>.</li>
     <li><b>Hand out the campaign code.</b> Saving the rules pins a short code in the character sheets channel. Players paste it into the
-      site's <a href="../builder.html">Character builder</a> so it only offers what the campaign allows.</li>
+      site's <a href="builder.html">Character builder</a> so it only offers what the campaign allows.</li>
   </ol>
   <h5>Other ways to start</h5>
   <ul class="ex-list">
-    <li><code>/tgm campaign_create name:Example_Campaign system:Starfinder 2e include_voice:True include_dice:True</code><span>A Starfinder game with a voice channel and a dice rolls channel.</span></li>
-    <li><code>/tgm campaign_create name:Example_Campaign system:Pathfinder 2e + Starfinder 2e</code><span>Both games' content in one campaign.</span></li>
+    <li><code>/tgm campaign_create name:Example_Campaign include_voice:True include_dice:True</code><span>A game with a voice channel and a dice rolls channel. Pick the sci-fi system in <code>system</code> for a sci-fi game.</span></li>
+    <li><code>/tgm campaign_create name:Example_Campaign</code><span>Pick both systems in <code>system</code> to have both games' content in one campaign.</span></li>
     <li><code>/tgm campaign_create name:Example_Campaign is_society:True gm:@Rowan</code><span>A Society game: its GM, sheets and dice channels are threads of a forum.</span></li>
     <li><code>/tgm campaign_create name:Example_Campaign use_category:#Games create_channels_default:False</code><span>Builds in an existing category and lets you create, reuse or skip each channel.</span></li>
   </ul>
@@ -305,19 +306,19 @@ channels, which is how the bot knows which game you mean.</p>
           <p><strong>Discord cannot convert a text channel into a forum.</strong> If you're upgrading an older campaign, <code>repair_campaign add_ic_forum:true</code> creates a <em>new</em> forum and leaves your old IC channel in place with its history intact, simply unbound. Delete it yourself when you're ready.</p>
         </div>
       
-<p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgm" href="../preview/commands.html#r-tgm"><code>/tgm</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="chars" data-default="open" open><summary><span class="root-ico"><svg class="icon"><use href="#i-user"/></svg></span><span class="root-title"><h3 id="h-chars">Make or import a character</h3><span class="root-desc">Build one in Discord, bring one in from Pathbuilder, or move one between tables.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
+<p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgm" href="../preview/commands.html#r-tgm"><code>/tgm</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="chars" data-default="open" open><summary><span class="root-ico"><svg class="icon"><use href="#i-user"/></svg></span><span class="root-title"><h3 id="h-chars">Make or import a character</h3><span class="root-desc">Build one in Discord, bring one in from a character builder site, or move one between tables.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 <h4>Creating a character</h4>
         <p>
           One button starts every way of making a character: <b>➕ Create a character</b>. It is on the <b>player entry post</b> pinned in
           the campaign's Character Sheets channel (campaign setup posts it; a GM can post it again from the dashboard's
           <b>📥 Import file</b> panel), on the <code>/tgchar list</code> reply, and in that same dashboard panel. The panel it opens is
-          private and offers the ways this campaign can use: <b>📥 Pathbuilder</b> (always free), <b>🛠️ Character builder</b>,
+          private and offers the ways this campaign can use: <b>📥 Builder site</b> (always free), <b>🛠️ Character builder</b>,
           <b>📄 Table Goblin file</b> and <b>🧾 Recipe file</b> (with the campaign's subscription once subscriptions start). A campaign
-          with only Pathbuilder goes straight to its form.
+          with only the builder site goes straight to its form.
         </p>
         <p>
-          Each way is one form: the alias and the Pathbuilder export ID or file; or the name, alias and level to build to (blank = the
-          campaign's starting level); or the file. Every form takes a <b>token image</b> too (the <a href="../token-creator.html">Token
+          Each way is one form: the alias and the builder-site export ID or file; or the name, alias and level to build to (blank = the
+          campaign's starting level); or the file. Every form takes a <b>token image</b> too (the <a href="token-creator.html">Token
           creator</a>'s PNG works as it is). A build keeps the image until it finishes; a bad image never stops anything, it just stays on
           the list below. At a society table the Organized Play numbers come first, then <b>Continue</b>.
         </p>
@@ -330,7 +331,7 @@ channels, which is how the bot knows which game you mean.</p>
           <b>After an import</b> you get <b>How this character fits the campaign</b>: its game system, level against the party level and
           the starting level, books and rarity the campaign doesn't allow, picks only in the older printings, an Organized Play table's
           locked house rules, the variant rules the file can't show it was built with, and picks still owed. The GM gets the full copy in
-          the GM channel. A new Pathbuilder import above the party level is refused, as a Table Goblin file is; a re-sync is never
+          the GM channel. A new builder-site import above the party level is refused, as a Table Goblin file is; a re-sync is never
           blocked. <code>/tgchar recheck</code> shows the same summary above its changes.
         </p>
         <p>
@@ -341,7 +342,7 @@ channels, which is how the bot knows which game you mean.</p>
 
         <p class="dm-caption">Starting a character.</p>
         <div class="shots">
-          <figure><a href="../tgchar_list_newchar.png" target="_blank" rel="noopener"><img src="../tgchar_list_newchar.png" alt="The Create a character panel with Pathbuilder, Character builder, Table Goblin file and Recipe file buttons" loading="lazy"></a><figcaption>➕ Create a character offers every way in: Pathbuilder, the builder, a Table Goblin file or a recipe from the site.</figcaption></figure>
+          <figure><a href="../tgchar_list_newchar.png" target="_blank" rel="noopener"><img src="../tgchar_list_newchar.png" alt="The Create a character panel with the builder site, Character builder, Table Goblin file and Recipe file buttons" loading="lazy"></a><figcaption>➕ Create a character offers every way in: the builder site, the builder, a Table Goblin file or a recipe from the site.</figcaption></figure>
           <figure><a href="../tgchar_list.png" target="_blank" rel="noopener"><img src="../tgchar_list.png" alt="The character list grouped by player, with a Create a character button" loading="lazy"></a><figcaption><code>/tgchar list</code>: everyone's characters by player, companions under their owner.</figcaption></figure>
         </div>
 
@@ -351,7 +352,7 @@ channels, which is how the bot knows which game you mean.</p>
   <p>Kai presses <b>➕ Create a character</b> on the player entry post in the character sheets channel and picks one way in. Each way is
     also a command:</p>
   <ul class="ex-list">
-    <li><code>/tgchar create import source:Pathbuilder file:Golin.json alias:golin</code><span>Imports the file from Pathbuilder's <em>Export JSON</em> (the safest way). <code>pathbuilder_id:123456</code> works instead of the file.</span></li>
+    <li><code>/tgchar create import source:Pathbuilder file:Golin.json alias:golin</code><span>Imports the file from that builder site's <em>Export JSON</em> (the safest way). <code>pathbuilder_id:123456</code> works instead of the file.</span></li>
     <li><code>/tgchar create build name:Golin alias:golin level:1</code><span>Builds Golin step by step in a private message. Run it again to pick up where you left off.</span></li>
     <li><code>/tgchar create import source:Table Goblin export file:golin.json</code><span>Brings Golin, companions and all, from another campaign's <code>/tgchar export</code>.</span></li>
   </ul>
@@ -361,7 +362,7 @@ channels, which is how the bot knows which game you mean.</p>
     <li>The <b>🧰 Still to set up</b> list offers the token image, starting gear and anything else left, one button each.</li>
     <li><code>/tgchar sheet</code> opens Golin's sheet privately. <code>golin</code> is the alias: the short name other commands take.
       With more than one character, <code>/tgchar active alias:golin</code> picks the one commands use.</li>
-    <li>After leveling up in Pathbuilder: <code>/tgchar create import source:Pathbuilder file:Golin.json alias:golin sync:Update existing, keep my edits</code>.
+    <li>After leveling up on the builder site: <code>/tgchar create import source:Pathbuilder file:Golin.json alias:golin sync:Update existing, keep my edits</code>.
       Coin, found items and HP from play are kept.</li>
   </ol>
 </div>
@@ -377,24 +378,24 @@ channels, which is how the bot knows which game you mean.</p>
           <figure><a href="../char-build-ancestry.png" target="_blank" rel="noopener"><img src="../char-build-ancestry.png" alt="The ancestry step of the character builder" loading="lazy"></a><figcaption>Each step is one message that edits itself, with what you've chosen so far and Back, Next and Abandon.</figcaption></figure>
           <figure><a href="../char-build-final.png" target="_blank" rel="noopener"><img src="../char-build-final.png" alt="The review step with a Create character button" loading="lazy"></a><figcaption>Review everything, then ✅ Create character.</figcaption></figure>
         </div>
-        <p class="guide-link"><a href="../guide-building-a-character.html">Read the full Building a character guide &rarr;</a></p>
+        <p class="guide-link"><a href="guide-building-a-character.html">Read the full Building a character guide &rarr;</a></p>
 
         
 <h4>Importing and exporting</h4>
-        <p>Already have a sheet? Bring a Pathbuilder character in, or move one between tables with Table Goblin's own export (importing that file needs the campaign's subscription). Every way of making a character is under <code>/tgchar create</code>: <code>build</code>, <code>import</code>, <code>new</code> and <code>society</code>; <code>/tgchar list</code> also has a <b>➕ Create a character</b> button, and a new character's <b>🧰 Still to set up</b> list (also on its sheet's Overview) opens its token, companions, owed picks, starting gear and remaining levels.</p>
+        <p>Already have a sheet? Bring a builder-site character in, or move one between tables with Table Goblin's own export (importing that file needs the campaign's subscription). Every way of making a character is under <code>/tgchar create</code>: <code>build</code>, <code>import</code>, <code>new</code> and <code>society</code>; <code>/tgchar list</code> also has a <b>➕ Create a character</b> button, and a new character's <b>🧰 Still to set up</b> list (also on its sheet's Overview) opens its token, companions, owed picks, starting gear and remaining levels.</p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgchar create import <b>source</b> <span class="opt">[alias] [file] [pathbuilder_id] [sync]</span></div><span class="badge b-self">self / gm</span>
-            <div class="desc">Brings a character in and makes it your active character. <b>Pathbuilder</b>: attach Pathbuilder's own <em>Export JSON</em> file (safest — no mix-ups with whatever is in your account's one export slot) or give its <code>pathbuilder_id</code>. <b>Table Goblin export</b>: attach a file from <code>/tgchar export</code> to bring that whole character, companions and all, into this campaign.</div></div>
+            <div class="desc">Brings a character in and makes it your active character. <code>source:Pathbuilder</code>: attach the builder site's own <em>Export JSON</em> file (safest — no mix-ups with whatever is in your account's one export slot) or give its <code>pathbuilder_id</code>. <b>Table Goblin export</b>: attach a file from <code>/tgchar export</code> to bring that whole character, companions and all, into this campaign.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar create new <b>name</b> <b>alias</b> <span class="opt">[player]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Makes a named, empty character to fill in later: import into it with <code>/tgchar create import</code> (the same alias, <em>sync: Update existing</em>).</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar create society</div><span class="badge b-self">self</span>
             <div class="desc">At a society table only: lists your registered characters that aren't checked out anywhere; pick one to check it out to this table.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar create import source:Pathbuilder <span class="opt">sync:Update existing…</span></div><span class="badge b-self">self / gm</span>
-            <div class="desc">Re-imports after a level-up. <em>Keep my edits</em> deliberately preserves live play data: your coin, items you found, spells learned in play, your current HP, and any manual GM corrections. <em>Discard my edits</em> is the escape hatch — it throws all of that out and takes Pathbuilder's word for everything.</div></div>
+            <div class="desc">Re-imports after a level-up. <em>Keep my edits</em> deliberately preserves live play data: your coin, items you found, spells learned in play, your current HP, and any manual GM corrections. <em>Discard my edits</em> is the escape hatch — it throws all of that out and takes the builder site's word for everything.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar recheck <span class="opt">[alias] [player] [everyone]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Checks a character built or leveled before a bot update against today's rules: class features of every level reached, feats and spells your feats and class grant, proficiencies, Strikes, spellcasting, AC, resistances and senses. It first shows what would change and why, with <b>Apply</b> and <b>Cancel</b>; nothing changes until you apply. Your own choices (feats, skills, gear) are never touched. A GM can recheck another player's character, or <code>everyone</code> in the campaign at once.</div></div>
           <div class="cmd-row"><div class="cmd">/tgchar export <span class="opt">[alias] [format]</span></div><span class="badge b-self">self / gm</span>
-            <div class="desc">Sends you a file holding the whole character and its companions. Import it into any campaign with <code>/tgchar create import source:Table Goblin export</code> — handy for moving a character between tables. A file edited after export can only be imported by the GM. Choose <b>format: Recipe</b> instead for a file of every choice the character was built and leveled with, plus its coins and gear, for the <a href="../builder.html">character builder</a> on this site and for new campaigns. A character built before recipes were recorded, or imported from Pathbuilder, gets one worked out from its sheet: open it in the builder to check the boosts, skills and feats. A worked-out recipe can't level that character up with <code>tg_file</code>.</div></div>
+            <div class="desc">Sends you a file holding the whole character and its companions. Import it into any campaign with <code>/tgchar create import source:Table Goblin export</code> — handy for moving a character between tables. A file edited after export can only be imported by the GM. Choose <b>format: Recipe</b> instead for a file of every choice the character was built and leveled with, plus its coins and gear, for the <a href="builder.html">character builder</a> on this site and for new campaigns. A character built before recipes were recorded, or imported from a character builder site, gets one worked out from its sheet: open it in the builder to check the boosts, skills and feats. A worked-out recipe can't level that character up with <code>tg_file</code>.</div></div>
         </div>
         <div class="note">
           <p><strong>Companions come along.</strong> Pass <code>companion_name</code>/<code>companion_alias</code> or <code>eidolon_name</code>/<code>eidolon_alias</code> at creation and they're linked to the character. An eidolon always displays its summoner's HP, because that's whose hit points it actually spends.</p>
@@ -445,7 +446,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
 
         
-<h5>Prefixes</h5>
+<h4 class="h5-look">Prefixes</h4>
         <div class="t-wrap">
           <table>
             <thead><tr><th>Prefix</th><th>Resolves to</th></tr></thead>
@@ -491,7 +492,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           Knowledge. Each opens its own dropdown, or skips it when you add a name, like <code>pc::{action: trip}</code>. Many feats also
           have a trigger of their own, such as <code>{rage}</code> or <code>{shieldblock}</code>.
         </p>
-        <p class="guide-link"><a href="../guide-chat-triggers.html">Read the full Chat triggers guide &rarr;</a></p>
+        <p class="guide-link"><a href="guide-chat-triggers.html">Read the full Chat triggers guide &rarr;</a></p>
       
 <h4>Maneuvers, grip and the action list</h4>
         <p>
@@ -513,13 +514,16 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           (Practical Magic's catalysts, for instance) a <strong>Search options</strong> button narrows it.
         </p>
         <p>
-          Everyone has a <strong>Skill Actions</strong> category: <b>Trip</b>, <b>Grapple</b>, <b>Shove</b>, <b>Disarm</b>, <b>Reposition</b>, <b>Escape</b>, <b>Demoralize</b> and <b>Change Grip</b>, plus <b>Feint</b> once you're trained in Deception and <b>Administer First Aid</b> (stabilize or stop a bleed) while you carry a healer's toolkit (Starfinder: a medkit) or something that stands in for one. Administer First Aid, Treat Wounds, Battle Medicine and Treat Disease all need the toolkit; a feat or item can replace it: <b>Vasodilation</b> (your blood: 1 damage each time, +1 item bonus, +2 master, +3 legendary &mdash; not Battle Medicine), Healing Flesh, Right-Hand Blood, Transposable Compliance, Arjan Healer Hardor (each costs you Hit Points as its text says), Magic Coagulant, Medicinal Trinket, a patient's Internal Cohesion or Vital Earth, Healing Plaster, a Skinstitch Salve (used up), Marvelous Medicines, Violet Ray. Natural Medicine does not replace the toolkit. A toolkit adds its own item bonus (Expanded +1, Medkit (Tactical) +1, Violet Ray +2, Marvelous Medicines +2/+3 and Medic's Shield +2 to every Medicine check); if a stand-in would give you a higher bonus, the prompt asks which to use. A <b>versatile</b> weapon deals the type you pick with <b>Versatile Damage Type</b> (free; it stays until you change it) &mdash; the bot never picks it for you. Everyone can also <b>Take Cover</b> (on the map: standard cover becomes greater, less becomes standard) and <b>Ready</b> an action (2 actions: name the action and its trigger; until your next turn the table is told when an enemy's action matches it, and you use it as your reaction). The feats <b>Assurance</b> (10 + proficiency, no roll), <b>Bon Mot</b>, <b>Recognize Spell</b>, <b>Kip Up</b> and <b>Dirty Trick</b> are actions for those who hold them. Dirty Trick is an attack (the multiple attack penalty applies): Thievery against the target&rsquo;s Reflex DC, Clumsy 1 for a round on a success; on a critical success the Clumsy lasts until the target uses <b>End a Dirty Trick</b> (an Interact on its own Combat menu). With Cheaters Always Prosper you can pick a melee weapon instead of needing a free hand, and drop it to turn a critical failure into a failure.
+          Everyone has a <strong>Skill Actions</strong> category: <b>Trip</b>, <b>Grapple</b>, <b>Shove</b>, <b>Disarm</b>, <b>Reposition</b>, <b>Escape</b>, <b>Demoralize</b> and <b>Change Grip</b>, plus <b>Feint</b> once you're trained in Deception and <b>Administer First Aid</b> (stabilize or stop a bleed) while you carry a healer's toolkit (sci-fi: a medkit) or something that stands in for one.</p>
+        <p>Administer First Aid, Treat Wounds, Battle Medicine and Treat Disease all need the toolkit; a feat or item can replace it: <b>Vasodilation</b> (your blood: 1 damage each time, +1 item bonus, +2 master, +3 legendary &mdash; not Battle Medicine), Healing Flesh, Right-Hand Blood, Transposable Compliance, Arjan Healer Hardor (each costs you Hit Points as its text says), Magic Coagulant, Medicinal Trinket, a patient's Internal Cohesion or Vital Earth, Healing Plaster, a Skinstitch Salve (used up), Marvelous Medicines, Violet Ray. Natural Medicine does not replace the toolkit. A toolkit adds its own item bonus (Expanded +1, Medkit (Tactical) +1, Violet Ray +2, Marvelous Medicines +2/+3 and Medic's Shield +2 to every Medicine check); if a stand-in would give you a higher bonus, the prompt asks which to use.</p>
+        <p>A <b>versatile</b> weapon deals the type you pick with <b>Versatile Damage Type</b> (free; it stays until you change it) &mdash; the bot never picks it for you. Everyone can also <b>Take Cover</b> (on the map: standard cover becomes greater, less becomes standard) and <b>Ready</b> an action (2 actions: name the action and its trigger; until your next turn the table is told when an enemy's action matches it, and you use it as your reaction).</p>
+        <p>The feats <b>Assurance</b> (10 + proficiency, no roll), <b>Bon Mot</b>, <b>Recognize Spell</b>, <b>Kip Up</b> and <b>Dirty Trick</b> are actions for those who hold them. Dirty Trick is an attack (the multiple attack penalty applies): Thievery against the target&rsquo;s Reflex DC, Clumsy 1 for a round on a success; on a critical success the Clumsy lasts until the target uses <b>End a Dirty Trick</b> (an Interact on its own Combat menu). With Cheaters Always Prosper you can pick a melee weapon instead of needing a free hand, and drop it to turn a critical failure into a failure.
           A modular weapon's damage type is declared when the fight begins (a button per type) and changed later with <b>Change Damage Type (modular)</b>, an Interact.
           A Fighter who took <b>Combat Grab</b> gets that too &mdash; it is its own action (a Strike that grabs on a hit), not a Grapple by another name.
-          Apart from Feint, untrained characters may attempt any of them: the remastered rules list no training requirement.
-          A heritage or ancestry feat that grants an action (Automaton Aim, Anadi Venom, Jinx, Howling Aspect, Radiant Circuitry, Play Dead and others) lists it too. A Rogue from 9th level has <b>Debilitating Strike</b> (the Debilitation feats add options), and from 3rd isn't off-guard to flanking, unseen or surprise-attacking foes of their level or lower (<b>Deny Advantage</b>); an Exemplar's <b>root epithet</b> acts after each Spark Transcendence (The Brave's charge, The Mournful's tears, The Proud's boast, The Radiant's healing); every <b>Gunslinger way</b> lists its reload and deeds; <b>Smite</b>, <b>Deadly Aim</b> and <b>Hamstringing Strike</b> roll their numbers; a Monk is asked for each <b>Path to Perfection</b> save. A <b>finisher</b> needs panache, rolls your precise strike finisher dice and spends it; a <b>press</b> action needs an earlier attack this turn and an <b>open</b> one none; a Strike "against your hunted prey" refuses anyone else. A feat that changes another action where the table decides (Twin Distraction, Stunning Blows, Unshakable Grit&hellip;) adds its rule, with the DC, to that action's post. A Thievery Disarm rolls Thievery with <b>Sly Disarm</b>.
-          A <b>restrained</b> creature can't use attack or manipulate actions (except Escape and Force Open); a <b>grabbed</b> one rolls a DC 5 flat check for a manipulate action, a <b>deafened</b> one for an auditory action. Every move (<code>/tgmap move</code>, <code>{stride}</code> / <code>{step}</code>, the turn post's Stride / Step and a feat's move) refuses an overloaded, immobilized, grabbed, paralyzed or unconscious token; a prone one can only Crawl (5 feet, more with Nimble Crawl) or Stand first. A creature that holds someone lets go when it moves, unless its own abilities say it carries its victim along (a giant eagle flying off with someone in its talons, a mammoth's trunk, an ant hauling its prey): then the held token moves with it and stays held, within the size limit the ability names. A swallowed creature always travels inside the one that swallowed it, and a holder that dies lets everyone go. A creature can only hold as many as its abilities allow (for example, eight in a rusalka's tresses), and a Grab needs a free appendage.
-          <strong>Your favorites come first:</strong> an action you starred (☆ Favorite on a <code>/tgcheck</code> result, or on the private &ldquo;✅ &hellip; used.&rdquo; note after using one from this dropdown) is listed at the top, marked ⭐, here and on the Combat tab &mdash; above the categories once the list is grouped.
+          Apart from Feint, untrained characters may attempt any of them: the remastered rules list no training requirement.</p>
+        <p>A heritage or ancestry feat that grants an action (Automaton Aim, Anadi Venom, Jinx, Howling Aspect, Radiant Circuitry, Play Dead and others) lists it too. A Rogue from 9th level has <b>Debilitating Strike</b> (the Debilitation feats add options), and from 3rd isn't off-guard to flanking, unseen or surprise-attacking foes of their level or lower (<b>Deny Advantage</b>); an Exemplar's <b>root epithet</b> acts after each Spark Transcendence (The Brave's charge, The Mournful's tears, The Proud's boast, The Radiant's healing); every <b>Gunslinger way</b> lists its reload and deeds; <b>Smite</b>, <b>Deadly Aim</b> and <b>Hamstringing Strike</b> roll their numbers; a Monk is asked for each <b>Path to Perfection</b> save. A <b>finisher</b> needs panache, rolls your precise strike finisher dice and spends it; a <b>press</b> action needs an earlier attack this turn and an <b>open</b> one none; a Strike "against your hunted prey" refuses anyone else. A feat that changes another action where the table decides (Twin Distraction, Stunning Blows, Unshakable Grit&hellip;) adds its rule, with the DC, to that action's post. A Thievery Disarm rolls Thievery with <b>Sly Disarm</b>.</p>
+        <p>A <b>restrained</b> creature can't use attack or manipulate actions (except Escape and Force Open); a <b>grabbed</b> one rolls a DC 5 flat check for a manipulate action, a <b>deafened</b> one for an auditory action. Every move (<code>/tgmap move</code>, <code>{stride}</code> / <code>{step}</code>, the turn post's Stride / Step and a feat's move) refuses an overloaded, immobilized, grabbed, paralyzed or unconscious token; a prone one can only Crawl (5 feet, more with Nimble Crawl) or Stand first. A creature that holds someone lets go when it moves, unless its own abilities say it carries its victim along (a giant eagle flying off with someone in its talons, a mammoth's trunk, an ant hauling its prey): then the held token moves with it and stays held, within the size limit the ability names. A swallowed creature always travels inside the one that swallowed it, and a holder that dies lets everyone go. A creature can only hold as many as its abilities allow (for example, eight in a rusalka's tresses), and a Grab needs a free appendage.</p>
+        <p><strong>Your favorites come first:</strong> an action you starred (☆ Favorite on a <code>/tgcheck</code> result, or on the private &ldquo;✅ &hellip; used.&rdquo; note after using one from this dropdown) is listed at the top, marked ⭐, here and on the Combat tab &mdash; above the categories once the list is grouped.
         </p>
         <div class="t-wrap">
           <table>
@@ -627,14 +631,14 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           you, or anyone in the encounter (the party outside one). Its activation is posted as your character, a stated healing roll is added to the
           target's Hit Points, and the item's effect goes on their sheet: an Antidote's bonus against poison, an Eagle Eye Elixir's Perception, temporary Hit Points.
           What the bot can't read is listed as <em>not tracked</em> so you can apply it by hand. <code>{item}</code> does the same from chat, as a dropdown or
-          <code>{item: healing potion}</code>.
-          A potion, elixir or ingested item can only be fed to someone else within your reach who is willing (an ally) or too helpless to resist
+          <code>{item: healing potion}</code>.</p>
+        <p>A potion, elixir or ingested item can only be fed to someone else within your reach who is willing (an ally) or too helpless to resist
           (unconscious, paralyzed, at 0 Hit Points): on the battle map only creatures in reach are listed, a conscious enemy never is, and with no map
-          you confirm they're in reach.
-          It also lists every magic item you carry that has an <strong>Activate</strong> entry: pick the activation and who it is for, and the bot counts its
+          you confirm they're in reach.</p>
+        <p>Use Item also lists every magic item you carry that has an <strong>Activate</strong> entry: pick the activation and who it is for, and the bot counts its
           uses by its frequency (once a day comes back at daily preparations), refuses an item that must be invested and isn't (or is broken), rolls its save at the
-          item's DC, rolls healing and damage, applies its effect and casts the spell it grants.
-          <strong>Scrolls, wands and staves</strong> are cast from: a blank scroll or wand first asks which spell it holds (one on your spell list, of its rank or lower),
+          item's DC, rolls healing and damage, applies its effect and casts the spell it grants.</p>
+        <p><strong>Scrolls, wands and staves</strong> are cast from: a blank scroll or wand first asks which spell it holds (one on your spell list, of its rank or lower),
           then the spell is cast with your own spell DC and attack. A scroll is used up; a wand casts once a day, and a second casting overcharges it (a DC 10 flat
           check: broken on a success, destroyed on a failure); a staff spends charges equal to the spell's rank from a pool equal to your highest-rank spell slot, and must be held in a hand to cast from it.
         </p>
@@ -671,8 +675,8 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           a Cloak of Elvenkind adds to Stealth while it is invested, and Handwraps of Mighty Blows apply their runes only then. An item in the pack gives nothing.
         </p>
         <p>
-          <strong>Equip</strong> picks the armor you wear, the shield you hold ready and the weapons in your hands; the top of the tab shows them and marks each one. <strong>Give / Drop</strong> hands any item, or part of a stack, to an ally or throws it away (a backpack goes with everything inside it). <strong>Stow</strong> moves gear, weapons and armor into a container you carry (a backpack, satchel, haversack, sack...) or back onto your person. For a stack of more than one, it asks how many to move and leaves the rest where it was.
-          The Gear tab's <strong>Bulk</strong> line totals what you carry: encumbered above 5 + your Strength modifier (Clumsy 1 and &minus;10 feet to all
+          <strong>Equip</strong> picks the armor you wear, the shield you hold ready and the weapons in your hands; the top of the tab shows them and marks each one. <strong>Give / Drop</strong> hands any item, or part of a stack, to an ally or throws it away (a backpack goes with everything inside it). <strong>Stow</strong> moves gear, weapons and armor into a container you carry (a backpack, satchel, haversack, sack...) or back onto your person. For a stack of more than one, it asks how many to move and leaves the rest where it was.</p>
+        <p>The Gear tab's <strong>Bulk</strong> line totals what you carry: encumbered above 5 + your Strength modifier (Clumsy 1 and &minus;10 feet to all
           Speeds, applied for you), and 10 + your Strength modifier is the most you can carry. A container holds only what its capacity allows, and the first
           2 Bulk in a backpack don't count against you. Getting something out of a pack takes two Interact actions (take the pack off, take it out) before
           the action to use it, which the bot says when you use it (a bandolier is worn, so that's one). Tools past 2 Bulk on your belt are flagged: stow the extra. Armor you're wearing weighs 1 Bulk less than listed; armor in your pack counts in full. An Inventor's Segmented Frame innovation counts as light Bulk. A Bag of Holding is a Spacious Pouch (the Remaster name) and its contents weigh next to nothing. Over the most you can carry, you can't move on the map.
@@ -694,7 +698,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         
 <h4>Coin</h4>
         <p>
-          Imported from Pathbuilder once, then the bot keeps it. Your purse stays in the coins you hold: adding 5 sp to
+          Imported from a character builder site once, then the bot keeps it. Your purse stays in the coins you hold: adding 5 sp to
           3 sp gives 8 sp, not 0.8 gp. Coins are only broken down when a payment needs change, as at a real table.
         </p>
         <div class="cmds">
@@ -712,7 +716,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           shields, weapons and custom Strikes, resistances, retraining, crafting, taking a break, and cost of living and travel. Most of
           these are also buttons on the sheet.
         </p>
-        <p class="guide-link"><a href="../guide-character-commands.html">Read the full More character commands guide &rarr;</a></p>
+        <p class="guide-link"><a href="guide-character-commands.html">Read the full More character commands guide &rarr;</a></p>
       
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgchar" href="../preview/commands.html#r-tgchar"><code>/tgchar</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="dice" data-default="open" open><summary><span class="root-ico"><svg class="icon"><use href="#i-dice"/></svg></span><span class="root-title"><h3 id="h-dice">Checks, dice and degrees of success</h3><span class="root-desc">Skill checks with or without a DC, plain dice, and how a result is worked out.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 <h4>A roll for anything else</h4>
@@ -724,7 +728,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgcheck <b>skill</b> <span class="opt">[dc] [action] [target] [alias] [secret]</span></div><span class="badge b-self">self / gm</span>
-            <div class="desc">For a Lore, pick it from the <code>skill</code> list (your character's own Lores are listed there) or type it either way round: <code>Accounting Lore</code> or <code>lore accounting</code>. <code>action</code> names what the check is for &mdash; Climb, Swim, Lie, Aid, Sense Motive and so on (the list follows the skill you picked). Your feats that help with that action apply automatically: Sure Feet turns a successful Climb into a critical success, for example. The result then has a <b>&#9734; Favorite</b> button: starred actions are listed first, with a star, the next time you pick one &mdash; and they also appear in your character sheet's skill dropdown, rolled with the skill they suit best. The sheet's Overview also has a <b>Situational toggles</b> menu listing the toggles your feats have (Tail Spin "using your tail", Risky Surgery, Staff Acrobat "wielding your staff"): tick what's true right now and the feat applies until you untick it. Effects and items work the same way: a bonus that only counts in some situations applies by itself when the roll can tell (Seeking an incorporeal creature, a save against an inhaled poison, a Strike against a fiend), and when it can't (playing your instrument, being pushed, a sight-based check) the situation shows up in the same Situational toggles menu while you have that effect or item. A creature you picked out with the bot (your Hunt Prey prey, Devise a Stratagem's target, your dueling opponent, Size Up's focus) counts as "your marked creature" by itself, with no toggle. Any other mark a spell, feat or item makes (Celestial Brand, Dutiful Challenge) is remembered when you use it at one creature, and counts against that creature by itself. An effect that counts only "against the caster" remembers who cast or used it and applies by itself on rolls against that creature. A resistance, weakness or immunity that only counts in some situations (while raging, with a shield raised, against an undead's attacks, against a sonic spell) is checked when the damage is applied: by itself when the bot can tell, through the same Situational toggles when it can't. A spell or item effect's bonus "to damage rolls" (Courageous Anthem) counts on your spells' damage as well as your Strikes'. Give a <code>dc</code> or a <code>target</code> for the degree of success, or leave both out to just roll: the post shows the d20, your modifier and the total. With a target, pick a creature in the encounter and its own defense is the DC (Reflex for Trip, Fortitude for Shove, Will for Demoralize, Perception for a Lie or a Feint). Trip, Shove, Grapple, Disarm, Reposition, Tumble Through, Demoralize and Feint against a target run the full action &mdash; the multiple attack penalty, Prone or Grabbed applied, and any follow-up buttons. <code>secret:true</code> posts the real result (feat upgrades for the action included) to the GM's own channel only &mdash; the table just sees that a roll happened. Actions with the secret trait (Sense Motive, Identify Magic, Lie...) are rolled that way by themselves, unless the GM changed the <a href="../guide-campaign-rules.html">Secret checks</a> campaign rule. In chat, add <code>| secret</code>: <code>pc::&#123;skill: stealth | secret&#125;</code> (<a href="../guide-chat-triggers.html#secret">Secret rolls</a>).</div></div>
+            <div class="desc">For a Lore, pick it from the <code>skill</code> list (your character's own Lores are listed there) or type it either way round: <code>Accounting Lore</code> or <code>lore accounting</code>. <code>action</code> names what the check is for &mdash; Climb, Swim, Lie, Aid, Sense Motive and so on (the list follows the skill you picked). Your feats that help with that action apply automatically: Sure Feet turns a successful Climb into a critical success, for example. The result then has a <b>&#9734; Favorite</b> button: starred actions are listed first, with a star, the next time you pick one &mdash; and they also appear in your character sheet's skill dropdown, rolled with the skill they suit best. The sheet's Overview also has a <b>Situational toggles</b> menu listing the toggles your feats have (Tail Spin "using your tail", Risky Surgery, Staff Acrobat "wielding your staff"): tick what's true right now and the feat applies until you untick it. Effects and items work the same way: a bonus that only counts in some situations applies by itself when the roll can tell (Seeking an incorporeal creature, a save against an inhaled poison, a Strike against a fiend), and when it can't (playing your instrument, being pushed, a sight-based check) the situation shows up in the same Situational toggles menu while you have that effect or item. A creature you picked out with the bot (your Hunt Prey prey, Devise a Stratagem's target, your dueling opponent, Size Up's focus) counts as "your marked creature" by itself, with no toggle. Any other mark a spell, feat or item makes (Celestial Brand, Dutiful Challenge) is remembered when you use it at one creature, and counts against that creature by itself. An effect that counts only "against the caster" remembers who cast or used it and applies by itself on rolls against that creature. A resistance, weakness or immunity that only counts in some situations (while raging, with a shield raised, against an undead's attacks, against a sonic spell) is checked when the damage is applied: by itself when the bot can tell, through the same Situational toggles when it can't. A spell or item effect's bonus "to damage rolls" (Courageous Anthem) counts on your spells' damage as well as your Strikes'. Give a <code>dc</code> or a <code>target</code> for the degree of success, or leave both out to just roll: the post shows the d20, your modifier and the total. With a target, pick a creature in the encounter and its own defense is the DC (Reflex for Trip, Fortitude for Shove, Will for Demoralize, Perception for a Lie or a Feint). Trip, Shove, Grapple, Disarm, Reposition, Tumble Through, Demoralize and Feint against a target run the full action &mdash; the multiple attack penalty, Prone or Grabbed applied, and any follow-up buttons. <code>secret:true</code> posts the real result (feat upgrades for the action included) to the GM's own channel only &mdash; the table just sees that a roll happened. Actions with the secret trait (Sense Motive, Identify Magic, Lie...) are rolled that way by themselves, unless the GM changed the <a href="guide-campaign-rules.html">Secret checks</a> campaign rule. In chat, add <code>| secret</code>: <code>pc::&#123;skill: stealth | secret&#125;</code> (<a href="guide-chat-triggers.html#secret">Secret rolls</a>).</div></div>
         </div>
 
         
@@ -797,10 +801,10 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </p>
       
 <h4>Where the number comes from</h4>
-        <p>Roll results show their math. A check shows the d20, then each modifier that counts: your attribute, your proficiency (rank and level), and any status, circumstance or item bonus or penalty by name. Bonuses that do not stack are not listed. Damage shows every piece with its damage type: the weapon dice, your attribute, Weapon Specialization, runes, Sneak Attack and other precision, Rage, and bonuses or penalties by name. Each damage type gets its own line, then a total line, because resistances and weaknesses apply per type. For example: <code>13 piercing = 2d6 piercing [5,1] + 4 piercing (STR mod) + 3 piercing (weapon specialization)</code>, then <code>3 precision (piercing) = 2d6 precision [1,2] (Sneak Attack)</code>, then <code>6 fire = 1d6 fire [6] (flaming rune)</code>, then <code>22 total damage</code>. Precision damage is counted as the weapon&#39;s type (shown in brackets), so a creature immune to precision ignores just that line. A hit of only one type is a single line with no total. On a critical hit each line shows its bracketed part doubled, and deadly or fatal dice are added after on their own type&#39;s line. A resistance note, or what a natural 20 would deal, goes on the last line. A multi-type spell is applied to Hit Points type by type: a save halves or doubles each type (rounded down) and each type meets its own resistances and weaknesses. A GM&#39;s creatures still show a single short line.</p>
+        <p>Roll results show their math. A check shows the d20, then each modifier that counts: your attribute, your proficiency (rank and level), and any status, circumstance or item bonus or penalty by name. Bonuses that do not stack are not listed. Damage shows every piece with its damage type: the weapon dice, your attribute, Weapon Specialization, runes, Sneak Attack and other precision, Rage, and bonuses or penalties by name. Each damage type gets its own line, then a total line, because resistances and weaknesses apply per type.</p><p>For example: <code>13 piercing = 2d6 piercing [5,1] + 4 piercing (STR mod) + 3 piercing (weapon specialization)</code>, then <code>3 precision (piercing) = 2d6 precision [1,2] (Sneak Attack)</code>, then <code>6 fire = 1d6 fire [6] (flaming rune)</code>, then <code>22 total damage</code>. Precision damage is counted as the weapon&#39;s type (shown in brackets), so a creature immune to precision ignores just that line. A hit of only one type is a single line with no total. On a critical hit each line shows its bracketed part doubled, and deadly or fatal dice are added after on their own type&#39;s line. A resistance note, or what a natural 20 would deal, goes on the last line.</p><p>A multi-type spell is applied to Hit Points type by type: a save halves or doubles each type (rounded down) and each type meets its own resistances and weaknesses. A GM&#39;s creatures still show a single short line.</p>
         
 <h4>Applying a roll to Hit Points (GM)</h4>
-        <p>A Strike&rsquo;s result and a spell&rsquo;s cast post mention the GM (never the player, a role or everyone), so the GM knows there is something to apply. A Strike that missed, or a roll the GM made, mentions nobody. When the post shows damage or healing the bot has not put on anyone, it carries one button only a GM can use: <b>💥 Apply damage</b> or <b>💚 Apply healing</b>. That covers a Strike that hit, a spell cast with no target named, and a dice roll that names what it deals (<code>/tgroll 2d6+3 fire</code>, <code>&#123;roll: 2d8 healing&#125;</code>). The GM presses it, ticks who it lands on (the creatures in the fight come first, the target of the roll is already ticked, long lists have Previous and More) and presses Apply. Each damage type meets the target&rsquo;s resistances, weaknesses and immunities, temporary Hit Points go first, and a critical hit applies the doubled amount as rolled. For a spell or a typed dice roll the GM can also pick half or double, for a save. The result is posted with an <b>↩️ Undo</b> button. A roll can be applied once; anyone else who presses the button gets a private note. A spell cast with targets keeps its own <b>Apply to Hit Points</b> button, so nothing is ever applied twice.</p>
+        <p>A Strike&rsquo;s result and a spell&rsquo;s cast post mention the GM (never the player, a role or everyone), so the GM knows there is something to apply. A Strike that missed, or a roll the GM made, mentions nobody. When the post shows damage or healing the bot has not put on anyone, it carries one button only a GM can use: <b>💥 Apply damage</b> or <b>💚 Apply healing</b>. That covers a Strike that hit, a spell cast with no target named, and a dice roll that names what it deals (<code>/tgroll 2d6+3 fire</code>, <code>&#123;roll: 2d8 healing&#125;</code>).</p><p>The GM presses it, ticks who it lands on (the creatures in the fight come first, the target of the roll is already ticked, long lists have Previous and More) and presses Apply. Each damage type meets the target&rsquo;s resistances, weaknesses and immunities, temporary Hit Points go first, and a critical hit applies the doubled amount as rolled. For a spell or a typed dice roll the GM can also pick half or double, for a save. The result is posted with an <b>↩️ Undo</b> button. A roll can be applied once; anyone else who presses the button gets a private note. A spell cast with targets keeps its own <b>Apply to Hit Points</b> button, so nothing is ever applied twice.</p>
         <div class="shots one">
           <figure><a href="../combat_strike_applydamage.png" target="_blank" rel="noopener"><img src="../combat_strike_applydamage.png" alt="The private Apply damage picker: the damage, a target list and Apply and Cancel buttons" loading="lazy"></a><figcaption>💥 Apply damage: tick who takes it, then Apply. Only the GM sees this.</figcaption></figure>
         </div>
@@ -811,7 +815,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgcheck" href="../preview/commands.html#r-tgcheck"><code>/tgcheck</code></a> and <a data-cmd="r-tgroll" href="../preview/commands.html#r-tgroll"><code>/tgroll</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="lookup" data-default="closed"><summary><span class="root-ico"><svg class="icon"><use href="#i-book"/></svg></span><span class="root-title"><h3 id="h-lookup">Rules text and lookups</h3><span class="root-desc">The 📖 button on a post, and searching the rules by name.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 
         <p>
-          <code>/tglookup</code> searches Archives of Nethys for a name and links straight to the page —
+          <code>/tglookup</code> searches the online rules reference for a name and links straight to the page —
           for the full description behind a feat, a spell's exact wording, or an item's flavor text.
           By default it searches every category at once: classes, class feats, ancestries, ancestry
           feats, backgrounds, general feats, spells, weapons, armor, shields, and alchemical items.
@@ -822,10 +826,10 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
         <div class="note">
           <p><strong>&#128214; The rules button on a post.</strong> A post that uses a feat, a spell, an action (a skill action, a maneuver, a basic action) or an item's activation shows only what happened -- the rolls, the damage, what was applied -- and carries a button named for what was used, such as <b>&#128214; Double Slice</b>, beside its other buttons (a Hero Point reroll, Apply to Hit Points...). Press it to see the full rules text privately (only you can see it): the name and actions, a line with its kind, level and traits (<i>Feat 1 &middot; Fighter</i>), the text, and where it is printed. <b>&#128226; Share with the table</b> on that private view posts the same text in the channel for everyone. The buttons keep working after the bot restarts; the dice and the roll breakdowns on the post are unchanged.</p>
-          <p><strong>Deities need the exact name.</strong> <code>/tglookup query:&lt;deity name&gt;</code> shows a deity's mechanics — domains and favored weapon, no lore — only when the whole name matches; part of a name lists nothing.</p>
-          <p><strong>Skill is different.</strong> It's a plain name match against the game's own skill list (Acrobatics, Arcana, ...) that jumps straight to that skill's AoN page — there's no bot-side skill data to search, so it skips the multi-category search entirely.</p>
+          <p><strong>No deities.</strong> <code>/tglookup</code> doesn't look up deities: your deity is your own entry on <code>/tgchar deity</code>.</p>
+          <p><strong>Skill is different.</strong> It's a plain name match against the game's own skill list (Acrobatics, Arcana, ...) that jumps straight to that skill's rules reference page — there's no bot-side skill data to search, so it skips the multi-category search entirely.</p>
           <p><strong>ORC content only, unless your GM turns on legacy books.</strong> The lists show content published under the ORC License, like every picker in the bot. Content still printed only under the older OGL is left out of them unless the campaign's GM has turned its book on (📏 Rules → 📚 Content → 📜 Legacy (OGL) books; Society campaigns have every legacy book on) (the Kineticist and the older ancestries such as Kitsune and Nagaji are grandfathered in until their remaster); its exact name still finds it, marked <em>(legacy)</em>. An old pre-remaster name finds today's entry: <code>Magic Missile</code> shows Force Barrage.</p>
-          <p><strong>The site's tools list ORC content too, with a legacy tick.</strong> The <a href="../builder.html">Character builder</a>, <a href="../npc-builder.html">NPC builder</a>, <a href="../item-builder.html">Item builder</a>, <a href="../encounter-builder.html">Encounter builder</a> and <a href="../treasure.html">Treasure planner</a> each have an <b>Include legacy (OGL) ...</b> tick, off by default and remembered in your browser. Ticked, the tool also offers what is printed only in the older books (heritages, backgrounds, feats, spells, gear, creatures), tagged <em>legacy</em>. In Discord those picks still follow the campaign's legacy books: a legacy feat or creature whose book is off is left out (the encounter file names the book), and a legacy item in a treasure plan is noted as outside the campaign's books.</p>
+          <p><strong>The site's tools list ORC content too, with a legacy tick.</strong> The <a href="builder.html">Character builder</a>, <a href="npc-builder.html">NPC builder</a>, <a href="item-builder.html">Item builder</a>, <a href="encounter-builder.html">Encounter builder</a> and <a href="treasure.html">Treasure planner</a> each have an <b>Include legacy (OGL) ...</b> tick, off by default and remembered in your browser. Ticked, the tool also offers what is printed only in the older books (heritages, backgrounds, feats, spells, gear, creatures), tagged <em>legacy</em>. In Discord those picks still follow the campaign's legacy books: a legacy feat or creature whose book is off is left out (the encounter file names the book), and a legacy item in a treasure plan is noted as outside the campaign's books.</p>
         </div>
 
       
@@ -859,12 +863,12 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         
 <h4 id="plan-encounter">Plan a whole encounter on the site: map, creatures and where they stand</h4>
         <p>
-          Build a fight before the session and start it in Discord with one command. Make the map on <a href="../map-prep.html">Map prep</a>
-          (grid, walls, water, doors and light), build the fight on the <a href="../encounter-builder.html">Encounter builder</a> (creatures as
+          Build a fight before the session and start it in Discord with one command. Make the map on <a href="map-prep.html">Map prep</a>
+          (grid, walls, water, doors and light), build the fight on the <a href="encounter-builder.html">Encounter builder</a> (creatures as
           weak, normal or elite, with the difficulty rating), and place the creatures back on Map prep. In Discord, save the map to a
           slot and run <code>/tge start</code> with <code>map_slot:</code> and <code>encounter_file:</code>.
         </p>
-        <p class="guide-link"><a href="../guide-plan-an-encounter.html">Read the full Plan an encounter guide &rarr;</a></p>
+        <p class="guide-link"><a href="guide-plan-an-encounter.html">Read the full Plan an encounter guide &rarr;</a></p>
 
         
 <h5>Multiple attack penalty</h5>
@@ -928,11 +932,11 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgnpc add <b>creature</b> <b>alias</b> <span class="opt">[…]</span></div><span class="badge b-gm">gm only</span>
             <div class="desc">Pulls a creature from the bestiary by name and registers it under a short alias. Pass several comma-separated aliases to add a whole pack at once. The reply is private to you, since it shows the creature's stats. Give <code>target_level</code> (and a <code>tier</code>) and it also suggests the Building Creatures numbers for that level, with an <b>Apply suggested stats</b> button that sets level, HP, AC, Perception, saves and every Strike's attack and damage for you, and the matching <code>/tgnpc edit</code> line to paste if you'd rather type it.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc suggest <b>level</b> <span class="opt">[tier]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Shows GM Core's Building Creatures numbers (AC, saves, skill, attack, damage, HP) for a level from &minus;1 to 24 and a tier.</div></div>
+            <div class="desc">Shows the rules' Building Creatures numbers (AC, saves, skill, attack, damage, HP) for a level from &minus;1 to 24 and a tier.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc bulk_add <span class="opt">[file]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Adds many creatures from a CSV (leave the file out to get the template, or <a href="../npc-builder.html#csv">download it with the column guide</a>). A row with a <b>creature</b> is that bestiary creature, with the row's filled columns replacing its stats or adding to it; a row with no creature is a whole custom NPC that needs only a name. Any stat, attack, Strike damage or spell DC can be a number or a tier word (<code>high</code>, <code>moderate</code>...) that GM Core fills in for the level. Rows carry up to 4 Strikes, 12 spells with slots, 6 pieces of gear (they drop as loot), abilities, and a Sneak Attack and Rage the bot applies in combat. Everything is checked first: one problem and nothing is added, with every problem listed. It also takes the file from the <a href="../npc-builder.html">NPC builder</a>.</div></div>
+            <div class="desc">Adds many creatures from a CSV (leave the file out to get the template, or <a href="npc-builder.html#csv">download it with the column guide</a>). A row with a <b>creature</b> is that bestiary creature, with the row's filled columns replacing its stats or adding to it; a row with no creature is a whole custom NPC that needs only a name. Any stat, attack, Strike damage or spell DC can be a number or a tier word (<code>high</code>, <code>moderate</code>...) that the rules fill in for the level. Rows carry up to 4 Strikes, 12 spells with slots, 6 pieces of gear (they drop as loot), abilities, and a Sneak Attack and Rage the bot applies in combat. Everything is checked first: one problem and nothing is added, with every problem listed. It also takes the file from the <a href="npc-builder.html">NPC builder</a>.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc build <b>name</b> <b>level</b> <span class="opt">[alias] [count] [significant]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">The NPC builder inside Discord. Pick a stat or a skill, then a tier (GM Core's number for the level) or your own number; add Strikes, spells, gear, abilities and details from short forms. The preview shows the stat block and anything wrong. <b>Create</b> makes <code>count</code> copies; <b>Download CSV</b> saves the draft as a row <code>/tgnpc bulk_add</code> reads back. The panel lasts 30 minutes.</div></div>
+            <div class="desc">The NPC builder inside Discord. Pick a stat or a skill, then a tier (the rules' number for the level) or your own number; add Strikes, spells, gear, abilities and details from short forms. The preview shows the stat block and anything wrong. <b>Create</b> makes <code>count</code> copies; <b>Download CSV</b> saves the draft as a row <code>/tgnpc bulk_add</code> reads back. The panel lasts 30 minutes.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc clone <b>alias</b> <span class="opt">[count]</span></div><span class="badge b-gm">gm only</span>
             <div class="desc">Copies a creature into new aliases (<code>shark</code> becomes shark2, shark3...), each with its own Strikes, spells, abilities and gear, at full HP and with no conditions.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc add_custom <b>alias</b> <b>name</b> <b>hp</b> <b>ac</b> <span class="opt">[…]</span></div><span class="badge b-gm">gm only</span>
@@ -944,7 +948,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgnpc tags <b>alias</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">What a creature <i>is</i> for the few feats that care beyond its traits: <b>bat</b>, <b>rat</b>, <b>wolf</b>, <b>reptile</b>, <b>non-sapient dragon</b>, <b>politician</b>, <b>alghollthu</b> (and their servants). Speak with Bats, Voice of the Night, Reptile Rider, Friend of the Family and Striking Retribution then apply against it. Works on any character in the campaign, not just creatures. When you add a creature whose name sounds like one (a Giant Bat, a Dire Wolf), <code>/tgnpc add</code> offers the tag with one click &mdash; it's never applied without you.</div></div>
           <div class="cmd-row"><div class="cmd">/tgnpc set_avatar <b>alias</b> <span class="opt">[image] [image_url] [form] [kind]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Sets an NPC's token image (the picture on the map and beside its speech). Kept in the <b>GM channel</b>, not the Character Sheets channel, so players never see it there; with no GM channel set up it stores nothing. <code>image_url:""</code> clears it. Add a <b>form</b> (giant, raging&hellip;) for a separate token that shows when the creature is in that form (switch it with <code>/tgnpc edit form:</code>); repeat the command to replace it, or clear just that form. A creature with no image of its own uses its token art from the <a href="../creature-tokens.html">Creature Token Catalog</a> when there is one (the <b>Creature token art</b> rule in <b>🎲 Table rules</b>, on by default); your image always comes first, and clearing it brings the catalog art back.</div></div>
+            <div class="desc">Sets an NPC's token image (the picture on the map and beside its speech). Kept in the <b>GM channel</b>, not the Character Sheets channel, so players never see it there; with no GM channel set up it stores nothing. <code>image_url:""</code> clears it. Add a <b>form</b> (giant, raging&hellip;) for a separate token that shows when the creature is in that form (switch it with <code>/tgnpc edit form:</code>); repeat the command to replace it, or clear just that form. A creature with no image of its own uses its token art from the <a href="creature-tokens.html">Creature Token Catalog</a> when there is one (the <b>Creature token art</b> rule in <b>🎲 Table rules</b>, on by default); your image always comes first, and clearing it brings the catalog art back.</div></div>
         </div>
       
 <div class="worked" id="ex-npc">
@@ -973,9 +977,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgnpc" href="../preview/commands.html#r-tgnpc"><code>/tgnpc</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="maps" data-default="open" open><summary><span class="root-ico"><svg class="icon"><use href="#i-map"/></svg></span><span class="root-title"><h3 id="h-maps">Battle maps</h3><span class="root-desc">Tokens, moving, areas, doors, fog, and the geometry the map works out for you.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 
-        <div class="note">
-          <p><strong>Premium coming.</strong> When subscriptions start, attaching and editing a battle map will need a campaign subscription: uploads, library maps (<code>use</code>, <code>save_current</code>), terrain, fog, calibration, placing tokens and area effects, and Map prep terrain files. Moving, measuring and viewing a map that is already set stays free, an encounter that was already running when the subscription ended keeps full map use until <code>/tge end</code> (every map command and map update in it adds a private note that the subscription has expired; the next encounter needs a renewal to use maps), and once a campaign has had a subscription, <code>show</code> with a slot, <code>export_terrain</code>, <code>delete</code>, <code>rename</code> and <code>terrain_clear</code> keep working after it lapses (a campaign that never subscribed gets the premium message for them). The map library list (<code>/tgmap list</code>) is premium. Free while we test.</p>
-        </div>
+        <div class="prem-soon"><span class="prem-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>Premium coming</span><p>When subscriptions start, attaching and editing a battle map will need a campaign subscription: uploads, library maps (<code>use</code>, <code>save_current</code>), terrain, fog, calibration, placing tokens and area effects, and Map prep terrain files. Moving, measuring and viewing a map that is already set stays free, an encounter that was already running when the subscription ended keeps full map use until <code>/tge end</code> (every map command and map update in it adds a private note that the subscription has expired; the next encounter needs a renewal to use maps), and once a campaign has had a subscription, <code>show</code> with a slot, <code>export_terrain</code>, <code>delete</code>, <code>rename</code> and <code>terrain_clear</code> keep working after it lapses (a campaign that never subscribed gets the premium message for them). The map library list (<code>/tgmap list</code>) is premium. Free while we test.</p></div>
 
         
 <div class="cmds">
@@ -986,7 +988,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgmap move <span class="opt">[alias] [destination]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Arrow-key controls, or name a destination cell to jump straight there. A finished move has an <b>↩️ Undo</b> button for you or the GM: the token goes back, and so does anything the move did to you (a fall). Your reply then shows the map as you can see it (your character's own view; the whole map for a GM). The same checks run on <code>{stride}</code>, <code>{step}</code>, the turn post's Stride / Step and a feat's move: Fly and Swim Speeds, an enemy's Divine Wall, Light Step and the other terrain feats, Undo and the end of Take Cover. A planner posted in the channel shows the players' view (fog, no hidden traps, no creature the party can't see) even when the GM moves a creature; the GM sees the whole map privately, and whoever presses Commit gets their own view of the result privately. A creature the party can't see doesn't block your planned route; if your move runs into it, the move stops in the square before it, says something you couldn't see is in the way, and tells you the square it is in (it is now hidden to you, not undetected; the rest of the party learns nothing). When the GM moves or acts with a creature the party can't see, the table's lines about it (hazards, snares, falls, the ability it uses) call it <i>hidden creature</i> and never show its Hit Points; reaction alerts it sets off go only to the GM, who decides whether to tell the players. A feat's Strides (Sprint, Tactical Advance) use the Speed you are moving with, so a Fly Speed in the air. With a Fly Speed the planner has a height row: <b>Up 5</b>, <b>Up 10</b>, <b>Down 10</b> and <b>Land</b>. Each 5 feet up costs 10 feet of movement, each 10 feet down costs 5, and landing this way is safe; the status line shows your height and what the change cost. Going up from the ground makes the move a Fly at your Fly Speed (press it before you move a square; after walking, Commit the Stride first). A creature with more than one Speed gets a <b>Move</b> button that cycles through the ones it has (Stride, Fly, Burrow, Swim, Climb): each re-plans the move from the start at that Speed and records that action, and <b>Move: Fly</b> flies just above the ground without taking off first (ground difficult terrain and water don't slow it). With an enemy on the map it also offers <b>Move: Tumble Through</b>: a Stride that crosses one enemy's space (its squares count as difficult terrain); Commit rolls Acrobatics against its Reflex DC, and on a failure the move stops before its space. A Step or a Sneak has no height row. Feat moves do what their text says: <b>Ghostly Stride</b> passes through enemies' spaces (never ending in one), <b>Stone Passage</b> passes through stone walls (the painter's <i>Wall (stone)</i>, and a wall made by an earth spell or effect such as Wall of Stone or Rock Rampart; ending inside one throws you back), the tramples (Centaur, Sarangay, Eidolon's Trample, Trampling Stride -- the last only in quadrupedal posture: an izalguun's <b>Change Posture</b> on the Combat menu switches it (1 action; quadrupedal is land Speed 30 with the middle limbs empty, bipedal Speed 20 with Stretching Reach), and Drop and Move, Thunderous Slam, Launching Jump and Surprising Pop-Up change it as their text says) pass through smaller creatures and trample each one entered (damage, basic Reflex), Underfoot Stampede! passes larger ones and Trips them (each of its two Strides in a straight line: the planner allows one bend, where the first Stride ended), Step Between and Ash Strider pass through occupied spaces (Ash Strider burns the first; Step Between starts next to a wall, door or window and ends in the first square that isn't next to one), March the Mines and Tandem Movement ask Stride or Burrow, <b>Water Strider</b> walks across water (ending on it, you fall in; pick 2 actions for your Speed or 3 for three times it), and a <b>Burrow</b> goes under the ground at your burrow Speed -- no surface difficult terrain, traps, snares or reactions -- and leaves you <i>burrowed</i> (no line of effect to anyone above) unless you press <b>Surface</b>; a burrowed creature burrows on every move and can't Step. When Swim Through Earth ends (not Sustained, or Dismissed) while you are under the ground, you come up above, Prone and Slowed 1 (forced out to the nearest open square if a creature is standing there); the line is posted at the table either way. Under the ground you aren't in the space of a creature on the surface, so a Burrow can end beneath one (your token is drawn small in the square's corner) and a creature on the surface walks over you. The same goes for flying: a creature's space is as tall as it is wide, so a flyer whose space is wholly above another creature's (5 feet up over a Medium one, 10 over a Large one) flies over it and may end above it (drawn small in the square's upper-left corner).</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap terrain · terrain_clear <span class="opt">[slot]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Paint walls, doors and windows as <b>lines on the side of a square</b> (pick Walls, doors, windows, then the side; click a square, click again to take it off; Ranges takes <code>A1:F1 n</code>; a lever sits at a square's center; <b>draw between two points</b> in the same menu draws one at any angle &mdash; type a square and where in it, like <code>C3 tl to F7 c</code> (<code>c</code> center, <code>tl</code> top-left, <code>tc</code> top-center, <code>tr</code> top-right, <code>l</code> left, <code>r</code> right, <code>ll</code> lower-left, <code>lc</code> lower-center, <code>lr</code> lower-right &mdash; the full names work too); <b>list, change or remove pieces</b> shows every wall, door, window and lever ten to a page, where you can change one's kind, move its ends or remove it; the <a href="../map-prep.html">Map prep</a> page draws them with the mouse: its <b>Draw</b> tool shows every snap point, click one after another and press &#10003; or Enter), a <b>Solid</b> fill for the inside of a thick wall, chests, difficult terrain, hazards, water, deep water and fixed lights (torch, lamp) directly onto the grid. A cell can hold up to four terrains at once: painting a different one adds a layer, and the cell is drawn split (a diagonal for two, an X for three or four). In deep water everyone without a Swim Speed must Swim, and Small and Tiny creatures Swim even in shallow water. <b>Water current</b> (8 directions, 10/20/30 ft) carries a creature at the end of its turn and is harder to swim against. <b>Environment</b> marks the kind of ground (forest, swamp, desert, mountain, urban, rubble, snow, underbrush and more) with a small two-letter badge: it costs nothing by itself, and a creature standing there counts as in that terrain for its feats. The same menu sets the whole map's light: bright, dim or darkness. On a dim or dark map, what each token carries also lights it (a lit torch &mdash; tick it in the sheet's Situational toggles &mdash; a lantern, the Light spell), darkvision and low-light vision work as in the rules, and an attack on a creature you see in dim light or darkness first rolls the Concealed (DC 5) or Hidden (DC 11) flat check; failing it, the attack doesn't happen. Strikes now also roll that check against a creature with the Concealed, Hidden or Invisible condition, and so do Grapple, Trip, Shove, Disarm, Reposition and spells that target creatures. Magical darkness (painted, rank 2 or 4+, shown light and medium purple) blocks light; darkvision sees in the lower one, greater darkvision in both. An area effect is drawn as a grid of small green X's. A <b>Hazard (trap)</b> is pink and hidden from the players' map until you pick <b>Hazards</b> in the same menu (<b>Hazards &#9656;</b>, then show traps to players), or the party finds it with the explore panel's Search check (its report has a <b>Show found hazards on the map</b> button); your own copy always shows it. See the Unseen or truesight makes an Invisible creature only Concealed. In a fight, the Combat menu's Drop a light, Throw a light (20 ft) and Pick up a light put a lit torch or lantern down where it keeps shining.</div></div>
+            <div class="desc">Paint walls, doors and windows as <b>lines on the side of a square</b> (pick Walls, doors, windows, then the side; click a square, click again to take it off; Ranges takes <code>A1:F1 n</code>; a lever sits at a square's center; <b>draw between two points</b> in the same menu draws one at any angle &mdash; type a square and where in it, like <code>C3 tl to F7 c</code> (<code>c</code> center, <code>tl</code> top-left, <code>tc</code> top-center, <code>tr</code> top-right, <code>l</code> left, <code>r</code> right, <code>ll</code> lower-left, <code>lc</code> lower-center, <code>lr</code> lower-right &mdash; the full names work too); <b>list, change or remove pieces</b> shows every wall, door, window and lever ten to a page, where you can change one's kind, move its ends or remove it; the <a href="map-prep.html">Map prep</a> page draws them with the mouse: its <b>Draw</b> tool shows every snap point, click one after another and press &#10003; or Enter), a <b>Solid</b> fill for the inside of a thick wall, chests, difficult terrain, hazards, water, deep water and fixed lights (torch, lamp) directly onto the grid. A cell can hold up to four terrains at once: painting a different one adds a layer, and the cell is drawn split (a diagonal for two, an X for three or four). In deep water everyone without a Swim Speed must Swim, and Small and Tiny creatures Swim even in shallow water. <b>Water current</b> (8 directions, 10/20/30 ft) carries a creature at the end of its turn and is harder to swim against. <b>Environment</b> marks the kind of ground (forest, swamp, desert, mountain, urban, rubble, snow, underbrush and more) with a small two-letter badge: it costs nothing by itself, and a creature standing there counts as in that terrain for its feats. The same menu sets the whole map's light: bright, dim or darkness. On a dim or dark map, what each token carries also lights it (a lit torch &mdash; tick it in the sheet's Situational toggles &mdash; a lantern, the Light spell), darkvision and low-light vision work as in the rules, and an attack on a creature you see in dim light or darkness first rolls the Concealed (DC 5) or Hidden (DC 11) flat check; failing it, the attack doesn't happen. Strikes now also roll that check against a creature with the Concealed, Hidden or Invisible condition, and so do Grapple, Trip, Shove, Disarm, Reposition and spells that target creatures. Magical darkness (painted, rank 2 or 4+, shown light and medium purple) blocks light; darkvision sees in the lower one, greater darkvision in both. An area effect is drawn as a grid of small green X's. A <b>Hazard (trap)</b> is pink and hidden from the players' map until you pick <b>Hazards</b> in the same menu (<b>Hazards &#9656;</b>, then show traps to players), or the party finds it with the explore panel's Search check (its report has a <b>Show found hazards on the map</b> button); your own copy always shows it. See the Unseen or truesight makes an Invisible creature only Concealed. In a fight, the Combat menu's Drop a light, Throw a light (20 ft) and Pick up a light put a lit torch or lantern down where it keeps shining.</div></div>
           
         </div>
 <div class="cmds">
@@ -1055,7 +1057,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
               <tr><td><b>Reach</b></td><td>The distance, and a warning if the target is out of it. Reach comes from size — Small/Medium 5 ft, Large 10, Huge 15 — plus the reach trait.</td></tr>
               <tr><td><b>Range</b></td><td>Which range increment you're in, with &minus;2 to the attack per increment past the first (Far Throw &minus;1). Beyond the sixth increment the Strike is refused &mdash; it isn't possible at all. With no map, every ranged Strike asks which increment the target is in before rolling: the sheet's Strike, the chat <code>{strike}</code>, feat Strikes (Double Shot, Triple Shot...) and reaction Strikes, once per target in one action. Feats and monster abilities that work only "within the first range increment" (Point Blank Stance, Clinging Remnants, Flying Blade) use it.</td></tr>
               <tr><td><b>Cover</b></td><td>A line crossing a painted wall gives standard cover (+2 AC); one crossing another creature gives lesser cover (+1). <b>Greater cover is never inferred</b> — it comes from Take Cover, which the grid can't see. <b>Total cover</b> is Take Cover's "completely behind it" choice: Strikes at that creature are refused, except a tech weapon under A-Stellar Targetfinder Algorithm (as greater cover, within its first range increment, measured along the unbroken path drawn around the walls -- shown to you on the map; with no map you're asked the path's length). Cover counts against Strikes and spell attack rolls alike.</td></tr>
-              <tr><td><b>Flanking</b></td><td>Detected on PF2e's real geometry — opposite sides or corners, both of you within melee reach — and it names your partner. The target is Off-Guard to that Strike, which also counts for riders that need an off-guard target (a sea devil's Bloodletting).</td></tr>
+              <tr><td><b>Flanking</b></td><td>Detected on the rules' real geometry — opposite sides or corners, both of you within melee reach — and it names your partner. The target is Off-Guard to that Strike, which also counts for riders that need an off-guard target (a sea devil's Bloodletting).</td></tr>
             </tbody>
           </table>
         </div>
@@ -1066,17 +1068,17 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <strong>Ground heights.</strong> Paint them on the Map prep page with the <b>Height</b> and <b>Pit</b> brushes (5-foot steps), with a water depth (default 10 feet), an edge's Climb DC and low walls. The map shows each raised or sunken square's height in its corner and a heavier line at a cliff edge. Stepping up or down 5 feet is difficult terrain (10 feet for a Large or bigger creature); a higher edge needs the planner's <b>Climb</b> toggle, a Climb Speed, a jump or flight, and stepping off one is a fall. Painted <b>Stairs / slope</b> squares are difficult going up and normal going down. Flying higher is difficult terrain, and a swimmer in deep water can dive with Up / Down. Distances count the height from the nearest part of each creature's space. A flyer above or below an enemy doesn't flank it unless a feat like Gang Up says otherwise. Raised ground between two creatures can give cover, and a flyer above a low wall isn't behind it. The GM's <b>Height</b> button on the move planner sets a token's height.
         </p>
         <p>
-          <strong>Falling.</strong> Every fall works the same way: ending a move on a ledge, being pushed or pulled over one, a platform vanishing, a flyer knocked prone or unconscious in the air, and a Fly effect running out while aloft. Damage goes to Hit Points with Cat Fall, soft landings and the like counted. Going over a ledge, the faller can use its reaction to <b>Grab an Edge</b> (the better of Acrobatics and Reflex against the party level's DC; caught, the fall counts 20 or 30 feet shorter and they aren't Prone). A flyer knocked out of the air can <b>Arrest a Fall</b> (DC 15). A creature landed on rolls a DC 15 Reflex save: no damage on a critical success, a quarter of the faller's damage on a success, half on a failure, all of it on a critical failure; the faller then ends in the nearest open space. A GM lowering a token's height with <code>/tgmap place</code> just places it, with no fall. At the end of its turn, a creature above the ground that didn't Fly that turn falls. A Fly move or a hover counts (Commit in the planner without moving is Fly 0 feet), and so do a mount, a platform, Smooth Hover or a rider's Guided Hover. A flyer that moved without flying falls right away. When the bot can't tell (a creature the GM placed in the air, or one with no Fly Speed that may be standing on something), the GM privately gets <b>Falls</b> / <b>Stays up</b> buttons, and Stays up is remembered at that height. A flyer in the air moves with its fly Speed and a burrowed creature (below 0 feet) with its burrow Speed.
+          <strong>Falling.</strong> Every fall works the same way: ending a move on a ledge, being pushed or pulled over one, a platform vanishing, a flyer knocked prone or unconscious in the air, and a Fly effect running out while aloft. Damage goes to Hit Points with Cat Fall, soft landings and the like counted. Going over a ledge, the faller can use its reaction to <b>Grab an Edge</b> (the better of Acrobatics and Reflex against the party level's DC; caught, the fall counts 20 or 30 feet shorter and they aren't Prone). A flyer knocked out of the air can <b>Arrest a Fall</b> (DC 15). A creature landed on rolls a DC 15 Reflex save: no damage on a critical success, a quarter of the faller's damage on a success, half on a failure, all of it on a critical failure; the faller then ends in the nearest open space. A GM lowering a token's height with <code>/tgmap place</code> just places it, with no fall.</p>
+        <p>At the end of its turn, a creature above the ground that didn't Fly that turn falls. A Fly move or a hover counts (Commit in the planner without moving is Fly 0 feet), and so do a mount, a platform, Smooth Hover or a rider's Guided Hover. A flyer that moved without flying falls right away. When the bot can't tell (a creature the GM placed in the air, or one with no Fly Speed that may be standing on something), the GM privately gets <b>Falls</b> / <b>Stays up</b> buttons, and Stays up is remembered at that height. A flyer in the air moves with its fly Speed and a burrowed creature (below 0 feet) with its burrow Speed.
         </p>
 
         
 <h4>Large+ creatures and squeezing</h4>
         <p>
           A Large or bigger token's own move checks its <strong>whole footprint</strong> against the
-          grid, not just the square it's anchored to. A 5-foot-wide gap it's too big to fully fit
-          through is still passable &mdash; it just costs real difficult terrain, the same as painted
-          terrain would (the two never stack). A space painted <b>narrow</b> is a genuine hard block
-          for everyone, even Medium creatures, until someone Squeezes through it.
+          grid, not just the square it's anchored to. A 5-foot gap it can't fully fit through is still
+          passable as difficult terrain (which never stacks with painted difficult terrain). A space
+          painted <b>narrow</b> blocks everyone, Medium creatures too, except by Squeezing through it.
         </p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgmap squeeze <b>dc</b> <span class="opt">[alias] [player]</span></div><span class="badge b-self">self / gm</span>
@@ -1088,13 +1090,13 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgmap upload_gridless <b>image</b> <b>columns</b> <b>rows</b> <span class="opt">[slot] [name] [terrain_file]</span></div><span class="badge b-gm">gm only</span>
             <div class="desc">Give it a plain image and how many squares to overlay. With a <code>slot</code> it is saved to your map library under <code>name</code> instead of going onto the running encounter.</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap upload_gridded <b>image</b> <b>columns</b> <b>rows</b> <b>cell_size</b> <span class="opt">[offset_x] [offset_y] [slot] [name] [terrain_file]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">For a map that already has a grid printed on it. <code>/tgmap calibrate</code> helps you line it up. Both uploads take an optional <code>terrain_file</code> made on the <a href="../map-prep.html">Map prep</a> page: walls, water, doors, lights and the map's light level arrive with the image, and the grid size must match.</div></div>
+            <div class="desc">For a map that already has a grid printed on it. <code>/tgmap calibrate</code> helps you line it up. Both uploads take an optional <code>terrain_file</code> made on the <a href="map-prep.html">Map prep</a> page: walls, water, doors, lights and the map's light level arrive with the image, and the grid size must match.</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap import_terrain <b>file</b> <span class="opt">[slot]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Replaces the map's terrain and light with a terrain file you edited on the <a href="../map-prep.html">Map prep</a> page, without uploading the image again.</div></div>
+            <div class="desc">Replaces the map's terrain and light with a terrain file you edited on the <a href="map-prep.html">Map prep</a> page, without uploading the image again.</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap import_uvtt <b>file</b> <span class="opt">[slot] [name]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Sets a map from a Universal VTT file (<code>.dd2vtt</code>, <code>.uvtt</code> or <code>.df2vtt</code>, as Dungeondraft, Dungeon Alchemist, DungeonFog and other map makers export): the image, the grid, the walls (snapped onto the squares' corners, side midpoints and centers), and every door. Up to 60 x 60 squares and Discord's upload size; a bigger map goes through the <a href="../map-prep.html">Map prep</a> page's crop window first. Mark the doors that are windows afterwards. A premium import, like the Map prep terrain file. Also on the GM dashboard: Import file &rarr; Universal VTT map.</div></div>
+            <div class="desc">Sets a map from a Universal VTT file (<code>.dd2vtt</code>, <code>.uvtt</code> or <code>.df2vtt</code>, as Dungeondraft, Dungeon Alchemist, DungeonFog and other map makers export): the image, the grid, the walls (snapped onto the squares' corners, side midpoints and centers), and every door. Up to 60 x 60 squares and Discord's upload size; a bigger map goes through the <a href="map-prep.html">Map prep</a> page's crop window first. Mark the doors that are windows afterwards. A premium import, like the Map prep terrain file. Also on the GM dashboard: Import file &rarr; Universal VTT map.</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap export_terrain <span class="opt">[slot]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Sends back the map's terrain and light level as a file you can open on the <a href="../map-prep.html">Map prep</a> page or give to an upload as <code>terrain_file</code>.</div></div>
+            <div class="desc">Sends back the map's terrain and light level as a file you can open on the <a href="map-prep.html">Map prep</a> page or give to an upload as <code>terrain_file</code>.</div></div>
           
         </div>
 <h4>Building maps before the session</h4>
@@ -1204,7 +1206,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <p><strong>Two things it can't see.</strong> A Step triggers none of the movement reactions but looks like a 5-foot Stride, so every alert for movement says so. And conditions with no state behind them &mdash; a ranger's hunted prey, a thaumaturge's Exploit Vulnerability target, a necromancer's thralls &mdash; are shown in the alert for you to check.</p>
         </div>
         <p>
-          <code>{reaction}</code> resolves one, right from chat: a dropdown of only the reactions above that <em>you</em> actually hold, kept separate from <code>{action}</code>'s own much longer list of everything else you can do. <code>{reaction: stand still}</code> (or any of their names) runs that one directly. Reactive Strike and Implement's Interruption also keep their original dedicated words (<code>{reactivestrike}</code>, <code>{interrupt}</code>) &mdash; <code>{reaction}</code> is a second way to reach the same roll, not a replacement for them.
+          <code>{reaction}</code> resolves one from chat: a dropdown of just the reactions above that <em>you</em> hold, apart from <code>{action}</code>'s much longer list. <code>{reaction: stand still}</code> (or any of their names) runs that one directly. Reactive Strike and Implement's Interruption keep their own words too (<code>{reactivestrike}</code>, <code>{interrupt}</code>); <code>{reaction}</code> is a second way to the same roll.
         </p>
 
         
@@ -1219,27 +1221,34 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <p>
           Some are offered to the GM privately when their trigger happens, while the creature's reaction is unspent: Ferocity or Shield Block
           when it would drop to 0 HP, Shield Block after a physical hit, Buck when someone Mounts it or Commands it while riding. These buttons
-          keep working after the bot restarts; a held drop still settles itself after 3 minutes with no answer. A reaction that gives resistance
+          keep working after the bot restarts; a held drop still settles itself after 3 minutes with no answer.</p>
+        <p>A reaction that gives resistance
           against the triggering damage is offered when the damage lands, to the creature hit (Gnomish Shift, Wished Away on a critical hit) or
-          to an ally when an enemy damages a creature on its side (Archon's Protection, Retributive Strike). A reaction that Strikes the
+          to an ally when an enemy damages a creature on its side (Archon's Protection, Retributive Strike).</p>
+        <p>A reaction that Strikes the
           triggering creature is offered when a creature on the other side moves, leaves a square, makes a ranged attack, or uses a manipulate,
           concentrate or auditory action within its reach (Lash Out, Twisting Tail, Claws That Catch), or when the creature itself is damaged
           (a troll's Furious Flailing), or when a creature on the other side attacks it or one of its allies (Avenging Bite, Bite Back,
-          Cutting Rebuke; a Strike back that changes the attacker's roll, like Tail Lash, waits before the roll). Goblin Scuttle is offered when an ally ends its move next to the goblin (Use opens the Step
+          Cutting Rebuke; a Strike back that changes the attacker's roll, like Tail Lash, waits before the roll).</p>
+        <p>Goblin Scuttle is offered when an ally ends its move next to the goblin (Use opens the Step
           planner), Counterspell when someone casts a spell the creature has prepared (the cast waits up to 30 seconds for the GM first; Use expends
           the same spell and rolls the counteract check, and a counteracted spell has no effect at all; a player character with Counterspell
           (Prepared) or (Spontaneous) and the spell ready is asked the same way, at the table; a creature's stat-block action that casts a spell, like a vampire's Dominate, waits the same way -- one offering several spells asks the GM which first; the same wait offers any other answer a stat block gives to a spell being cast: a counteract check with the stated modifier or skill (Spell Reflection, Canceling Rune, Reject Myth), a spell turned back on its caster or left to its other targets, a bonus to the save against it (Divine Grace), healing made void damage (Light to Dark), while an aura that counteracts by itself (Sacrilegious Aura) asks nothing; a wizard with Reflect Spell turns the spell they counter back on its caster, and a caster with Spell Riposte ready is asked when a spell targets them -- a counteracted spell goes on with its own caster in their place), Resilient Form and Unbidden Thoughts on a critical hit (Unbidden Thoughts lets the attacker's player choose at the table),
-          and Divert Essence when a spell is cast at it. Also: Accord Essence when a wisp's ally is attacked (a player's Strike waits for it
+          and Divert Essence when a spell is cast at it.</p>
+        <p>Also: Accord Essence when a wisp's ally is attacked (a player's Strike waits for it
           first; every ally of the wisp gets the temporary Hit Points), Reawaken! when a creature dies,
           Shoo! and Retributive Rune when an attacker damages the dragon, Soul Anchor when a creature drops to 0 HP, and Word of Wisdom when a
-          creature fails a save against a spell (the save waits for the GM, then counts one degree better). When a player
+          creature fails a save against a spell (the save waits for the GM, then counts one degree better).</p>
+        <p>When a player
           Strikes a creature that has a dodge-type reaction (Nimble Dodge, Wing Deflection, Scintillating Defense, Distracting Whisper,
           Challenge Fate ...), the Strike waits up to 30 seconds for the GM's <b>Use</b> or <b>Let it hit</b> before it rolls; the player sees
-          that it is waiting. A leader that puts an ally in the way (Protect the Master!, Duck Away, Sheltered Command) is offered after the
-          hit: the same roll is compared with the ally's AC, and the two trade squares on the map when the reaction says they swap places.
-          A champion with Champion's Sacrifice and a Focus Point is asked when an ally within 30 feet is hit by a Strike or fails a save
+          that it is waiting.</p>
+        <p>A leader that puts an ally in the way (Protect the Master!, Duck Away, Sheltered Command) is offered after the
+          hit: the same roll is compared with the ally's AC, and the two trade squares on the map when the reaction says they swap places.</p>
+        <p>A champion with Champion's Sacrifice and a Focus Point is asked when an ally within 30 feet is hit by a Strike or fails a save
           against something that does not also affect the champion: pressing it spends the point and the champion takes the damage (after
-          the ally's resistances, past their own) and the conditions instead. Items ask the same way: the raised
+          the ally's resistances, past their own) and the conditions instead.</p>
+        <p>Items ask the same way: the raised
           <b>Martyr's Shield</b> variant with a reaction offers <b>Self Sacrifice</b> when an ally within 20 feet takes physical damage (the shield
           blocks with its Hardness and you take the rest), a <b>Red Thread Knot</b> offers <b>Untie Fate</b> on your own critically failed
           save (six knots in all), a <b>Rebound Actuator</b> offers a Leap after your Reflex save, a <b>Survival Subroutine</b> a Stride when
@@ -1281,7 +1290,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <p>
           A companion or familiar a class or feat grants during <code>/tgchar create build</code> gets its own
           step right in the wizard — nothing further to run. Adding one to a character built another
-          way, or one imported from Pathbuilder without <code>companion_name</code>/<code>eidolon_name</code>
+          way, or one imported from a character builder site without <code>companion_name</code>/<code>eidolon_name</code>
           at creation, uses <code>/tgcompanion</code> instead.
         </p>
         <div class="cmds">
@@ -1296,7 +1305,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgcompanion set_follower <b>follower_alias</b> <b>name</b> <b>follower_type</b> <span class="opt">[alias] [player]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Creates or updates a Captain's follower. <b>follower_type</b> is Adept, Berserker, Medic, Scout, Sharpshooter, or Shieldbearer — run it again on the same <b>follower_alias</b> to change type later.</div></div>
           <div class="cmd-row"><div class="cmd">/tgcompanion set_hireling <b>hireling_alias</b> <b>name</b> <b>skilled</b> <span class="opt">[skill] [alias] [player]</span></div><span class="badge b-self">self / gm</span>
-            <div class="desc">Creates or updates a hired downtime NPC (GM Core) — no combat stat block. Unskilled is untrained at everything; Skilled names one <b>skill</b> it's Expert in and stays untrained elsewhere.</div></div>
+            <div class="desc">Creates or updates a hired downtime NPC (the rules) — no combat stat block. Unskilled is untrained at everything; Skilled names one <b>skill</b> it's Expert in and stays untrained elsewhere.</div></div>
           <div class="cmd-row"><div class="cmd">/tgcompanion active_follower <b>follower_alias</b> <span class="opt">[alias] [player]</span></div><span class="badge b-self">self / gm</span>
             <div class="desc">Chooses which recruited follower fights alongside you right now — a Captain can build up several over time, but only one is active at once.</div></div>
         </div>
@@ -1368,7 +1377,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tghazard" href="../preview/commands.html#r-tghazard"><code>/tghazard</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="mounts" data-default="closed"><summary><span class="root-ico"><svg class="icon"><use href="#i-paw"/></svg></span><span class="root-title"><h3 id="h-mounts">Mounts, vehicles and siege weapons</h3><span class="root-desc">Riding, crewing a vehicle, and siege weapons that keep their HP.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 <h4>Mounts &amp; vehicles</h4>
         <p>
-          Riding is a plain Core Rulebook rule, not an archetype perk &mdash; any willing,
+          Riding is a plain core rule, not an archetype perk &mdash; any willing,
           size-qualified character can be someone's mount. <code>/tgmount set</code> only
           <em>designates</em> who's riding whom; the actual climb-on/off each round is the universal
           <b>Mount or Dismount</b> action in <code>{action}</code>'s dropdown (or the sheet's Combat
@@ -1387,7 +1396,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgvehicle create <b>name</b> <b>vehicle_type</b></div><span class="badge b-gm">gm only</span>
-            <div class="desc"><code>vehicle_type</code> autocompletes to a real stat block &mdash; AC, Hardness, HP, Speed, and its own collision and piloting DCs all come from there, not from anything typed in by hand. A campaign that plays Starfinder also lists the Starfinder 2e vehicles (enercycles, hoverbikes, drop pods&hellip;).</div></div>
+            <div class="desc"><code>vehicle_type</code> autocompletes to a real stat block &mdash; AC, Hardness, HP, Speed, and its own collision and piloting DCs all come from there, not from anything typed in by hand. A campaign that plays the sci-fi system also lists the sci-fi vehicles (enercycles, hoverbikes, drop pods&hellip;).</div></div>
           <div class="cmd-row"><div class="cmd">/tgvehicle pilot <b>vehicle_name</b> <b>alias</b></div><span class="badge b-self">self / gm</span>
             <div class="desc">Takes the wheel. Already aboard something else? They're moved off it first &mdash; one vehicle at a time.</div></div>
           <div class="cmd-row"><div class="cmd">/tgvehicle crew <b>vehicle_name</b> <b>alias</b> · passenger <b>vehicle_name</b> <b>alias</b></div><span class="badge b-self">self / gm</span>
@@ -1396,7 +1405,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
             <div class="desc">Gets them off, whichever of the three roles they held.</div></div>
           <div class="cmd-row"><div class="cmd">/tgvehicle status <b>vehicle_name</b></div><span class="badge b-player">player</span>
             <div class="desc">Its real stats, current HP, and who's currently pilot, crew, and passengers. Its <b>Place on the map</b> button puts the vehicle's token beside its pilot (or your character) on the fight's battle map; <b>Remove from the map</b> takes it off.</div>
-            <div class="desc" style="margin-top:6px"><b>Driving recklessly.</b> A 2- or 3-action Drive first rolls a piloting check to keep control (3 actions: -5); fail it and the vehicle is uncontrolled. In a Starfinder game the Combat tab's <b>Stunt</b> drives with a stunt &mdash; Back Off, Evade, Flip and Burn (-1), Barrel Roll, Flyby, Drift, Turn in Place (-2) &mdash; its penalty on every check, and a keep-control check first (twice with a reckless Drive) unless <b>Stunt Maneuver</b> removes it; with a 2- or 3-action Drive the stunt's own movement replaces the straight-line dash. Evade and Barrel Roll add +1 / +2 status to the vehicle's AC until your next turn. <b>Drift Racer</b>: on land, a failed control check drifts where you choose, and Drive / Stunt let you choose to fail it.</div></div>
+            <div class="desc" style="margin-top:6px"><b>Driving recklessly.</b> A 2- or 3-action Drive first rolls a piloting check to keep control (3 actions: -5); fail it and the vehicle is uncontrolled. In a sci-fi game the Combat tab's <b>Stunt</b> drives with a stunt &mdash; Back Off, Evade, Flip and Burn (-1), Barrel Roll, Flyby, Drift, Turn in Place (-2) &mdash; its penalty on every check, and a keep-control check first (twice with a reckless Drive) unless <b>Stunt Maneuver</b> removes it; with a 2- or 3-action Drive the stunt's own movement replaces the straight-line dash. Evade and Barrel Roll add +1 / +2 status to the vehicle's AC until your next turn. <b>Drift Racer</b>: on land, a failed control check drifts where you choose, and Drive / Stunt let you choose to fail it.</div></div>
           <div class="cmd-row"><div class="cmd">/tgvehicle destroy <b>vehicle_name</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Removes it for good.</div></div>
         </div>
@@ -1422,21 +1431,20 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgmount" href="../preview/commands.html#r-tgmount"><code>/tgmount</code></a> and <a data-cmd="r-tgvehicle" href="../preview/commands.html#r-tgvehicle"><code>/tgvehicle</code></a> and <a data-cmd="r-tgsiege" href="../preview/commands.html#r-tgsiege"><code>/tgsiege</code></a> on the Commands page.</span></p></div></details></section><section class="cmd-group" id="g-world" data-group="world" aria-labelledby="gh-world"><header class="group-head"><span class="group-ico"><svg class="icon"><use href="#i-house"/></svg></span><div><h2 id="gh-world">Between fights</h2><p>Loot, breaks and downtime, towns and shops, and challenges.</p></div></header><details class="root topic" id="loot" data-default="open" open><summary><span class="root-ico"><svg class="icon"><use href="#i-chest"/></svg></span><span class="root-title"><h3 id="h-loot">Loot, identifying and the party fund</h3><span class="root-desc">What the fight paid out, who took it, what it really is, and the shared purse.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 
-        <p class="hint">Planning a level ahead? The <a href="../treasure.html">Treasure planner</a> page rolls a whole level's treasure for your party and splits it across the encounters you plan to run. Its tables roll ORC items; tick <b>Include legacy (OGL) items</b> to roll the items printed only in the older books as well, marked <em>(legacy)</em>. A plan holding one still imports: the bot notes it as outside the campaign's books until the GM turns that book on.</p>
+        <p class="hint">Planning a level ahead? The <a href="treasure.html">Treasure planner</a> page rolls a whole level's treasure for your party and splits it across the encounters you plan to run. Its tables roll ORC items; tick <b>Include legacy (OGL) items</b> to roll the items printed only in the older books as well, marked <em>(legacy)</em>. A plan holding one still imports: the bot notes it as outside the campaign's books until the GM turns that book on.</p>
         <p>
           Start a fight with <code>loot:true</code> and ending it rolls treasure <strong>at the party's
-          level, not the monsters'</strong> — PF2e's budget is indexed to what a party of that level
+          level, not the monsters'</strong> — the rules' budget is indexed to what a party of that level
           should have accumulated, regardless of what they fought for it. Coin goes straight to the
           shared purse, because coin has no identity and nobody needs to decide who carries the gold.
           Items get a dropdown each.
         </p>
         <p>
-          <strong>The payout scales with the fight's real difficulty</strong>, not a flat guess. Every
-          encounter's actual XP (Building Creatures' own level-difference table, summed across its whole
-          roster against the party's level) counts toward the current level's real treasure budget —
-          whether or not that fight pays out loot. Turning loot off for a while doesn't lose that
-          progress; the next payout catches up everything owed in one go, because the math always asks
-          "what does the level owe by now," never "what does this one fight owe."
+          <strong>The payout follows the fight's real difficulty</strong>, not a flat guess. Every
+          encounter's XP (Building Creatures' level-difference table, summed across its whole roster
+          against the party's level) counts toward the current level's treasure budget, whether or not
+          that fight pays out loot. Turning loot off for a while loses nothing: the next payout catches up
+          everything the level owes by then.
         </p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgm loot_settings <span class="opt">[mode] [multiplier]</span></div><span class="badge b-gm">gm only</span>
@@ -1462,7 +1470,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <p>
           The bot rolls the treasure, so <em>nobody</em> knows what dropped — not even the GM, who gets
           the real list privately. A magic item shows only its form: a Wand of Manifold Missiles reads
-          as <code>magic wand</code>, a Cloak of Elvenkind as <code>magic cloak</code>. That's PF2e's
+          as <code>magic wand</code>, a Cloak of Elvenkind as <code>magic cloak</code>. That's the rules'
           premise — you can see a thing is magical and what shape it is, not what it does.
         </p>
         <div class="note">
@@ -1481,7 +1489,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgloot add · reveal · identify_free · remove</div><span class="badge b-gm">gm only</span>
             <div class="desc">Drop something in by hand, see what the unidentified items really are, reveal one without a roll, or take it out entirely.</div></div>
           <div class="cmd-row"><div class="cmd">/tgloot plan_import <b>file</b> · plan_export · plan_view · plan_given <b>number</b></div><span class="badge b-gm">gm only</span>
-            <div class="desc"><b>Treasure plans</b> (free): a level's treasure from the site's <a href="../treasure.html">Treasure planner</a> (Download for Table Goblin), one plan per level, also under 💎 Loot &amp; Treasure &rarr; 📋 Treasure plans. Importing over a level's plan asks first, then which lists the party already has. <code>plan_view</code> numbers the lists: give one now, mark it given or not, or use it for a running fight. <code>plan_given</code> marks list <i>number</i> given (again to undo; it pays nothing). <code>plan_export</code> sends the plan back as a file for <b>Load a plan</b>. A fight started with a list (Start a fight&rsquo;s <b>Treasure when it ends</b>, or the private question after <code>/tge start</code>) pays that list instead of the roll by level when it ends. At <code>/tgm levelup</code> the GM is asked whether treasure the finished level still owed carries over.</div></div>
+            <div class="desc"><b>Treasure plans</b> (free): a level's treasure from the site's <a href="treasure.html">Treasure planner</a> (Download for Table Goblin), one plan per level, also under 💎 Loot &amp; Treasure &rarr; 📋 Treasure plans. Importing over a level's plan asks first, then which lists the party already has. <code>plan_view</code> numbers the lists: give one now, mark it given or not, or use it for a running fight. <code>plan_given</code> marks list <i>number</i> given (again to undo; it pays nothing). <code>plan_export</code> sends the plan back as a file for <b>Load a plan</b>. A fight started with a list (Start a fight&rsquo;s <b>Treasure when it ends</b>, or the private question after <code>/tge start</code>) pays that list instead of the roll by level when it ends. At <code>/tgm levelup</code> the GM is asked whether treasure the finished level still owed carries over.</div></div>
         </div>
         
 <div class="shots">
@@ -1491,7 +1499,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         
 <h5>Bring a Treasure planner level into Discord</h5>
-        <p>On the <a href="../treasure.html">Treasure planner</a>, press <b>Download for Table Goblin</b>; in Discord, open 💎 Loot &amp; Treasure → <b>📋 Treasure plans</b> → <b>📥 Import a treasure plan</b> (or <code>/tgloot plan_import</code>), free. A campaign keeps one plan per level; importing over one asks first, then which of its lists the party already has. When you start a fight (⚔️ Start a fight's <b>Treasure when it ends</b>, the encounter file form, or the private question after <code>/tge start</code>) pick the list it pays; when the fight ends that list is paid instead of the roll by level. At <code>/tgm levelup</code> you're asked whether anything the finished level still owed carries over.</p>
+        <p>On the <a href="treasure.html">Treasure planner</a>, press <b>Download for Table Goblin</b>; in Discord, open 💎 Loot &amp; Treasure → <b>📋 Treasure plans</b> → <b>📥 Import a treasure plan</b> (or <code>/tgloot plan_import</code>), free. A campaign keeps one plan per level; importing over one asks first, then which of its lists the party already has. When you start a fight (⚔️ Start a fight's <b>Treasure when it ends</b>, the encounter file form, or the private question after <code>/tge start</code>) pick the list it pays; when the fight ends that list is paid instead of the roll by level. At <code>/tgm levelup</code> you're asked whether anything the finished level still owed carries over.</p>
         <div class="shots">
           <figure><a href="../treasure_planner_plans.png" target="_blank" rel="noopener"><img src="../treasure_planner_plans.png" alt="The Treasure plans list with one level's encounters, a Pick a list menu and import, export and remove buttons" loading="lazy"></a><figcaption>💎 Loot &amp; Treasure → Treasure plans: each level's plan with how many lists are given so far, a list picker, and import, export or remove.</figcaption></figure>
         </div>
@@ -1537,21 +1545,21 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
       travel result's <b>Advance the clock</b> button moves the clock by the trip.</li>
   </ul>
   <p>When the party has earned a level, the GM runs <code>/tgm levelup</code> and each player then runs <code>/tgchar levelup</code>.
-    Retraining (<code>/tgretrain</code>) and crafting (<code>/tgcraft</code>) are in the <a href="../guide-character-commands.html">More character commands guide</a>.</p>
+    Retraining (<code>/tgretrain</code>) and crafting (<code>/tgcraft</code>) are in the <a href="guide-character-commands.html">More character commands guide</a>.</p>
 </div>
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgbreak" href="../preview/commands.html#r-tgbreak"><code>/tgbreak</code></a> and <a data-cmd="r-tgm" href="../preview/commands.html#r-tgm"><code>/tgm</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="towns" data-default="closed"><summary><span class="root-ico"><svg class="icon"><use href="#i-house"/></svg></span><span class="root-title"><h3 id="h-towns">Towns and shops</h3><span class="root-desc">A settlement, its shopkeepers and their shelves, buying, selling and talking to vendors.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 
-        <p class="hint">Planning away from Discord? The <a href="../town-builder.html">Town builder</a> page runs the same generator on the same tables: type the same <b>seed</b> and pick the same theme, biome, people and acceptance, and it rolls the same town, shops, merchants and hooks as <code>/tgtown generate</code>. A 🎲 sits beside every name, merchant, ancestry, personality and note, for Pathfinder, Starfinder or both. <b>Export town</b> saves a file you import in Discord (free); <b>Load town</b> reads one back. Discord keeps the real town; the page is for preparing one.</p>
+        <p class="hint">Planning away from Discord? The <a href="town-builder.html">Town builder</a> page runs the same generator on the same tables: type the same <b>seed</b> and pick the same theme, biome, people and acceptance, and it rolls the same town, shops, merchants and hooks as <code>/tgtown generate</code>. A 🎲 sits beside every name, merchant, ancestry, personality and note, for fantasy, sci-fi or both. <b>Export town</b> saves a file you import in Discord (free); <b>Load town</b> reads one back. Discord keeps the real town; the page is for preparing one.</p>
         <p>
           <code>/tgtown generate level:4</code> gives you a whole town: a name, a region, shops
           appropriate to its size, somebody behind each counter with a manner and a hook you can
           hang a scene on, and stocked shelves. Players see the manner; the hook is yours alone (the GM's shop and vendor screens show
           it as 🪝 Hook, and the vendor form edits it). Every name comes from the bot's own generator tables, the same ones the
           Town builder uses — never from any published setting. Each shop has a specialty, and its shelf is stocked to match.
-          A Starfinder campaign gets a space station, colony or spaceport instead, with sci-fi names, sectors, shop signs and hooks.
+          A sci-fi campaign gets a space station, colony or spaceport instead, with sci-fi names, sectors, shop signs and hooks.
         </p>
         <div class="note">
-          <p><strong>The rules engine keeps the mechanics.</strong> A settlement's level <em>is</em> PF2e's availability rule — it decides what can legally be sold there — so it stays the GM's call. Every town gets a seed, shown on its card: the same seed and level roll the same town again.</p>
+          <p><strong>The rules engine keeps the mechanics.</strong> A settlement's level <em>is</em> the rules' availability rule — it decides what can legally be sold there — so it stays the GM's call. Every town gets a seed, shown on its card: the same seed and level roll the same town again.</p>
         </div>
 
         
@@ -1593,7 +1601,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           active character exactly as <code>/tgshop buy</code> does. Once the town is no longer active, its old post just says so.</p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgshop list · view <b>shop</b></div><span class="badge b-player">player</span>
-            <div class="desc"><code>list</code> names the shops in the active town. <code>view</code> shows one shop's shelves: level, price and a one-line description for each item, linked to Archives of Nethys. Nobody knows every item by name, and nobody can browse a shop three towns away. An inn, stable or yard lists its <b>Services</b> instead, with <b>🛎️ Pay for a service</b>: pick one, say how many, and the price leaves your purse.</div></div>
+            <div class="desc"><code>list</code> names the shops in the active town. <code>view</code> shows one shop's shelves: level, price and a one-line description for each item, linked to the online rules reference. Nobody knows every item by name, and nobody can browse a shop three towns away. An inn, stable or yard lists its <b>Services</b> instead, with <b>🛎️ Pay for a service</b>: pick one, say how many, and the price leaves your purse.</div></div>
           <div class="cmd-row"><div class="cmd">/tgshop pay service <b>shop</b> <b>service</b> <span class="opt">[quantity]</span></div><span class="badge b-player">player</span>
             <div class="desc">The slash form of <b>🛎️ Pay for a service</b>: a room, a meal, stabling or a ride at a place in the active town. The price leaves your active character's purse with one public line; the vendor house rules apply as they do to a purchase.</div></div>
           <div class="cmd-row"><div class="cmd">/tgshop buy <b>shop</b> <b>item</b> <span class="opt">[alias] [from_fund] [quantity]</span></div><span class="badge b-player">player</span>
@@ -1669,7 +1677,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         
 <h5>Services: inns, stables and yards</h5>
-        <p>A <b>services</b> place sells no goods. Its card lists what it charges for -- a bed, a meal, stabling, a ride, a spell cast for you -- at the Player Core prices, each per night, meal, day or 5 miles. Players pay with <b>🛎️ Pay for a service</b> or <code>/tgshop pay service</code>; the GM changes the list with the shop's <b>🛎️ Services</b> button (25 rows at most; a row with no price is the GM's call).</p>
+        <p>A <b>services</b> place sells no goods. Its card lists what it charges for -- a bed, a meal, stabling, a ride, a spell cast for you -- at the rulebook prices, each per night, meal, day or 5 miles. Players pay with <b>🛎️ Pay for a service</b> or <code>/tgshop pay service</code>; the GM changes the list with the shop's <b>🛎️ Services</b> button (25 rows at most; a row with no price is the GM's call).</p>
 
         
 <h5>🤝 Talking to a vendor</h5>
@@ -1702,13 +1710,13 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         
 <h5>Town files</h5>
-        <p>A town made on the <a href="../town-builder.html">Town builder</a> (<b>Export town</b>) comes in through <b>📥 Import a town</b> in the menu, the dashboard's <b>📥 Import file</b> → Town builder file, or <code>/tgtown import</code>, free. The whole file is checked first and every problem listed; nothing is written if there is one. <b>📤 Export town</b> sends a town back as a file for the page's <b>Load town</b> or another campaign; what the page can't edit (more vendors, attitudes, relationships, changed prices) rides through untouched. A file never carries your campaign, players or characters.</p>
+        <p>A town made on the <a href="town-builder.html">Town builder</a> (<b>Export town</b>) comes in through <b>📥 Import a town</b> in the menu, the dashboard's <b>📥 Import file</b> → Town builder file, or <code>/tgtown import</code>, free. The whole file is checked first and every problem listed; nothing is written if there is one. <b>📤 Export town</b> sends a town back as a file for the page's <b>Load town</b> or another campaign; what the page can't edit (more vendors, attitudes, relationships, changed prices) rides through untouched. A file never carries your campaign, players or characters.</p>
       
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgtown" href="../preview/commands.html#r-tgtown"><code>/tgtown</code></a> and <a data-cmd="r-tgshop" href="../preview/commands.html#r-tgshop"><code>/tgshop</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="challenges" data-default="closed"><summary><span class="root-ico"><svg class="icon"><use href="#i-trophy"/></svg></span><span class="root-title"><h3 id="h-challenges">Challenges and duels</h3><span class="root-desc">Victory Points, Influence, Research, Chases, Infiltration, Reputation, and duels.</span></span><span class="root-meta"><span class="who">Everyone</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
 
         <p>
           The GM dashboard's <b>🏆 Challenges</b> button (or <code>/tgchallenge new</code>) sets one up with a short form: a name,
-          what the points are called, how long it runs (GM Core's Victory Point scales, or your own end point) and the thresholds
+          what the points are called, how long it runs (the rules' Victory Point scales, or your own end point) and the thresholds
           (<code>5: the guards relax | 10!: the vault opens | ?15: the alarm is cut</code> -- <code>!</code> tells the table at once,
           a <code>?</code> keeps the text secret until you share it). It is saved as a draft; <b>Start</b> posts it at the table, with
           a GM copy in the GM channel that shows everything and holds the controls.
@@ -1750,7 +1758,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <p>
           <b>Preparation and Edge Points</b>: before an infiltration starts, the GM opens <b>Preparation</b> on it. While a downtime
           break is open, every character's downtime choices then include the preparation activities -- Bribe Contact, Forge Documents
-          (Starfinder: Forge Credentials), Gain Contact, Gossip, Scout Location, Secure Disguises, and in Starfinder Search Infosphere.
+          (sci-fi: Forge Credentials), Gain Contact, Gossip, Scout Location, Secure Disguises, and Search Infosphere in a sci-fi game.
           Some roll in secret, so a character can come away with an Edge Point that isn't what it seems. Awareness earned while preparing
           is where the infiltration starts. After a failed roll in the infiltration, the bot offers you your Edge Points privately: spend
           one to turn the failure into a success.
@@ -1762,9 +1770,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           📜 button the GM posts, or with <code>/tgchallenge show</code>. Not offered in Society campaigns.
         </p>
         <p>
-          <b>Challenge files</b> (premium): a challenge built on the <a href="../challenge-builder.html">Challenge builder</a> page imports from the
+          <b>Challenge files</b> (free): a challenge built on the <a href="challenge-builder.html">Challenge builder</a> page imports from the
           GM dashboard's <b>📥 Import file → 🏆 Challenge file</b> as a draft, with the level band you pick (only its DCs change). A file
-          with any problem imports nothing and lists them all. Setting a challenge up with the forms is free.
+          with any problem imports nothing and lists them all. Setting a challenge up with the forms is free too.
         </p>
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgchallenge new <b>kind</b> · panel · points <b>amount</b></div><span class="badge b-gm">gm only</span>
@@ -1775,7 +1783,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         
 <h4 id="duels">Duels</h4>
         <p>
-          A fight between two creatures can be made a <b>duel</b> (GM Core's duel rules, Pathfinder campaigns): the <b>⚔️ Make it a duel</b>
+          A fight between two creatures can be made a <b>duel</b> (the duel rules, fantasy campaigns): the <b>⚔️ Make it a duel</b>
           button on the post <code>/tge start</code> makes, or on the GM dashboard's <b>➕ Add creature</b> panel. Pick the kind and the two
           duelists. Made before <b>Begin</b>, the duelists' first pick is their initiative roll; made in a running fight, a combat or mixed
           duel starts with the next round.
@@ -1784,11 +1792,13 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <b>Combat duel</b>: at the start of every round, nobody acts until both duelists have picked, privately, how they roll initiative:
           Deception, Intimidation or Perception -- and whether to act second if they win. Then both roll and the round starts in the new
           order. The table sees the totals and the order, never a pick; the GM channel gets each pick (the GM is the judge). A GM picks for a
-          creature and may pick for a player. Trained in your pick, you get that round's reaction on the Combat tab: <b>Bullying Press</b>
+          creature and may pick for a player.</p>
+        <p>Trained in your pick, you get that round's reaction on the Combat tab: <b>Bullying Press</b>
           (Intimidation: a melee Strike that frightens on a hit, more if your opponent rolled Perception), <b>Sense Weakness</b>
           (Perception: your opponent is off-guard to the Strike, or until their next turn if they rolled Deception) or <b>Deceptive
           Sidestep</b> (Deception: offered when your opponent's melee Strike hits you, not critically -- they roll again and take the second
-          result, with -2 if they rolled Intimidation). Companions and bystanders never get these. A slow pick doesn't stall the table: after
+          result, with -2 if they rolled Intimidation). Companions and bystanders never get these.</p>
+        <p>A slow pick doesn't stall the table: after
           the campaign's turn time limit (10 minutes without one) a missing pick is rolled as Perception, and the post says who didn't pick;
           the GM's <b>⏩ Roll now</b> does the same at once.
         </p>
@@ -1827,7 +1837,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
     <li><b>Rewards and the world:</b> 🎁 Give, 💎 Loot &amp; Treasure, 🏘️ Towns &amp; Shops, 🏆 Challenges and 🗺️ Maps.</li>
     <li><b>Campaign setup:</b> 📏 Rules, 👥 Players &amp; GMs, 🧪 Homebrew, 📥 Import file and 🐞 Report a problem.</li>
   </ul>
-  <p>Every button and the forms behind it are described in the <a href="../guide-campaign-rules.html">Campaign rules guide</a>.</p>
+  <p>Every button and the forms behind it are described in the <a href="guide-campaign-rules.html">Campaign rules guide</a>.</p>
 </div>
 <h4>People</h4>
         <div class="cmds">
@@ -1838,7 +1848,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgm hero_points <b>amount</b> <span class="opt">[alias]</span></div><span class="badge b-gm">gm only</span>
             <div class="desc">Awards Hero Points to one character, or to the whole party when <code>alias</code> is left blank. A negative amount takes them away.</div></div>
           <div class="cmd-row"><div class="cmd">/tgm screen</div><span class="badge b-gm">gm only</span>
-            <div class="desc">Opens the <a href="../gm-screen.html">GM screen</a> privately: pick the rules sections (and parts of them) you want; your choice is remembered. Also the <b>📖 GM Screen</b> button under the pinned GM dashboard.</div></div>
+            <div class="desc">Opens the <a href="gm-screen.html">GM screen</a> privately: pick the rules sections (and parts of them) you want; your choice is remembered. Also the <b>📖 GM Screen</b> button under the pinned GM dashboard.</div></div>
         </div>
 
         
@@ -1883,7 +1893,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <div class="shots one">
           <figure><a href="../campaignrules.png" target="_blank" rel="noopener"><img src="../campaignrules.png" alt="The campaign rules panel summary with a button for each section" loading="lazy"></a><figcaption>The main page sums up every section; pick one to change it. Nothing is saved until Save.</figcaption></figure>
         </div>
-        <p class="guide-link"><a href="../guide-campaign-rules.html">Read the full Campaign rules guide &rarr;</a></p>
+        <p class="guide-link"><a href="guide-campaign-rules.html">Read the full Campaign rules guide &rarr;</a></p>
 
         
 <p class="cmd-more"><svg class="icon"><use href="#i-terminal"/></svg><span>More details and every option: <a data-cmd="r-tgm" href="../preview/commands.html#r-tgm"><code>/tgm</code></a> on the Commands page.</span></p></div></details><details class="root topic" id="treasure" data-default="closed"><summary><span class="root-ico"><svg class="icon"><use href="#i-gem"/></svg></span><span class="root-title"><h3 id="h-treasure">Treasure, recaps, gifts and homebrew</h3><span class="root-desc">Treasure tables, the session recap, giving items, homebrew items and rebuilds.</span></span><span class="root-meta"><span class="who gm">GM</span></span><svg class="icon root-caret" aria-hidden="true"><use href="#i-caret"/></svg></summary><div class="root-body">
@@ -1906,23 +1916,23 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
 <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgm recap</div><span class="badge b-gm">gm only</span>
-            <div class="desc">A recap of the session since the last one: the fights, the loot claimed, XP, and the gold and items each character gained. You see a private preview first and post it to the channel you ran it in. In a society game it is the <b>adventure wrap-up</b> (on the GM dashboard the button reads <b>📜 Wrap-up</b>) and the <b>Chronicle</b> (each character's society numbers, gold, items, XP and the boons you type in): pick the <b>Adventure</b> &mdash; a Scenario (4 XP), a Quest or Bounty (Season 1, 1 XP) or a Quest (Season 2, 2 XP); Starfinder Society the same without season names; <b>No XP</b> is the default, so nothing is granted by a stray click &mdash; and <b>Who gets credit</b> (every registered character is ticked), then <b>Adventure details</b> (the adventure's name or number, the event number, the date &mdash; today, Eastern time &mdash; your Organized Play number and notes) and <b>Add boons</b>. <b>Post</b> posts a mid-adventure recap with no XP. <b>Finish the adventure</b> adds the XP to each credited character, keeps a Chronicle for each one (it travels home with the character), posts the recap with each character's new total (<code>XP +4 → 16 (level 2, 4/12)</code>) and, when anyone has earned a level, a <b>⬆️ Level up</b> button; <b>Finish and check in</b> also sends everyone home. A character this table already credited since it was checked out is asked about first. Your private result keeps three buttons: <b>🗂️ Check characters back in</b>, <b>↩️ Undo this wrap-up</b> (the XP and Chronicles come off again, except for a character that has leveled or left since) and <b>📋 Report</b>, a block ready to paste into the reporting form: event, adventure, date, your GM number, then each character's numbers, name, level and XP, with a warning for missing numbers or a table outside 4 to 6 players. It never reads chat.</div></div>
+            <div class="desc">A recap of the session since the last one: the fights, the loot claimed, XP, and the gold and items each character gained. You see a private preview first and post it to the channel you ran it in. In a society game it is the <b>adventure wrap-up</b> (on the GM dashboard the button reads <b>📜 Wrap-up</b>) and the <b>Chronicle</b> (each character's society numbers, gold, items, XP and the boons you type in): pick the <b>Adventure</b> &mdash; a Scenario (4 XP), a Quest or Bounty (Season 1, 1 XP) or a Quest (Season 2, 2 XP); sci-fi society play the same without season names; <b>No XP</b> is the default, so nothing is granted by a stray click &mdash; and <b>Who gets credit</b> (every registered character is ticked), then <b>Adventure details</b> (the adventure's name or number, the event number, the date &mdash; today, Eastern time &mdash; your Organized Play number and notes) and <b>Add boons</b>. <b>Post</b> posts a mid-adventure recap with no XP. <b>Finish the adventure</b> adds the XP to each credited character, keeps a Chronicle for each one (it travels home with the character), posts the recap with each character's new total (<code>XP +4 → 16 (level 2, 4/12)</code>) and, when anyone has earned a level, a <b>⬆️ Level up</b> button; <b>Finish and check in</b> also sends everyone home. A character this table already credited since it was checked out is asked about first. Your private result keeps three buttons: <b>🗂️ Check characters back in</b>, <b>↩️ Undo this wrap-up</b> (the XP and Chronicles come off again, except for a character that has leveled or left since) and <b>📋 Report</b>, a block ready to paste into the reporting form: event, adventure, date, your GM number, then each character's numbers, name, level and XP, with a warning for missing numbers or a table outside 4 to 6 players. It never reads chat.</div></div>
           
         </div>
 <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgm give <b>alias</b> <span class="opt">[weapon] [armor] [item] [rune] [quantity] [xp] [shown] [money]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Gives a character something outside the normal loot/purchase cycle — no coin changes hands. <code>quantity</code> gives several at once (five Healing Potions in one command). A <code>rune</code> given together with <code>weapon</code>/<code>armor</code> applies directly to it for free; given alone it's granted as a loose rune (on a runestone), which the player attaches during downtime with <code>/tgchar weapon edit</code>/<code>armor edit</code> (Transferring Runes: a day and a Crafting check). <code>money</code>: coin added to the purse (<code>25gp</code>, <code>2gp 5sp</code>; credits in a Starfinder campaign, e.g. <code>500</code>); positive only -- take coin back with <code>/tgchar money spend</code>. <code>shown</code>: who sees the <i>Gave ...</i> line -- <b>Everyone here</b> (the default) or <b>Only me</b> (a secret gift: only you see it). A mythic item is refused while the campaign's Mythic rule is off. A bestiary monster carries the bombs its stat block lists and uses them up; give it more here (<code>item</code> with <code>quantity</code>) when it runs out.</div></div>
+            <div class="desc">Gives a character something outside the normal loot/purchase cycle — no coin changes hands. <code>quantity</code> gives several at once (five Healing Potions in one command). A <code>rune</code> given together with <code>weapon</code>/<code>armor</code> applies directly to it for free; given alone it's granted as a loose rune (on a runestone), which the player attaches during downtime with <code>/tgchar weapon edit</code>/<code>armor edit</code> (Transferring Runes: a day and a Crafting check). <code>money</code>: coin added to the purse (<code>25gp</code>, <code>2gp 5sp</code>; credits in a sci-fi campaign, e.g. <code>500</code>); positive only -- take coin back with <code>/tgchar money spend</code>. <code>shown</code>: who sees the <i>Gave ...</i> line -- <b>Everyone here</b> (the default) or <b>Only me</b> (a secret gift: only you see it). A mythic item is refused while the campaign's Mythic rule is off. A bestiary monster carries the bombs its stat block lists and uses them up; give it more here (<code>item</code> with <code>quantity</code>) when it runs out.</div></div>
           
         </div>
 <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tgm homebrew add <b>type</b> <b>name</b> <b>level</b> <b>price</b> <b>stats</b> <span class="opt">[category] [traits] [group] [hands] [range] [bulk] [rarity] [system] [description]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Makes a homebrew weapon, armor, shield or equipment for this campaign. <code>stats</code> by type: a weapon's damage die and type (<code>1d8 S</code>, <code>d6 fire</code>); armor's AC/Dex cap/check penalty/Speed penalty/Strength (<code>4/1/-2/-5/3</code>, <code>-</code> for none); a shield's AC/Hardness/HP (<code>2/5/20</code>, its Broken Threshold is half the HP); equipment's effects (<code>athletics +1, perception +2, resist fire 5</code>: item bonuses to Perception, a skill or Lore (<code>sailing lore +1</code>), saves (<code>will +1</code>, <code>saves +1</code>), AC (<code>ac +1</code>) or attack rolls (<code>attacks +1</code>, <code>strikes +1</code>), with a type word for another bonus type (<code>will +1 status</code>), and resistances; <code>-</code> for none; a kind of bonus is allowed only if a printed item worn or held the same way gives it -- no printed mask gives AC, so a homebrew mask can't), worn by default, in a slot with <code>group</code> (cloak, belt, gloves ...) or held with <code>hands</code>. Equipment with a bonus works like a printed worn item: it has the invested trait, and while a character has it invested the bonus counts on the sheet and in their rolls, and the resistance when they take damage (GM Core's table of item bonuses by level is the check; resistances are compared with the printed items, marked [derived]). The reply shows the item, its game system, and how it compares with the printed items: only a broken item or a printed item's name is refused, everything else is a warning (GM Core's tables are labeled as such; comparisons worked out from the printed items are marked [derived]). Then give it with <code>/tgm give</code>, put it on a shelf with <code>/tgshop stock_add</code> or in the loot pool with <code>/tgloot add</code>; it is never stocked or rolled on its own. Your own traits are shown but have no rules, and the description is never read as rules. Not in Society campaigns.</div></div>
+            <div class="desc">Makes a homebrew weapon, armor, shield or equipment for this campaign. <code>stats</code> by type: a weapon's damage die and type (<code>1d8 S</code>, <code>d6 fire</code>); armor's AC/Dex cap/check penalty/Speed penalty/Strength (<code>4/1/-2/-5/3</code>, <code>-</code> for none); a shield's AC/Hardness/HP (<code>2/5/20</code>, its Broken Threshold is half the HP); equipment's effects (<code>athletics +1, perception +2, resist fire 5</code>: item bonuses to Perception, a skill or Lore (<code>sailing lore +1</code>), saves (<code>will +1</code>, <code>saves +1</code>), AC (<code>ac +1</code>) or attack rolls (<code>attacks +1</code>, <code>strikes +1</code>), with a type word for another bonus type (<code>will +1 status</code>), and resistances; <code>-</code> for none; a kind of bonus is allowed only if a printed item worn or held the same way gives it -- no printed mask gives AC, so a homebrew mask can't), worn by default, in a slot with <code>group</code> (cloak, belt, gloves ...) or held with <code>hands</code>. Equipment with a bonus works like a printed worn item: it has the invested trait, and while a character has it invested the bonus counts on the sheet and in their rolls, and the resistance when they take damage (the rules' table of item bonuses by level is the check; resistances are compared with the printed items, marked [derived]). The reply shows the item, its game system, and how it compares with the printed items: only a broken item or a printed item's name is refused, everything else is a warning (the rules' tables are labeled as such; comparisons worked out from the printed items are marked [derived]). Then give it with <code>/tgm give</code>, put it on a shelf with <code>/tgshop stock_add</code> or in the loot pool with <code>/tgloot add</code>; it is never stocked or rolled on its own. Your own traits are shown but have no rules, and the description is never read as rules. Not in Society campaigns.</div></div>
           <div class="cmd-row"><div class="cmd">/tgm homebrew edit <b>name</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Opens a form with the item's name, level / price, stats, traits and description. Characters' copies follow the change: their Strikes, Armor Class and equipment bonuses are refreshed, and a rename follows to sheets, shop shelves and the loot pool.</div></div>
           <div class="cmd-row"><div class="cmd">/tgm homebrew remove <b>name</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Deletes a homebrew item. If characters hold it (NPCs too), you're first told who, with <b>Remove it everywhere</b> and <b>Cancel</b> buttons: confirming removes it from the campaign and from every one of those inventories (worn armor and readied shields taken off, its Strikes gone, Armor Class recomputed), and from shop shelves and the loot pool. A character imported from another campaign with a homebrew item of the same name as one of yours keeps it deactivated until you press its <b>Confirm</b> button (posted in your GM channel).</div></div>
           <div class="cmd-row"><div class="cmd">/tgm homebrew import <b>file</b> <span class="opt">[replace]</span></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Imports an <a href="../item-builder.html">Item builder</a> file (or one from <code>export</code>). Every item is checked first: one broken item, or one with a printed item's name, and nothing is saved. <code>replace:True</code> overwrites this campaign's items of the same name.</div></div>
+            <div class="desc">Imports an <a href="item-builder.html">Item builder</a> file (or one from <code>export</code>). Every item is checked first: one broken item, or one with a printed item's name, and nothing is saved. <code>replace:True</code> overwrites this campaign's items of the same name.</div></div>
           <div class="cmd-row"><div class="cmd">/tgm homebrew export <b>name</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Downloads one homebrew item, or <code>all</code>, as an Item builder file. Homebrew never moves between campaigns on its own: export it here and import it there (that campaign needs its own premium once subscriptions start). A character brought into a campaign without an item of the same name keeps it on the sheet, inactive, with a note to talk to the GM.</div></div>
           
@@ -1942,11 +1952,13 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           automatons, poppets, leshies, sprites, awakened animals and conrasu), or no ancestry but the <b>humanoid</b> trait, rolls a d4 when it
           is looted (<code>/tge end</code>, or <code>/tge remove</code> of a dead foe): on a <b>4</b> it carries one trinket. A creature whose
           ancestry has its own list draws from it half the time and from the general list otherwise. Mindless creatures and animals carry
-          nothing. The trinket joins the fight&rsquo;s loot as <b>🧸 Trinket &middot; &lt;what it is&gt;</b>, and anyone in the party can take it
-          like any loot. It is never treasure: no Price (it can&rsquo;t be sold), negligible Bulk, no light, no effect. Two filters in the same
+          nothing.</p>
+        <p>The trinket joins the fight&rsquo;s loot as <b>🧸 Trinket &middot; &lt;what it is&gt;</b>, and anyone in the party can take it
+          like any loot. It is never treasure: no Price (it can&rsquo;t be sold), negligible Bulk, no light, no effect.</p>
+        <p>Two filters in the same
           dropdown, both on by default: <b>Trinkets: silly entries</b> (crude or goofy ones) and <b>Trinkets: story hooks</b> (ones that hint at
           a story you may not want to follow up). Every list, with the same filters and a <b>Roll a trinket</b> button for tables that don&rsquo;t
-          use the rule, is on the <a href="../pocket-trinkets.html">Pocket trinkets</a> page.
+          use the rule, is on the <a href="pocket-trinkets.html">Pocket trinkets</a> page.
         </p>
 
         
@@ -1967,7 +1979,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
         <p>
           The card fits the roll: the roller&rsquo;s level picks its tier (minor up to level 7, moderate 8-14, major 15 and up), the attack&rsquo;s
-          damage type and whether it was melee, ranged or a spell pick the pool, and a Starfinder game draws its own sci-fi cards (some only
+          damage type and whether it was melee, ranged or a spell pick the pool, and a sci-fi game draws its own sci-fi cards (some only
           with a tech weapon). A card can change the damage &mdash; <em>critical damage</em> as rolled, <em>normal damage, not doubled</em> for a
           stronger effect, or <em>critical damage + 1 die</em> &mdash; and adds a short effect: a condition for a round or two, persistent damage,
           a lost reaction, off-guard to you, a save. Nothing lasts longer than a minute and no card kills. The bot applies it; anything it
@@ -1980,7 +1992,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           at random. The roll posts once, with the card under the damage line. Creatures always draw one card and never wait. A Hero Point
           reroll takes the first card back and the new roll draws its own; the GM&rsquo;s Undo takes the card&rsquo;s effect back with the rest of
           the action. Every card, with a draw-three button for tables that use cards by hand, is on the
-          <a href="../crit-cards.html">Critical cards</a> page.
+          <a href="crit-cards.html">Critical cards</a> page.
         </p>
         <div class="shots">
           <figure><a href="../critcard_critrolled.png" target="_blank" rel="noopener"><img src="../critcard_critrolled.png" alt="A critical hit post with a Pick a card button" loading="lazy"></a><figcaption>A critical hit with cards drawn: the 🃏 Pick a card button, chosen at random after 30 seconds.</figcaption></figure>
@@ -1994,7 +2006,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 <h4 id="salvage">Salvage creature parts</h4>
         <p>
           A campaign rule, <strong>off by default</strong> (<code>/tgm campaign_rules edit</code>), free, never in Society play, and a
-          <em>Table Goblin optional rule</em>: Paizo prints how creature parts are <em>used</em> (Monster Crafting, Craft Requirements
+          <em>Table Goblin optional rule</em>: The rules print how creature parts are <em>used</em> (Monster Crafting, Craft Requirements
           that name a hide or a tooth) but no check for <em>getting</em> them. With it on, <code>/tge end</code> posts a
           <b>🦴 Salvage</b> button after the loot (and <code>/tge remove</code> of a dead foe carries one). The <b>players</b> choose:
           pick the creature, then a skill you are <b>trained</b> in &mdash; each option shows its DC and the parts it yields &mdash; and
@@ -2010,19 +2022,21 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <tr><td><b>Survival</b></td><td>Its hide (pelt, scales, feathers or carapace by kind), bones, meat, tentacles.</td></tr>
           <tr><td><b>Nature</b></td><td>For a creature known with Nature (animals, beasts, fey, plants, fungi, elementals): its parts generally &mdash; covering and Strike parts, heartwood, spores, fey dust, an essence.</td></tr>
           <tr><td><b>Arcana / Occultism / Religion</b></td><td>Its own identification skill: a construct&rsquo;s core, an essence, ectoplasmic residue (ghosts and spirits), an ooze&rsquo;s residue, grave dust.</td></tr>
-          <tr><td><b>Computers</b> (Starfinder)</td><td>A robot&rsquo;s or tech creature&rsquo;s data core and circuitry (<i>Data Core of the Security Robot</i>); a digital creature&rsquo;s code fragment; a cyborg&rsquo;s circuitry. In a Starfinder campaign Crafting also takes a tech machine&rsquo;s armor plating, servo and power cell, a weapon module from one with a gun or beam, and a cyborg&rsquo;s cybernetic implant; Survival a vacuum membrane from a living creature that survives the void.</td></tr>
-          <tr><td><b>A fitting Lore</b></td><td>Stands in for any of them: Hunting, Tanning, Butchering, Skinning, Trapping or Salvage Lore (Herbalism for plants, Engineering for constructs; in Starfinder, Engineering, Robotics or Cybernetics Lore for robots and tech creatures) one step easier; a Lore about the creature itself two.</td></tr>
+          <tr><td><b>Computers</b> (sci-fi)</td><td>A robot&rsquo;s or tech creature&rsquo;s data core and circuitry (<i>Data Core of the Security Robot</i>); a digital creature&rsquo;s code fragment; a cyborg&rsquo;s circuitry. In a sci-fi campaign Crafting also takes a tech machine&rsquo;s armor plating, servo and power cell, a weapon module from one with a gun or beam, and a cyborg&rsquo;s cybernetic implant; Survival a vacuum membrane from a living creature that survives the void.</td></tr>
+          <tr><td><b>A fitting Lore</b></td><td>Stands in for any of them: Hunting, Tanning, Butchering, Skinning, Trapping or Salvage Lore (Herbalism for plants, Engineering for constructs; in a sci-fi game, Engineering, Robotics or Cybernetics Lore for robots and tech creatures) one step easier; a Lore about the creature itself two.</td></tr>
             </tbody>
           </table>
         </div>
         <p>
-          The DC is the creature&rsquo;s level (GM Core&rsquo;s DC by level), +2 uncommon, +5 rare, +10 unique. A <b>critical success</b>
+          The DC is the creature&rsquo;s level (the rules' DC by level), +2 uncommon, +5 rare, +10 unique. A <b>critical success</b>
           gives two different parts of your choice, a <b>success</b> one, a <b>failure</b> nothing, a <b>critical failure</b> ruins the
           remains. Parts are named after the creature (<i>Manticore Fang</i>) and go into the fight&rsquo;s loot pool already claimed by
           the salvager &mdash; on their sheet at once, tagged <code>monster part</code> with &ldquo;Taken from a Manticore (level 6
-          creature)&rdquo;, the creature&rsquo;s level, no Price, Light Bulk, unsellable. The GM dashboard&rsquo;s <b>💎 Loot &amp;
-          Treasure</b> gains <b>🦴 Monster part</b> for a part by hand and <b>✏️ Rename part</b> to give one a name of its own. The <a href="../monster-parts.html">Monster Parts</a> page shows any
-          creature&rsquo;s skills, DCs and parts, for a table that runs it without Discord, with a Pathfinder / Starfinder switch. A Starfinder campaign salvages Starfinder creatures with Starfinder&rsquo;s parts; a campaign that plays both reads each creature in its own game. In crafting, <code>/tgcraft start</code>&rsquo;s post offers <b>Made from</b>: a part you hold is set aside with the materials and the finished item says &ldquo;Made from a Manticore Tail Spike&rdquo;; an item whose printed Craft Requirements name a creature part (Hodag Leather needs a hodag&rsquo;s hide; &ldquo;an adult or older dragon&rdquo; takes an Adult or Ancient dragon&rsquo;s part, not a Young one&rsquo;s) waits for a part, or for the GM&rsquo;s <b>Wave it through</b>.
+          creature)&rdquo;, the creature&rsquo;s level, no Price, Light Bulk, unsellable.</p>
+        <p>The GM dashboard&rsquo;s <b>💎 Loot &amp;
+          Treasure</b> gains <b>🦴 Monster part</b> for a part by hand and <b>✏️ Rename part</b> to give one a name of its own. The <a href="monster-parts.html">Monster Parts</a> page shows any
+          creature&rsquo;s skills, DCs and parts, for a table that runs it without Discord, with a fantasy / sci-fi switch. A sci-fi campaign salvages sci-fi creatures with the sci-fi game's parts; a campaign that plays both reads each creature in its own game.</p>
+        <p>In crafting, <code>/tgcraft start</code>&rsquo;s post offers <b>Made from</b>: a part you hold is set aside with the materials and the finished item says &ldquo;Made from a Manticore Tail Spike&rdquo;; an item whose printed Craft Requirements name a creature part (Hodag Leather needs a hodag&rsquo;s hide; &ldquo;an adult or older dragon&rdquo; takes an Adult or Ancient dragon&rsquo;s part, not a Young one&rsquo;s) waits for a part, or for the GM&rsquo;s <b>Wave it through</b>.
         </p>
 
         
@@ -2030,7 +2044,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
 
         <div class="cmds">
           <div class="cmd-row"><div class="cmd">/tg license</div><span class="badge b-player">player</span>
-            <div class="desc">The ORC License notice, the credit to Paizo Inc. for the Licensed Material the rules come from, the Open Game License note and a link to the <a href="../legal.html">Legal</a> page, which holds every license notice in full.</div></div>
+            <div class="desc">The ORC License notice, the credit to Paizo Inc. for the Licensed Material the rules come from, the Open Game License note and a link to the <a href="legal.html">Legal</a> page, which holds every license notice in full.</div></div>
           <div class="cmd-row"><div class="cmd">/tg wiki</div><span class="badge b-player">player</span>
             <div class="desc">A button to open this handbook.</div></div>
           <div class="cmd-row"><div class="cmd">/tg support</div><span class="badge b-player">player</span>
@@ -2054,9 +2068,9 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <li><strong>Above level 20:</strong> The creatures, items and hazards above level 20 get their effects built next, one level at a time.</li>
           <li><strong>Overland travel:</strong> Hexploration, with a hex-by-hex day counter and the Reconnoiter, Map the Area and Fortify Camp activities.</li>
           <li><strong>Organizations:</strong> Groups your characters can join, lead and rise in.</li>
-          <li><strong>Starfinder scenes:</strong> Hacking and cinematic starship encounters, with their pages on the GM screen.</li>
+          <li><strong>Sci-fi scenes:</strong> Hacking and cinematic starship encounters, with their pages on the GM screen.</li>
           <li><strong>Variant rules:</strong> Proficiency Without Level and Stamina as campaign rules, both off unless the GM turns them on.</li>
-          <li><strong>Homebrew that does more:</strong> Homebrew items that cast a spell, Starfinder grades on homebrew weapons and armor, and homebrew consumables.</li>
+          <li><strong>Homebrew that does more:</strong> Homebrew items that cast a spell, sci-fi grades on homebrew weapons and armor, and homebrew consumables.</li>
           <li><strong>Vehicles and downtime:</strong> Board, Stop, Take Control and Disengage as vehicle actions, Retrain and Craft straight from the downtime menu, and downtime events.</li>
           <li><strong>Character portraits:</strong> A portrait for roleplay posts, separate from the map token.</li>
           <li><strong>Shop hours:</strong> Optional opening hours and shifts for a town's shops; a shop with no hours set stays always open.</li>
@@ -2084,24 +2098,24 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
     <div class="foot-grid">
       <div class="foot-brand">
         <img src="../banner-transparent.png" width="1024" height="576" alt="Table Goblin" loading="lazy">
-        <p>A Discord bot for Pathfinder and Starfinder, with site tools to prepare your campaign.</p>
+        <p>Your tabletop RPG table in Discord, for fantasy and sci-fi tabletop RPGs, with site tools to prepare your campaign.</p>
       </div>
-      <div><h3>Handbook</h3><ul>
-        <li><a href="../wiki.html">Handbook</a></li><li><a href="../wiki.html#start">Getting started</a></li>
-        <li><a href="commands.html">Commands</a></li><li><a href="../class-commands.html">Class Commands</a></li></ul></div>
-      <div><h3>What's new</h3><ul>
-        <li><a href="../changelog.html">Bot change log</a></li><li><a href="../changelog-foundry.html">VTT module change log</a></li>
+      <div><h2>Handbook</h2><ul>
+        <li><a href="wiki.html">Handbook</a></li><li><a href="wiki.html#start">Getting started</a></li>
+        <li><a href="commands.html">Commands</a></li><li><a href="class-commands.html">Class Commands</a></li></ul></div>
+      <div><h2>What's new</h2><ul>
+        <li><a href="changelog.html">Bot change log</a></li><li><a href="changelog-foundry.html">VTT module change log</a></li>
         <li><a href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener">Table Goblin Tools for Foundry</a></li>
-        <li><a href="../creature-tokens.html#vtt-module">Creature Tokens for Foundry</a></li></ul></div>
-      <div><h3>Community</h3><ul>
+        <li><a href="creature-tokens.html#vtt-module">Creature Tokens for Foundry</a></li></ul></div>
+      <div><h2>Community</h2><ul>
         <li><a href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener">Add Table Goblin to Discord</a></li>
         <li><a href="https://discord.gg/ppUXmVJdTV" target="_blank" rel="noopener">Community server</a></li>
         <li><a href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">r/TableGoblin</a></li></ul></div>
     </div>
     <div class="legal">
-      A reference, not a rules substitute: when in doubt, check Archives of Nethys (<a href="https://2e.aonprd.com/" target="_blank" rel="noopener">PF2</a> | <a href="https://2e.aonsrd.com/" target="_blank" rel="noopener">SF2</a>).
+      A reference, not a rules substitute: when in doubt, check the rulebooks.
       <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
-      <a href="../legal.html">Legal</a> &middot; <a href="../terms.html">Terms of Service</a> &middot; <a href="../privacy.html">Privacy Policy</a>
+      <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
       <p class="credit">Site layout design suggested by Quilox Ward.</p>
     </div>
   </div>
