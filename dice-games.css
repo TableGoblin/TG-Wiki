@@ -1,0 +1,124 @@
+/* The dice games page. Every color is one of the site's own (style.css), so light, dark and "follow the system" all work.
+   Written for a phone first: one column, 44px buttons, nothing wider than the screen. */
+.dg { padding-top: 26px; padding-bottom: 64px; }
+.dg section { margin: 0 0 44px; scroll-margin-top: 88px; }
+.dg h2 { font: 800 clamp(25px, 5vw, 34px)/1.12 var(--display); margin: 0 0 8px; }
+.dg p { margin: 0 0 12px; max-width: 72ch; }
+.dg .dg-sub { color: var(--ink-3); font-size: 15px; margin: 2px 0 0; }
+.dg-btn { min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  font: 700 16px/1.25 var(--body); cursor: pointer; }
+.dg-btn:hover:not(:disabled) { border-color: var(--ink); }
+.dg-btn:disabled { opacity: .5; cursor: default; }
+.dg-btn.go { background: var(--goblin-fill); border-color: var(--goblin-fill); color: var(--on-goblin); }
+.dg-btn.small { padding: 8px 14px; font-size: 15px; }
+.dg-btn.link { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; font-weight: 400; }
+
+/* ---- who are you playing */
+.dg-find { display: block; font-weight: 700; margin: 14px 0 6px; }
+.dg-find + input { width: 100%; max-width: 460px; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--field-line); background: var(--card);
+  color: var(--ink); font: 400 17px/1.3 var(--body); }
+.dg-found { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: 18px; }
+.dg-none { grid-column: 1 / -1; color: var(--ink-2); }
+.dg-people { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 16px 16px 6px; min-width: 0; }
+.dg-people h3 { font-size: 21px; }
+.dg-people ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.dg-people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); margin: 0; }
+.dg-people li p { grid-column: 1; margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.dg-people li .dg-btn { grid-column: 2; grid-row: 1 / span 2; }
+.dg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.dg-row a { font-weight: 700; color: var(--ink); }
+.dg-tag { font: 700 13px/1 var(--body); padding: 4px 8px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
+.dg-tag.own { background: var(--goblin-wash); color: var(--goblin); }
+.dg-tag.guess { background: none; border: 1px dashed var(--brass); color: var(--brass); }
+
+/* ---- the table you play at */
+.dg-table { background: var(--hood); color: var(--on-hood); border-radius: var(--radius-l); padding: 20px 16px 22px; --focus: var(--focus-on-hood); }
+.dg-table h2, .dg-table h3 { color: var(--on-hood); }
+.dg-table h3 { font: 800 clamp(25px, 6vw, 34px)/1.1 var(--display); outline: none; }
+.dg-table .dg-sub, .dg-table .dg-none { color: var(--on-hood-2); }
+.dg-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; align-items: flex-start; }
+.dg-head > div { min-width: 0; }
+.dg-purse { display: flex; gap: 20px; margin: 0; }
+.dg-purse dt { font-size: 14px; color: var(--on-hood-2); }
+.dg-purse dd { margin: 0; font: 800 23px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.dg-purse div:first-child dd { color: var(--brass-fill); }
+.dg-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
+.dg-table .dg-btn { background: var(--hood-2); border-color: rgba(255, 255, 255, .22); color: var(--on-hood); }
+.dg-table .dg-btn:hover:not(:disabled) { border-color: var(--on-hood); }
+.dg-table .dg-btn[aria-pressed="true"] { background: var(--on-hood); color: var(--hood); border-color: var(--on-hood); }
+.dg-table .dg-btn.go { background: var(--brass-fill); border-color: var(--brass-fill); color: #1A1F19; }
+.dg-table .dg-btn.best { border-color: var(--brass-fill); box-shadow: 0 0 0 2px var(--brass-fill); }
+.dg-table .dg-btn.link { background: none; border-color: transparent; color: var(--on-hood-2); }
+.dg-board { margin: 18px 0 14px; padding: 16px; border-radius: var(--radius-m); background: rgba(0, 0, 0, .2); min-height: 120px; overflow-wrap: anywhere; }
+.dg-board p { margin: 10px 0 0; max-width: none; }
+.dg-board > :first-child { margin-top: 0; }
+.dg-rules { margin: 0; padding-left: 20px; }
+.dg-rules li { margin: 0 0 8px; }
+.dg-ask { font: 700 18px/1.35 var(--body); }
+.dg-hint { color: var(--brass-fill); }
+.dg-foot { margin: 10px 0 0 !important; }
+.dg-dice { display: flex; flex-wrap: wrap; gap: 8px; }
+.dg-die { display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 12px; background: #F8F6EC; color: #1A1F19;
+  font: 800 25px/1 var(--display); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16); }
+.dg-die.covered { background: rgba(255, 255, 255, .14); color: var(--on-hood); }
+.dg-die.plank { flex: 1 1 0; min-width: 0; max-width: 84px; border-radius: 6px; background: #D9B98A; }
+.dg-log { list-style: none; margin: 0; padding: 0; }
+.dg-log li { padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); color: var(--on-hood-2); }
+.dg-log li.me { color: var(--on-hood); }
+.dg-moon { display: grid; grid-template-columns: repeat(7, 26px); gap: 7px; margin: 0 0 14px; }
+.dg-moon i { width: 26px; height: 26px; border-radius: 50%; background: #F4ECCB; }
+.dg-moon i.gone { background: none; border: 2px dashed rgba(255, 255, 255, .3); }
+.dg-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; }
+.dg-choices.many { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+.dg-choices.many .dg-btn { padding: 10px 4px; }
+.dg-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dg-pick label { font-weight: 700; }
+.dg-pick select { min-height: 46px; min-width: 92px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .3); background: var(--hood-2); color: var(--on-hood);
+  font: 700 18px/1 var(--body); }
+.dg-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0 0 4px; }
+.dg-result strong { font: 800 27px/1.15 var(--display); }
+.dg-result.win strong { color: var(--brass-fill); }
+.dg-result span { color: var(--on-hood-2); }
+.dg-deal { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 14px; }
+.dg-deal .dg-seg { margin: 0; }
+.dg-money { font-size: 15px; color: var(--ink-3); margin-top: 10px !important; }
+
+/* ---- the 17 games */
+.dg-game { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-m); margin: 0 0 10px; scroll-margin-top: 88px; }
+.dg-game summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 14px 16px; cursor: pointer; list-style: none; }
+.dg-game summary::-webkit-details-marker { display: none; }
+.dg-game summary::after { content: "+"; grid-column: 2; grid-row: 1; font: 700 24px/1 var(--display); color: var(--ink-3); }
+.dg-game[open] summary::after { content: "\2212"; }
+.dg-name { grid-column: 1; font: 800 21px/1.2 var(--display); }
+.dg-own { grid-column: 1 / -1; color: var(--ink-3); font-size: 15px; overflow-wrap: anywhere; }
+.dg-facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.dg-body { padding: 2px 16px 18px; border-top: 1px solid var(--line); }
+.dg-body h4 { font: 700 17px/1.3 var(--body); margin: 18px 0 6px; }
+.dg-body ol { margin: 0 0 12px; padding-left: 22px; }
+.dg-body li { margin: 0 0 6px; max-width: 72ch; }
+.dg-who { margin-top: 12px !important; }
+@media (min-width: 900px) { .dg-list { columns: 2; column-gap: 14px; } .dg-game { break-inside: avoid; } }
+
+/* ---- every people */
+.dg-every { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.dg-every th, .dg-every td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.dg-every thead th { color: var(--ink-3); font-size: 14px; }
+.dg-every tbody th { font-weight: 700; }
+.dg-every tbody th span { display: block; font-weight: 400; color: var(--ink-3); }
+.dg-every a { color: var(--ink-2); }
+.dg-every a.own { color: var(--goblin); font-weight: 700; }
+.dg-every sup { color: var(--brass); font-weight: 700; margin-left: 1px; }
+.dg-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 6px; }
+.dg-filter .dg-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 560px) {
+  .dg-every, .dg-every tbody { display: block; }
+  .dg-every thead { display: none; }
+  .dg-every tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .dg-every th, .dg-every td { border: 0; padding: 0; }
+  .dg-every td:last-child { grid-column: 1 / -1; }
+}
+.dg-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 28px; }
+.dg-how h3 { font-size: 19px; margin-bottom: 4px; }
+.dg-review { border: 1px dashed var(--brass); border-radius: var(--radius-m); padding: 14px 16px; margin: 0 0 30px; }
+.dg-review p:last-child { margin: 0; }
+@media (min-width: 760px) { .dg-table { padding: 28px 30px 30px; } }
