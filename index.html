@@ -152,6 +152,39 @@
 
       <section id="recent" style="padding-top:34px">
         <h2 class="new-head">Recently added</h2>
+        <h3 class="new-date"><span class="new-ver">v0.7472</span> Jan 1, 2027 · 6:53 PM ET <span class="new-count">· 22 changes since v0.7433</span></h3>
+        <ul class="new-list">
+          <li><strong>🪪 Table Goblin ids.</strong>
+            <p>Every creature, item, feat, spell and other rules record now has its own Table Goblin id, like <code>tg-n-271903</code> for a creature. Ids never change, even when a record gets a new name, so a file you saved last month still finds the same creature or item next year.</p>
+            <p>You'll see them in the files the bot and the site hand you: a character from <code>/tgchar export</code>, an encounter from the Encounter builder, and your homebrew items. Your own homebrew items and custom creatures get an 8-digit id of their own. The Encounter builder brings a list saved in your browser up to date the next time you open it, and files you made before today still import the same way they always did (an older encounter file still works with <code>/tge start encounter_file:</code>).</p>
+          </li>
+          <li><strong>🗣️ Our own languages.</strong>
+            <p>Every translator language now goes by Table Goblin's own name, with a Fantasy or Sci-fi tag and a short line about the people who speak it. Chat cards say "Spoken in" our name. GMs give a language the names their game uses: the campaign rules' 🗣️ Languages list shows our languages, and an alias you add there (goblin, tengu) works in a language tag, so <code>Ready your axes! | goblin</code> posts in the language you gave that alias. An alias belongs to one language.</p>
+            <p>Table Goblin Tools for Foundry has the same list on its new Languages tab, with an alias box for each language. Your game's languages that aren't linked yet each get a Link to... menu: pick one of ours and it's linked in one click.</p>
+          </li>
+          <li><strong>🧩 VTT modules: update both.</strong>
+            <p>Table Goblin Tools for Foundry 0.10.0 and Creature Tokens for Foundry 1.3.0 read the site's new data files. The old data files are gone, so older module versions can't refresh their data: update both from your VTT's setup screen.</p>
+            <p>Towns &amp; Shops, the Treasure Planner and Monster parts now find the right compendium entries through Table Goblin's lookup service in every world, linked or not. The lookups send only record ids, with no key and nothing about your world; the campaign link is needed only for campaign features like language tags. Creature Tokens matches a creature to its art by the compendium entry it came from, so a creature you renamed in your world keeps its token.</p>
+          </li>
+          <li><strong>🖼️ Token pictures.</strong>
+            <p>The token pictures on the site are now saved under their ids instead of a creature's name. The catalog shows and searches each token's name as before, and Download still saves it under its name. Sheet pictures that pointed at an old token address were moved to the new one for you, and Creature Tokens moves the pictures in your VTT world the first time a GM loads it.</p>
+          </li>
+          <li><strong>📛 Our own names.</strong>
+            <p>More creatures, items, feats and abilities that carried published setting names now have Table Goblin's own names, and a few descriptions use our words for those places and groups. Automation is unchanged: the same creature or feat does the same thing under its new name, and old character files and Pathbuilder imports still find it. A record shown under our own name no longer links to an outside rules search that could only look for a name it no longer has.</p>
+          </li>
+          <li><strong>⛪ Deities.</strong>
+            <p>The deity lookup is gone: you enter your character's deity yourself. In the builder's deity step or <code>/tgchar deity</code>, type the deity's name, then pick its sanctification, favored weapon and divine skill from searchable menus and add its granted spells by rank. Clerics also pick their divine font.</p>
+            <p>A Cloistered Cleric picks one domain there. Every other domain comes from a feat: each Domain Initiate (and its kin) asks for its own domain on the Choices panel, and Advanced Domain asks which of your domains it advances. Characters made before keep what they had.</p>
+          </li>
+          <li><strong>🛠️ For GMs.</strong>
+            <p><code>/tgm break dailyprep</code> runs the day's preparations without the night's rest: Focus Points, spell slots and prepared spells, innate spells, once-per-day uses and the day's picks, with the same panels as after an overnight rest. Leave out <code>alias</code> for every PC, or name one character. Hit Points, fatigued, doomed and drained stay as they are, and no break opens. The GM dashboard's ☕ Break form has the same Daily prep choice.</p>
+            <p><code>/tgnpc edit newalias:</code> renames a creature's alias, the way <code>/tgchar update newalias:</code> does for a character. The new alias must be unused in the campaign, and a fight the creature is in carries on under the new alias.</p>
+            <p>The GM dashboard's 🎲 Roll initiative now asks who rolls: All, as before (players are still prompted to roll their own), or pick one creature that hasn't rolled yet.</p>
+          </li>
+          <li><strong>🎨 A new look, in preview.</strong>
+            <p>A redesigned Table Goblin site is up for a look at <a href="https://tablegoblin.com/preview/home.html">tablegoblin.com/preview/home.html</a>: the home page, handbook, commands, guides, Change Logs and tools in the new style. It's a preview: the pages you use every day haven't changed.</p>
+          </li>
+        </ul>
         <h3 class="new-date"><span class="new-ver">v0.7433</span> Dec 28, 2026 · 11:40 AM ET <span class="new-count">· 2 changes since v0.7431</span></h3>
         <ul class="new-list">
           <li><strong>🔫 Bullets from Pathbuilder.</strong>
