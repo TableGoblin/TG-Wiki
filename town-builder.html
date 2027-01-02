@@ -24,7 +24,9 @@
   @media (max-width: 640px) { .grid2, .grid4 { grid-template-columns: 1fr; } .grid2.tight { grid-template-columns: 1fr 1fr; } }
   .tiny-label { display: block; font-size: 13px; color: var(--text-2); }
   .rollrow { display: flex; gap: 6px; margin-top: 3px; }
-  .rollrow input { flex: 1; min-width: 0; }
+  .rollrow input, .rollrow textarea { flex: 1; min-width: 0; }
+  label > textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; }
+  .panel textarea { font: inherit; line-height: 1.45; }
   .die { border: 1px solid var(--line-strong); background: var(--ground); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 15px; line-height: 1.2; }
   .die:hover { border-color: var(--accent); }
   .card-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
@@ -440,7 +442,7 @@
     var h = ['<div class="panel"><div class="grid2">' +
       field("Town name", state.name, 'data-t="name"', 'data-roll="name"', "town name") +
       field("Region", state.region, 'data-t="region"', 'data-roll="region"', "region") + "</div>" +
-      '<label>Description<span class="rollrow"><textarea data-t="notes" maxlength="1000" rows="2">' + esc(state.notes || "") + "</textarea>" + dice('data-roll="townNotes"', "description") + "</span></label>" +
+      '<label>Description<span class="rollrow"><textarea data-t="notes" maxlength="1000" rows="3">' + esc(state.notes || "") + "</textarea>" + dice('data-roll="townNotes"', "description") + "</span></label>" +
       (carried ? '<p class="hint">' + carried + " thing" + (carried === 1 ? "" : "s") +
         " from Discord are kept but can't be changed here (more vendors, attitudes, relationships, changed prices).</p>" : "") +
       '<p class="hint">Level ' + state.level + " " + cap1(size()) + " &middot; " + state.shops.length + " shop" + (state.shops.length === 1 ? "" : "s") + ".</p></div>"];
