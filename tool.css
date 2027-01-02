@@ -1,9 +1,9 @@
-/* Table Goblin tool and reference page previews (owner 2027-01-01). Loaded after preview.css (and tools-skin.css, the live tool styles
-   with the preview's fonts) by the pages tools/preview_tool_pages.py writes.
+/* Table Goblin tool and reference pages (owner 2027-01-01; live 2027-01-02). Loaded after style.css (and tools-skin.css, the tool
+   styles) by the tool pages and Class Commands.
 
-   1. The live token names (site.css) mapped onto the preview palette, so each tool's own styles and scripts keep working unchanged
-      and follow light, dark and "follow the system" like the rest of the preview.
-   2. The handful of base rules the live tools took from site.css (paragraph spacing, tables, code, notes), scoped to the tool area.
+   1. The old token names (docs/old/site.css) mapped onto the site palette, so each tool's own styles and scripts keep working unchanged
+      and follow light, dark and "follow the system" like the rest of the site.
+   2. The handful of base rules the tools took from the old site.css (paragraph spacing, tables, code, notes), scoped to the tool area.
    3. The page around a tool: a workbench title band drawn on a faint battle-map grid, the steps as a numbered track, then the tool. */
 
 /* ---------- 1. live token names -> preview palette ---------- */
@@ -149,3 +149,10 @@ main.tool-page .wrap { max-width: var(--wrap); padding: 0 24px; }
 /* ---------- Creature token catalog: Show more under the grid (preview/creature-tokens-paging.js) ---------- */
 .tok-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin: 20px 0 8px; }
 .tok-more .hint { margin: 0; }
+
+/* Wider reading columns on wide screens (owner 2027-01-02: "should be allowed to get a little wider which will reduce line counts").
+   Phones and tablets keep the measures above. */
+@media (min-width: 1101px) {
+  .tp-intro > p, .tp-intro .lede { max-width: 90ch; }
+  .tp-intro .hint { max-width: 96ch; }
+}

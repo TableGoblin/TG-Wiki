@@ -1,4 +1,4 @@
-/* Table Goblin handbook (preview, D6850). Loaded after preview.css and commands.css, only by wiki.html.
+/* Table Goblin handbook (D6850). Loaded after style.css and commands.css by wiki.html (and the guides and legal pages).
    commands.css gives the bands, the collapsible topics, the quick navigation / sticky sidebar / Jump to button and the worked-example
    call-outs; this file styles the handbook's own blocks (command rows, notes, tables, screenshots, swatches) in the preview's theme. */
 
@@ -139,3 +139,17 @@ pre .k { color: var(--acc); font-weight: 600; }
   .root-body { font-size: 16px; }
   .root-body { padding: 14px 14px 16px; }
 }
+
+/* Wider reading columns on wide screens (owner 2027-01-02: "should be allowed to get a little wider which will reduce line counts").
+   Phones and tablets keep the measures above. */
+@media (min-width: 1101px) {
+  .root-body > p, .root-body > ul, .root-body > ol, .root-body .worked > ul:not(.ex-list):not(.rules) { max-width: 92ch; }
+  .note, .warn, .hint { max-width: 96ch; }
+}
+
+/* A command whose buttons are listed one to a line (owner 2027-01-02: the GM dashboard's buttons on Campaign rules) */
+.cmd-row .desc > p { margin: 0 0 10px; }
+.cmd-row .desc > p:last-child { margin-bottom: 0; }
+.cmd-row .desc .btn-group { margin: 16px 0 6px; font-weight: 700; color: var(--ink); }
+.cmd-row .desc .btn-list { margin: 0 0 12px; padding-left: 22px; }
+.cmd-row .desc .btn-list li { margin: 0 0 6px; }

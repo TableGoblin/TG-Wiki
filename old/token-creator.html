@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Goblin — Token Creator</title>
+<link rel="icon" href="table-goblin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="old/site.css">
+<link rel="stylesheet" href="old/tools.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+<style>
+  .tc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+  .tc-layout > * { min-width: 0; }
+  @media (min-width: 901px) { .tc-left { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: thin; } }
+  .tc-stage { position: relative; width: 100%; max-width: min(560px, 62vh); margin: 0 auto; aspect-ratio: 1 / 1; border: 1px solid var(--line); border-radius: 10px;
+    background-color: var(--surface-2); background-image: conic-gradient(var(--ground) 0 25%, transparent 0 50%, var(--ground) 0 75%, transparent 0);
+    background-size: 24px 24px; overflow: hidden; }
+  .tc-stage > canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .tc-stage > canvas.brush, .tc-stage > canvas.pick { cursor: crosshair; }
+  .tc-stage > canvas.panning { cursor: move; }
+  .tc-stage > canvas.objtool { cursor: default; }
+  .tc-stage > canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .tc-stage.dragover { outline: 2px dashed var(--accent); outline-offset: -6px; }
+  .tc-chip { position: absolute; left: 8px; top: 8px; font: 500 11.5px "IBM Plex Mono", monospace; background: var(--surface); border: 1px solid var(--line-strong);
+    border-radius: 999px; padding: 3px 10px; color: var(--text-2); cursor: pointer; }
+  .tc-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .tc-inset { position: absolute; right: 8px; bottom: 8px; width: 24%; aspect-ratio: 1 / 1; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px;
+    background: var(--surface); opacity: .94; cursor: pointer; }
+  .tc-inset canvas { display: block; width: 100%; height: 100%; }
+  .tc-inset:focus-visible, .tc-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tc-tools { justify-content: center; }
+  .tc-modes { margin-bottom: 4px; }
+  .tc-modes .pill { border-radius: 6px; }
+  .tc-modes .pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .tc-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .tc-row > span:first-child { flex: none; width: 78px; font-size: 13px; color: var(--text-2); }
+  .tc-row output { flex: none; min-width: 3.2em; text-align: right; font: 500 12px "IBM Plex Mono", monospace; color: var(--text-3); }
+  .tc-row.tc-view { gap: 6px; }
+  .tc-row.tc-view > span:first-child { width: auto; margin-right: 4px; }
+  .tc-row .tbtn.tc-sq { flex: none; width: 34px; padding: 5px 0; text-align: center; }
+  .tc-row .tbtn { flex: none; }
+  .tc-row .pills { margin: 0; }
+  .panel input[type=range] { flex: 1; width: 100%; min-width: 50px; accent-color: var(--accent); margin: 0; }
+  .panel input[type=color] { width: 46px; height: 32px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--ground); cursor: pointer; flex: none; }
+  .panel input[type=text], .panel input[type=number], .panel select { padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--ground); color: var(--text); font: inherit; font-size: 14px; min-width: 0; }
+  .panel input[type=text] { width: 100%; }
+  .tc-row select { flex: 1 1 auto; min-width: 0; }
+  #batchN { flex: none; width: 64px; }
+  .panel input:disabled, .panel input:disabled + * { cursor: default; }
+  .panel input[type=range]:disabled, .panel input[type=color]:disabled, .panel select:disabled { opacity: .45; }
+  .tc-left .btns { justify-content: center; margin-top: 6px; }
+  .tc-left .status { justify-content: center; text-align: center; min-height: 2.6em; }
+  .tc-rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; margin: 4px 0 10px; }
+  .tc-ring { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--line); background: var(--ground); border-radius: 8px;
+    padding: 5px 3px 4px; cursor: pointer; color: var(--text-2); font: inherit; font-size: 11.5px; line-height: 1.2; }
+  .tc-ring canvas { width: 46px; height: 46px; display: block; }
+  .tc-ring:hover { border-color: var(--accent); }
+  .tc-ring:disabled { cursor: default; opacity: .55; }
+  .tc-ring:disabled:hover { border-color: var(--line); }
+  .tc-ring[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-wash); color: var(--text); font-weight: 600; opacity: 1; }
+  .tc-ring .tc-anim { font-size: 10px; color: var(--accent); }
+  .tc-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0; }
+  .tc-colors label { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 13px; color: var(--text-2); }
+  .tc-pickc { display: inline-flex; align-items: center; gap: 4px; }
+  .tc-drop { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line-strong);
+    border-radius: 6px; background: var(--ground); color: var(--text-2); cursor: pointer; }
+  .tc-drop svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tc-drop:hover { border-color: var(--accent); color: var(--accent); }
+  .tc-drop[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .tc-drop:disabled { opacity: .45; cursor: default; }
+  .panel .tc-check { display: flex; align-items: center; gap: 7px; margin: 6px 0; font-size: 13.5px; color: var(--text); }
+  .tc-dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tc-dl .tbtn { text-align: center; padding-left: 4px; padding-right: 4px; }
+  .tc-sub { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 12px 0 4px; }
+  .tc-hidden { display: none !important; }
+  .tc-right label.tbtn { display: inline-flex; align-items: center; }
+  label.tbtn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  input.tc-file:focus-visible + .tbtn { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input.tc-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .panel h2 .tc-lock { margin-left: auto; margin-right: 34px; flex: none; border: 1px solid var(--line-strong); background: var(--ground); color: var(--text-2); border-radius: 6px;
+    font: inherit; font-size: 12px; font-weight: 500; padding: 2px 8px; cursor: pointer; line-height: 1.5; }
+  .panel h2 .tc-lock:hover { border-color: var(--accent); }
+  .panel h2 .tc-lock[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .panel h2:has(.tc-lock) { display: flex; align-items: center; gap: 8px; }
+  .tc-sides .pill i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.35); }
+  .tc-games { margin-bottom: 2px; }
+  .tc-keys, .tc-layers, .tc-more { margin-top: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); font-size: 13px; }
+  .tc-keys summary, .tc-layers summary, .tc-more summary { cursor: pointer; padding: 6px 10px; font-weight: 600; color: var(--text-2); }
+  .tc-keys dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 0; padding: 4px 10px 10px; }
+  .tc-keys dt { margin: 0; } .tc-keys dd { margin: 0; color: var(--text-2); }
+  .tc-keys kbd { font: 500 11.5px "IBM Plex Mono", monospace; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--surface); }
+  .tc-more > div { padding: 2px 10px 10px; }
+  .tc-layer { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-top: 1px solid var(--line); }
+  .tc-layer > span { flex: 1; min-width: 0; }
+  .tc-layer small { display: block; color: var(--text-3); font-size: 11.5px; }
+  .tc-ic { flex: none; min-width: 36px; height: 30px; padding: 0 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); border-radius: 6px; cursor: pointer; font: inherit; font-size: 14px; line-height: 1; }
+  .tc-ic[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .tc-ic.tc-off { opacity: .5; }
+  .tc-ic.tc-ghost { visibility: hidden; }
+  .tc-ic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tc-layer-split { padding: 4px 10px 8px; border-top: 1px solid var(--line); }
+  .tc-tex { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; margin: 4px 0 8px; }
+  .tc-tex .tc-ring canvas { border-radius: 6px; }
+  .tc-prog { height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 6px 0; }
+  .tc-prog > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .tc-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; }
+  .tc-grid2 label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--text-2); margin: 0; }
+  .tc-fontsel option { font-size: 15px; }
+  .tc-objlist { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .tc-neon .pill i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 6px currentColor; }
+  .tc-ringlist { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 6px; }
+  .tc-ringrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .tc-ringrow .tc-ringpick { flex: 1 1 auto; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; }
+  .tc-ringrow .tc-ringpick i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.35); }
+  .tc-ringrow .tc-ringpick[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-wash); font-weight: 600; }
+  .tc-ringrow .tc-ic { min-width: 32px; }
+  .tc-ic:disabled { opacity: .4; cursor: default; }
+  #eraseRingRow .pills { margin: 0; }
+  .tc-props { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin: 4px 0 10px; }
+  .tc-props .tc-ring canvas { width: 48px; height: 48px; }
+  .tc-tpl { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin: 6px 0; }
+  .tc-tpl .tc-ring { font-size: 12px; }
+  .tc-note { font-size: 12.5px; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 8px 0 0; }
+  @media (max-width: 900px) {
+    /* Phones: the mode and tool pills and the token stay in view while the sections below scroll. The layout becomes plain blocks so the
+       sticky block's container is the whole tool, not one grid cell. */
+    .tc-layout { display: block; }
+    .tc-left, .tc-left > .panel { display: contents; }
+    .tc-stick { position: sticky; top: 0; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 10px;
+      box-shadow: var(--shadow); max-height: 62vh; }
+    .tc-stick .pills { margin: 2px 0 6px; }
+    .tc-stick .pill { padding: 4px 9px; }
+    .tc-stick .tc-stage { max-width: min(100%, 38vh); }
+    .tc-ctl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px 12px; margin: 10px 0 14px; }
+  }
+  @media print { .rail, .topnav, .steps, .site-footer { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/ppUXmVJdTV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="old/index.html"><span>Home</span></a>
+      <a class="top" href="old/changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="old/changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="old/wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="old/wiki.html#start"><span>Getting Started</span></a>
+        <a href="old/wiki.html#gm"><span>GM Tools</span></a>
+        <a href="old/wiki.html#chars"><span>Characters</span></a>
+        <a href="old/wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="old/wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="old/wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="old/wiki.html#combat"><span>Encounters</span></a>
+        <a href="old/wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="old/wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="old/wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="old/wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="old/wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="old/guide-building-a-character.html"><span>Building a character</span></a>
+        <a href="old/guide-campaign-rules.html"><span>Campaign rules</span></a>
+        <a href="old/guide-chat-triggers.html"><span>Chat triggers</span></a>
+        <a href="old/guide-character-commands.html"><span>More character commands</span></a>
+        <a href="old/guide-plan-an-encounter.html"><span>Plan an encounter</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="old/class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="old/gm-screen.html"><span>GM Screen</span></a>
+        <a href="old/town-builder.html"><span>Town builder</span></a>
+        <a href="old/treasure.html"><span>Treasure planner</span></a>
+        <a href="old/builder.html"><span>Character builder</span></a>
+        <a href="old/npc-builder.html"><span>NPC builder</span></a>
+        <a href="old/item-builder.html"><span>Item builder</span></a>
+        <a href="old/encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="old/map-prep.html"><span>Map prep</span></a>
+        <a href="old/token-creator.html" aria-current="page"><span>Token creator</span></a>
+        <a href="old/creature-tokens.html"><span>Creature tokens</span></a>
+        <a href="old/crit-cards.html"><span>Critical cards</span></a>
+        <a href="old/pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="old/translator.html"><span>Translator</span></a>
+        <a href="old/monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+  <main class="tool-page">
+    <div class="wrap">
+      <header class="hero tool-hero">
+        <div class="eyebrow">Player and GM tool</div>
+        <h1>Token creator</h1>
+        <nav class="topnav" aria-label="Site"><a href="old/index.html">Home</a><a href="old/wiki.html">Wiki</a><a href="old/changelog.html">Change Log Bot</a><a href="old/changelog-foundry.html">Change Log Foundry</a><a href="old/class-commands.html">Class Commands</a><a href="old/gm-screen.html">GM Screen</a><a href="old/town-builder.html">Town builder</a><a href="old/treasure.html">Treasure planner</a><a href="old/builder.html">Character builder</a><a href="old/npc-builder.html">NPC builder</a><a href="old/item-builder.html">Item builder</a><a href="old/encounter-builder.html">Encounter builder</a><a href="old/map-prep.html">Map prep</a><a href="old/token-creator.html" aria-current="page">Token creator</a><a href="old/creature-tokens.html">Creature tokens</a><a href="old/crit-cards.html">Critical cards</a><a href="old/pocket-trinkets.html">Pocket trinkets</a><a href="old/translator.html">Translator</a><a href="old/monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Turn any picture into a map token with a ring around it: round, square, hex, octagon or triangle. Everything happens in your browser: your picture is never uploaded or stored anywhere, and the finished token is a PNG you download or copy. The only things that ever download are the optional extras you press for (fonts, the animated export's encoder and the AI remove model), and none of them sends your picture anywhere.</p>
+        <ol class="steps"><li><strong>Choose a picture</strong>, then drag it into place and set its <em>Picture size</em> until the face or figure sits nicely in the token. Zoom the <em>View</em> for close work; that never changes the token itself.</li><li><strong>Pick a ring and a shape</strong>: painted, metal, carved runes, wood, stone, sci-fi tech or glowing energy, with its thickness and color, or start from a template. A side preset colors it for Player, Ally, Enemy or Neutral, and the locks keep finished parts safe while you work.</li><li><strong>Deal with the background</strong>: remove it (by color, with <em>Smart select</em> strokes, or with the optional <em>AI remove</em>), or keep the picture whole and <em>Paint backdrop</em> over the parts you don't want. The backdrop can be a color, a gradient or a texture such as parchment, a stone floor or a starfield.</li><li><strong>Break the ring</strong> so a hat, a horn or a sword tip sits in front of it, and erase pieces of the ring itself if you like.</li><li><strong>Add lettering and marks</strong>: a name along the ring, a number badge, Elite or Weak, a status pip, or a banner, scroll, plaque, nameplate or neon sign you can drag, turn and resize.</li><li><strong>Download</strong> the size you need, a numbered batch as one ZIP, an animated loop, or a project file to finish later.</li></ol>
+      </header>
+
+      <div class="tool-body">
+        <div class="tc-layout">
+          <div class="tc-left">
+            <div class="panel">
+              <div class="tc-stick">
+                <div class="pills tc-tools tc-modes" id="modes" role="group" aria-label="What you are working on">
+                  <button type="button" class="pill" data-mode="move" aria-pressed="true">Move</button>
+                  <button type="button" class="pill" data-mode="cut" aria-pressed="false">Cut out</button>
+                  <button type="button" class="pill" data-mode="backdrop" aria-pressed="false">Backdrop</button>
+                  <button type="button" class="pill" data-mode="pop" aria-pressed="false">Pop out</button>
+                  <button type="button" class="pill" data-mode="ring" aria-pressed="false">Ring</button>
+                  <button type="button" class="pill" data-mode="objects" aria-pressed="false">Objects</button>
+                </div>
+                <div class="pills tc-tools" id="tools" role="group" aria-label="What dragging on the token does">
+                  <button type="button" class="pill" data-tool="move" data-mode="move" aria-pressed="true" title="Move the picture (V)">Picture</button>
+                  <button type="button" class="pill" data-tool="pan" data-mode="move" aria-pressed="false" title="Pan the zoomed view (H, or hold Space)">Pan view</button>
+                  <button type="button" class="pill" data-tool="wand" data-mode="cut" aria-pressed="false" title="Magic wand (W)">Magic wand</button>
+                  <button type="button" class="pill" data-tool="keep" data-mode="cut" aria-pressed="false" title="Smart select: Keep (K)">Keep</button>
+                  <button type="button" class="pill" data-tool="rmv" data-mode="cut" aria-pressed="false" title="Smart select: Remove (X)">Remove</button>
+                  <button type="button" class="pill" data-tool="erase" data-mode="cut" aria-pressed="false" title="Erase (E)">Erase</button>
+                  <button type="button" class="pill" data-tool="restore" data-mode="cut" aria-pressed="false" title="Restore (R)">Restore</button>
+                  <button type="button" class="pill" data-tool="paint" data-mode="backdrop" aria-pressed="false" title="Paint backdrop (G)">Paint backdrop</button>
+                  <button type="button" class="pill" data-tool="unpaint" data-mode="backdrop" aria-pressed="false" title="Unpaint backdrop (U)">Unpaint</button>
+                  <button type="button" class="pill" data-tool="pop" data-mode="pop" aria-pressed="false" title="Pop out (P)">Pop out</button>
+                  <button type="button" class="pill" data-tool="unpop" data-mode="pop" aria-pressed="false" title="Push back (B)">Push back</button>
+                  <button type="button" class="pill" data-tool="rerase" data-mode="ring" aria-pressed="false" title="Erase ring (Shift+E)">Erase ring</button>
+                  <button type="button" class="pill" data-tool="rrestore" data-mode="ring" aria-pressed="false" title="Restore ring (Shift+R)">Restore ring</button>
+                  <button type="button" class="pill" data-tool="select" data-mode="objects" aria-pressed="false" title="Select, move, turn and resize objects (O)">Select</button>
+                </div>
+                <div class="tc-stage" id="stage">
+                  <canvas id="pv" width="512" height="512" tabindex="0" role="img" aria-label="Token preview. Drag to move the picture, scroll or pinch to resize it. Arrow keys nudge the picture or the selected object; plus and minus zoom the view."></canvas>
+                  <button type="button" class="tc-chip tc-hidden" id="viewChip" title="Show the whole token">View 100% &middot; Fit</button>
+                  <button type="button" class="tc-inset tc-hidden" id="inset" aria-label="Whole token. Tap a spot to move the view there."><canvas id="insetCv" width="120" height="120"></canvas></button>
+                </div>
+              </div>
+              <div class="tc-ctl">
+                <div class="status" id="status" role="status" aria-live="polite">Choose a picture to start, or try the sample.</div>
+                <div class="tc-prog tc-hidden" id="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+                <div class="tc-row tc-view"><span>View</span><button type="button" class="tbtn tc-sq" id="viewMinus" aria-label="Zoom the view out">&minus;</button><input type="range" id="viewZoom" min="1" max="8" step="0.05" value="1" aria-label="View zoom (doesn't change the token)"><button type="button" class="tbtn tc-sq" id="viewPlus" aria-label="Zoom the view in">+</button><output id="viewZoomOut">100%</output><button type="button" class="tbtn" id="viewFit">Fit</button></div>
+                <div id="brushRows">
+                  <div class="tc-row" id="brushRow"><span>Brush</span><input type="range" id="brush" min="2" max="160" step="1" value="44" aria-label="Brush size"><output id="brushOut">9%</output></div>
+                  <div class="tc-row tc-hidden" id="affectsRow"><span>Affects</span><div class="pills" id="affects" role="group" aria-label="What Erase and Restore change"><button type="button" class="pill" data-aff="picture" aria-pressed="true">Picture</button><button type="button" class="pill" data-aff="ring" aria-pressed="false">Ring</button><button type="button" class="pill" data-aff="both" aria-pressed="false">Both</button></div></div>
+                  <div class="tc-row tc-hidden" id="softRow"><span>Softness</span><input type="range" id="brushSoft" min="0" max="1" step="0.01" value="0.4" aria-label="Paint backdrop brush softness"><output id="brushSoftOut"></output></div>
+                  <div class="tc-row tc-hidden" id="strengthRow"><span>Strength</span><input type="range" id="brushStrength" min="0.1" max="1" step="0.01" value="1" aria-label="Paint backdrop brush strength"><output id="brushStrengthOut"></output></div>
+                  <div class="btns tc-hidden" id="smartRow"><button type="button" class="tbtn" id="smartClear">Clear strokes</button></div>
+                </div>
+                <div class="btns">
+                  <button type="button" class="tbtn" id="undo" disabled title="Undo (Ctrl+Z)">Undo</button>
+                  <button type="button" class="tbtn" id="redo" disabled title="Redo (Ctrl+Shift+Z or Ctrl+Y)">Redo</button>
+                  <button type="button" class="tbtn" id="playAnim" aria-pressed="false" title="Play the animated looks in the preview">&#9654; Play</button>
+                </div>
+                <details class="tc-layers" id="layers">
+                  <summary>Layers and locks</summary>
+                  <div id="layerRows"></div>
+                </details>
+                <details class="tc-keys" id="keys">
+                  <summary>Keyboard shortcuts</summary>
+                  <dl>
+                    <dt><kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&rarr;</kbd> <kbd>&darr;</kbd></dt><dd>Nudge the picture 1 px (with <kbd>Shift</kbd>, 10 px), or the selected object in the Select tool. Click the token first.</dd>
+                    <dt><kbd>+</kbd> <kbd>&minus;</kbd> <kbd>0</kbd></dt><dd>Zoom the view in, out, or back to the whole token</dd>
+                    <dt><kbd>Space</kbd> + drag</dt><dd>Pan the view with any tool (the middle mouse button works too)</dd>
+                    <dt><kbd>Ctrl</kbd> + scroll</dt><dd>Zoom the view in the Picture tool</dd>
+                    <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Smaller or bigger brush</dd>
+                    <dt><kbd>V</kbd> <kbd>H</kbd></dt><dd>Picture, Pan view</dd>
+                    <dt><kbd>W</kbd> <kbd>K</kbd> <kbd>X</kbd> <kbd>E</kbd> <kbd>R</kbd></dt><dd>Magic wand, Keep, Remove, Erase, Restore</dd>
+                    <dt><kbd>G</kbd> <kbd>U</kbd></dt><dd>Paint backdrop, Unpaint</dd>
+                    <dt><kbd>P</kbd> <kbd>B</kbd></dt><dd>Pop out, Push back</dd>
+                    <dt><kbd>Shift</kbd> + <kbd>E</kbd> <kbd>R</kbd></dt><dd>Erase ring, Restore ring</dd>
+                    <dt><kbd>O</kbd>, <kbd>Delete</kbd></dt><dd>Select objects; delete the selected one</dd>
+                    <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo. Redo is <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> or <kbd>Ctrl</kbd> + <kbd>Y</kbd></dd>
+                    <dt><kbd>Esc</kbd></dt><dd>Cancel a color pick, deselect an object, or go back to the Picture tool</dd>
+                  </dl>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="tc-right">
+            <div class="panel">
+              <h2><span class="num">1</span>Picture<button type="button" class="tc-lock" id="lockImg" aria-pressed="false" aria-label="Lock the picture's size and position">&#128275; Lock</button></h2>
+              <div class="btns">
+                <input class="tc-file" type="file" id="file" accept="image/*">
+                <label class="tbtn primary" for="file">Choose picture</label>
+                <button type="button" class="tbtn" id="sample">Try a sample</button>
+              </div>
+              <p class="hint">Or drop a picture on the token, or paste one. PNG, JPEG, WebP or GIF. Use a picture you have the right to use.</p>
+              <p class="error" id="fileErr"></p>
+              <div class="tc-row"><span>Picture size</span><input type="range" id="picSize" min="0.2" max="4" step="0.01" value="1" aria-label="Picture size"><output id="picSizeOut">100%</output></div>
+              <div class="btns">
+                <button type="button" class="tbtn" id="flip">Flip</button>
+                <button type="button" class="tbtn" id="center">Center</button>
+              </div>
+              <div class="tc-sub">Adjust the picture</div>
+              <div class="tc-row"><span>Brightness</span><input type="range" id="fBright" min="-100" max="100" step="1" value="0" aria-label="Brightness"><output id="fBrightOut">0</output></div>
+              <div class="tc-row"><span>Contrast</span><input type="range" id="fContrast" min="-100" max="100" step="1" value="0" aria-label="Contrast"><output id="fContrastOut">0</output></div>
+              <div class="tc-row"><span>Saturation</span><input type="range" id="fSat" min="0" max="200" step="1" value="100" aria-label="Saturation"><output id="fSatOut">100%</output></div>
+              <label class="tc-check"><input type="checkbox" id="fGray"> Grayscale</label>
+              <label class="tc-check"><input type="checkbox" id="fSepia"> Sepia</label>
+              <div class="btns"><button type="button" class="tbtn" id="fDefeated">Defeated look</button><button type="button" class="tbtn" id="fReset">Reset adjustments</button></div>
+              <p class="hint">The lock stops dragging, resizing, flipping and centering the picture, so dragging pans the view instead. The cut-out has its own lock in <em>Layers and locks</em> under the token. Adjustments change only the picture, not the ring or fill, and reset when you choose a new picture.</p>
+            </div>
+
+            <div class="panel">
+              <h2><span class="num">2</span>Ring<button type="button" class="tc-lock" id="lockRing" aria-pressed="false" aria-label="Lock the ring">&#128275; Lock</button></h2>
+              <details class="tc-more" id="tplBox">
+                <summary>Start from a template</summary>
+                <div><div class="tc-tpl" id="templates" role="group" aria-label="Templates"></div>
+                <div class="btns"><button type="button" class="tbtn" id="randomRing">Random ring</button></div>
+                <p class="hint">A template sets the ring, its color, the shape, the backdrop and the lettering font in one tap; your picture and masks stay as they are. <em>Random ring</em> rolls a style, a matching color and a backdrop.</p></div>
+              </details>
+              <div class="tc-sub">Shape</div>
+              <div class="pills" id="shapes" role="group" aria-label="Token shape"></div>
+              <div class="tc-sub">Rings, outside in</div>
+              <div class="tc-ringlist" id="ringList"></div>
+              <div class="btns tc-ringbtns"><button type="button" class="tbtn" id="ringAdd">Add ring</button></div>
+              <div class="tc-row" id="ringGapRow"><span>Gap</span><input type="range" id="ringGap" min="0" max="0.05" step="0.0025" value="0" aria-label="Gap between the rings"><output id="ringGapOut"></output></div>
+              <div class="pills tc-games" id="games" role="group" aria-label="Which ring styles to show"></div>
+              <div class="pills" id="fams" role="group" aria-label="Ring family"></div>
+              <div class="tc-rings" id="rings" role="group" aria-label="Ring style"></div>
+              <label class="tc-check"><input type="checkbox" id="noRing"> No ring, just the picture in the shape</label>
+              <div class="tc-row"><span>Thickness</span><input type="range" id="thick" min="0.03" max="0.18" step="0.005" value="0.075" aria-label="Ring thickness"><output id="thickOut"></output></div>
+              <div class="tc-row"><span>Ring size</span><input type="range" id="rsize" min="0.7" max="1" step="0.01" value="1" aria-label="Ring size"><output id="rsizeOut"></output></div>
+              <div class="tc-colors">
+                <span class="tc-pickc"><label>Ring color <input type="color" id="ringColor" value="#8a2b2b"></label><button type="button" class="tc-drop" id="pickRing" data-pick="ringColor" aria-pressed="false" aria-label="Pick the ring color from the token" title="Pick the ring color from the token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5M17 2.5a2.1 2.1 0 0 1 3 3l-2.5 2.5-3-3zM14.5 5.5l-9 9V18h3.5l9-9M5.5 18L3 21"/></svg></button></span>
+                <label class="tc-check"><input type="checkbox" id="tint"> Tint every style</label>
+              </div>
+              <div class="tc-row"><span>Glow</span><input type="range" id="ringGlow" min="0" max="2" step="0.05" value="1" aria-label="Glow of the light-up ring styles"><output id="ringGlowOut"></output></div>
+              <div id="sculptRows">
+                <div class="tc-row"><span>Length</span><input type="range" id="ringLen" min="0.4" max="2" step="0.05" value="1" aria-label="Length of the spikes, thorns, flames or arms"><output id="ringLenOut"></output></div>
+                <div class="tc-row"><span>Count</span><input type="range" id="ringCount" min="6" max="40" step="1" value="16" aria-label="How many spikes, flames, shards or arms"><output id="ringCountOut"></output></div>
+              </div>
+              <div class="tc-row"><span>Flicker</span><select id="ringFlicker" aria-label="Flicker of the neon ring"><option value="off">Off (steady)</option><option value="subtle">Subtle (a gentle pulse)</option><option value="strong">Strong (pulse and quick dips)</option></select></div>
+              <div class="tc-sub">Side</div>
+              <div class="pills tc-sides" id="sides" role="group" aria-label="Side preset"></div>
+              <label class="tc-check"><input type="checkbox" id="sideMark"> Add a small side mark on the ring</label>
+              <div class="tc-sub">Depth</div>
+              <div class="tc-row"><span>Inner shadow</span><input type="range" id="inner" min="0" max="0.8" step="0.01" value="0.38" aria-label="Inner shadow strength"><output id="innerOut"></output></div>
+              <div class="tc-row"><span>Inner bevel</span><input type="range" id="bevel" min="0" max="1" step="0.01" value="0" aria-label="Inner bevel strength"><output id="bevelOut"></output></div>
+              <div class="tc-row" id="eraseRingRow"><span>Ring erasing</span><div class="pills" id="eraseRing" role="group" aria-label="Which ring the ring eraser works on"></div></div>
+              <div class="btns"><button type="button" class="tbtn" id="clearRingMask">Bring the whole ring back</button></div>
+              <p class="hint">The ring color paints the Painted styles, the lights on the Tech styles and the whole Energy family. Tick <em>Tint every style</em> to shade metal, wood, stone and the rest with it too. Styles marked &#9654; move in the animated download and when you press <em>Play</em>. <em>Glow</em> sets how brightly the Energy styles, the neon tube and the lights on the Tech styles shine: 0% leaves them unlit, 200% gives a wide, bright halo. <em>Flicker</em> sets how the neon tube flickers when it animates. Glowing styles look best with a ring size a little under 100%, so the glow has room. The <em>Ring</em> mode erases pieces of the ring (or use <em>Affects: Ring</em> with Erase); erased parts are see-through. A token can have up to three <em>Rings</em>, stacked from the outside in, such as red, white and blue bands: pick a ring in the list to edit it with the style, color, thickness, <em>Glow</em> and <em>Flicker</em> controls, use the arrows to move it out or in, and <em>Gap</em> to space them apart. <em>Ring erasing</em> picks whether the ring eraser works on every ring or just one. The <em>Sculpted</em> family is not a clean band: barbed wire, spikes, thorny vines, a snake biting its tail, two snakes, a dragon, chain, rope, flames, tentacles, bones and crystal shards. Their <em>Length</em> and <em>Count</em> set how far the pieces reach and how many there are; they may reach past the outer edge, so lower the ring size to keep them inside the picture. The snakes, the dragon, the flames, the tentacles and the crystals move a little when animated. Square and hex suit grid and hex maps on other tabletops; the bot's own battle maps show every token as a circle. The lock keeps every ring setting as it is.</p>
+            </div>
+
+            <div class="panel">
+              <h2><span class="num">3</span>Background<button type="button" class="tc-lock" id="lockBackdrop" aria-pressed="false" aria-label="Lock the backdrop">&#128275; Lock</button></h2>
+              <div class="tc-sub">Remove the picture's background</div>
+              <div class="btns"><button type="button" class="tbtn" id="autoBg">Remove background</button><button type="button" class="tbtn" id="aiBtn">&#10024; AI remove</button><button type="button" class="tbtn" id="refine">Refine edge</button><button type="button" class="tbtn" id="resetCut">Bring it all back</button></div>
+              <div class="tc-row"><span>Tolerance</span><input type="range" id="tol" min="1" max="100" step="1" value="28" aria-label="Color tolerance"><output id="tolOut">28</output></div>
+              <div class="tc-row"><span>Edge softness</span><input type="range" id="edgeSoft" min="0" max="12" step="0.5" value="4" aria-label="Edge softness"><output id="edgeSoftOut"></output></div>
+              <div class="tc-row"><span>Shrink edge</span><input type="range" id="shrink" min="0" max="3" step="1" value="0" aria-label="Shrink the cut edge"><output id="shrinkOut">0 px</output></div>
+              <label class="tc-check"><input type="checkbox" id="contig" checked> Magic wand takes touching pixels only</label>
+              <label class="tc-check"><input type="checkbox" id="clean" checked> Clean up specks and fill small holes</label>
+              <label class="tc-check"><input type="checkbox" id="despill" checked> Remove color fringe</label>
+              <label>Smart select and AI results go to<select id="smartTo"><option value="cut">Cut out (removes the background)</option><option value="cover">Painted backdrop (covers it, nothing removed)</option></select></label>
+              <p class="hint"><em>Remove background</em> clears the color running in from the picture's edges, so it works best on a plain backdrop. For a busy scene, switch to <em>Cut out</em> and use <em>Smart select</em>: draw a rough <em>Keep</em> stroke over the figure and a <em>Remove</em> stroke over the background, and the edge is found for you. <em>AI remove</em> downloads a small model (about 4.6 MB, plus a one-time engine of about 15 MB from a code CDN) the first time; it runs on this device and your picture never leaves it. <em>Refine edge</em> snaps any cut to the picture's real edges, which helps hair and fur. Then use the <em>Magic wand</em>, <em>Erase</em> and <em>Restore</em> to touch up. Removed parts show faintly while a cut-out tool is on.</p>
+              <div class="tc-sub">Backdrop behind the figure</div>
+              <label>Fill<select id="fillType"><option value="none">None (see-through)</option><option value="solid">Solid color</option><option value="linear">Gradient</option><option value="radial">Glow</option><option value="texture">Texture</option></select></label>
+              <div id="texBox" class="tc-hidden">
+                <div class="tc-tex" id="textures" role="group" aria-label="Backdrop texture"></div>
+                <div class="tc-row"><span>Scale</span><input type="range" id="texScale" min="0.5" max="2" step="0.05" value="1" aria-label="Texture scale"><output id="texScaleOut"></output></div>
+                <div class="tc-row"><span>Tint</span><input type="range" id="texTint" min="0" max="1" step="0.01" value="0" aria-label="Texture tint strength (uses the fill color)"><output id="texTintOut"></output></div>
+                <div class="tc-row"><span>Darken edges</span><input type="range" id="texVig" min="0" max="1" step="0.01" value="0.4" aria-label="Darken the texture's edges"><output id="texVigOut"></output></div>
+                <div class="btns"><button type="button" class="tbtn" id="texShuffle">Shuffle</button></div>
+              </div>
+              <div class="tc-colors" id="fillColors"><span class="tc-pickc"><label>Color <input type="color" id="fill1" value="#6f93a6"></label><button type="button" class="tc-drop" data-pick="fill1" aria-pressed="false" aria-label="Pick the fill color from the token" title="Pick the fill color from the token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5M17 2.5a2.1 2.1 0 0 1 3 3l-2.5 2.5-3-3zM14.5 5.5l-9 9V18h3.5l9-9M5.5 18L3 21"/></svg></button></span><span class="tc-pickc" id="fill2Wrap"><label>Second <input type="color" id="fill2" value="#1d2830"></label><button type="button" class="tc-drop" data-pick="fill2" aria-pressed="false" aria-label="Pick the second fill color from the token" title="Pick the second fill color from the token"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5M17 2.5a2.1 2.1 0 0 1 3 3l-2.5 2.5-3-3zM14.5 5.5l-9 9V18h3.5l9-9M5.5 18L3 21"/></svg></button></span></div>
+              <div class="tc-sub">Painted backdrop</div>
+              <div class="btns"><button type="button" class="tbtn" id="coverRemoved">Cover what was removed</button><button type="button" class="tbtn" id="clearCover">Clear painted backdrop</button></div>
+              <p class="hint">The backdrop shows wherever the picture is see-through. Instead of removing the background you can keep the whole photo and use the <em>Backdrop</em> mode: <em>Paint backdrop</em> lays the backdrop over the parts you don't want and <em>Unpaint</em> brings the photo back. Nothing is deleted, the picture locks don't stop it, and the painted area moves with the picture. <em>Cover what was removed</em> turns an earlier removal into painted backdrop. The dropper buttons pick a color by tapping the token. The lock keeps the fill, the texture and the painted backdrop as they are.</p>
+            </div>
+
+            <div class="panel">
+              <h2><span class="num">4</span>Break the ring</h2>
+              <p class="hint" style="margin-top:0">Switch to <em>Pop out</em> and paint over the parts that should sit in front of the ring; <em>Push back</em> undoes it. Only the picture shows there, so remove its background first. Zoom the view to paint along a fine edge.</p>
+              <label class="tc-check"><input type="checkbox" id="popTop"> Everything above a line breaks the ring</label>
+              <div class="tc-row"><span>Line</span><input type="range" id="popLine" min="0.05" max="0.7" step="0.01" value="0.4" aria-label="How far down the pop-out line sits"><output id="popLineOut"></output></div>
+              <label class="tc-check"><input type="checkbox" id="popShadow" checked> Shadow under the pop-out</label>
+              <div class="btns"><button type="button" class="tbtn" id="clearPop">Clear pop-out</button></div>
+            </div>
+
+            <div class="panel">
+              <h2><span class="num">5</span>Text and objects</h2>
+              <div class="tc-sub">Lettering on the ring</div>
+              <label>Top <input type="text" id="txtTop" maxlength="40" placeholder="A name, such as GRUK" autocomplete="off"></label>
+              <label>Bottom <input type="text" id="txtBottom" maxlength="40" placeholder="A title, such as Goblin Warchief" autocomplete="off"></label>
+              <label>Font<select id="font" class="tc-fontsel"></select></label>
+              <div class="pills" id="textWhere" role="group" aria-label="Where the lettering sits"><button type="button" class="pill" data-where="on" aria-pressed="true">On the ring</button><button type="button" class="pill" data-where="inside" aria-pressed="false">Inside</button><button type="button" class="pill" data-where="outside" aria-pressed="false">Outside</button></div>
+              <div class="tc-row"><span>Size</span><input type="range" id="textSize" min="0.3" max="1.2" step="0.01" value="0.62" aria-label="Lettering size"><output id="textSizeOut"></output></div>
+              <div class="tc-row"><span>Spacing</span><input type="range" id="textTrack" min="-0.1" max="0.6" step="0.01" value="0.06" aria-label="Letter spacing"><output id="textTrackOut"></output></div>
+              <div class="tc-colors"><label>Letters <input type="color" id="textFill" value="#f4e7c3"></label><label>Outline <input type="color" id="textStroke" value="#1b1208"></label></div>
+              <div class="tc-row"><span>Outline</span><input type="range" id="textStrokeW" min="0" max="0.4" step="0.01" value="0.14" aria-label="Outline width"><output id="textStrokeWOut"></output></div>
+              <label class="tc-check"><input type="checkbox" id="textUnderPop"> The pop-out covers the lettering</label>
+              <div class="tc-sub">Number badge, Elite or Weak, status pip</div>
+              <div class="tc-grid2">
+                <label>Number or letter <input type="text" id="badgeText" maxlength="3" placeholder="1" autocomplete="off"></label>
+                <label>Badge<select id="badgeShape"><option value="circle">Circle</option><option value="shield">Shield</option></select></label>
+                <label>Badge spot<select id="badgeClock" class="tc-clock"></select></label>
+                <span class="tc-pickc"><label>Badge color <input type="color" id="badgeColor" value="#c43e34"></label></span>
+              </div>
+              <div class="pills" id="markKind" role="group" aria-label="Elite or Weak mark"><button type="button" class="pill" data-mark="" aria-pressed="true">No mark</button><button type="button" class="pill" data-mark="elite" aria-pressed="false">Elite</button><button type="button" class="pill" data-mark="weak" aria-pressed="false">Weak</button></div>
+              <div class="tc-grid2">
+                <label>Mark spot<select id="markClock" class="tc-clock"></select></label>
+                <label>Status pip<select id="pipKind"><option value="">None</option><option value="#e04848">Red</option><option value="#f0b429">Amber</option><option value="#3fb760">Green</option><option value="#3a7ae0">Blue</option><option value="#9b59d0">Purple</option><option value="#e8e8e8">White</option></select></label>
+                <label>Pip label <input type="text" id="pipLabel" maxlength="2" placeholder="!" autocomplete="off"></label>
+                <label>Pip spot<select id="pipClock" class="tc-clock"></select></label>
+              </div>
+              <div class="tc-sub">Placeable objects</div>
+              <div class="btns" id="addObjs"><button type="button" class="tbtn" data-add="ribbon">Banner</button><button type="button" class="tbtn" data-add="scroll">Scroll</button><button type="button" class="tbtn" data-add="plaque">Plaque</button><button type="button" class="tbtn" data-add="nameplate">Nameplate</button><button type="button" class="tbtn" data-add="neon">Neon sign</button></div>
+              <div class="tc-sub">Props: Holiday</div>
+              <div class="pills" id="propGroups" role="group" aria-label="Holiday props"><button type="button" class="pill" data-group="thanksgiving" aria-pressed="false">Thanksgiving</button><button type="button" class="pill" data-group="christmas" aria-pressed="true">Christmas</button></div>
+              <div class="tc-props" id="propPicker" role="group" aria-label="Add a prop"></div>
+              <div id="objForm" class="tc-hidden">
+                <div class="tc-sub" id="objKind">Selected object</div>
+                <div id="objTextForm">
+                <label>Object text <input type="text" id="objText" maxlength="30" autocomplete="off"></label>
+                <label>Object font<select id="objFont" class="tc-fontsel"></select></label>
+                </div>
+                <div class="tc-colors" id="objColors"><label><span id="objColorLabel">Color</span> <input type="color" id="objColor" value="#8a2b2b"></label><label id="objTextColorWrap">Letters <input type="color" id="objTextColor" value="#fff3d6"></label></div>
+                <div class="tc-row" id="objBendRow"><span>Bend</span><input type="range" id="objBend" min="-0.5" max="0.5" step="0.01" value="0.15" aria-label="Banner bend"><output id="objBendOut"></output></div>
+                <div id="neonForm">
+                  <div class="pills tc-neon" id="neonColors" role="group" aria-label="Neon color"></div>
+                  <label class="tc-check"><input type="checkbox" id="neonPlate" checked> Dark backing plate</label>
+                  <label class="tc-check"><input type="checkbox" id="neonBorder"> Tube border</label>
+                  <div class="tc-row"><span>Glow</span><input type="range" id="neonGlow" min="0" max="2" step="0.05" value="1" aria-label="Neon sign glow"><output id="neonGlowOut">100%</output></div>
+                  <div class="tc-row"><span>Flicker</span><select id="neonFlick" aria-label="Neon sign flicker"><option value="off">Off (steady)</option><option value="subtle">Subtle (a gentle pulse)</option><option value="strong">Strong (pulse and quick dips)</option></select></div>
+                </div>
+                <div id="propForm">
+                  <div class="pills" id="propLayer" role="group" aria-label="Prop layer"><button type="button" class="pill" data-layer="front" aria-pressed="true">In front of the ring</button><button type="button" class="pill" data-layer="under" aria-pressed="false">Behind the ring</button></div>
+                  <div id="lightsForm">
+                    <div class="pills" id="lightsMode" role="group" aria-label="How the lights hang"><button type="button" class="pill" data-lmode="ring" aria-pressed="true">Around the ring</button><button type="button" class="pill" data-lmode="straight" aria-pressed="false">Straight</button></div>
+                    <div class="tc-row" id="lightsSpanRow"><span>Reach</span><input type="range" id="lightsSpan" min="30" max="360" step="5" value="200" aria-label="How far around the ring the lights reach"><output id="lightsSpanOut">200&deg;</output></div>
+                    <label class="tc-check"><input type="checkbox" id="lightsMulti" checked> Many colors (untick to use the bulb color)</label>
+                    <label class="tc-check"><input type="checkbox" id="lightsTwinkle" checked> Twinkle when animated</label>
+                  </div>
+                  <label class="tc-check" id="snowDriftWrap"><input type="checkbox" id="snowDrift" checked> Drift when animated</label>
+                  <div class="btns"><button type="button" class="tbtn" id="propFlip">Flip</button><button type="button" class="tbtn" id="propShuffle">Shuffle</button></div>
+                </div>
+                <div class="btns"><button type="button" class="tbtn" id="objFront">Bring to front</button><button type="button" class="tbtn" id="objDelete">Delete object</button></div>
+              </div>
+              <p class="hint">Lettering follows the ring's outline; on a polygon it runs straight along each side. Fonts load from Google Fonts the first time you pick one (offline, a system font stands in). Badges sit on the ring at a clock position. Placed objects are moved with the <em>Objects</em> mode: drag one to move it, the corner handle resizes it and the top handle turns it; arrow keys nudge it and <em>Delete</em> removes it. <em>Props</em> are little holiday stickers and costume pieces: tap one to add it, then drag, size, turn or flip it (the arrow handle at its top-left corner). Hats and antlers sit <em>In front of the ring</em> so they break over it like a pop-out; <em>Behind the ring</em> tucks a prop under the ring and over the picture. Most props take a color. The string of lights hangs <em>Around the ring</em> (drag it to slide it along, <em>Reach</em> sets how far it goes) or <em>Straight</em>; the lights twinkle and the snowflakes drift in <em>Play</em> and the animated download, and a still download shows every light lit. A neon sign has its own <em>Glow</em> (0% is switched off, 200% blazes) and <em>Flicker</em>, which shows in the preview and the animated download. The <em>Objects</em> lock in <em>Layers and locks</em> keeps them all in place.</p>
+            </div>
+
+            <div class="panel">
+              <h2><span class="num">6</span>Download</h2>
+              <div class="tc-dl">
+                <button type="button" class="tbtn primary" data-size="256">256 px</button>
+                <button type="button" class="tbtn primary" data-size="512">512 px</button>
+                <button type="button" class="tbtn primary" data-size="1024">1024 px</button>
+              </div>
+              <div class="tc-row"><span>Creature size</span><select id="creature" aria-label="Creature size"><option value="256">Tiny to Medium: 256 px</option><option value="512" selected>Large: 512 px</option><option value="768">Huge: 768 px</option><option value="1024">Gargantuan: 1024 px</option></select><button type="button" class="tbtn" id="dlCreature">Download</button></div>
+              <label class="tc-check"><input type="checkbox" id="dropShadow"> Drop shadow under the token</label>
+              <div class="btns"><button type="button" class="tbtn" id="copyImg">Copy image</button><button type="button" class="tbtn tc-hidden" id="dlWebp">WebP 512 px</button></div>
+              <p class="hint">A PNG with a see-through outside. 512 px suits most maps; the creature sizes give a bigger creature more pixels so it stays sharp when it covers several squares (the bot scales every token to the grid itself, so 512 px is plenty there). <em>Copy image</em> copies the 512 px token so you can paste it straight into a Discord message. The drop shadow lifts the token off the map; leave it off if your map adds its own. To use it in Table Goblin, add it in the character's creation form (➕ Create a character), or from the sheet's <b>🖼️ Images</b> button (a form's own image too); the commands are <code>/tgchar set_avatar</code> for your character and <code>/tgnpc set_avatar</code> for a GM's creature. The bot checks every uploaded image for inappropriate content, the same as any other avatar.</p>
+              <div class="tc-sub">Numbered batch</div>
+              <div class="tc-row"><span>Count</span><input type="number" id="batchN" min="2" max="12" value="4" aria-label="How many tokens (2 to 12)"><select id="batchKind" aria-label="Numbers or letters"><option value="num">1, 2, 3</option><option value="let">A, B, C</option></select></div>
+              <div class="btns"><button type="button" class="tbtn" id="batchZip">Download ZIP</button></div>
+              <p class="hint">Makes up to 12 copies of this token with the number badge counting up (Goblin 1 to Goblin 6), all in one ZIP at 512 px. It uses the badge's shape, color and spot from section 5.</p>
+              <div class="tc-sub">Animated</div>
+              <div class="tc-row"><span>Loop</span><select id="animLen" aria-label="Loop length"><option value="1">1 second, 12 frames</option><option value="1.5" selected>1.5 seconds, 18 frames</option><option value="2">2 seconds, 20 frames</option></select></div>
+              <div class="btns"><button type="button" class="tbtn" id="dlApng">Animated (APNG) 512 px</button><button type="button" class="tbtn" id="dlGif">GIF 512 px</button></div>
+              <p class="hint">Animates the neon, glowing runes, energy shield, holographic, plasma, ember and HUD reticle rings and flickering neon signs, at the Glow and Flicker you set. APNG keeps soft, see-through edges; GIF works everywhere but its edges are hard. The encoder downloads the first time you use it. The bot's battle maps show the first frame only, since maps are drawn as still pictures; other tabletops and profile pictures can show the animation.</p>
+              <div class="tc-sub">Project file</div>
+              <div class="btns"><button type="button" class="tbtn" id="saveProject">Save project</button><input class="tc-file" type="file" id="loadFile" accept=".json,application/json"><label class="tbtn" for="loadFile">Open project</label><button type="button" class="tbtn" id="savePreset">Save ring preset</button></div>
+              <p class="hint">A project file (<code>.tgtoken.json</code>) holds the picture, its cut-out, pop-out, painted backdrop, ring erasing, lettering, objects and every setting, so you can finish the token later or share it as a template. It is saved only where you put it; nothing is kept by this site or in the browser. A ring preset holds the settings only, without the picture; open it the same way.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+        <a href="old/legal.html">Legal</a> &middot; <a href="old/terms.html">Terms of Service</a> &middot; <a href="old/privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="token-rings.js"></script>
+<script src="token-textures.js"></script>
+<script src="token-bgremove.js"></script>
+<script src="token-objects.js"></script>
+<script src="token-props.js"></script>
+<script src="token-export.js"></script>
+<script src="token-creator.js"></script>
+<script>
+  /* A collapse/expand button in the corner of each section, as on Map prep and the character builder. Each section remembers how you
+     left it, in this browser only. */
+  (function () {
+    var KEY = "tg-token-creator-collapsed";
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+    Array.prototype.forEach.call(document.querySelectorAll(".tc-layout .panel"), function (panel) {
+      var head = panel.querySelector(":scope > h2"); if (!head) return;
+      // the heading's own words, without a lock button's label, so the remembered state keeps its key
+      var bare = head.cloneNode(true); Array.prototype.forEach.call(bare.querySelectorAll("button"), function (b) { b.remove(); });
+      var name = bare.textContent, id = name.replace(/[^A-Za-z]+/g, "").toLowerCase();
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "collapse-btn";
+      var set = function (collapsed, remember) {
+        panel.classList.toggle("collapsed", collapsed); btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        var title = name.replace(/^[\d\s·]+/, "").trim();
+        btn.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + title); btn.title = collapsed ? "Expand this section" : "Collapse this section";
+        if (remember) { saved[id] = collapsed; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* private window: not remembered */ } }
+      };
+      btn.addEventListener("click", function () { set(!panel.classList.contains("collapsed"), true); });
+      head.addEventListener("click", function (e) { if (e.target.closest("button")) return; if (panel.classList.contains("collapsed")) set(false, true); });
+      set(!!saved[id], false); panel.insertBefore(btn, head.nextSibling);
+    });
+  }());
+</script>
+</body>
+</html>

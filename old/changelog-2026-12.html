@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change Log Bot: December 2026 - Table Goblin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="../events.js"></script>
+<style>
+  /* Discord-style mockups on the Change Log (Nov 16, 2026). Always dark, like Discord's default theme. */
+  .dmock { margin: 14px 0 6px; max-width: 560px; background: #313338; color: #dbdee1; border-radius: 8px; padding: 12px 14px;
+           font: 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; overflow: hidden; }
+  .dmock-cap { font-size: 12px; opacity: .75; margin: 2px 0 14px; }
+  .dmock-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .dmock-av { width: 32px; height: 32px; border-radius: 50%; background: #5865f2; color: #fff; object-fit: cover; flex: none; }
+  .dmock-name { color: #f2f3f5; font-weight: 600; }
+  .dmock-tag { background: #5865f2; color: #fff; font-size: 10px; font-weight: 600; border-radius: 3px; padding: 1px 4px; }
+  .dmock-text { margin: 0 0 6px 40px; }
+  .dmock-embed { margin-left: 40px; background: #2b2d31; border-left: 4px solid var(--dm-bar, #3182ce); border-radius: 4px;
+                 padding: 8px 12px 10px; }
+  .dmock-title { color: #f2f3f5; font-weight: 600; margin-bottom: 6px; }
+  .dmock-fields { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .dmock-f { flex: 1 1 100%; min-width: 0; }
+  .dmock-f.in { flex: 0 1 auto; }
+  .dmock-fn { color: #f2f3f5; font-weight: 600; font-size: 13px; }
+  .dmock-foot { font-size: 11px; opacity: .7; margin-top: 8px; }
+  .dmock-rows { margin: 6px 0 0 40px; display: grid; gap: 6px; }
+  .dmock-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dmock-b { border-radius: 4px; padding: 3px 10px; font-size: 13px; font-weight: 500; color: #fff; background: #4e5058; white-space: nowrap; }
+  .dmock-b.p { background: #5865f2; }
+  .dmock-b.s { background: #248046; }
+  .dmock-mention { background: rgba(88,101,242,.3); color: #c9cdfb; border-radius: 3px; padding: 0 2px; }
+  @media (max-width: 480px) { .dmock-text, .dmock-embed, .dmock-rows { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="../table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/ppUXmVJdTV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="index.html"><span>Home</span></a>
+      <a class="top" href="changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="commands.html"><span>Commands</span></a>
+      <a class="top" href="wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="wiki.html#start"><span>Getting Started</span></a>
+        <a href="wiki.html#gm"><span>GM Tools</span></a>
+        <a href="wiki.html#chars"><span>Characters</span></a>
+        <a href="wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="wiki.html#combat"><span>Encounters</span></a>
+        <a href="wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="guide-building-a-character.html"><span>Building a character</span></a>
+        <a href="guide-campaign-rules.html"><span>Campaign rules</span></a>
+        <a href="guide-chat-triggers.html"><span>Chat triggers</span></a>
+        <a href="guide-character-commands.html"><span>More character commands</span></a>
+        <a href="guide-plan-an-encounter.html"><span>Plan an encounter</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="gm-screen.html"><span>GM Screen</span></a>
+        <a href="town-builder.html"><span>Town builder</span></a>
+        <a href="treasure.html"><span>Treasure planner</span></a>
+        <a href="builder.html"><span>Character builder</span></a>
+        <a href="npc-builder.html"><span>NPC builder</span></a>
+        <a href="item-builder.html"><span>Item builder</span></a>
+        <a href="encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="map-prep.html"><span>Map prep</span></a>
+        <a href="token-creator.html"><span>Token creator</span></a>
+        <a href="creature-tokens.html"><span>Creature tokens</span></a>
+        <a href="crit-cards.html"><span>Critical cards</span></a>
+        <a href="pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="translator.html"><span>Translator</span></a>
+        <a href="monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="wrap">
+      <header class="hero">
+        <h1>Change Log Bot: December 2026</h1>
+        <nav class="topnav" aria-label="Site"><a href="index.html">Home</a><a href="wiki.html">Wiki</a><a href="changelog.html">Change Log Bot</a><a href="changelog-foundry.html">Change Log Foundry</a><a href="class-commands.html">Class Commands</a><a href="gm-screen.html">GM Screen</a><a href="town-builder.html">Town builder</a><a href="treasure.html">Treasure planner</a><a href="builder.html">Character builder</a><a href="npc-builder.html">NPC builder</a><a href="item-builder.html">Item builder</a><a href="encounter-builder.html">Encounter builder</a><a href="map-prep.html">Map prep</a><a href="token-creator.html">Token creator</a><a href="creature-tokens.html">Creature tokens</a><a href="crit-cards.html">Critical cards</a><a href="pocket-trinkets.html">Pocket trinkets</a><a href="translator.html">Translator</a><a href="monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Everything that has changed in Table Goblin, newest first. Each update's version number is the running count of changes built so far, and the note beside it says how many went into that update. Jump to a month: <a href="changelog.html#m-january-2027">January 2027</a> · December 2026 · <a href="changelog-2026-11.html#m-november-2026">November 2026</a> · <a href="changelog-2026-10.html#m-october-2026">October 2026</a></p>
+      </header>
+
+            <section id="m-december-2026" style="padding-top:34px">
+              <h2 class="new-head">December 2026</h2>
+        <h3 class="new-date"><span class="new-ver">v0.7433</span> Dec 28, 2026 · 11:40 AM ET <span class="new-count">· 2 changes since v0.7431</span></h3>
+        <ul class="new-list">
+          <li><strong>🔫 Bullets from Pathbuilder.</strong>
+            <p>Pathbuilder lists firearm ammunition as plain Bullets. They now load into any firearm. On import they become your gun's own rounds, like Rounds (Double-Barreled Pistol), so the sheet matches your VTT.</p>
+          </li>
+          <li><strong>🔫 Bullets for two different guns.</strong>
+            <p>If your firearms take different rounds, the bot asks you privately how many Bullets go to the first gun, and the rest go to the second. Two of the same gun share them all. Until you choose, the Bullets still load into either gun.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.7431</span> Dec 28, 2026 · 6:55 AM ET <span class="new-count">· 1 change since v0.7430</span></h3>
+        <ul class="new-list">
+          <li><strong>🔫 Reloading firearms.</strong>
+            <p>The Reload panel now names the rounds a gun takes, like Rounds (Double-Barreled Pistol). Plain rounds bought for another gun load too: they're all alike, so one goes in as this gun's own rounds. Bolts, arrows and special rounds work as before.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.7430</span> Dec 27, 2026 · 3:40 PM ET <span class="new-count">· 64 changes since v0.7100</span></h3>
+        <ul class="new-list">
+          <li><strong>🔗 VTT campaign link.</strong>
+            <p>GMs can link one VTT world running Table Goblin Tools to their campaign: GM dashboard → 📏 Rules → 🔗 VTT link key makes a key to paste into the module. Linking is free. The bot posts in the GM private channel when a world first links, and again if a different world takes the link over.</p>
+          </li>
+          <li><strong>🐾 New companions.</strong>
+            <p>Cu Sith, Giant Dragonfly and Unicorn (uncommon) with their support benefits and advanced maneuvers: Worrying Doom, Dragonfly Swoop and Invigorating Nobility. The cu sith's bark leaves a foe Stupefied 1 for 1 round, also on a Reactive Strike while the bark is up. Nimble Form joins the eidolon evolutions, and companion attacks that say "plus Grab" now offer Grab.</p>
+          </li>
+          <li><strong>🐉 Every creature above level 20.</strong>
+            <p>All abilities of the level 21 to 25 creatures in both systems now work, from titans and archdragons to the Jabberwock. Unholy Bloodshed asks the GM first, Hadalic Presence blinds creatures without darkvision, and Impossible Stature makes moving toward the titan cost more.</p>
+          </li>
+          <li><strong>🧙 Character builder fixes.</strong>
+            <p>Archetypes now offer the class feats they list as their own (Archer gets Point Blank Stance at 4th level), in Discord and on the site. Heritages that ask a question, like Dragonblood's dragon, now ask it on the site too, and a Summoner gets its 1st-level evolution feat slot.</p>
+          </li>
+          <li><strong>🗣️ Language tags.</strong>
+            <p>23 new words in every language (callouts like "Watch out!", archer, cover, hurt, a few holidays) and smoother commands, questions and "there is" lines.</p>
+          </li>
+          <li><strong>🔧 Fixes.</strong>
+            <p>Typing an answer on the Choices panel no longer fails with "Unknown interaction".</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.7100</span> Dec 27, 2026 · 2:38 AM ET <span class="new-count">· 1 change since v0.6850</span></h3>
+        <ul class="new-list">
+          <li><strong>🗣️ Better in-character languages.</strong>
+            <p>The language tag and the site translator handle more English in all 113 languages: two objects ("Give me the axe"), "is a" sentences ("The king is a dwarf"), can, should, must and the rest, "the strongest", side phrases between commas, and "kind to the child". "The red ones", "another", "the others" and "each other" work, and so do short greetings like "Good morning", "Good luck, friend", "Sweet dreams" and "Happy" with any holiday. Every language also has words for "Well met" and "Safe travels".</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.6850</span> Dec 26, 2026 · 10:30 PM ET <span class="new-count">· 30 changes since v0.6552</span></h3>
+        <ul class="new-list">
+          <li><strong>🧭 New GM dashboard layout.</strong>
+            <p>The dashboard buttons are now grouped by job: running the session, the fight, creatures and the scene, rewards and the world, and campaign setup. The fight row's new Enc Mgmt menu holds Previous turn, Undo last action, Next turn and End fight. The fight row's quick Apply condition and the full Manage Conditions menu now have different names.</p>
+          </li>
+          <li><strong>⏳ Reactions stay open until your next turn.</strong>
+            <p>If a reaction prompt goes unanswered, it stays answerable until the reacting character's next turn starts and is offered again before that turn. A late answer works the result out again and gives back damage the hit no longer deals. A player's late answer to something that changes the roll goes to the GM to Allow or Ignore. A generic Use button covers reactions the bot doesn't prompt for, and more reactions are now wired in.</p>
+          </li>
+          <li><strong>🛡️ Reaction rulings.</strong>
+            <p>Extra reactions limited to one kind are spent before your general reaction. A critical hit a reaction turns into a hit deals only a hit, with no critical effects. That'll Show 'Em now makes its Strike, and Planar Sidestep resists 25, weaknesses first.</p>
+          </li>
+          <li><strong>🐾 Companion actions.</strong>
+            <p>If a companion already used its one free action, you can still Command it, but that costs 1 action and gives it only 1 more, so it never gets more than 2 actions. The bot says so clearly when that happens. Only one companion gets the extra action from quickened, and a quickened eidolon can reach 5 actions on your turn.</p>
+          </li>
+          <li><strong>🎯 Bursts and leaving creatures out.</strong>
+            <p>A burst now asks which corner of the square it starts from. Spells that let you leave creatures out list everyone in the area so you can untick them before casting.</p>
+          </li>
+          <li><strong>🔎 Identify and retrain.</strong>
+            <p>Loot posts and the GM's Loot &amp; Treasure menu have an Identify button. /tgretrain has a new Immediately option that asks the GM to approve before it changes anything.</p>
+          </li>
+          <li><strong>📖 Handbook.</strong>
+            <p>The Coming features list was rewritten from what's actually built.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.6552</span> Dec 26, 2026 · 4:28 PM ET <span class="new-count">· 28 changes since v0.6302</span></h3>
+        <ul class="new-list">
+          <li><strong>🛡️ Reaction prompts for damage and dodges.</strong>
+            <p>When a hit lands, characters with Shield Block, Reactive Shield, Emergency Targe or Mantle of Amazing Health get a prompt after the damage roll. Dodges such as Hit the Dirt!, Pirouette and an ally's Watch Out are offered before the attack roll. Choral Toga's Elysium's Gasp is offered against poison.</p>
+          </li>
+          <li><strong>🐾 Commanding companions and minions.</strong>
+            <p>Command gives a companion or minion its actions for the turn, and Companion's Cry gives 3. Thralls take Command a Thrall (1 action each). An uncommanded mature companion still gets its one free Stride or Strike. Eidolons share your actions, and Act Together is counted.</p>
+          </li>
+          <li><strong>🎯 Area spells on the map.</strong>
+            <p>Casting a burst, cone, line or emanation from chat now lets you target a creature, target a space (like D7) or use your picked list. Emanations are measured around the caster.</p>
+          </li>
+          <li><strong>📜 Commands page.</strong>
+            <p>The Commands page now lists every command the bot actually has, including the right-click ones. Messages that named old commands now use the current ones.</p>
+          </li>
+          <li><strong>🔧 Rules fixes.</strong>
+            <p>Shadowmist Cape's critical success keeps you hidden from that creature, a geomantic incant blocks all healing, and a Read reveal shows the words that were typed.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.6302</span> Dec 26, 2026 · 10:28 AM ET <span class="new-count">· 6 changes since v0.6230</span></h3>
+        <ul class="new-list">
+          <li><strong>🗣️ 113 languages.</strong>
+            <p>The language tag and the translator page now speak every language built so far: 113 of them, up from 14, including Surki, Wyrwood, Ikeshti, Petran, Sphinx and Starsong. Existing words haven't changed.</p>
+          </li>
+          <li><strong>🎭 GM language picks.</strong>
+            <p>In Say &amp; act, a GM's language list now starts with the common table languages (Draconic, Dwarven, Elven, Fey and so on), then the rest alphabetically. Any language is still one <code>| lang</code> tag away.</p>
+          </li>
+          <li><strong>⚡ Faster translator page.</strong>
+            <p>The translator page loads a language the first time someone asks for it, so it starts quickly and stays light with all 113.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.6230</span> Dec 26, 2026 · 6:00 AM ET <span class="new-count">· 99 changes since v0.4893</span></h3>
+        <ul class="new-list">
+          <li><strong>📏 Reach works diagonally.</strong>
+            <p>A 10-foot reach now covers two squares diagonally, the way the rules say. This fixes the Strike's distance line, Reactive Strike, flanking, maneuvers and target lists. Ranges and movement still count diagonals 5-10-5.</p>
+          </li>
+          <li><strong>🛡️ Shield Block and Nimble Dodge prompts.</strong>
+            <p>When a creature's Strike hits you and its damage is rolled, you're asked whether to Shield Block before the damage lands. When a creature attacks you, a dodge reaction (Nimble Dodge, Flashy Dodge, Crab Walk, Dodge Away, Deflect Projectile, Cut From the Air) is offered before its roll. With no answer in 30 seconds, things go ahead without it.</p>
+          </li>
+          <li><strong>🐾 Companions act when commanded.</strong>
+            <p>In a fight, animal companions and constructs act only after their master commands them on the master's turn. Familiars get a new Command a Minion action, and eidolons act on the summoner's turn. Speech and reactions always work.</p>
+          </li>
+          <li><strong>🎲 Roll-twice items ask first.</strong>
+            <p>Gloves of Precision, Kinetic Wraps of Strength and Sunweave now offer "Use it / Roll normally" before the roll.</p>
+          </li>
+          <li><strong>⏳ Buttons last for async games.</strong>
+            <p>The chat trigger's pickers (Strike and cast targets, Shield Block, stances and more) keep working after a bot restart and stay usable for 24 hours. Chat error notes stay up for 24 hours instead of 20 seconds.</p>
+          </li>
+          <li><strong>🗣️ Language posts.</strong>
+            <p>A line with words the language doesn't have yet gets a 📝 Post anyway button. Missing words are spelled out in the language's own letters. The 🔒 Show me preview now lasts 24 hours and through restarts. Language word lists now update without a bot restart.</p>
+          </li>
+          <li><strong>⭐ Levels 19 and 20 complete.</strong>
+            <p>Every level 19 and level 20 feat, class feature, item, creature ability and hazard is built, in both Pathfinder and Starfinder. Highlights:</p>
+            <ul>
+              <li>10th-rank spells for spontaneous casters, and a new Manifest Eidolon action.</li>
+              <li>Final Gate and Perfect Harmony.</li>
+              <li>The level 20 capstone feats, and the mythic tier of the fundamental runes (with the campaign's mythic rule).</li>
+              <li>Over 160 more creature abilities.</li>
+            </ul>
+          </li>
+          <li><strong>🔧 Smaller level 18 items.</strong>
+            <p>Convertible Chassis keeps each drone chassis's customizations, and Rebellious Existence protects the soul.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4893</span> Dec 25, 2026 · 9:24 PM ET <span class="new-count">· 2 changes since v0.4891</span></h3>
+        <ul class="new-list">
+          <li><strong>✋ Out-of-range spells stop.</strong>
+            <p>When a touch spell's target is out of reach, the cast now stops there: no effects or weapon runes go on (Runic Weapon used to apply anyway). The refusal message has an Uncast button to get the slot and actions back.</p>
+          </li>
+          <li><strong>🌳 Choose where Protector Tree grows.</strong>
+            <p>The tree starts next to the caster, and the caster gets a private prompt to keep it there or pick any open square within 30 feet. The tree now has its own token art.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4891</span> Dec 25, 2026 · 3:26 PM ET <span class="new-count">· 1 change since v0.4755</span></h3>
+        <ul class="new-list">
+          <li><strong>🎵 Courageous Anthem and healing rolls read clearly.</strong>
+            <p>Courageous Anthem's cast no longer says anything must be applied by hand: its +1 to attack rolls, damage and saves against fear is applied for you. A roll that only heals now reads "Healing" instead of "Damage".</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4755</span> Dec 25, 2026 · 8:13 AM ET <span class="new-count">· 1 change since v0.4754</span></h3>
+        <ul class="new-list">
+          <li><strong>📥 Pathbuilder imports with hidden characters.</strong>
+            <p>A Pathbuilder sheet whose custom entries carry a hidden null character (often from pasted text) now imports instead of failing with a "0x00" error.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4754</span> Dec 24, 2026 · 5:54 PM ET <span class="new-count">· 4 changes since v0.4711</span></h3>
+        <ul class="new-list">
+          <li><strong>💚 Heal isn't boosted by damage bonuses.</strong>
+            <p>A bonus to damage rolls, such as Courageous Anthem's, no longer adds to the Hit Points Heal restores. Heal cast against undead still deals the extra damage.</p>
+          </li>
+          <li><strong>📏 Auras grow only when the spell says so.</strong>
+            <p>Sustaining a spell widens its emanation only when its text says it does (Bless and Bane grow 10 feet, Protective Wards 5 feet up to 30, and a few others). Courageous Anthem and other emanations keep their size.</p>
+          </li>
+          <li><strong>↩️ Uncast during the casting turn only.</strong>
+            <p>In an encounter, a spell's Uncast button works only during the turn the spell was cast. Outside an encounter it works as before.</p>
+          </li>
+          <li><strong>⏱️ A cleaner Expired list.</strong>
+            <p>The turn post's Expired list names each effect once, and no longer shows the bot's own turn-tracking records.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4711</span> Dec 24, 2026 · 1:24 AM ET <span class="new-count">· 3 changes since v0.4703</span></h3>
+        <ul class="new-list">
+          <li><strong>↩️ Run turn start again.</strong>
+            <p>When the GM steps back with Previous turn and the turn reaches someone whose turn already started this round, the bot asks the GM whether to run their start-of-turn effects again (aura saves, persistent damage, recovery checks and the rest), with Run turn start and Skip buttons in the GM channel.</p>
+          </li>
+          <li><strong>↩️ Uncast undoes the whole cast.</strong>
+            <p>Uncast now gives back the action as well as the slot or Focus Point, and ends the spell's sustained aura and the effects it applied, so the spell can be cast again right away.</p>
+          </li>
+          <li><strong>📚 Didactic Arcanism.</strong>
+            <p>Casting a focus spell or cantrip near a creature with Didactic Arcanism no longer trips an error.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4703</span> Dec 23, 2026 · 9:35 PM ET <span class="new-count">· 2 changes since v0.4701</span></h3>
+        <ul class="new-list">
+          <li><strong>🌀 Sustained aura spells fixed.</strong>
+            <p>Sustained aura spells (Nymph's Grace, Protective Wards, Discomfiting Whispers, Garden of Healing, Spiral of Horrors and the rest) kept their Sustain button but lost the aura itself, so creatures inside were never asked for their saves. They work again; an aura cast before this update needs to be cast again.</p>
+          </li>
+          <li><strong>🎭 Once per round.</strong>
+            <p>Nymph's Grace and spells worded "the first time a creature enters ... each round" ask for the save on entering only once per round.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4701</span> Dec 23, 2026 · 7:44 PM ET <span class="new-count">· 9 changes since v0.4221</span></h3>
+        <ul class="new-list">
+          <li><strong>📈 Level 17 complete.</strong>
+            <p>Every level 17 feat, class feature, item and creature ability in both systems now works in the bot, including the thaumaturge's Paragon Benefits, Etumult's Dispelling Roar (one Intimidation roll demoralizes and counteracts, and ended spells feed back on their casters), Vaspercham's Magic-Warping Aura and the Mantis Keeper's attending mantises.</p>
+          </li>
+          <li><strong>🧬 Adopted Ancestry and Convergent Evolution.</strong>
+            <p>Adopted Ancestry now asks which common ancestry and opens its feats in later ancestry feat picks, including at 1st level. The barathu's Convergent Evolution (three ancestries) and Manifold Evolution (six) use the same picks, add their bonus feats, and let you swap those feats at daily preparations.</p>
+          </li>
+          <li><strong>🗣️ Speak in another language.</strong>
+            <p>End an in-character line with <code>| elven</code> (or <code>| lang dwarven</code>) and your character speaks it: the post shows the language, and a 📖 Read button lets the speaker, the GM and characters who know the language read the English. Say &amp; act has a Language choice too. Languages with a word list match the website translator.</p>
+          </li>
+          <li><strong>🐞 Report a problem.</strong>
+            <p>Think the bot handled something wrong? Right-click (or long-press) any Table Goblin post, choose Apps → Report a problem, and tell us what happened. The 🐞 button on the character sheet, turn post, Actions menu and GM dashboard does the same. The report includes what you clicked and where, so we can find it.</p>
+          </li>
+          <li><strong>🛌 Knocked out means prone.</strong>
+            <p>A creature that falls unconscious, at 0 HP or from a sleep effect, now falls prone and empties its hands. Healed back up, it is still prone, so Stand is there on its turn.</p>
+          </li>
+          <li><strong>🤸 Tumble Through moved.</strong>
+            <p>Tumble Through now sits in Support with Leap and Crawl, and the map's Move button offers it when an enemy is on the map: plan a Stride through one enemy's space, and the Acrobatics check rolls when you commit.</p>
+          </li>
+          <li><strong>📦 Items and storage feats.</strong>
+            <p>Higher grades of scopes, armor and boots apply their own numbers, and Impressive Storage and Interdimensional Cheek Portal hold items like a Hidden Hoard.</p>
+          </li>
+          <li><strong>🪦 Coming back from death.</strong>
+            <p>Machine Heart and Rodnarth Survivor take a death back once a day, and the "return later" feats (Return to the Seed, Eternal Devotion and others) give the GM return buttons.</p>
+          </li>
+          <li><strong>🧭 Translator in the menu.</strong>
+            <p>The Translator link now shows on every handbook page, including the commands and GM screen pages.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4221</span> Dec 23, 2026 · 12:53 PM ET <span class="new-count">· 11 changes since v0.4121</span></h3>
+        <ul class="new-list">
+          <li><strong>📈 Level 16 complete.</strong>
+            <p>Every level 16 feat, item, creature ability and hazard in both systems now works in the bot, including Fuse Stance (the GM approves stances whose Strike limits clash), Gallop Across Shadow, and the Quantum Clone hazard, which copies the creature that set it off onto the enemy side.</p>
+          </li>
+          <li><strong>⚖️ Rules calls.</strong>
+            <p>Invisible Hand and Daunting Spell now ask before they apply, Cognitive Loophole only offers mental effects, and Night Terror asks the GM about sunlight in the daytime. Officer's Protection covers every ally in range (or asks who is in range with no map), Command Giants uses DC 39 for giants and 35 for everyone else in the same cast, and Mask Summoning Runes fire together, each one's Mask vanishing when its rune is disabled.</p>
+          </li>
+          <li><strong>🛡️ More automatic rules.</strong>
+            <p>Resounding Cascade shares its resistance, Improved Reflexive Shield reads your shield's Hardness, the Rowan Rifle resets at daily preparations, Beloved's Bracelets return to the golden wearer, Headbands of Translocation move your token, Black Hole Armor counts hits that deal no damage, and Spiteful Eye, Overwhelming Energy, Willsense and Thorny Hide follow their text more closely.</p>
+          </li>
+          <li><strong>🐙 Devouring Dark Form.</strong>
+            <p>The lurker in devouring dark's form is now a real battle form (tentacle, shark, water elemental), and Monstrous Inclinations adds the cave worm and sea serpent at 8th rank.</p>
+          </li>
+          <li><strong>🏳️ Troop rout checks.</strong>
+            <p>Troops roll their rout check automatically when they lose a segment or their leader goes down, with Hell's Will, Hell's Call and Bond: Discipline applied. A GM sets a troop's leader from its creature toggles.</p>
+          </li>
+          <li><strong>🗣️ Translator page.</strong>
+            <p>The Translator is now in the site menu, with a known-words list and a quick human check.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4121</span> Dec 23, 2026 · 12:08 AM ET <span class="new-count">· 1 change since v0.4120</span></h3>
+        <ul class="new-list">
+          <li><strong>🔥 Kineticist follow-up.</strong>
+            <p>A 2-action Elemental Blast now spends 2 actions on your turn (and tells you privately if you don't have 2 left), while still counting as one attack for your multiple attack penalty. You can also pick the 2-action blast from the chat strike list.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.4120</span> Dec 22, 2026 · 10:31 PM ET <span class="new-count">· 1 change since v0.3950</span></h3>
+        <ul class="new-list">
+          <li><strong>🔥 Kineticist hotfix.</strong>
+            <p>Elemental Blast now rolls the way the rules say: your attack is your class DC proficiency plus Constitution for both melee and ranged (no more Dexterity or missing proficiency), a gate attenuator adds its item bonus, melee adds Strength to damage and ranged adds none, and a 2-action blast adds your Constitution modifier as a status bonus to damage. Existing characters are fixed automatically. All impulses now live in one Impulses folder at the top of your Actions.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3950</span> Dec 22, 2026 · 8:09 PM ET <span class="new-count">· 9 changes since v0.3871</span></h3>
+        <ul class="new-list">
+          <li><strong>🥾 Pick how you move.</strong>
+            <p>The move planner has a new <b>Move</b> button that cycles through the ways your creature can move: 🥾 Stride, 🪽 Fly, ⛏️ Burrow, 🏊 Swim and 🧗 Climb. Only the Speeds it actually has show up. Fly works straight from the ground, skimming just above it, so difficult ground and water don't slow you, and Up and Down still change your height.</p>
+          </li>
+          <li><strong>🎺 Courageous Anthem fixed.</strong>
+            <p>Casting it now gives the bonus to every ally within 60 feet (every ally in the encounter when there's no map), and it lasts until the bard's next turn. Sustaining it extends it for those allies; casting it again picks the allies in range. Muse's Courage and Lingering Composition now reach everyone, and Rallying Anthem, Song of Strength and Triple Time work the same way.</p>
+          </li>
+          <li><strong>🐉 Truly enormous creatures.</strong>
+            <p>A creature can now take up more squares than its size gives: the animated colossus and Fafnheir cover 6 by 6 squares, the mu spore and the portal eater 10 by 10. GMs can set any token's space with the Height button.</p>
+          </li>
+          <li><strong>⚖️ Creature rules.</strong>
+            <p>Jotun Slayer applies on its own, Soul Shield splits the damage before resistance, Psionic Flare is a reaction to nearby spellcasting, and Deconstruct and Song of Freedom use their printed numbers.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3871</span> Dec 22, 2026 · 3:34 PM ET <span class="new-count">· 99 changes since v0.3454</span></h3>
+        <ul class="new-list">
+          <li><strong>⛰️ Map heights.</strong>
+            <p>Squares on the battle map can now have a ground height: paint cliffs, balconies, pits, stairs and deep water in Map prep with the new Height, Pit and Stairs brushes, and give walls a height. The map shows the heights as numbers with heavier lines at cliff edges. Moving uphill a 5-foot step (10 feet for Large and bigger creatures) is difficult terrain, taller edges need a Climb, and stepping off a high edge is a fall. Swimmers can dive in deep water, a flyer straight overhead doesn't flank, and a wall only gives cover if it's tall enough to block the line. The GM can set a token's height with the new Height button.</p>
+          </li>
+          <li><strong>📈 Levels 13 to 15.</strong>
+            <p>Level 13 is complete in both games, and levels 14 and 15 are nearly there: feats, class features, items and several hundred creature abilities now work automatically, including Regurgitate, Coordinated Maneuvers, Adaptive Rune Magic and the Sovereignty Epithets. Creatures can now change size on the map, hide inside a shell, or be immovable, and troops take up their full space.</p>
+          </li>
+          <li><strong>🌀 Auras reach everyone.</strong>
+            <p>An aura now affects every creature in it unless its text says it only affects enemies or allies. GMs who want a monster's own allies left out can turn on <b>Aura owner's allies are exempt</b> in the Table rules.</p>
+          </li>
+          <li><strong>🩹 Healing and rules fixes.</strong>
+            <p>Suture Wounds lets you pick the DC like Treat Wounds; Razor Scrap bleeds persistently; Flatten Body costs 1 action; Sky-Save picks up its ally along the flight path; Blood Magic and Hidden Wounds bonuses now apply.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3454</span> Dec 20, 2026 · 12:05 PM ET <span class="new-count">· 3 changes since v0.3451</span></h3>
+        <ul class="new-list">
+          <li><strong>🖼️ Creatures wear their catalog token art.</strong>
+            <p>A creature you add from the bestiary now shows its art from the <a href="creature-tokens.html">Creature Token Catalog</a> on the battle map and as its avatar when it speaks or rolls (<code>npc::goblin1::...</code>), with no setup. Rename it however you like (Goblin Chef 1, Grubbins the Cook) and it keeps the art; Weak and Elite versions use the base creature's. Your own image always wins: set one with <code>/tgnpc set_avatar</code>, and clearing it brings the catalog art back. Prefer anonymous creatures? Turn off <b>Creature token art</b> in the Table rules. Creatures added before today match by their name; re-add one if it was renamed.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3451</span> Dec 20, 2026 · 1:45 AM ET <span class="new-count">· 44 changes since v0.3308</span></h3>
+        <ul class="new-list">
+          <li><strong>🏁 Level 12 is complete.</strong>
+            <p>Every level 12 feat, item, hazard and creature ability in both games now works in play or is marked as one the GM runs. That covers the last class and archetype feats (Shadows Within Shadows, Perfection's Path, Order Cross-Training, Expert Combat Eidolon and the rest), every level 12 consumable and permanent item, and all 734 Pathfinder and 55 Starfinder creature abilities at that level.</p>
+            <p>A few you'll notice at the table: the shimmerstone sentinel's Calming Presence asks for a Will save before anyone near it attacks or casts, and a failure wastes the action. A barrage dragon's Pushing Pulse shoves everyone who failed its save across the map. The akhana's Balance Life lets the GM set a dying creature's next recovery check to a success or a failure before it's rolled.</p>
+          </li>
+          <li><strong>🗡️ Items that hold things, and weapons that fight on their own.</strong>
+            <p>Some items now store a spell, another item or knowledge. Linguist's Dictionary keeps up to three languages its bearer can speak. The Phoenix Fulu Holder makes a copy of the fulu you take out, and Spell Duelist's Siphon counteracts a spell aimed at you, stores it, and lets you cast it later from a spell slot.</p>
+            <p>The <b>Animated</b> rune and Oil of Animation let you set a weapon free: at the end of each of your turns it flies to its target and Strikes by itself, until it fails its flat check and drops. Recall it with an action. The Essence Forge runs a real crafting session, rolling Crafting checks for Forge Points, and the total decides whether you get a replica, a temporary item, the item, or the item with an enhancement.</p>
+          </li>
+          <li><strong>🌱 Level 13 is well underway.</strong>
+            <p>Every level 13 consumable and permanent item in both games works now, along with almost all ancestry feats: 180 of 185 in Pathfinder and 223 of 233 in Starfinder. Shinstabber lets you share an ally's square, Corrosive Venting and Bursting Surge leave areas that hit enemies starting their turn inside, Read 'Em Like A Book sets your initiative from an enemy's Deception, and March! now costs the 2 actions the rules give it, with March! Two Three Four cutting it back to 1. The first level 13 creature abilities are in too, including the Torn Quartet's limbs and reactions, web traps and snares, and the magma dragon's Volcanic Purge.</p>
+          </li>
+          <li><strong>🎲 Easier Lore checks and plain rolls with <code>/tgcheck</code>.</strong>
+            <p>The <code>skill</code> list now offers your character's own Lores, so you can pick <b>Accounting Lore</b> straight from it. Typing works either way round too: <code>Accounting Lore</code>, <code>lore accounting</code> and <code>lore:accounting</code> all roll the same check.</p>
+            <p>The DC is optional now. Leave out both the <code>dc</code> and the <code>target</code> and the post simply shows the d20, your modifier and the total, handy when the GM keeps the DC to themselves and just asks for a number.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3308</span> Dec 14, 2026 · 1:51 PM ET <span class="new-count">· 1 change since v0.3307</span></h3>
+        <ul class="new-list">
+          <li><strong>🐉 Channel Draconic Essence follows the spectral dragon.</strong>
+            <p>The bonus to saves against sleep and paralysis (and Deepening Devotion's +2) applies only while your spectral dragon shares your space. Channeling asks where the dragon appears; on a map, stepping off its square drops the bonus and stepping back restores it. Without a map, the <b>Spectral Dragon: In My Space?</b> choice on your Combat tab sets it. Draconic Salvation is offered only while the dragon is with you.</p>
+          </li>
+          <li><strong>⛓️ Break Bonds reads the effect's level.</strong>
+            <p>The Spleen Bloodstone of the Fallen Saint ends Confused, Grabbed, Paralyzed and the rest unless the effect is magical and 12th level or higher: a creature's ability counts by the creature's level, a spell by its rank (heightened when the source says so). When the bot can't tell, it asks the GM.</p>
+          </li>
+          <li><strong>🧪 More fixes from rules answers.</strong>
+            <p>Clarity Vulnerability also triggers when a nearby creature recovers from a poison or disease (once a round in all). Skins of the Slain's wood armor splinters only on melee critical hits.</p>
+          </li>
+          <li><strong>🖼️ 751 more creature tokens.</strong>
+            <p>The <a href="creature-tokens.html">Creature Token Catalog</a> now covers 1,477 creatures, including most of the Starfinder Alien Core.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3307</span> Dec 12, 2026 · 11:56 PM ET <span class="new-count">· 11 changes since v0.3296</span></h3>
+        <ul class="new-list">
+          <li><strong>🏁 Levels 10 and 11 are complete.</strong>
+            <p>Every level 10 and 11 feat, spell, item, creature ability and hazard in both games now works in play or is marked as one the GM runs.</p>
+          </li>
+          <li><strong>🐉 The last level 10 and 11 creature abilities.</strong>
+            <p>Creature auras work on the map, and a few can be moved: a dragon's halo can be sent to another square and called back. Reactions and free actions such as Tip the Scales, Reassert Fate and Leave in the Dark are offered to the GM when they apply, and creature actions, Lore checks and social abilities (devil contracts, Skilled Diplomat, War Ready initiative) roll from the stat block.</p>
+            <p>Grabs and swallows follow the text: Pin Prey leaves its target prone and grabbed, No Liberation makes an Escape harder, creatures that carry their prey take it along, and some can hold several creatures at once. Mythic creatures have their Mythic Point actions (Recharge, Remove a Condition and more) on their Combat menu, creatures can shape their spells, summons such as Phantom Mount and Primal Roar work, and the Nosois' Vengeance hazard brings in its vanths. A knocked-down spiral centurion can only try to Stand (Acrobatics DC 30), and the mari lwyd's Pwnco gives the occupants a Respond button and gets easier each time it repeats.</p>
+          </li>
+          <li><strong>👣 Steps and Strides are tracked.</strong>
+            <p>The bot now keeps track of each creature's Steps and Strides round by round, so abilities that care whether a creature stood still or moved work by themselves: the garadasura's Encircling Aura wakes after a still round, Broadcast Stance ends on a Step or Stride, and Shrub Mimicry fails once the creature has moved.</p>
+          </li>
+          <li><strong>🏷️ Edit traits and custom pantheons.</strong>
+            <p>A creature's ➕ More (GM) menu has <b>Edit traits</b> to add or remove its traits, checked against the real trait list. For a deity of your own making, <code>/tgchar deity</code> has a 🏛️ <b>Pantheon</b> button to name the pantheon it belongs to, so rules about that pantheon's followers count you.</p>
+          </li>
+          <li><strong>🎒 Items.</strong>
+            <p>The Amazing Pop-up Book shapes your next illusion: in an encounter the GM gets a button to call for disbelief saves, and a creature that sees through it (but not critically) takes mental damage. Also new: Grudge Journal, Helm of Zeal, Eidolon Cape and Bracers of Devotion, whose Blessed Shield resistance follows your sanctification (5 to both holy and unholy if you have none).</p>
+          </li>
+          <li><strong>🖼️ 352 more creature tokens.</strong>
+            <p>The <a href="creature-tokens.html">Creature Token Catalog</a> now covers 717 creatures, and eight duplicate tokens were removed.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3296</span> Dec 12, 2026 · 12:52 AM ET <span class="new-count">· 19 changes since v0.3277</span></h3>
+        <ul class="new-list">
+          <li><strong>🐉 Level 10 and 11 creatures fight by their full stat blocks.</strong>
+            <p>Many more abilities on level 10 and 11 creatures now work in play instead of showing as text. Strike riders and weapon changes come first: property runes on a creature's weapons (a graveknight's frost, a holy armament's spirit damage) are added to its Strikes, poisons coat a weapon and are used up when it hits, and an alchemist creature makes its Quick Alchemy items from its own formulas.</p>
+            <p>Creatures that make several Strikes in one activity now roll each one on its own: a whirling attack hits everyone around it, a creature with many limbs uses a different limb each time, and a focused assault adds its extra dice and damages even on a miss. Snatch Up catches the weapon a creature disarms, and the rage rider's Catch and Release grabs a thrown weapon that critically misses it and hurls it straight back at the thrower.</p>
+            <p>Abilities that trigger at 0 Hit Points or on death work too. A creature with One More Breath falls unconscious instead of dying and wakes later, Rise Again and Return to Battle bring a creature back with a GM button, a Soul Gorge victim can't be brought back while the glutton lives, and death bursts like Vanishing Death call for the right saves from everyone nearby.</p>
+          </li>
+          <li><strong>⚖️ Rulings for 10th and 11th level characters.</strong>
+            <p>The Runesmith Dedication picks a runic repertoire and etches its runes, and Tracing Studies traces them. Divine Access works with homebrew deities and alternate domains. Break Bonds decides by where each bond came from, asking the player and the GM when the bot can't tell.</p>
+            <p>Smaller fixes from the same rulings: the Lodestone Shield handles misses, Countering Charm can store an ally's spell, True Love's Power is the player's own reaction, Power Surge lets the player pick the donor augmentation, Skins of the Slain gives its armor specialization, and Annotate Composition casts through the normal spell path.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver new-ver-site">Website</span> Dec 12, 2026 · 12:52 AM ET</h3>
+        <ul class="new-list">
+          <li><strong>🖼️ Creature Token Catalog.</strong>
+            <p>A new page, the <a href="creature-tokens.html">Creature token catalog</a>, holds hundreds of ready-made portrait tokens for monsters, animals and townsfolk. Each token is matched to the creatures it fits, so you can filter by creature type, level range and game (Pathfinder or Starfinder), or search by name, and find art for tonight's fight in a few clicks.</p>
+            <p>Pick a token to see which creatures it matches and download it. Tokens with no single creature are listed under General NPCs &amp; animals, ready for your own characters. More tokens are on the way.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3277</span> Dec 6, 2026 · 1:30 AM ET <span class="new-count">· 26 changes since v0.3251</span></h3>
+        <ul class="new-list">
+          <li><strong>🔒 Secret rolls.</strong>
+            <p>Add <code>| secret</code> to a check in chat to roll it in secret: <code>{skill: stealth | secret}</code>, <code>{skill | secret}</code> or <code>{action: Sense Motive | secret}</code>. The real result goes to the GM channel, the table sees only that you attempted the check, and you see no result. The <code>{skill}</code> dropdown has a 🔒 Secret button that does the same.</p>
+            <p>Actions with the secret trait, such as Sense Motive, Identify Magic and Lie, are now rolled in secret by themselves. A new <b>Secret checks</b> campaign rule (🎲 Table rules) lets the GM keep that, ask the player each time, or turn it off. Society play keeps it on Automatic.</p>
+            <p>A skill action's name works in <code>{skill}</code>: <code>{skill: sense motive}</code> or <code>{skill: gather information dc 20 | secret}</code> rolls it with your best skill for that action, counting feats like Schooled in Secrets. <code>{skill: recall knowledge}</code> lets you pick the skill. The dropdown's button now reads 🎲 Public or 🔒 Secret.</p>
+            <p>Without a GM channel, secret rolls (including Hide, Sneak and Seek) are made in public with the full result and a note saying so. The bot no longer sends them to a GM's direct messages.</p>
+            <p>No more direct messages in play at all: a level-up's files now come with a 📄 Get your level-up file button in the campaign channel that only that player can press, and Runic Correspondence is posted in the channel it was written in.</p>
+          </li>
+          <li><strong>📈 Levels 10 and 11.</strong>
+            <p>Most of what characters reach at 10th and 11th level now works in play rather than being shown as text: the 10th-rank spells, level 10 and 11 consumables, armor, weapons, shields and worn items, class and archetype feats, every level-11 class feature (Exalted Reaction's causes on the map, Divine Access, Mighty Rage with a new Quick-Tempered button, Reflow Elements, Deductive Improvisation), and Starfinder's level 10-11 feats, items and creature abilities.</p>
+            <p>A few to try: Reaper's Grasp stores the souls it reaps, the Lodestone Shield pulls shots onto itself, Countering Charm holds a spell to counter one aimed at you, the Locket of Love Left Behind can keep you alive, and the Holy Module and Memory Expansion work for Starfinder characters.</p>
+          </li>
+          <li><strong>⚖️ Rules rulings.</strong>
+            <p>Psyche abilities only work while your psyche is Unleashed and end when it isn't. Where a condition came from is now tracked, and when the bot can't tell, it asks the player and the GM. Material grades set an item's level (low 1-8, standard 8-15, high 15+). Your draconic benefactor is a stored pick that Draconic Salvation and Essence Overflow read. Several feats were adjusted to match, including Sanctified Beans, Instinct Crown, Flexible Ritualist, Constrictive Gravity and Stellar Mote.</p>
+          </li>
+          <li><strong>🔧 Fixes.</strong>
+            <p>Teleporting next to someone under Secrete Slime now applies its penalty, the Assured Ritualist button no longer times out, Legionnaire rolls work again, and A Home in Every Port is listed under Downtime.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver new-ver-site">Website</span> Dec 5, 2026 · 11:40 AM ET</h3>
+        <ul class="new-list">
+          <li><strong>🧩 Model assembler.</strong>
+            <p>A new tool, the <a href="model-assembler.html">Model assembler</a>, builds a miniature from parts in your browser: a base, a body, a head, a hat or helmet, something in each hand and something on the back. Turn it in 3D, scale, turn or mirror each part and color it, and pick a size from Tiny to Gargantuan. Download an STL to print, or a see-through PNG seen from above to frame in the Token creator. Parts come in a low-poly or a print-ready style, all free to use. Builds save to a small file you can open again later.</p>
+            <p>The parts library now has more than 120 parts: bodies from knights and rogues to skeletons, over 25 heads and hats, more than 35 weapons and shields, armor that fits itself to the body, and pets, props and effects that stand on the base. The new pieces come from free public-domain (CC0) packs by Kenney and Poly Haven, credited on the page.</p>
+            <p>Then it passed 200 parts: two athletic figures with six hair and beard pieces, more than 20 more weapons and shields, props for hands, backs and bases, and a Starfinder kit with pistols, rifles, gear, drones, critters and deck plate bases. These come from free public-domain (CC0) packs by Quaternius and Kay Lousberg, credited on the page.</p>
+            <p>Every body now wears at least plain underwear: the two athletic figures got simple briefs (and a full-coverage top on the female figure) built into the figure itself, in a color you can change, and it shows in every STL and picture. Armor still fits over it.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3251</span> Dec 4, 2026 · 8:13 AM ET <span class="new-count">· 2 changes since v0.3249</span></h3>
+        <ul class="new-list">
+          <li><strong>⚡ Ability menu.</strong>
+            <p>Picking a category or <b>More…</b> in the <code>{action}</code> ability menu no longer fails with "This interaction failed" when that list takes a moment to load.</p>
+          </li>
+          <li><strong>✏️ Edit post.</strong>
+            <p>Saving an edit to your chat post now shows the ✅ Edited reply instead of a "thinking..." that never went away. The edit itself always went through.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver new-ver-site">Website</span> Dec 2, 2026 · 8:30 AM ET</h3>
+        <ul class="new-list">
+          <li><strong>📸 Every wiki example is the real bot.</strong>
+            <p>The last made-up Discord examples on the wiki are gone. The rules file import preview, a critical hit and its card pick, a vendor's screen, the Treasure plans list, <code>/tgtown view</code>, <code>/tgshop view</code>, <code>/tgloot list</code> and <code>/tgloot identify</code> are all screenshots now. The character builder's walkthrough shows all 19 steps in order, from ancestry and attribute array through skills, every 1st-level feat and spells to review, starting gear and token.</p>
+          </li>
+          <li><strong>🔘 Even buttons on the tool pages.</strong>
+            <p>On the Treasure planner (and any tool page with a file picker), <b>Load a plan</b> is now the same height as the buttons beside it.</p>
+          </li>
+          <li><strong>📑 The sheet, tab by tab.</strong>
+            <p>The wiki's section on the character sheet was one very long block of text. It is now split by tab (Overview, Conditions, Combat, Spellbook, Gear and Companions), each with a screenshot of that tab and short paragraphs, plus a part on the creatures the GM runs.</p>
+          </li>
+          <li><strong>📚 Guides for the long topics.</strong>
+            <p>The wiki is a quick reference again. Five long sections moved whole to their own pages under a new <b>Guides</b> group in the side menu: <a href="guide-building-a-character.html">Building a character</a>, <a href="guide-campaign-rules.html">Campaign rules</a>, <a href="guide-chat-triggers.html">Chat triggers</a>, <a href="guide-character-commands.html">More character commands</a> and <a href="guide-plan-an-encounter.html">Plan an encounter</a>. The wiki keeps a short description of each with a link to the full guide.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3249</span> Dec 1, 2026 · 11:48 PM ET <span class="new-count">· 7 changes since v0.3242</span></h3>
+        <ul class="new-list">
+          <li><strong>🏘️ A shop menu for players.</strong>
+            <p>When the GM makes a town active, the in-character channel gets a "Visit a shop" menu listing the town's shops. Picking one shows that player, privately, who runs it (name, ancestry and manner) and the whole shelf, page by page, with a button to buy from it. A vendor's story hook is now kept apart from their manner and only the GM ever sees it. On the GM's shop screen, the shelf button now reads 🧾 View / edit stock.</p>
+          </li>
+          <li><strong>🛠️ Feats that train skills, in the builder.</strong>
+            <p>A 1st-level feat that trains skills, such as an ancestral lore, now gets its own short step right after it: the skills it names are trained, and for any you were already trained in you pick another one there and then. You no longer have to go back and redo Skill Training. Level-up does the same for each skill a feat names that you already have.</p>
+          </li>
+          <li><strong>⚔️ Level 10 abilities.</strong>
+            <p>More level 10 abilities now work on their own: allies' reactions such as Intercept Attack, Get Behind Me!, Shield of Reckoning, Protective Bond and Redirecting Shot are offered as buttons when they apply; items that change your next spell (Shadow Signet, Spell Gauntlet, Book of Lingering Blaze, Nine Void Sleeves); a Focus Point that only pays for one kind of spell (Entertainer's Cincture, Sanguine Pendant); and martial feats such as Great Cleave, Barreling Charge and Dimensional Disappearance. Drilled Reactions now helps the one ally the commander picks, as written.</p>
+          </li>
+          <li><strong>⚠️ Conditions menu.</strong>
+            <p>The Conditions menu no longer lists the bot's own record of a creature's turn as a long "timed effect".</p>
+          </li>
+          <li><strong>📸 Real screenshots in the handbook.</strong>
+            <p>The wiki now shows the GM dashboard, the rules panel, the character builder step by step, every sheet tab, a creature's Strike and the Towns &amp; Shops menu as they really look. The Get Table Goblin Tools button opens the module's page, and the module installs from <code>https://tablegoblin.com/foundry-module/module.json</code>.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3242</span> Dec 1, 2026 · 4:13 PM ET <span class="new-count">· 7 changes since v0.3235</span></h3>
+        <ul class="new-list">
+          <li><strong>📜 Legacy content on the site's tools.</strong>
+            <p>The Character, NPC, Item and Encounter builders and the Treasure planner have a new "Include legacy (OGL) …" tick, off by default and remembered in your browser. Ticked, the tool also offers the heritages, backgrounds, feats, spells, gear and creatures printed only in the older books, marked legacy. The extra content loads only when you tick the box, so the pages stay as fast as before.</p>
+          </li>
+          <li><strong>🧩 Legacy picks in Discord.</strong>
+            <p>An encounter file with a legacy creature whose book the campaign hasn't turned on now names the book to turn on, and a treasure plan with a legacy item notes it as outside the campaign's books.</p>
+          </li>
+          <li><strong>🎖️ Society book labels.</strong>
+            <p>Table Goblin no longer marks books as Society-legal: the campaign rules' Society-legal books button and preset are gone, /tglookup lists the books something is printed in with their years, and the site builder's Society-legal filter is gone. In Society campaigns the Legacy books button now reads "all on (Society)", since every legacy book is already on.</p>
+          </li>
+          <li><strong>🔁 Retraining.</strong>
+            <p>Retraining a feat, heritage or spell no longer shows "interaction failed" when the sheet takes a moment to recalculate, and the GM's note now always goes out.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3235</span> Dec 1, 2026 · 12:50 PM ET <span class="new-count">· 1 change since v0.3234</span></h3>
+        <ul class="new-list">
+          <li><strong>🎖️ Every legacy book in Society play.</strong>
+            <p>Society campaigns now have every legacy (OGL) book on, not only the core rulebooks: many Society scenarios still use creatures, hazards and items that haven't been reprinted, and those are pickable again. Society GMs don't need to change anything.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3234</span> Dec 1, 2026 · 9:49 AM ET <span class="new-count">· 3 changes since v0.3231</span></h3>
+        <ul class="new-list">
+          <li><strong>🚪 Ghostly Portal Paint.</strong>
+            <p>Paint a doorway and a section of wall opens on the battle map for 10 minutes; the wall comes back on its own when the time runs out.</p>
+          </li>
+          <li><strong>🌑 Gloom Blade, Onslaught Hide and Chaplain's Cudgel.</strong>
+            <p>Gloom Blade grows stronger in dim light or darkness (read from the map, or a sheet toggle without one) and deals extra precision damage to creatures that can't detect you. Onslaught Hide adds 1d8 to your Sudden Charge Strike. Chaplain's Cudgel becomes your deity's favored weapon, even a bow, and hits harder right after you cast a divine spell.</p>
+          </li>
+          <li><strong>🤖 Core Attunement.</strong>
+            <p>Automatons with Core Attunement's enhancement can pick their extra 5th- and 6th-rank innate spells on the Choices panel. Level 9 is now complete in both games.</p>
+          </li>
+          <li><strong>🪲 Unlimited Pluripotency.</strong>
+            <p>Surkis with Unlimited Pluripotency can become a different surki heritage during daily preparations: pick it in the daily panel and its benefits replace the old one's. An evolution from the heritage you gave up can be swapped for one from the new heritage, your original heritage is marked so you can always change back, and Hardshell Surki's carapace goes on and off with it.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3231</span> Dec 1, 2026 · 7:53 AM ET <span class="new-count">· 3 changes since v0.3228</span></h3>
+        <ul class="new-list">
+          <li><strong>🤖 Automaton enhancements.</strong>
+            <p>Lesser Augmentation and Greater Augmentation are on the Choices panel: pick which of your automaton feats gets its enhancement, and change it any time. Enhanced feats work everywhere the base feat does, with bigger Energy Beam and armament dice, stronger resistances, expert or master Automaton Lore, permanent flight from Arcane Propulsion, higher-rank innate spells, Rain of Bolts at 12d6 once an hour and Resilient Chassis every 10 minutes.</p>
+          </li>
+          <li><strong>🪲 Surki evolutions.</strong>
+            <p>Grand Metamorphosis grants one evolution from your surki heritage each time you take it, including a heritage from Secondary Adaptation. Digging Wedge, Strengthened Carapace, Lantern Beam, Lantern Strobe, Stridulating Song, Dampening Harmonics and Trench Digging appear on the Combat tab.</p>
+          </li>
+          <li><strong>📏 As written.</strong>
+            <p>Abilities that belong to an enhancement or evolution now need it: Arcane Eye's See the Unseen, Powerful Tail's climb Speed, Core Rejuvenation's temporary Hit Points, and Elytron Surki's Glowing Wings and Resonating Membranes (now through Grand Metamorphosis, not a 1st-level pick). Hardened Chassis's resistance now applies.</p>
+          </li>
+          <li><strong>🏘️ Fewer repeats in towns.</strong>
+            <p>The town generator has far more to draw from: about five times as many law, mood and acceptance lines, more lines for every theme, and twice the words for shop names, so towns stop sharing the same lines and inn names.</p>
+          </li>
+        </ul>
+        <h3 class="new-date"><span class="new-ver">v0.3228</span> Dec 1, 2026 · 1:41 AM ET <span class="new-count">· 11 changes since v0.3215.2</span></h3>
+        <ul class="new-list">
+          <li><strong>🐉 Level 9 creatures.</strong>
+            <p>Every level 9 creature ability in both games now works in combat. Adamantine dragons shed their armor below half Hit Points, the ifrit's grip burns every turn, Aeon Interference makes casters pass a flat check, strigoi fall unconscious in sunlight, and the mutant troll splits into two halves sharing one pool of Hit Points. New GM switches cover what the map can't show, such as magma, fungal ground or vacuum, and the Bottomless Pit runs itself.</p>
+          </li>
+          <li><strong>✨ Rank 9 spells and level 9 class features.</strong>
+            <p>Every rank 9 spell does something on the sheet: Unfathomable Song rolls its madness table, Bilocation creates your second self, Seize Soul stops Raise Dead and Forest of Gates rests the party. Double Brew makes two Quick Alchemy items, all six Exemplary Finisher styles apply, and Starfinder's Speedrun and Telekinetic Tantrum work.</p>
+          </li>
+          <li><strong>🧬 Level 9 ancestry feats.</strong>
+            <p>A feat can now change what another action does: Persistent Odor, Really Itchy Lice and Hallucinogenic Ink ride on their parent action automatically. Movement feats such as Life Leap and Skittering Scuttle work on the map, and dozens more have Combat entries. Starfinder's level 9 ancestry feats are all in.</p>
+          </li>
+          <li><strong>🛡️ Level 9 items.</strong>
+            <p>Armorskin Robes give their resistances, Chimera Flail gets Pouncing Whirl and Charging Horns, Broken Ram's Thorn scatters icy caltrops, Silvered Marp Fur's spike counts as silver, and summoning items put the creature on the map. In Starfinder, the Torchbox Truck expands into an all-terrain hauler and Biometric Thief steals and wears DNA.</p>
+          </li>
+          <li><strong>🩹 Vitality healing.</strong>
+            <p>A jyoti heals for the maximum from vitality healing spells, and creatures that drag what they've grabbed carry it along on the map.</p>
+          </li>
+        </ul>
+            </section>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+        <a href="legal.html">Legal</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Live server status under the left rail's "Join the Discord" link, from
+  // Discord's own public widget.json (no auth, CORS-enabled). Stays hidden
+  // until a real response lands, and stays hidden on any failure -- the
+  // "Join the Discord" link is the real call to action either way, this
+  // is only a bonus.
+  (function () {
+    var box = document.getElementById('discordWidget');
+    if (!box) return;
+    fetch('https://discord.com/api/guilds/1541832648870076526/widget.json')
+      .then(function (r) { if (!r.ok) throw new Error('widget disabled'); return r.json(); })
+      .then(function (data) {
+        var avatarsEl = document.getElementById('dwAvatars');
+        var textEl = document.getElementById('dwText');
+        var members = Array.isArray(data.members) ? data.members : [];
+        var shown = members.slice(0, 5);
+        shown.forEach(function (m) {
+          if (!m.avatar_url) return;
+          var img = document.createElement('img');
+          img.src = m.avatar_url;
+          img.alt = '';
+          img.title = m.username || '';
+          img.loading = 'lazy';
+          avatarsEl.appendChild(img);
+        });
+        var extra = members.length - shown.length;
+        if (extra > 0) {
+          var more = document.createElement('span');
+          more.className = 'dw-more';
+          more.textContent = '+' + extra;
+          avatarsEl.appendChild(more);
+        }
+        var count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+        textEl.innerHTML = '<b>' + count + '</b> online' + (data.name ? ' in ' + data.name : '');
+        box.hidden = false;
+      })
+      .catch(function () { /* widget stays hidden -- Join the Discord link still works fine alone */ });
+  })();
+</script>
+
+</body>
+</html>

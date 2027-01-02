@@ -1,5 +1,5 @@
-/* Table Goblin Change Log previews (owner 2027-01-01). Loaded after preview.css, guide.css and tool.css by the pages
-   tools/preview_tool_pages.py writes. Layout only: the entries are the live page's markup, word for word. Each update is a row of a
+/* Table Goblin Change Logs (owner 2027-01-01; live 2027-01-02). Loaded after style.css, guide.css and tool.css by the Change Log pages.
+   Layout only: the entries are the Change Log's own markup (tools/changelog_archive.py keeps the wrappers and the sidebar). Each update is a row of a
    ledger: its version and date stay pinned in the left column while you read its changes on the right. */
 
 .cl-page { --acc: var(--goblin); --acc-wash: var(--goblin-wash); }
@@ -85,3 +85,9 @@
 
 /* the Discord mockups' captions: the site's small text, full contrast (the live page draws them at 12 px and 75% opacity) */
 .cl-entry .dmock-cap { font-size: 14px; opacity: 1; color: var(--ink-3); }
+
+/* Wider reading columns on wide screens (owner 2027-01-02: "should be allowed to get a little wider which will reduce line counts").
+   Phones and tablets keep the measures above. */
+@media (min-width: 1101px) {
+  .cl-changes > p, .cl-entry .new-list li p, .cl-entry .new-list ul, .cl-entry .new-list ol { max-width: 92ch; }
+}

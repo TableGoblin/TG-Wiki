@@ -1,7 +1,7 @@
-/* Table Goblin guide and legal page previews (owner 2027-01-01). Loaded after preview.css, commands.css and wiki.css by the pages
-   tools/preview_guide_pages.py writes. wiki.css styles the guides' blocks (command rows, notes, tables, screenshots); this file adds the
+/* Table Goblin guide and legal pages (owner 2027-01-01; live 2027-01-02). Loaded after style.css, commands.css and wiki.css by the
+   guides and the legal pages. wiki.css styles the guides' blocks (command rows, notes, tables, screenshots); this file adds the
    page around them: a guide's deep-green title band and its reading column with a sidebar of the other guides, and the legal pages'
-   quiet document layout with a contents list. Colors are the preview tokens only. */
+   quiet document layout with a contents list. Colors are the site tokens only. */
 
 /* ---------- guide: the title band ---------- */
 .guide-hero { background: var(--hood); color: var(--on-hood); padding: 38px 0 46px; position: relative; overflow: hidden; }
@@ -113,4 +113,15 @@
   .guide-layout { padding-top: 28px; }
   .root-body.guide-body { padding: 0; }
   .legal-sec h2 { gap: 10px; }
+}
+
+/* Wider reading columns on wide screens (owner 2027-01-02: "should be allowed to get a little wider which will reduce line counts").
+   Phones and tablets keep the measures above. */
+@media (min-width: 1101px) {
+  .guide-body { max-width: 1040px; }
+  .guide-body .plan-steps { max-width: 92ch; }
+  .guide-body .eg { max-width: 96ch; }
+  .legal-body { max-width: 940px; }
+  .legal-sec p, .legal-sec ul, .legal-sec ol, .legal-sec .note, .legal-sec .t-wrap { max-width: 90ch; }
+  .legal-sec .ogl p { max-width: 92ch; }
 }

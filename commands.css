@@ -1,4 +1,4 @@
-/* Table Goblin commands page (preview, D6653). Loaded after preview.css, only by commands.html.
+/* Table Goblin commands page (D6653). Loaded after style.css by commands.html (and the pages that reuse its bands).
    Six bands of command groups, each with its own accent; the quick navigation becomes a sticky sidebar once scrolled past
    (a "Jump to" button on narrow screens). */
 :root {
@@ -122,3 +122,9 @@
   background: var(--card); font-size: .92em; }
 .root .worked .ex-list span code { border-color: var(--line); }
 .root, .cmd-group, .worked h4[id], .worked[id] { scroll-margin-top: 150px; }
+
+/* Wider reading columns on wide screens (owner 2027-01-02: "should be allowed to get a little wider which will reduce line counts").
+   Phones and tablets keep the measures above. */
+@media (min-width: 1101px) {
+  .root .worked h4 + p, .root .worked > p { max-width: 92ch; }
+}

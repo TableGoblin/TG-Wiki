@@ -1,6 +1,6 @@
-/* Table Goblin handbook (preview, D6850): every "More details and every option" link opens the Commands page named once, on
-   <body data-cmd-page> -- switch that one value (tools/preview_wiki_page.py CMD_PAGE) to commands.html when the previews go live.
-   preview.js runs the theme and the header; commands.js the topics, the sticky sidebar and the Jump to button. */
+/* Table Goblin handbook (D6850): every "More details and every option" link opens the Commands page named once, on
+   <body data-cmd-page> (commands.html).
+   site.js runs the theme and the header; commands.js the topics, the sticky sidebar and the Jump to button. */
 (function () {
   'use strict';
   var page = document.body.getAttribute('data-cmd-page');

@@ -1,6 +1,21 @@
-/* Table Goblin homepage preview: theme toggle, header dropdowns, the two latest-updates lists, the command filter. No build step. */
+/* Table Goblin site script (every page): theme toggle, header dropdowns, old addresses, the two latest-updates lists, the command
+   filter. No build step. */
 (function () {
   'use strict';
+
+  // ---- an address made for the old pages still lands: an id that moved is listed on its new element's data-old-ids ----
+  (function () {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id || document.getElementById(id)) return;
+    var moved = document.querySelectorAll('[data-old-ids]');
+    for (var i = 0; i < moved.length; i++) {
+      if ((' ' + moved[i].getAttribute('data-old-ids') + ' ').indexOf(' ' + id + ' ') !== -1 && moved[i].id) {
+        if (history.replaceState) history.replaceState(null, '', '#' + moved[i].id); else location.hash = moved[i].id;
+        moved[i].scrollIntoView();
+        return;
+      }
+    }
+  })();
   var root = document.documentElement;
   var KEY = 'tg-theme';
 
@@ -79,7 +94,8 @@
         var site = ver && ver.classList.contains('new-ver-site');
         var count = h.querySelector('.new-count');
         var when = h.textContent.replace(verText, '').replace(count ? count.textContent : '', '').replace(/\s*·\s*$/, '').trim();
-        var ul = h.nextElementSibling;
+        var ul = h.nextElementSibling;                  // the entry's list, or the block that holds it (the Change Log's .cl-changes)
+        if (ul && ul.tagName !== 'UL') ul = ul.querySelector('ul');
         var items = ul ? ul.querySelectorAll(':scope > li') : [];
         var titles = Array.prototype.slice.call(items, 0, 3).map(function (li) {
           var s = li.querySelector('strong');

@@ -1,4 +1,4 @@
-/* Table Goblin homepage preview (owner 2026-12-25/26). Unlisted; not linked from the site.
+/* Table Goblin site style (the homepage redesign, owner 2026-12-25/26; live on every page since 2027-01-02).
    Palette from the hero art, kept away from the goblin's blue hood (owner 2026-12-26): green-gray neutrals, his green skin,
    a deep forest green for the Start-here band, the brass of the tankard and coins, the purple d20 for premium.
    Every color is a token so explicit light, explicit dark and "follow the system" all resolve. */
@@ -32,7 +32,7 @@
   --radius-s: 8px;
   --radius-m: 14px;
   --radius-l: 22px;
-  --wrap: 1160px;
+  --wrap: 1320px;               /* 1160px until 2027-01-02: wider reading columns (owner) */
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -371,4 +371,11 @@ code, kbd { font-family: var(--mono); font-size: .88em; }
   main :is(a, button, summary, select, input, label) { min-height: 24px; }
   main :is(p, li, td, span) > a { min-height: 0; }
   input[type=file]::file-selector-button { min-height: 44px; }
+}
+
+/* Wider reading columns on wide screens (owner 2027-01-02: "should be allowed to get a little wider which will reduce line counts").
+   Phones and tablets keep the measures above. */
+@media (min-width: 1101px) {
+  .prem-soon { max-width: 96ch; }
+  .worked > p { max-width: 90ch; }
 }

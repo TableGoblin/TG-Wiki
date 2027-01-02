@@ -1,5 +1,5 @@
-/* Table Goblin commands page (preview, D6653): open a group when it is jumped to, the sticky sidebar / Jump to button once the quick
-   navigation is scrolled past, the current group marked in the navigation, and the filter (preview.js) opening the groups it matches. */
+/* Table Goblin commands page (D6653): open a group when it is jumped to, the sticky sidebar / Jump to button once the quick
+   navigation is scrolled past, the current group marked in the navigation, and the filter (site.js) opening the groups it matches. */
 (function () {
   'use strict';
   var body = document.body;

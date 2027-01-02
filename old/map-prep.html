@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Goblin — Map Prep</title>
+<link rel="icon" href="table-goblin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="old/site.css">
+<link rel="stylesheet" href="old/tools.css">
+<script data-goatcounter="https://tablegoblin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="events.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+        <img class="rail-logo" src="table-goblin.png" alt="Table Goblin logo">
+        <b>Table Goblin</b>
+        <span>Tabletop RPG tools for Discord</span>
+        <a class="btn" href="https://www.reddit.com/r/TableGoblin/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+          Join r/TableGoblin
+        </a>
+        <a class="btn" href="https://discord.gg/ppUXmVJdTV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg>
+          Join the Discord
+        </a>
+        <div class="discord-widget" id="discordWidget" hidden aria-live="polite">
+          <span class="dw-dot"></span>
+          <span class="dw-avatars" id="dwAvatars"></span>
+          <span id="dwText"></span>
+        </div>
+    </div>
+    <nav>
+      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1550867869066076263" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.211.375-.457.879-.626 1.278a18.27 18.27 0 0 0-5.518 0A12.76 12.76 0 0 0 9.115 3 19.736 19.736 0 0 0 4.68 4.372C1.727 8.75.929 13.028 1.328 17.244a19.9 19.9 0 0 0 5.993 3.03c.483-.66.914-1.36 1.285-2.098a12.87 12.87 0 0 1-2.024-.973c.17-.124.336-.253.497-.386 3.902 1.803 8.13 1.803 11.987 0 .162.133.329.262.497.386-.645.386-1.323.71-2.026.974.371.738.802 1.438 1.285 2.098a19.876 19.876 0 0 0 5.995-3.03c.468-4.891-.795-9.13-3.5-13.876ZM8.68 14.813c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Zm7.324 0c-1.171 0-2.13-1.075-2.13-2.395 0-1.32.939-2.396 2.13-2.396 1.201 0 2.16 1.086 2.13 2.396 0 1.32-.929 2.395-2.13 2.395Z"/></svg> Install Table Goblin Bot</a>
+      <a class="btn" href="https://foundryvtt.com/packages/pf2e-table-goblin-tools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 7l5 8.5H7z"/><path d="M12 2v5M21 7l-4 8.5M3 7l4 8.5M12 22l-5-6.5M12 22l5-6.5M3 17l4-1.5M21 17l-4-1.5M3 7l9 0M21 7l-9 0"/></g></svg> Get Table Goblin Tools</a>
+      <a class="top" href="old/index.html"><span>Home</span></a>
+      <a class="top" href="old/changelog.html"><span>Change Log Bot</span></a>
+      <a class="top" href="old/changelog-foundry.html"><span>Change Log Foundry</span></a>
+      <a class="top" href="old/wiki.html"><span>Wiki</span></a>
+      <div class="rail-sub">
+        <a href="old/wiki.html#start"><span>Getting Started</span></a>
+        <a href="old/wiki.html#gm"><span>GM Tools</span></a>
+        <a href="old/wiki.html#chars"><span>Characters</span></a>
+        <a href="old/wiki.html#chat"><span>Playing in Character</span></a>
+        <a href="old/wiki.html#npcs"><span>Creatures &amp; NPCs</span></a>
+        <a href="old/wiki.html#dice"><span>Dice Roller</span></a>
+        <a href="old/wiki.html#combat"><span>Encounters</span></a>
+        <a href="old/wiki.html#maps"><span>Battle Maps</span></a>
+        <a href="old/wiki.html#loot"><span>Loot &amp; the Purse</span></a>
+        <a href="old/wiki.html#towns"><span>Towns &amp; Shops</span></a>
+        <a href="old/wiki.html#lookup"><span>Reference Lookup</span></a>
+        <a href="old/wiki.html#coming"><span>Coming Features</span></a>
+      </div>
+      <!-- guides -->
+      <div class="rail-head">Guides</div>
+      <div class="rail-sub">
+        <a href="old/guide-building-a-character.html"><span>Building a character</span></a>
+        <a href="old/guide-campaign-rules.html"><span>Campaign rules</span></a>
+        <a href="old/guide-chat-triggers.html"><span>Chat triggers</span></a>
+        <a href="old/guide-character-commands.html"><span>More character commands</span></a>
+        <a href="old/guide-plan-an-encounter.html"><span>Plan an encounter</span></a>
+      </div>
+      <!-- /guides -->
+      <a class="top" href="old/class-commands.html"><span>Class Commands</span></a>
+      <div class="rail-head">Tools</div>
+      <div class="rail-sub">
+        <a href="old/gm-screen.html"><span>GM Screen</span></a>
+        <a href="old/town-builder.html"><span>Town builder</span></a>
+        <a href="old/treasure.html"><span>Treasure planner</span></a>
+        <a href="old/builder.html"><span>Character builder</span></a>
+        <a href="old/npc-builder.html"><span>NPC builder</span></a>
+        <a href="old/item-builder.html"><span>Item builder</span></a>
+        <a href="old/encounter-builder.html"><span>Encounter builder</span></a>
+        <a href="old/map-prep.html" aria-current="page"><span>Map prep</span></a>
+        <a href="old/token-creator.html"><span>Token creator</span></a>
+        <a href="old/creature-tokens.html"><span>Creature tokens</span></a>
+        <a href="old/crit-cards.html"><span>Critical cards</span></a>
+        <a href="old/pocket-trinkets.html"><span>Pocket trinkets</span></a>
+        <a href="old/translator.html"><span>Translator</span></a>
+        <a href="old/monster-parts.html"><span>Monster Parts</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="tool-page">
+    <div class="wrap">
+      <header class="hero tool-hero">
+        <div class="eyebrow">GM tool</div>
+        <h1>Map prep</h1>
+        <nav class="topnav" aria-label="Site"><a href="old/index.html">Home</a><a href="old/wiki.html">Wiki</a><a href="old/changelog.html">Change Log Bot</a><a href="old/changelog-foundry.html">Change Log Foundry</a><a href="old/class-commands.html">Class Commands</a><a href="old/gm-screen.html">GM Screen</a><a href="old/town-builder.html">Town builder</a><a href="old/treasure.html">Treasure planner</a><a href="old/builder.html">Character builder</a><a href="old/npc-builder.html">NPC builder</a><a href="old/item-builder.html">Item builder</a><a href="old/encounter-builder.html">Encounter builder</a><a href="old/map-prep.html" aria-current="page">Map prep</a><a href="old/token-creator.html">Token creator</a><a href="old/creature-tokens.html">Creature tokens</a><a href="old/crit-cards.html">Critical cards</a><a href="old/pocket-trinkets.html">Pocket trinkets</a><a href="old/translator.html">Translator</a><a href="old/monster-parts.html">Monster Parts</a></nav>
+        <p class="lede">Paint a map's walls, water, doors and lighting here, at your own pace, then take the file to Discord with the image. Nothing you load or paint on this page is uploaded anywhere; it stays in your browser until you download the file. <strong>Premium coming:</strong> when subscriptions start, battle maps and terrain files will need a campaign subscription (free while we test).</p>
+        <ol class="steps">
+      <li><strong>Load your map image</strong> and tell the page how many columns and rows the grid has.</li>
+      <li><strong>Paint terrain</strong> the way <code>/tgmap terrain</code> does, and pick the whole map's light level.</li>
+      <li><strong>Download the terrain file</strong> (a small .json).</li>
+      <li><strong>In Discord</strong> run <code>/tgmap upload_gridless</code> or <code>upload_gridded</code> with your image and add the file as <code>terrain_file</code>.</li>
+      <li><strong>Placing an encounter?</strong> Open its file from the <a href="old/encounter-builder.html">Encounter builder</a> in step 5, click each creature onto the map, and download the encounter file: <code>/tge create encounter_file:</code> with the map's <code>map_slot</code> puts them where you placed them.</li>
+    </ol>
+      </header>
+
+      <div class="tool-body">
+        <div class="app">
+        <div class="panel" style="grid-area:image">
+          <h2>1 · Map image</h2>
+          <label>Image file<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+          <div class="seg" role="group" aria-label="How the grid is set">
+            <button type="button" id="modeGridless" aria-pressed="true">Gridless</button>
+            <button type="button" id="modeGridded" aria-pressed="false">Has a grid</button>
+          </div>
+          <div class="row2">
+            <label>Columns<input type="number" id="cols" min="1" value="20"></label>
+            <label>Rows<input type="number" id="rows" min="1" value="15"></label>
+          </div>
+          <div id="griddedFields" hidden>
+            <label>Cell size (pixels)<input type="number" id="cell" min="1" step="0.1" value="70"></label>
+            <div class="row2">
+              <label>Offset X<input type="number" id="offx" step="0.1" value="0"></label>
+              <label>Offset Y<input type="number" id="offy" step="0.1" value="0"></label>
+            </div>
+            <p class="hint">The same numbers you give <code>upload_gridded</code>. Adjust them until the lines sit on the printed grid.</p>
+          </div>
+          <p class="hint" id="gridHint">Gridless: the grid is fitted to the image and centered, exactly as <code>upload_gridless</code> does.</p>
+          <div class="error" id="gridError" role="alert"></div>
+        </div>
+
+        <div class="panel" style="grid-area:light">
+          <h2>2 · Light</h2>
+          <div class="seg" id="ambients" role="group" aria-label="Whole map light level"></div>
+          <label class="hint" style="display:block;margin-top:8px"><input type="checkbox" id="sunlight"> 🌞 Direct sunlight (outdoors in daylight)</label>
+          <p class="hint">The whole map's light level. Torches and lamps painted above light up their surroundings when the map is dim or dark. Fog of war is not saved here; it starts fresh when the encounter does.</p>
+        </div>
+
+        <div class="panel" style="grid-area:terrain">
+          <h2>3 · Terrain</h2>
+          <div class="seg" role="group" aria-label="Brush shape">
+            <button type="button" id="toolBrush" aria-pressed="true">Brush</button>
+            <button type="button" id="toolRect" aria-pressed="false">Rectangle</button>
+            <button type="button" id="toolLine" aria-pressed="false" title="Click snap point after snap point to draw walls at any angle">Draw</button>
+          </div>
+          <h3 style="margin-top:10px">Walls, doors and windows</h3>
+          <div class="palette" id="wallPalette"></div>
+          <p class="hint" id="wallHint">Walls are lines between the dots of a square (its corners, the middle of each side and its center). Brush: click near a side of a square to draw that side, click it again to take it off. Rectangle: drag a room and its outline gets walls. Draw: every snap point on the grid is shown (center, top-left, top-center, top-right, left, right, lower-left, lower-center, lower-right of each square); click a start point, then each next point to chain an angled or curved wall, and press &#10003; Finish or Enter to draw it (&#8630; Undo point or Backspace takes back the last point, &#10005; Cancel or Escape drops the chain). With a lever brush a click puts a lever on the point. Clicking a door with a door, window or secret door brush cycles door, window, secret door.</p>
+          <label class="hint">Secret door's Perception DC (a Seek or Search that meets it finds the door; blank: only the GM reveals it) <input type="number" id="wallDc" min="0" max="99" style="width:5em"></label>
+          <h3 style="margin-top:10px">Squares</h3>
+          <div class="palette" id="palette"></div>
+          <p class="hint" id="terrainHint"></p>
+          <h3 style="margin-top:10px">Height</h3>
+          <div class="palette" id="heightPalette">
+            <button type="button" class="tbtn" id="heightBrush" aria-pressed="false">⛰️ Height</button>
+            <button type="button" class="tbtn" id="pitBrush" aria-pressed="false">🕳️ Pit</button>
+          </div>
+          <div class="row2">
+            <label>Ground height (ft)<input type="number" id="groundFt" step="5" min="-500" max="500" value="10"></label>
+            <label>Water depth (ft)<input type="number" id="depthFt" step="5" min="0" max="500" placeholder="10"></label>
+          </div>
+          <label class="hint">Edge's Climb DC (Grab an Edge; blank: the party's level-based DC) <input type="number" id="climbDc" min="0" max="99" style="width:5em"></label>
+          <label class="hint">Wall height for new walls (ft; blank: full height) <input type="number" id="wallFt" min="5" max="500" step="5" style="width:5em"></label>
+          <p class="hint" id="heightHint">Height brush or rectangle: the squares' ground goes to the height above (5-foot steps; 0 is flat). A pit is negative ground. A water square also takes its depth (blank: 10 feet). Right-click (or Alt) a square to flatten it. Paint 🪜 Stairs / slope on squares that ramp: going up them is difficult terrain, going down is normal. A low wall (a height) gives no cover to someone above it and can be flown over.</p>
+          <div class="btns" style="margin-top:10px">
+            <button class="tbtn" id="undo" type="button" disabled>Undo</button>
+            <button class="tbtn" id="redo" type="button" disabled>Redo</button>
+            <button class="tbtn" id="clear" type="button">Clear all</button>
+          </div>
+          <div class="counts" id="counts"></div>
+        </div>
+
+      <div class="mapcol" style="grid-area:map">
+      <div class="mapbox">
+        <div class="btns" id="drawBar" hidden style="align-items:center;margin:0 2px 8px">
+          <span class="hint" id="drawStatus" style="margin:0;flex:1 1 220px">Click a snap point to start.</span>
+          <button class="tbtn" id="drawUndo" type="button" title="Take back the last point (Backspace)" disabled>&#8630; Undo point</button>
+          <button class="tbtn primary" id="drawDone" type="button" title="Draw the chain (Enter)" disabled>&#10003; Finish</button>
+          <button class="tbtn" id="drawCancel" type="button" title="Drop the chain (Escape)" disabled>&#10005; Cancel</button>
+        </div>
+        <div class="stage" id="stage">
+          <div class="empty" id="empty">Load a map image to start, or open a terrain file and paint on a blank grid.<br><button class="tbtn" id="blank" type="button" style="margin-top:12px">Use a blank grid</button></div>
+          <canvas id="map" hidden></canvas>
+        </div>
+        <div class="status"><span id="where">&nbsp;</span><label style="margin:0">Zoom <input type="range" id="zoom" min="20" max="300" value="100" style="vertical-align:middle"> <span id="zoomText">100%</span></label></div>
+      </div>
+
+        <div class="panel" style="margin-top:14px">
+          <h2>4 · Save</h2>
+          <label>Map name<input type="text" id="mapName" maxlength="60" placeholder="Goblin Cave" autocomplete="off"></label>
+          <p class="hint" id="fileNameHint">The file will be named <code>map_bright_15x20.json</code>.</p>
+          <div class="btns" style="margin-top:10px">
+            <button class="tbtn primary" id="download" type="button">Download terrain file</button>
+            <label class="tbtn" style="margin:0;cursor:pointer">Open a file<input type="file" id="openFile" accept=".json,application/json" hidden></label>
+          </div>
+          <h3 style="margin-top:14px">Universal VTT</h3>
+          <p class="hint">A <code>.dd2vtt</code>, <code>.uvtt</code> or <code>.df2vtt</code> file (Dungeondraft, Dungeon Alchemist, DungeonFog and other map makers export them) brings its image, grid, walls and doors. Nothing is uploaded: the file is read here. Every portal arrives as a door: click the window ones with the Window brush. Bringing it to the bot (as a terrain file, or <code>/tgmap import_uvtt</code>) is a premium import.</p>
+          <label class="hint"><input type="checkbox" id="uvttOutlines" checked> Object outlines become walls (pillars, furniture)</label>
+          <label class="hint"><input type="checkbox" id="uvttLights"> Lights become torch and lamp squares</label>
+          <div class="btns">
+            <label class="tbtn" style="margin:0;cursor:pointer">Open a Universal VTT file<input type="file" id="uvttFile" accept=".dd2vtt,.uvtt,.df2vtt,.json" hidden></label>
+            <button class="tbtn" id="uvttDownload" type="button">Download as Universal VTT</button>
+          </div>
+          <div id="cropRow" hidden style="margin-top:8px">
+            <p class="hint" id="cropHint"></p>
+            <label>First column <input type="number" id="cropCol" min="1" value="1" style="width:5em"></label>
+            <label>First row <input type="number" id="cropRow1" min="1" value="1" style="width:5em"></label>
+            <button class="tbtn primary" id="cropUse" type="button">Use this part</button>
+          </div>
+          <p class="hint" id="uvttNote"></p>
+          <div class="error" id="fileError" role="alert"></div>
+          <p class="hint">Open a file you saved earlier to keep editing it (an older file's square walls, doors and windows become wall lines). Use the same grid size in the upload command.</p>
+          <h3 style="margin-top:14px">The map as a picture</h3>
+          <div class="btns">
+            <button class="tbtn" id="pngLegend" type="button">Download PNG with grid labels</button>
+            <button class="tbtn" id="pngClean" type="button">Download PNG without labels</button>
+          </div>
+          <p class="hint" id="pngHint">Your map image with the terrain painted on and the grid lines drawn, at the image's own size. The labeled version adds the column letters and row numbers around the edge, as Discord shows them. Hidden hazards (traps) are left off, so either picture can be shared with players. Load an image first.</p>
+          <div class="error" id="pngError" role="alert"></div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <h2>5 · Creatures</h2>
+          <label class="tbtn" style="margin:0;cursor:pointer;display:inline-block">Open an encounter file<input type="file" id="encFile" accept=".json,application/json" hidden></label>
+          <p class="hint">A file from the <a href="old/encounter-builder.html">Encounter builder</a>. Pick a creature below, then click its square on the map; the next one is picked for you. Click a placed creature's square again to take it off.</p>
+          <div id="encList"></div>
+          <div class="btns" style="margin-top:10px">
+            <button class="tbtn primary" id="encDownload" type="button" disabled>Download encounter file</button>
+            <button class="tbtn" id="encClear" type="button" disabled>Clear positions</button>
+          </div>
+          <p class="hint" id="encHint">The encounter file keeps its creatures and adds where each one stands; the map stays in the terrain file. Placing creatures doesn't change the terrain.</p>
+          <div class="error" id="encError" role="alert"></div>
+        </div>
+      </div>
+    </div>
+      </div>
+
+      <footer class="site-footer">
+        A reference, not a rules substitute &mdash; when in doubt, check Archives of Nethys.
+        <span class="tg-legal-notice">Table Goblin is an independent product. It is not published, endorsed, sponsored, or specifically approved by Paizo Inc. Pathfinder and Starfinder are trademarks of Paizo Inc. Rules content is used under the ORC License and the Open Game License 1.0a.</span><br>
+        <a href="old/legal.html">Legal</a> &middot; <a href="old/terms.html">Terms of Service</a> &middot; <a href="old/privacy.html">Privacy Policy</a>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="terrain-data.js"></script>
+<script src="map-walls.js"></script>
+<script src="legacy-content.js"></script>
+<script src="encounter-file.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.TG_TERRAIN;
+  var $ = function (id) { return document.getElementById(id); };
+  var BY_KEY = {};
+  DATA.types.forEach(function (t) { BY_KEY[t.key] = t; });
+
+  var state = {
+    img: null, mode: "gridless", cols: 20, rows: 15, cell: 70, offx: 0, offy: 0,
+    cells: {}, segs: {}, heights: {}, depths: {}, dcs: {}, ambient: DATA.defaultAmbient, key: "edge:wall", tool: "brush", zoom: 1, undo: [], redo: [], blank: false
+  };
+  /* map edges plan step 14: wall pieces {"x1,y1,x2,y2": {kind, dc, link}} in half-square units (docs/map-walls.js, map_edges.py) */
+  var EDGE = {}; (DATA.edgeTypes || []).forEach(function (e) { EDGE[e.key] = e; });
+  var W = window.TGWalls, chain = W.drawChain(), hover = null, hoverPt = null;    /* chain: the Draw tool's points so far (D3188) */
+  function isEdge(key) { return String(key || "").indexOf("edge:") === 0; }
+  function edgeKind(key) { return String(key).slice(5); }
+  var MARGIN = 26;
+
+  function colLetter(n) { var s = ""; while (n > 0) { var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; }
+  function colIndex(s) { var n = 0; for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64); return n; }
+  function cellLabel(c, r) { return colLetter(c) + r; }
+  function rgba(a) { return "rgba(" + a[0] + "," + a[1] + "," + a[2] + "," + (a[3] / 255).toFixed(3) + ")"; }
+
+  /* ---- the bot's tile drawing (map_render.pattern_tile), on a canvas ---- */
+  var tileCache = {};
+  function tileFor(t, size) {
+    size = Math.max(4, Math.round(size));
+    var ck = t.key + "@" + size;
+    if (tileCache[ck]) return tileCache[ck];
+    var cv = document.createElement("canvas"); cv.width = size; cv.height = size;
+    var g = cv.getContext("2d");
+    if (t.tint) { g.fillStyle = rgba(t.tint); g.fillRect(0, 0, size, size); }
+    if (t.waves) {
+      var bands = t.waves[1], step = size / bands, amp = step * 0.22, period = size / 1.5;
+      g.strokeStyle = rgba(t.waves[0]); g.lineWidth = Math.max(2, Math.floor(step * 0.42)); g.lineJoin = "round";
+      for (var k = 0; k <= bands; k++) {
+        var y0 = (k + 0.25) * step;
+        g.beginPath();
+        for (var x = -2; x <= size + 2; x += 2) { var y = y0 + amp * Math.sin(2 * Math.PI * x / period); if (x === -2) g.moveTo(x, y); else g.lineTo(x, y); }
+        g.stroke();
+      }
+    }
+    if (t.crosses) {
+      var st = size / 3, arm = st * 0.24;
+      g.strokeStyle = rgba(t.crosses); g.lineWidth = Math.max(1, Math.round(size / 24));
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        var cx = (i + 0.5) * st, cy = (j + 0.5) * st;
+        g.beginPath(); g.moveTo(cx - arm, cy - arm); g.lineTo(cx + arm, cy + arm); g.moveTo(cx - arm, cy + arm); g.lineTo(cx + arm, cy - arm); g.stroke();
+      }
+    }
+    if (t.shapes) t.shapes.forEach(function (sh) {
+      var kind = sh[0];
+      if (kind === "rect") {
+        var b = sh[1], fill = sh[2], outline = sh[3], w = Math.max(1, Math.round(sh[4] * size));
+        var x0 = b[0] * size, y0 = b[1] * size, x1 = b[2] * size, y1 = b[3] * size;
+        if (fill) { g.fillStyle = rgba(fill); g.fillRect(x0, y0, x1 - x0, y1 - y0); }
+        if (outline) { g.strokeStyle = rgba(outline); g.lineWidth = w; g.strokeRect(x0 + w / 2, y0 + w / 2, x1 - x0 - w, y1 - y0 - w); }
+      } else if (kind === "poly") {
+        g.beginPath(); sh[1].forEach(function (p, n) { if (n) g.lineTo(p[0] * size, p[1] * size); else g.moveTo(p[0] * size, p[1] * size); }); g.closePath();
+        if (sh[2]) { g.fillStyle = rgba(sh[2]); g.fill(); }
+        if (sh[3]) { g.strokeStyle = rgba(sh[3]); g.lineWidth = Math.max(1, Math.round(sh[4] * size)); g.lineJoin = "round"; g.stroke(); }
+      } else {
+        g.beginPath(); sh[1].forEach(function (p, n) { if (n) g.lineTo(p[0] * size, p[1] * size); else g.moveTo(p[0] * size, p[1] * size); });
+        g.strokeStyle = rgba(sh[2]); g.lineWidth = Math.max(1, Math.round(sh[3] * size)); g.lineCap = "round"; g.stroke();
+      }
+    });
+    tileCache[ck] = cv;
+    return cv;
+  }
+
+  /* ---- several terrains in one cell (W4B, map_terrain.py): a cell is a list of up to 4 layers, oldest first ---- */
+  var MAX_LAYERS = DATA.maxLayers || 4;
+  var GROUPS = DATA.exclusiveGroups || [            /* as map_terrain.EXCLUSIVE_GROUPS: one layer of each per cell */
+    ["door", "door-open", "door-locked"], ["window", "window-open", "window-locked"], ["chest", "chest-open", "chest-locked"],
+    ["lever", "lever-down"], ["ledge", "ledge-20", "ledge-40"], ["darkness", "darkness-4"], ["difficult", "greater"], ["light-torch", "light-lamp"],
+    ["water", "water-deep"]];
+  function groupOf(key) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].indexOf(key) >= 0) return GROUPS[i]; return [key]; }
+  function addLayer(list, key) {                     /* as map_terrain.add_layer; null when the cell is full */
+    list = (list || []).slice();
+    if (key === DATA.floor || list.indexOf(key) >= 0) return list;
+    var g = groupOf(key);
+    for (var i = 0; i < list.length; i++) if (g.indexOf(list[i]) >= 0) { list[i] = key; return list; }
+    if (list.length >= MAX_LAYERS) return null;
+    list.push(key); return list;
+  }
+  /* The split, as map_render.layer_sector: 2 layers on the top-right to bottom-left diagonal (first layer upper-left), 3-4 with an X
+     (top, right, bottom, left; with 3 the left triangle repeats the layer that restricts movement most, as map_render.sector_layers). */
+  var SECTORS = {
+    2: [[[0, 0], [1, 0], [0, 1]], [[1, 0], [1, 1], [0, 1]]],
+    4: [[[0, 0], [1, 0], [.5, .5]], [[1, 0], [1, 1], [.5, .5]], [[1, 1], [0, 1], [.5, .5]], [[0, 1], [0, 0], [.5, .5]]]
+  };
+  /* As map_terrain.restriction / worst_layer: blocking movement, then forcing a Swim (deep water), then the extra cost; a tie keeps the earliest. */
+  function restriction(t) { return [t.blocksMove ? 1 : 0, t.forcesSwim ? 1 : 0, t.costExtra || 0]; }
+  function worse(a, b) { var ra = restriction(a), rb = restriction(b); for (var i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] > rb[i]; return false; }
+  function sectorTerrains(ts) {
+    if (ts.length !== 3) return ts;
+    var w = ts[0]; ts.forEach(function (t) { if (worse(t, w)) w = t; });
+    return ts.concat([w]);
+  }
+  /* An environment layer (forest, rubble, urban ...) is drawn as a small badge along the cell's top edge (map_render.environment_badges). */
+  function drawBadges(g, envs, x, y, cs) {
+    var bw = Math.max(6, Math.floor(cs * 0.34)), bh = Math.max(5, Math.floor(cs * 0.24));
+    envs.slice(0, 3).forEach(function (t, i) {
+      var b = t.badge, x0 = x + 1 + i * (bw + 1), y0 = y + 1, r = Math.max(1, Math.floor(bh / 3));
+      g.beginPath(); g.moveTo(x0 + r, y0); g.arcTo(x0 + bw, y0, x0 + bw, y0 + bh, r); g.arcTo(x0 + bw, y0 + bh, x0, y0 + bh, r);
+      g.arcTo(x0, y0 + bh, x0, y0, r); g.arcTo(x0, y0, x0 + bw, y0, r); g.closePath();
+      g.fillStyle = "rgba(" + b[0] + "," + b[1] + "," + b[2] + ",0.88)"; g.fill(); g.strokeStyle = "rgba(20,20,20,0.8)"; g.lineWidth = 1; g.stroke();
+      g.fillStyle = (b[0] + b[1] + b[2] > 520) ? "#141414" : "#fafafa";
+      g.font = "bold " + Math.max(6, Math.floor(bh * 0.78)) + "px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(b[3], x0 + bw / 2, y0 + bh / 2 + 0.5);
+    });
+  }
+  function drawLayers(g, list, x, y, cs) {
+    var all = list.map(function (key) { return BY_KEY[key]; }).filter(Boolean);
+    var envs = all.filter(function (t) { return t.badge; });
+    var ts = sectorTerrains(all.filter(function (t) { return !t.badge; }));
+    if (envs.length) { if (ts.length) drawLayers(g, ts.map(function (t) { return t.key; }), x, y, cs); drawBadges(g, envs, x, y, cs); return; }
+    if (!ts.length) return;
+    if (ts.length === 1) { g.drawImage(tileFor(ts[0], cs), x, y, cs, cs); return; }
+    var polys = SECTORS[ts.length === 2 ? 2 : 4];
+    ts.forEach(function (t, i) {
+      var poly = polys[i]; if (!poly) return;
+      g.save(); g.beginPath();
+      poly.forEach(function (p, n) { if (n) g.lineTo(x + p[0] * cs, y + p[1] * cs); else g.moveTo(x + p[0] * cs, y + p[1] * cs); });
+      g.closePath(); g.clip(); g.drawImage(tileFor(t, cs), x, y, cs, cs); g.restore();
+    });
+  }
+  function labelOf(list) { return list.map(function (key) { return BY_KEY[key] ? BY_KEY[key].label : key; }).join(" + "); }
+
+  /* ---- geometry ---- */
+  function imgSize() { return state.img ? { w: state.img.naturalWidth, h: state.img.naturalHeight } : { w: state.cols * state.cell, h: state.rows * state.cell }; }
+  function layout() {
+    var s = imgSize();
+    if (state.mode === "gridless" && state.img) {
+      var cs = Math.min(s.w / state.cols, s.h / state.rows);
+      return { cs: cs, ox: (s.w - cs * state.cols) / 2, oy: (s.h - cs * state.rows) / 2, w: s.w, h: s.h };
+    }
+    return { cs: state.cell, ox: state.mode === "gridded" && state.img ? state.offx : 0, oy: state.mode === "gridded" && state.img ? state.offy : 0, w: s.w, h: s.h };
+  }
+  function baseScale() {                       /* fit the width of the stage at 100% */
+    var l = layout(), room = Math.max(300, $("stage").clientWidth - MARGIN - 6);
+    return Math.min(2, room / l.w);
+  }
+  function k() { return baseScale() * state.zoom; }
+
+  function draw() {
+    var cv = $("map");
+    if (!state.img && !state.blank) { cv.hidden = true; $("empty").hidden = false; return; }
+    var l = layout(), sc = k();
+    cv.hidden = false; $("empty").hidden = true;
+    cv.width = Math.round(l.w * sc + MARGIN); cv.height = Math.round(l.h * sc + MARGIN);
+    var g = cv.getContext("2d");
+    var dark = getComputedStyle(document.body).backgroundColor;
+    g.fillStyle = dark; g.fillRect(0, 0, cv.width, cv.height);
+    g.save(); g.translate(MARGIN, MARGIN);
+    if (state.img) g.drawImage(state.img, 0, 0, l.w * sc, l.h * sc); else { g.fillStyle = "#cfcfc4"; g.fillRect(0, 0, l.w * sc, l.h * sc); }
+    var cs = l.cs * sc, ox = l.ox * sc, oy = l.oy * sc;
+    Object.keys(state.cells).forEach(function (id) {
+      var list = state.cells[id]; if (!list || !list.length) return;
+      var p = id.split(","), x = ox + (p[0] - 1) * cs, y = oy + (p[1] - 1) * cs;
+      drawLayers(g, list, x, y, cs);
+      if (list.some(function (key) { return BY_KEY[key] && BY_KEY[key].hidden; })) { g.strokeStyle = "rgba(255,255,255,.8)"; g.setLineDash([3, 3]); g.strokeRect(x + 1, y + 1, cs - 2, cs - 2); g.setLineDash([]); }
+    });
+    drawHeights(g, ox, oy, cs);
+    g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 1; g.beginPath();
+    for (var c = 0; c <= state.cols; c++) { var gx = Math.round(ox + c * cs) + .5; g.moveTo(gx, oy); g.lineTo(gx, oy + state.rows * cs); }
+    for (var r = 0; r <= state.rows; r++) { var gy = Math.round(oy + r * cs) + .5; g.moveTo(ox, gy); g.lineTo(ox + state.cols * cs, gy); }
+    g.stroke();
+    drawSegs(g, ox, oy, cs, false);
+    if (drawing()) drawSnapPoints(g, ox, oy, cs);
+    else if (hover && isEdge(state.key)) {              /* the nine snap points of the square under the pointer */
+      g.fillStyle = "#ffd24a";
+      for (var hx = 0; hx <= 2; hx++) for (var hy = 0; hy <= 2; hy++) { g.beginPath(); g.arc(ox + (hover.c - 1 + hx / 2) * cs, oy + (hover.r - 1 + hy / 2) * cs, Math.max(2, cs / 14), 0, 7); g.fill(); }
+    }
+    drawTokens(g, ox, oy, cs);
+    if (drag && drag.rect) {
+      var a = drag.rect; var rx = ox + (Math.min(a.c0, a.c1) - 1) * cs, ry = oy + (Math.min(a.r0, a.r1) - 1) * cs;
+      g.strokeStyle = "#ffd24a"; g.lineWidth = 2; g.strokeRect(rx, ry, (Math.abs(a.c1 - a.c0) + 1) * cs, (Math.abs(a.r1 - a.r0) + 1) * cs);
+    }
+    g.restore();
+    g.fillStyle = getComputedStyle(document.body).color; g.font = "11px 'IBM Plex Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+    var every = cs < 18 ? 2 : 1;
+    for (var cc = 1; cc <= state.cols; cc += every) g.fillText(colLetter(cc), MARGIN + ox + (cc - .5) * cs, MARGIN / 2);
+    for (var rr = 1; rr <= state.rows; rr += every) g.fillText(String(rr), MARGIN / 2, MARGIN + oy + (rr - .5) * cs);
+  }
+
+  /* D3705 (owner Q9: numbers): a raised or sunken square's height in its corner, a heavier line where the ground steps more than 5 feet */
+  function hAt(c, r) { return state.heights[c + "," + r] || 0; }
+  function drawHeights(g, ox, oy, cs) {
+    var ids = Object.keys(state.heights).concat(Object.keys(state.depths));
+    if (!ids.length) return;
+    g.save(); g.font = "bold " + Math.max(9, Math.round(cs / 4)) + "px 'IBM Plex Mono', monospace"; g.textAlign = "left"; g.textBaseline = "top";
+    Object.keys(state.heights).forEach(function (id) {
+      var p = id.split(","), x = ox + (p[0] - 1) * cs, y = oy + (p[1] - 1) * cs, v = state.heights[id], t = (v > 0 ? "+" : "") + v;
+      g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.8)"; g.strokeText(t, x + 2, y + 1); g.fillStyle = v > 0 ? "#ffe08a" : "#9fd3ff"; g.fillText(t, x + 2, y + 1);
+    });
+    Object.keys(state.depths).forEach(function (id) {
+      var p = id.split(","), x = ox + p[0] * cs - 2, y = oy + p[1] * cs - 2, t = "~" + state.depths[id];
+      g.textAlign = "right"; g.textBaseline = "bottom"; g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.8)"; g.strokeText(t, x, y); g.fillStyle = "#9fd3ff"; g.fillText(t, x, y);
+    });
+    g.strokeStyle = "rgba(20,10,0,.95)"; g.lineWidth = Math.max(3, cs / 10); g.beginPath();
+    for (var c = 1; c <= state.cols; c++) for (var r = 1; r <= state.rows; r++) {
+      if (c < state.cols && Math.abs(hAt(c, r) - hAt(c + 1, r)) > 5) { g.moveTo(ox + c * cs, oy + (r - 1) * cs); g.lineTo(ox + c * cs, oy + r * cs); }
+      if (r < state.rows && Math.abs(hAt(c, r) - hAt(c, r + 1)) > 5) { g.moveTo(ox + (c - 1) * cs, oy + r * cs); g.lineTo(ox + c * cs, oy + r * cs); }
+    }
+    g.stroke(); g.restore();
+  }
+  /* map edges plan 2.8 (the bot's map_render.draw_walls, simplified): a piece as a stroke between its snap points */
+  function drawSegs(g, ox, oy, cs, players) {
+    Object.keys(state.segs).forEach(function (id) {
+      var k = id.split(",").map(Number), seg = state.segs[id], kind = players && seg.kind === "door-secret" ? "wall" : seg.kind;
+      var e = EDGE[kind] || EDGE.wall, x1 = ox + k[0] / 2 * cs, y1 = oy + k[1] / 2 * cs, x2 = ox + k[2] / 2 * cs, y2 = oy + k[3] / 2 * cs;
+      var w = Math.max(3, cs * 0.12);
+      g.save(); g.lineCap = "round";
+      if (e.point) { g.fillStyle = rgba(e.color); g.beginPath(); g.arc(x1, y1, Math.max(3, cs * 0.14), 0, 7); g.fill(); g.restore(); return; }
+      if (e.style === "dashed") g.setLineDash([w * 1.5, w]); else if (e.style === "dotted") g.setLineDash([w / 2, w]);
+      if (e.style === "solid") { g.strokeStyle = "rgba(235,235,225,.8)"; g.lineWidth = w + 4; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+      g.strokeStyle = rgba(e.color); g.lineWidth = e.style === "thin" || e.style === "window" ? Math.max(2, w / 2) : w;
+      if (e.state === "open") g.setLineDash([w / 2, w]);
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      if (e.state === "locked") { g.fillStyle = "#fad23c"; g.beginPath(); g.arc((x1 + x2) / 2, (y1 + y2) / 2, w * 0.6, 0, 7); g.fill(); }
+      if (seg.kind === "door-secret" && !players && seg.dc != null) { g.fillStyle = "#ff96c8"; g.font = Math.max(9, cs / 4) + "px sans-serif"; g.fillText("DC " + seg.dc, (x1 + x2) / 2 + w, (y1 + y2) / 2 + w); }
+      g.restore();
+    });
+  }
+
+  /* ---- creatures (owner 2026-11-11): an Encounter builder file, each creature placed on a square; the file goes back with `positions` ---- */
+  var ENC_FORMAT = "tablegoblin-encounter", ENC_STORE = "tg-mapprep-encounter-v1";
+  var enc = null;                                 /* {data, pick: [group, copy] or null} */
+  try { var keptEnc = JSON.parse(localStorage.getItem(ENC_STORE) || "null"); if (keptEnc && keptEnc.format === ENC_FORMAT) enc = { data: keptEnc, pick: null }; } catch (e) { /* private window */ }
+  function encSave() { try { if (enc) localStorage.setItem(ENC_STORE, JSON.stringify(enc.data)); else localStorage.removeItem(ENC_STORE); } catch (e) { /* storage blocked */ } }
+  function initials(name) { return String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(""); }
+  function slots() {                               /* [{g, i, label, pos}] -- every creature copy */
+    var out = [];
+    if (!enc) return out;
+    enc.data.creatures.forEach(function (c, g) {
+      var n = Math.max(1, +c.count || 1); c.positions = (c.positions || []).slice(0, n);
+      for (var i = 0; i < n; i++) out.push({ g: g, i: i, label: (c.name || "?") + (n > 1 ? " " + (i + 1) : "") + (c.adjustment && c.adjustment !== "normal" ? " (" + c.adjustment + ")" : ""),
+                                            short: initials(c.name) + (n > 1 ? String(i + 1) : ""), pos: c.positions[i] || null });
+    });
+    return out;
+  }
+  function tokenAt(c, r) { return slots().filter(function (s) { return s.pos && s.pos[0] === c && s.pos[1] === r; })[0] || null; }
+  function nextUnplaced() { var s = slots().filter(function (x) { return !x.pos; })[0]; return s ? [s.g, s.i] : null; }
+  function setPos(g, i, pos) {
+    var c = enc.data.creatures[g]; c.positions = c.positions || [];
+    while (c.positions.length < i) c.positions.push(null);
+    c.positions[i] = pos;
+    while (c.positions.length && !c.positions[c.positions.length - 1]) c.positions.pop();
+  }
+  function placeAt(c, r) {
+    var there = tokenAt(c, r);
+    if (there && (!enc.pick || (there.g === enc.pick[0] && there.i === enc.pick[1]) || !enc.pick)) { setPos(there.g, there.i, null); enc.pick = [there.g, there.i]; }
+    else if (enc.pick) {
+      if (there) { $("encError").textContent = "Another creature is on " + cellLabel(c, r) + "."; return; }
+      setPos(enc.pick[0], enc.pick[1], [c, r]); enc.pick = nextUnplaced(); $("encError").textContent = "";
+    }
+    encSave(); renderEnc(); draw();
+  }
+  function drawTokens(g, ox, oy, cs) {
+    slots().forEach(function (s) {
+      if (!s.pos) return;
+      var x = ox + (s.pos[0] - .5) * cs, y = oy + (s.pos[1] - .5) * cs, rad = cs * .42;
+      g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fillStyle = "rgba(178,38,30,.92)"; g.fill();
+      g.lineWidth = Math.max(1.5, cs * .06); g.strokeStyle = (enc.pick && enc.pick[0] === s.g && enc.pick[1] === s.i) ? "#ffd24a" : "#fff"; g.stroke();
+      g.fillStyle = "#fff"; g.font = "600 " + Math.max(8, Math.round(cs * .32)) + "px 'IBM Plex Mono', monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(s.short, x, y + 1);
+    });
+  }
+  function renderEnc() {
+    var box = $("encList"), list = slots();
+    $("encDownload").disabled = !enc; $("encClear").disabled = !enc;
+    if (!enc) { box.innerHTML = '<p class="hint">No encounter open.</p>'; return; }
+    var placed = list.filter(function (s) { return s.pos; }).length;
+    box.innerHTML = "<p><b>" + String(enc.data.name || "Encounter").replace(/[&<>]/g, "") + "</b> -- " + placed + " of " + list.length + " placed</p>" +
+      '<div class="palette">' + list.map(function (s) {
+        var on = enc.pick && enc.pick[0] === s.g && enc.pick[1] === s.i;
+        return '<button type="button" class="pal' + (on ? " pal-current" : "") + '" data-pick="' + s.g + ":" + s.i + '" aria-pressed="' + on + '">' + s.label.replace(/[&<>]/g, "") +
+          (s.pos ? " · " + cellLabel(s.pos[0], s.pos[1]) : "") + "</button>"; }).join("") + "</div>";
+  }
+  /* D7444: a file from before Table Goblin ids -- find each creature by name and level in the builder's lists (loaded only then). */
+  function encUpgrade() {
+    var F = window.TGEncounterFile, data = enc && enc.data;
+    if (!data || !F.needs(data.creatures)) return;
+    TGLegacy.load("encounter-data.js", "TG_ENCOUNTER", function (D) {
+      if (!D) return;
+      F.upgrade(data.creatures, D.creatures, data.system, false);
+      encSave();
+      if (!F.needs(data.creatures)) return;
+      TGLegacy.load("encounter-data-legacy.js", "TG_ENCOUNTER_LEGACY", function (L) {
+        if (L) { F.upgrade(data.creatures, D.creatures.concat(L.creatures), data.system, true); encSave(); }
+      });
+    });
+  }
+  $("encFile").addEventListener("change", function () {
+    var f = this.files && this.files[0], input = this; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var d = JSON.parse(rd.result);
+        if (!d || d.format !== ENC_FORMAT || !Array.isArray(d.creatures)) throw new Error("That isn't an encounter file from the Encounter builder.");
+        enc = { data: d, pick: null }; enc.pick = nextUnplaced(); $("encError").textContent = ""; encSave(); renderEnc(); draw(); encUpgrade();
+      } catch (e) { $("encError").textContent = e.message || "That file couldn't be read."; }
+      input.value = "";
+    };
+    rd.readAsText(f);
+  });
+  $("encList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pick]"); if (!b || !enc) return;
+    var p = b.getAttribute("data-pick").split(":").map(Number);
+    enc.pick = (enc.pick && enc.pick[0] === p[0] && enc.pick[1] === p[1]) ? null : p; renderEnc(); draw();
+  });
+  $("encClear").addEventListener("click", function () { if (!enc) return; enc.data.creatures.forEach(function (c) { c.positions = []; }); enc.pick = nextUnplaced(); encSave(); renderEnc(); draw(); });
+  $("encDownload").addEventListener("click", function () {
+    if (!enc) return;
+    var out = window.TGEncounterFile.outgoing(enc.data);
+    out.creatures.forEach(function (c) { c.positions = (c.positions || []).filter(Boolean); if (!c.positions.length) delete c.positions; });
+    var blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "encounter-" + (String(out.name || "unnamed").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "unnamed") + ".json";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  });
+  renderEnc();
+  encUpgrade();
+
+  /* ---- painting ---- */
+  var drag = null;
+  function cellAt(ev) {
+    var cv = $("map"), rect = cv.getBoundingClientRect(), l = layout(), sc = k();
+    var x = (ev.clientX - rect.left) * (cv.width / rect.width) - MARGIN, y = (ev.clientY - rect.top) * (cv.height / rect.height) - MARGIN;
+    var c = Math.floor((x / sc - l.ox) / l.cs) + 1, r = Math.floor((y / sc - l.oy) / l.cs) + 1;
+    if (c < 1 || r < 1 || c > state.cols || r > state.rows) return null;
+    return { c: c, r: r };
+  }
+  /* W4B, as map_repo.paint_layer: floor clears the cell; otherwise a stroke ADDS the terrain as a layer, or -- when it starts on a cell
+     that already has it (a rectangle: when every cell in it has it) -- takes just that layer off. */
+  function hasLayer(c, r, key) { if (isHeight(key)) return false; var list = state.cells[c + "," + r]; return !!list && list.indexOf(key) >= 0; }
+  /* D3705 (map elevation E5): the Height brush -- a square's ground height, a water square's depth, an edge's Climb DC */
+  function isHeight(key) { return String(key || "").indexOf("height:") === 0; }
+  function num(id, lo, hi, step) { var v = $(id).value; if (v === "") return null; v = Math.round((parseFloat(v) || 0) / step) * step; return Math.max(lo, Math.min(hi, v)); }
+  function setHeight(c, r, erase) {
+    var id = c + "," + r;
+    if (erase) { delete state.heights[id]; delete state.depths[id]; delete state.dcs[id]; return; }
+    var g = num("groundFt", -500, 500, 5) || 0, d = num("depthFt", 0, 500, 5), x = num("climbDc", 0, 99, 1);
+    if (g) state.heights[id] = g; else delete state.heights[id];
+    if (d != null) state.depths[id] = d;
+    if (x != null) state.dcs[id] = x; else delete state.dcs[id];
+  }
+  function setCell(c, r, key, remove) {
+    var id = c + "," + r;
+    if (isHeight(key)) { setHeight(c, r, key === "height:erase"); return; }
+    if (key === DATA.floor) { delete state.cells[id]; return; }
+    var list = state.cells[id] || [];
+    if (remove) list = list.filter(function (k2) { return k2 !== key; });
+    else list = addLayer(list, key) || list;
+    if (list.length) state.cells[id] = list; else delete state.cells[id];
+  }
+  function stateJson() { return JSON.stringify({ c: state.cells, s: state.segs, h: state.heights, d: state.depths, x: state.dcs }); }
+  function snapshot() { state.undo.push(stateJson()); if (state.undo.length > 100) state.undo.shift(); state.redo = []; syncButtons(); }
+  function line(c0, r0, c1, r1, fn) {
+    var dc = Math.abs(c1 - c0), dr = -Math.abs(r1 - r0), sc = c0 < c1 ? 1 : -1, sr = r0 < r1 ? 1 : -1, err = dc + dr;
+    for (;;) { fn(c0, r0); if (c0 === c1 && r0 === r1) break; var e2 = 2 * err; if (e2 >= dr) { err += dr; c0 += sc; } if (e2 <= dc) { err += dc; r0 += sr; } }
+  }
+  function halfAt(ev) {                            /* the pointer in half-square units (not snapped) */
+    var cv = $("map"), rect = cv.getBoundingClientRect(), l = layout(), sc = k();
+    var x = (ev.clientX - rect.left) * (cv.width / rect.width) - MARGIN, y = (ev.clientY - rect.top) * (cv.height / rect.height) - MARGIN;
+    return [2 * (x / sc - l.ox) / l.cs, 2 * (y / sc - l.oy) / l.cs];
+  }
+  function snapAt(ev) { var h = halfAt(ev); return [Math.max(0, Math.min(2 * state.cols, Math.floor(h[0] + 0.5))), Math.max(0, Math.min(2 * state.rows, Math.floor(h[1] + 0.5)))]; }
+  var CYCLE = ["door", "window", "door-secret"];
+  function putSeg(k, kind, toggle) {                 /* a run is cut into whole sides, as map_edges.split_sides */
+    var pieces = W.splitSides(k), all = pieces.every(function (p) { var h = state.segs[p.join(",")]; return h && h.kind === kind; });
+    pieces.forEach(function (p) {
+      var id = p.join(",");
+      if (toggle && all) { delete state.segs[id]; return; }
+      var dc = $("wallDc").value === "" ? null : Math.max(0, Math.min(99, parseInt($("wallDc").value, 10) || 0));
+      var ft = num("wallFt", 5, 500, 5);                                     /* D3705: a low wall's height */
+      state.segs[id] = { kind: kind, dc: kind === "door-secret" ? dc : null, link: 0, height: ft };
+    });
+  }
+  function wallClick(ev, cell) {
+    var kind = edgeKind(state.key), e = EDGE[kind] || {};
+    if (e.point) { var sp = snapAt(ev); putSeg([sp[0], sp[1], sp[0], sp[1]], kind, true); return; }
+    var h = halfAt(ev), fx = h[0] / 2 - (cell.c - 1), fy = h[1] / 2 - (cell.r - 1);
+    var d = { n: fy, s: 1 - fy, w: fx, e: 1 - fx }, side = Object.keys(d).sort(function (a, b) { return d[a] - d[b]; })[0];
+    var k2 = W.sideSegment(cell.c, cell.r, side), have = state.segs[k2.join(",")];
+    if (have && CYCLE.indexOf(kind) >= 0 && (EDGE[have.kind] || {}).family && ["door", "window"].indexOf(EDGE[have.kind].family) >= 0) {
+      var base = have.kind.split("-")[0] === "window" ? "window" : (have.kind === "door-secret" ? "door-secret" : "door");
+      var next = CYCLE[(CYCLE.indexOf(base) + 1) % CYCLE.length];
+      putSeg(k2, next, false); return;
+    }
+    putSeg(k2, kind, true);
+  }
+  function wallRoom(a, kind) {
+    var c0 = Math.min(a.c0, a.c1), c1 = Math.max(a.c0, a.c1), r0 = Math.min(a.r0, a.r1), r1 = Math.max(a.r0, a.r1);
+    putSeg([2 * (c0 - 1), 2 * (r0 - 1), 2 * c1, 2 * (r0 - 1)], kind, false); putSeg([2 * (c0 - 1), 2 * r1, 2 * c1, 2 * r1], kind, false);
+    putSeg([2 * (c0 - 1), 2 * (r0 - 1), 2 * (c0 - 1), 2 * r1], kind, false); putSeg([2 * c1, 2 * (r0 - 1), 2 * c1, 2 * r1], kind, false);
+  }
+  /* ---- the Draw tool (D3188, owner 2026-11-29): every snap point shown, click point after point, Finish / Enter draws the chain ---- */
+  function drawing() { return state.tool === "line" && isEdge(state.key); }
+  function lineDrawing() { return drawing() && !(EDGE[edgeKind(state.key)] || {}).point; }
+  function nearMap(ev) { var h = halfAt(ev); return h[0] > -0.5 && h[1] > -0.5 && h[0] < 2 * state.cols + 0.5 && h[1] < 2 * state.rows + 0.5; }
+  function drawSnapPoints(g, ox, oy, cs) {
+    var rad = Math.max(1.5, Math.min(4, cs / 16)), x, y, pts = chain.points();
+    function at(p) { return [ox + p[0] / 2 * cs, oy + p[1] / 2 * cs]; }
+    g.save(); g.setLineDash([]); g.fillStyle = "rgba(255,210,74,.9)"; g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 1; g.beginPath();
+    for (x = 0; x <= 2 * state.cols; x++) for (y = 0; y <= 2 * state.rows; y++) { g.moveTo(ox + x / 2 * cs + rad, oy + y / 2 * cs); g.arc(ox + x / 2 * cs, oy + y / 2 * cs, rad, 0, 7); }
+    g.fill(); g.stroke();
+    if (pts.length) {
+      g.strokeStyle = "#ffd24a"; g.lineWidth = Math.max(2, cs / 12); g.lineCap = "round"; g.beginPath();
+      pts.forEach(function (p, i) { var q = at(p); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.stroke();
+      if (hoverPt) {                                      /* the next leg, from the last point to the one under the pointer */
+        var a = at(pts[pts.length - 1]), b = at(hoverPt);
+        g.setLineDash([6, 5]); g.lineWidth = Math.max(1.5, cs / 18); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]);
+      }
+      g.strokeStyle = "rgba(0,0,0,.7)"; g.lineWidth = 1;
+      pts.forEach(function (p, i) { var q = at(p); g.beginPath(); g.arc(q[0], q[1], rad * 1.8, 0, 7); g.fillStyle = i ? "#ffd24a" : "#3fa34d"; g.fill(); g.stroke(); });
+    }
+    if (hoverPt) { var h = at(hoverPt); g.beginPath(); g.arc(h[0], h[1], rad * 2.4, 0, 7); g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke(); }
+    g.restore();
+  }
+  function syncDraw() {
+    var on = drawing(), n = chain.size();
+    $("drawBar").hidden = !on;
+    $("drawUndo").disabled = !n; $("drawCancel").disabled = !n; $("drawDone").disabled = n < 2;
+    $("drawStatus").textContent = on && !lineDrawing() ? "Click a snap point to put a lever there (click it again to take it off)."
+      : !n ? "Click a snap point to start." : n === 1 ? "From " + chain.text() + " — click the next point."
+      : chain.text() + " (" + (n - 1) + (n === 2 ? " piece" : " pieces") + ") — click the next point, or Finish.";
+  }
+  function finishChain() {
+    if (chain.size() >= 2) { snapshot(); var kind = edgeKind(state.key); chain.pieces().forEach(function (k2) { putSeg(k2, kind, false); }); }
+    chain.clear(); syncDraw(); draw(); counts();
+  }
+  function cancelChain() { chain.clear(); syncDraw(); draw(); }
+  function undoPoint() { chain.undo(); syncDraw(); draw(); }
+  $("drawDone").addEventListener("click", finishChain);
+  $("drawCancel").addEventListener("click", cancelChain);
+  $("drawUndo").addEventListener("click", undoPoint);
+  document.addEventListener("keydown", function (e) {
+    if (!chain.size() || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "Escape") { e.preventDefault(); cancelChain(); }
+    else if (e.key === "Enter") { e.preventDefault(); finishChain(); }
+    else if (e.key === "Backspace" || ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z")) { e.preventDefault(); e.stopImmediatePropagation(); undoPoint(); }
+  });
+  var mapEl = $("map");
+  mapEl.addEventListener("dblclick", function () { if (lineDrawing() && chain.size() >= 2) finishChain(); });
+  mapEl.addEventListener("pointerdown", function (ev) {
+    var cell = cellAt(ev);
+    if (lineDrawing() && !(ev.button === 2 || ev.altKey) && !(enc && (enc.pick || (cell && tokenAt(cell.c, cell.r)))) && (cell || nearMap(ev))) {
+      chain.add(snapAt(ev)); hoverPt = snapAt(ev); syncDraw(); draw(); return;   /* nothing stored until Finish */
+    }
+    if (!cell) return;
+    if (!(enc && (enc.pick || tokenAt(cell.c, cell.r))) && isEdge(state.key) && state.tool !== "rect") {
+      snapshot();
+      if (ev.button === 2 || ev.altKey) {               /* right-click: take off every piece on the nearest side, or the nearest point */
+        var sp = snapAt(ev);
+        Object.keys(state.segs).forEach(function (id) { var q = id.split(",").map(Number); if ((q[0] === sp[0] && q[1] === sp[1]) || (q[2] === sp[0] && q[3] === sp[1])) delete state.segs[id]; });
+      } else wallClick(ev, cell);
+      draw(); counts(); return;
+    }
+    if (enc && (enc.pick || tokenAt(cell.c, cell.r))) { placeAt(cell.c, cell.r); return; }
+    mapEl.setPointerCapture(ev.pointerId); snapshot();
+    var erase = ev.button === 2 || ev.altKey, key = erase ? (isHeight(state.key) ? "height:erase" : DATA.floor) : state.key;
+    if (state.tool === "rect" || (isEdge(key) && state.tool === "line")) drag = { rect: { c0: cell.c, r0: cell.r, c1: cell.c, r1: cell.r }, key: key };
+    else { drag = { last: cell, key: key, remove: hasLayer(cell.c, cell.r, key) }; setCell(cell.c, cell.r, key, drag.remove); }
+    draw(); counts();
+  });
+  mapEl.addEventListener("pointermove", function (ev) {
+    var cell = cellAt(ev);
+    if (drawing() && !drag) {
+      var sp = cell || nearMap(ev) ? snapAt(ev) : null, lbl = sp ? "Point " + W.pointLabel(sp[0], sp[1]) + " (" + W.pointCode(sp[0], sp[1]) + ")" : "";
+      if (String(sp) !== String(hoverPt)) { hoverPt = sp; draw(); }
+      $("where").textContent = lbl || " "; mapEl.title = lbl; return;
+    }
+    if (mapEl.title) mapEl.title = "";
+    if ((cell ? cell.c + "," + cell.r : "") !== (hover ? hover.c + "," + hover.r : "")) { hover = cell; if (isEdge(state.key) && !drag) draw(); }
+    $("where").textContent = cell ? "Cell " + cellLabel(cell.c, cell.r) + (state.cells[cell.c + "," + cell.r] ? " — " + labelOf(state.cells[cell.c + "," + cell.r]) : "") : " ";
+    if (!drag || !cell) return;
+    if (drag.rect) { drag.rect.c1 = cell.c; drag.rect.r1 = cell.r; }
+    else { line(drag.last.c, drag.last.r, cell.c, cell.r, function (c, r) { setCell(c, r, drag.key, drag.remove); }); drag.last = cell; counts(); }
+    draw();
+  });
+  function finish() {
+    if (drag && drag.rect && isEdge(drag.key)) { wallRoom(drag.rect, edgeKind(drag.key)); drag = null; draw(); counts(); return; }
+    if (drag && drag.rect) {
+      var a = drag.rect, all = true, c, r;              /* W4B: off only when every cell in it already has it */
+      for (c = Math.min(a.c0, a.c1); c <= Math.max(a.c0, a.c1); c++) for (r = Math.min(a.r0, a.r1); r <= Math.max(a.r0, a.r1); r++) all = all && hasLayer(c, r, drag.key);
+      for (c = Math.min(a.c0, a.c1); c <= Math.max(a.c0, a.c1); c++) for (r = Math.min(a.r0, a.r1); r <= Math.max(a.r0, a.r1); r++) setCell(c, r, drag.key, all);
+    }
+    drag = null; draw(); counts();
+  }
+  mapEl.addEventListener("pointerup", finish);
+  mapEl.addEventListener("pointercancel", finish);
+  mapEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  function restore(json) { var d = JSON.parse(json); state.cells = d.c || {}; state.segs = d.s || {}; state.heights = d.h || {}; state.depths = d.d || {}; state.dcs = d.x || {}; draw(); counts(); syncButtons(); }
+  $("undo").addEventListener("click", function () { if (!state.undo.length) return; state.redo.push(stateJson()); restore(state.undo.pop()); });
+  $("redo").addEventListener("click", function () { if (!state.redo.length) return; state.undo.push(stateJson()); restore(state.redo.pop()); });
+  $("clear").addEventListener("click", function () { if (!Object.keys(state.cells).length && !Object.keys(state.segs).length) return; snapshot(); state.cells = {}; state.segs = {}; state.heights = {}; state.depths = {}; state.dcs = {}; draw(); counts(); });
+  function syncButtons() { $("undo").disabled = !state.undo.length; $("redo").disabled = !state.redo.length; }
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); $(e.shiftKey ? "redo" : "undo").click(); }
+  });
+
+  function counts() {
+    var n = {}, total = 0;
+    Object.keys(state.cells).forEach(function (id) { state.cells[id].forEach(function (key) { n[key] = (n[key] || 0) + 1; }); total++; });
+    var walls = Object.keys(state.segs).length;
+    $("counts").textContent = (total ? total + " cells: " + Object.keys(n).sort(function (a, b) { return n[b] - n[a]; }).map(function (key) { return n[key] + " " + (BY_KEY[key] ? BY_KEY[key].label.toLowerCase() : key); }).join(", ") : "No terrain yet.")
+      + (walls ? " " + walls + " wall pieces." : "");
+  }
+
+  /* ---- palette, light ---- */
+  function describe(t) {
+    var bits = [];
+    if (t.blocksMove && t.blocksSight) bits.push("blocks movement and sight"); else if (t.blocksMove) bits.push("blocks movement");
+    if (t.costExtra) bits.push("+" + t.costExtra + " ft per square");
+    if (t.forcesSwim) bits.push("everyone Swims (Athletics); a Swim Speed moves normally");
+    else if (t.key === "water") bits.push("Small and Tiny creatures Swim");
+    if (t.hidden) bits.push("hidden from players until shown or found");
+    if (isCurrent(t.key)) bits.push("carries a creature at the end of its turn; difficult terrain to swim against (greater above 10 ft)");
+    if (t.badge) bits.push("the ground here counts as this terrain for feats; no movement cost by itself");
+    return t.label + (bits.length ? " — " + bits.join(", ") : "");
+  }
+  /* Water currents (current-<dir>-<feet>, 24 of them) are one palette button with a direction and a speed menu. */
+  var CURRENT = "current-";
+  function isCurrent(key) { return String(key || "").indexOf(CURRENT) === 0; }
+  function isEnv(key) { return String(key || "").indexOf("env-") === 0; }
+  function currentKey() { return CURRENT + $("curDir").value + "-" + $("curFt").value; }
+  function buildWallPalette() {
+    var pal = $("wallPalette");
+    (DATA.edgeTypes || []).filter(function (e) { return e.paintable; }).forEach(function (e) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "pal"; b.dataset.key = "edge:" + e.key;
+      b.innerHTML = '<span class="sw" style="background:' + rgba(e.color) + '"></span><span></span>'; b.lastChild.textContent = e.emoji + " " + e.label;
+      b.addEventListener("click", function () { state.key = "edge:" + e.key; markPalette(); draw(); });
+      pal.appendChild(b);
+    });
+  }
+  function buildPalette() {
+    buildWallPalette();
+    var pal = $("palette"), currents = [], envs = [];
+    DATA.types.forEach(function (t) {
+      if (isCurrent(t.key)) { currents.push(t); return; }
+      if (t.badge) { envs.push(t); return; }
+      pal.appendChild(palButton(t, t.key, t.label, function () { state.key = t.key; markPalette(); }));
+    });
+    if (currents.length) {
+      var first = BY_KEY[CURRENT + "e-10"] || currents[0];
+      pal.appendChild(palButton(first, "current", "Water current", function () { state.key = currentKey(); markPalette(); }));
+      var row = document.createElement("div"); row.className = "pal-current"; row.id = "curRow"; row.dataset.key = "current-row";
+      var dirs = [], fts = [];
+      currents.forEach(function (t) {
+        var parts = t.key.slice(CURRENT.length).split("-");
+        if (dirs.indexOf(parts[0]) < 0) dirs.push(parts[0]);
+        if (fts.indexOf(parts[1]) < 0) fts.push(parts[1]);
+      });
+      var names = { n: "North", ne: "Northeast", e: "East", se: "Southeast", s: "South", sw: "Southwest", w: "West", nw: "Northwest" };
+      row.innerHTML = '<label>Flows <select id="curDir">' + dirs.map(function (d) { return '<option value="' + d + '">' + (names[d] || d) + '</option>'; }).join("") +
+        '</select></label><label>Speed <select id="curFt">' + fts.map(function (f) { return '<option value="' + f + '">' + f + ' ft</option>'; }).join("") + '</select></label>';
+      pal.appendChild(row);
+      $("curDir").value = "e";
+      ["curDir", "curFt"].forEach(function (id) { $(id).addEventListener("change", function () { state.key = currentKey(); markPalette(); }); });
+    }
+    if (envs.length) {                     /* owner 2026-11-08: forest, rubble, urban ... one button and a menu */
+      pal.appendChild(palButton(envs[0], "environment", "Environment", function () { state.key = $("envKind").value; markPalette(); }));
+      var erow = document.createElement("div"); erow.className = "pal-current"; erow.id = "envRow"; erow.dataset.key = "env-row";
+      erow.innerHTML = '<label>Ground <select id="envKind">' + envs.map(function (t) { return '<option value="' + t.key + '">' + t.label + '</option>'; }).join("") + '</select></label>';
+      pal.appendChild(erow);
+      $("envKind").addEventListener("change", function () { state.key = $("envKind").value; markPalette(); });
+    }
+    markPalette();
+  }
+  function palButton(t, key, label, onClick) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "pal"; b.dataset.key = key; b.title = describe(t);
+    var sw = document.createElement("canvas"); sw.width = 30; sw.height = 30;
+    var g = sw.getContext("2d"); g.fillStyle = "#8a8a82"; g.fillRect(0, 0, 30, 30);
+    if (t.badge) drawBadges(g, [t], 2, 7, 76); else if (t.key !== DATA.floor) g.drawImage(tileFor(t, 30), 0, 0);
+    var span = document.createElement("span"); span.textContent = label;
+    b.appendChild(sw); b.appendChild(span);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function markPalette() {
+    if (!lineDrawing()) chain.clear(); hoverPt = null; syncDraw();      /* the Draw tool's chain survives a change between line kinds */
+    Array.prototype.forEach.call($("palette").children, function (b) {
+      if (b.dataset.key === "current-row") { b.hidden = !isCurrent(state.key); return; }
+      if (b.dataset.key === "env-row") { b.hidden = !isEnv(state.key); return; }
+      b.setAttribute("aria-pressed", (b.dataset.key === state.key || (b.dataset.key === "current" && isCurrent(state.key))
+                                      || (b.dataset.key === "environment" && isEnv(state.key))) ? "true" : "false");
+    });
+    if (isEnv(state.key) && $("envKind")) $("envKind").value = state.key;
+    if (isCurrent(state.key) && $("curDir")) { var p = state.key.slice(CURRENT.length).split("-"); $("curDir").value = p[0]; $("curFt").value = p[1]; }
+    Array.prototype.forEach.call($("wallPalette").children, function (b) { b.setAttribute("aria-pressed", b.dataset.key === state.key ? "true" : "false"); });
+    var h = isHeight(state.key), pit = h && num("groundFt", -500, 500, 5) < 0;
+    $("heightBrush").setAttribute("aria-pressed", h && !pit ? "true" : "false"); $("pitBrush").setAttribute("aria-pressed", pit ? "true" : "false");
+    if (h) { $("terrainHint").textContent = "Height brush: squares go to " + (num("groundFt", -500, 500, 5) || 0) + " ft. Right-click flattens."; return; }
+    if (isEdge(state.key)) { var e = EDGE[edgeKind(state.key)] || {}; $("terrainHint").textContent = (e.label || "") + (e.point ? ": click a dot to place it, again to take it off." : ". Right-click or hold Alt on a dot to take off the pieces ending there."); return; }
+    $("terrainHint").textContent = describe(BY_KEY[state.key]) + ". A cell holds up to " + MAX_LAYERS + " terrains: painting one it already has takes just that one off. Right-click or hold Alt to erase the cell.";
+  }
+  function buildAmbients() {
+    var box = $("ambients");
+    DATA.ambients.forEach(function (a) {
+      var b = document.createElement("button"); b.type = "button"; b.dataset.level = a.level; b.textContent = a.emoji + " " + a.label.replace(" light", "");
+      b.addEventListener("click", function () { state.ambient = a.level; markAmbient(); });
+      box.appendChild(b);
+    });
+    markAmbient();
+  }
+  function markAmbient() { Array.prototype.forEach.call($("ambients").children, function (b) { b.setAttribute("aria-pressed", b.dataset.level === state.ambient ? "true" : "false"); }); showFileName(); }
+
+  /* ---- inputs ---- */
+  function readGrid() {
+    var c = parseInt($("cols").value, 10), r = parseInt($("rows").value, 10), msg = "";
+    if (!(c >= 1 && r >= 1)) msg = "Columns and rows must be at least 1.";
+    else if (c > DATA.maxColumns || r > DATA.maxRows) msg = "The grid can be at most " + DATA.maxColumns + " x " + DATA.maxRows + ".";
+    $("gridError").textContent = msg;
+    if (msg) return;
+    state.cols = c; state.rows = r;
+    state.cell = parseFloat($("cell").value) > 0 ? parseFloat($("cell").value) : state.cell;
+    state.offx = parseFloat($("offx").value) || 0; state.offy = parseFloat($("offy").value) || 0;
+    Object.keys(state.cells).forEach(function (id) { var p = id.split(","); if (+p[0] > c || +p[1] > r) delete state.cells[id]; });
+    draw(); counts(); showFileName();
+  }
+  ["cols", "rows", "cell", "offx", "offy"].forEach(function (id) { $(id).addEventListener("input", readGrid); });
+  function setMode(m) {
+    state.mode = m;
+    $("modeGridless").setAttribute("aria-pressed", m === "gridless"); $("modeGridded").setAttribute("aria-pressed", m === "gridded");
+    $("griddedFields").hidden = m !== "gridded";
+    $("gridHint").hidden = m !== "gridless"; draw();
+  }
+  $("modeGridless").addEventListener("click", function () { setMode("gridless"); });
+  $("modeGridded").addEventListener("click", function () { setMode("gridded"); });
+  function setTool(t) { state.tool = t; chain.clear(); hoverPt = null; syncDraw(); $("toolBrush").setAttribute("aria-pressed", t === "brush"); $("toolRect").setAttribute("aria-pressed", t === "rect"); $("toolLine").setAttribute("aria-pressed", t === "line"); draw(); }
+  $("toolLine").addEventListener("click", function () { setTool("line"); });
+  $("toolBrush").addEventListener("click", function () { setTool("brush"); });
+  function heightKey(pit) {                                                   /* D3705: the Height and Pit brushes */
+    if (pit && !(num("groundFt", -500, 500, 5) < 0)) $("groundFt").value = -10;
+    if (!pit && !(num("groundFt", -500, 500, 5) > 0)) $("groundFt").value = 10;
+    state.key = "height:"; markPalette();
+  }
+  $("heightBrush").addEventListener("click", function () { heightKey(false); });
+  $("pitBrush").addEventListener("click", function () { heightKey(true); });
+  $("toolRect").addEventListener("click", function () { setTool("rect"); });
+  $("zoom").addEventListener("input", function () { state.zoom = $("zoom").value / 100; $("zoomText").textContent = $("zoom").value + "%"; draw(); });
+  window.addEventListener("resize", draw);
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+
+  $("imageFile").addEventListener("change", function () {
+    var f = this.files[0]; if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    if (!$("mapName").value) { $("mapName").value = f.name.replace(/\.[^.]*$/, "").replace(/[_-]+/g, " ").slice(0, 60); showFileName(); }
+    img.onload = function () { state.img = img; state.blank = false; if (state.mode === "gridded" && !(+$("cell").value > 0)) $("cell").value = 70; draw(); };
+    img.onerror = function () { $("gridError").textContent = "That file couldn't be read as an image."; };
+    img.src = url;
+  });
+  $("blank").addEventListener("click", function () { state.blank = true; draw(); });
+
+  /* ---- the terrain file (docs: map_terrain_file.py) ---- */
+  function fileName() {                       /* <map name>_<light>_<rows>x<columns>.json, as map_terrain_file.filename */
+    var clean = $("mapName").value.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "map";
+    clean = clean.slice(0, 60).replace(/^_+|_+$/g, "") || "map";
+    return clean + "_" + state.ambient + "_" + state.rows + "x" + state.cols + ".json";
+  }
+  function showFileName() { $("fileNameHint").innerHTML = "The file will be named <code></code>."; $("fileNameHint").querySelector("code").textContent = fileName(); }
+  $("mapName").addEventListener("input", showFileName);
+
+  /* ---- the finished map as a PNG: terrain and grid on the picture, with or without the labels round the edge ---- */
+  function exportPng(withLegends) {
+    $("pngError").textContent = "";
+    if (!state.img) { $("pngError").textContent = "Load a map image first; the picture is made from it."; return; }
+    var l = layout(), cs = l.cs, M = withLegends ? Math.round(Math.max(28, cs * 0.55)) : 0;
+    var cv = document.createElement("canvas"); cv.width = Math.round(l.w + 2 * M); cv.height = Math.round(l.h + 2 * M);
+    var g = cv.getContext("2d");
+    if (withLegends) { g.fillStyle = "#f4f4ee"; g.fillRect(0, 0, cv.width, cv.height); }
+    g.drawImage(state.img, M, M, l.w, l.h);
+    Object.keys(state.cells).forEach(function (id) {
+      var list = state.cells[id].filter(function (key) { return BY_KEY[key] && !BY_KEY[key].hidden; }); if (!list.length) return;   /* traps left off, the rest kept */
+      var p = id.split(",");
+      drawLayers(g, list, M + l.ox + (p[0] - 1) * cs, M + l.oy + (p[1] - 1) * cs, cs);
+    });
+    g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = Math.max(1, cs / 40); g.beginPath();
+    for (var c = 0; c <= state.cols; c++) { var x = M + l.ox + c * cs; g.moveTo(x, M + l.oy); g.lineTo(x, M + l.oy + state.rows * cs); }
+    for (var r = 0; r <= state.rows; r++) { var y = M + l.oy + r * cs; g.moveTo(M + l.ox, y); g.lineTo(M + l.ox + state.cols * cs, y); }
+    g.stroke();
+    drawSegs(g, M + l.ox, M + l.oy, cs, true);           /* a secret door is a plain wall in the shareable picture */
+    if (withLegends) {
+      g.fillStyle = "#1b1f16"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "600 " + Math.round(Math.min(28, Math.max(12, cs * 0.34))) + "px 'IBM Plex Sans', sans-serif";
+      for (var cc = 1; cc <= state.cols; cc++) { var lx = M + l.ox + (cc - .5) * cs; g.fillText(colLetter(cc), lx, M / 2); g.fillText(colLetter(cc), lx, cv.height - M / 2); }
+      for (var rr = 1; rr <= state.rows; rr++) { var ly = M + l.oy + (rr - .5) * cs; g.fillText(String(rr), M / 2, ly); g.fillText(String(rr), cv.width - M / 2, ly); }
+    }
+    cv.toBlob(function (blob) {
+      if (!blob) { $("pngError").textContent = "The picture is too large for this browser to make. Try a smaller image."; return; }
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = fileName().replace(/\.json$/, "") + (withLegends ? "_labels" : "_clean") + ".png"; document.body.appendChild(a); a.click(); a.remove();
+    }, "image/png");
+  }
+  $("pngLegend").addEventListener("click", function () { tgEvent("map-png-with-labels"); exportPng(true); });
+  $("pngClean").addEventListener("click", function () { tgEvent("map-png-clean"); exportPng(false); });
+  $("download").addEventListener("click", function () {
+    if (!$("mapName").value.trim()) { $("fileError").textContent = "Give the map a name first; it becomes the file's name."; $("mapName").focus(); return; }
+    var groups = {}, stacks = {}, flat = [];
+    Object.keys(state.cells).forEach(function (id) { state.cells[id].forEach(function (key) { flat.push([id, key]); }); });
+    flat.sort(function (a, b) {
+      var pa = a[0].split(","), pb = b[0].split(","), ka = a[1], kb = b[1];
+      return ka < kb ? -1 : ka > kb ? 1 : (pa[1] - pb[1]) || (pa[0] - pb[0]);
+    }).forEach(function (e) { var p = e[0].split(","), key = e[1]; (groups[key] = groups[key] || []).push(cellLabel(+p[0], +p[1])); });
+    Object.keys(state.cells).sort(function (a, b) { var pa = a.split(","), pb = b.split(","); return (pa[1] - pb[1]) || (pa[0] - pb[0]); })
+      .forEach(function (id) { var p = id.split(","); if (state.cells[id].length > 1) stacks[cellLabel(+p[0], +p[1])] = state.cells[id].slice(); });
+    var body = { format: DATA.format, version: DATA.version, columns: state.cols, rows: state.rows, ambient: state.ambient, sunlight: $("sunlight").checked, cells: groups };
+    if (Object.keys(stacks).length) body.layers = stacks;           /* W4B: a stacked cell's order, as map_terrain_file.build */
+    body.segments = {}; var links = {};                               /* map edges plan step 11: version 2, as map_terrain_file.build */
+    Object.keys(state.segs).sort().forEach(function (id) {
+      var k2 = id.split(",").map(Number), seg = state.segs[id];
+      var entry = { at: k2 }; if (seg.kind === "door-secret" && seg.dc != null) entry.dc = seg.dc; if (seg.height != null) entry.height = seg.height;
+      (body.segments[seg.kind] = body.segments[seg.kind] || []).push(Object.keys(entry).length > 1 ? entry : k2);
+      if (seg.link) (links[seg.link] = links[seg.link] || []).push(k2);
+    });
+    if (Object.keys(links).length) body.links = Object.keys(links).map(function (lk) { return links[lk]; });
+    [["heights", state.heights], ["depths", state.depths], ["climb_dcs", state.dcs]].forEach(function (f) {      /* D3705, as map_terrain_file.build */
+      var ids = Object.keys(f[1]).sort(function (a, b) { var pa = a.split(","), pb = b.split(","); return (pa[1] - pb[1]) || (pa[0] - pb[0]); });
+      if (!ids.length) return; body[f[0]] = {};
+      ids.forEach(function (id) { var p = id.split(","); body[f[0]][cellLabel(+p[0], +p[1])] = f[1][id]; });
+    });
+    var text = JSON.stringify(body, null, 1);
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
+    tgEvent("terrain-file-downloaded");
+    $("fileError").textContent = "";
+  });
+  $("openFile").addEventListener("change", function () {
+    var f = this.files[0]; if (!f) return; var input = this;
+    f.text().then(function (text) {
+      var d; try { d = JSON.parse(text); } catch (e) { throw new Error("That isn't a valid JSON file."); }
+      if (!d || d.format !== DATA.format) throw new Error("That isn't a Table Goblin terrain file.");
+      if (d.version !== 1 && d.version !== DATA.version) throw new Error("That file is version " + d.version + "; this page reads versions 1 and " + DATA.version + ".");
+      var cells = {}, legacy = DATA.legacyKeys || [];
+      Object.keys(d.cells || {}).forEach(function (key) {
+        if (!BY_KEY[key] && !(d.version === 1 && legacy.indexOf(key) >= 0)) throw new Error("The file uses `" + key + "`, which the editor doesn't have.");
+        (d.cells[key] || []).forEach(function (label) {
+          var m = /^([A-Za-z]+)(\d+)$/.exec(String(label)); if (!m) throw new Error(label + " isn't a cell like D7.");
+          var id = colIndex(m[1].toUpperCase()) + "," + parseInt(m[2], 10);
+          if (key === DATA.floor) return;
+          var list = BY_KEY[key] ? addLayer(cells[id], key) : (cells[id] || []).concat([key]);   /* W4B; a version 1 wall converts below */
+          if (!list) throw new Error(label + " has more than " + MAX_LAYERS + " terrains.");
+          cells[id] = list;
+        });
+      });
+      Object.keys(d.layers || {}).forEach(function (label) {   /* the order the layers were added */
+        var m = /^([A-Za-z]+)(\d+)$/.exec(String(label)); if (!m) throw new Error(label + " isn't a cell like D7.");
+        var id = colIndex(m[1].toUpperCase()) + "," + parseInt(m[2], 10), want = d.layers[label] || [], have = cells[id] || [];
+        if (want.length !== have.length || want.some(function (key) { return have.indexOf(key) < 0; })) throw new Error("The layers for " + label + " don't match its terrains.");
+        cells[id] = want.slice();
+      });
+      if (!(d.columns >= 1 && d.rows >= 1 && d.columns <= DATA.maxColumns && d.rows <= DATA.maxRows)) throw new Error("The file's grid size isn't valid.");
+      var segs = {}, note = "";
+      if (d.version === 1) {                              /* map edges plan step 11: square walls, doors, windows, levers -> lines */
+        var flat = {}; Object.keys(cells).forEach(function (id) { flat[id] = cells[id].join("+"); });
+        var conv = W.convertSquares(flat, d.columns, d.rows);
+        cells = {}; Object.keys(conv.cells).forEach(function (id) { cells[id] = conv.cells[id].split("+"); });
+        conv.segments.forEach(function (sg) { segs[sg.slice(0, 4).join(",")] = { kind: sg[4], dc: null, link: sg[5] || 0 }; });
+        var moved = conv.report.walls + conv.report.doors + conv.report.windows + conv.report.levers;
+        if (moved) note = "An older file: its " + moved + " wall, door, window and lever squares became wall lines.";
+      } else {
+        Object.keys(d.segments || {}).forEach(function (kind) {
+          if (!EDGE[kind]) throw new Error("The file has wall pieces of kind `" + kind + "`.");
+          (d.segments[kind] || []).forEach(function (it) {
+            var at = Array.isArray(it) ? it : (it && it.at), dc = Array.isArray(it) ? null : (it && it.dc != null ? it.dc : null);
+            var ht = Array.isArray(it) ? null : (it && it.height != null ? it.height : null);
+            if (!Array.isArray(at) || at.length !== 4) throw new Error("A `" + kind + "` piece isn't four numbers.");
+            W.splitSides(W.key(at.slice(0, 2), at.slice(2))).forEach(function (p) { segs[p.join(",")] = { kind: kind, dc: dc, link: 0, height: ht }; });
+          });
+        });
+        (d.links || []).forEach(function (grp, n) { (grp || []).forEach(function (at) { W.splitSides(W.key(at.slice(0, 2), at.slice(2))).forEach(function (p) { if (segs[p.join(",")]) segs[p.join(",")].link = n + 1; }); }); });
+      }
+      snapshot();
+      $("cols").value = d.columns; $("rows").value = d.rows; state.cols = d.columns; state.rows = d.rows;
+      state.segs = segs; $("uvttNote").textContent = note;
+      state.cells = cells; if (DATA.ambients.some(function (a) { return a.level === d.ambient; })) state.ambient = d.ambient;
+      [["heights", "heights"], ["depths", "depths"], ["climb_dcs", "dcs"]].forEach(function (f) {          /* D3705 */
+        state[f[1]] = {};
+        Object.keys(d[f[0]] || {}).forEach(function (label) {
+          var m = /^([A-Za-z]+)(\d+)$/.exec(String(label)); if (!m) throw new Error(label + " isn't a cell like D7.");
+          state[f[1]][colIndex(m[1].toUpperCase()) + "," + parseInt(m[2], 10)] = +d[f[0]][label];
+        });
+      });
+      $("sunlight").checked = d.sunlight === true;
+      if (!state.img) state.blank = true;
+      markAmbient(); readGrid(); $("fileError").textContent = "";
+    }).catch(function (e) { $("fileError").textContent = e.message; }).then(function () { input.value = ""; });
+  });
+
+  /* ---- Universal VTT (map edges plan steps 15, 16, 18; docs/map-walls.js mirrors map_uvtt.py) ---- */
+  var uvtt = null;                                   /* {data, result, ppg} while a big file waits for its crop */
+  function applyUvtt(result, imgUrl, note) {
+    snapshot();
+    state.cols = result.columns; state.rows = result.rows; $("cols").value = result.columns; $("rows").value = result.rows;
+    state.cells = {}; Object.keys(result.cells).forEach(function (id) { state.cells[id] = String(result.cells[id]).split("+"); });
+    state.heights = {}; state.depths = {}; state.dcs = {};                  /* D3705: the format carries no ground heights */
+    state.segs = {}; result.segments.forEach(function (sg) { state.segs[sg.slice(0, 4).join(",")] = { kind: sg[4], dc: sg[5] != null ? sg[5] : null, link: 0 }; });
+    if (result.ambient) { state.ambient = result.ambient; markAmbient(); }
+    var img = new Image();
+    img.onload = function () { state.img = img; state.blank = false; setMode("gridless"); readGrid(); draw(); counts(); };
+    img.src = imgUrl;
+    var r = result.report || {};
+    $("uvttNote").textContent = (note ? note + " " : "") + result.segments.length + " wall pieces, " + result.segments.filter(function (sg) { return String(sg[4]).indexOf("door") === 0; }).length +
+      " door pieces (click the windows with the Window brush; the format carries no ground heights, paint them with ⛰️ Height)" +
+      (r.moved_max ? "; the furthest a wall end moved was " + r.moved_max + " of a square" : "") + ".";
+    $("cropRow").hidden = true;
+  }
+  function imageUrl(d) { var b64 = String(d.image || ""); return b64.indexOf("data:") === 0 ? b64 : "data:image/png;base64," + b64; }
+  $("uvttFile").addEventListener("change", function () {
+    var f = this.files[0]; if (!f) return; var input = this;
+    f.text().then(function (text) {
+      var d; try { d = JSON.parse(text); } catch (e) { throw new Error("That isn't a Universal VTT file: it isn't JSON."); }
+      if (!d || !d.resolution || !d.resolution.map_size) throw new Error("That isn't a Universal VTT file: it has no grid size.");
+      var result = W.uvttSnap(d, { outlines: $("uvttOutlines").checked, lights: $("uvttLights").checked });
+      if (!$("mapName").value) { $("mapName").value = f.name.replace(/\.[^.]*$/, "").replace(/[_-]+/g, " ").slice(0, 60); showFileName(); }
+      if (result.columns > DATA.maxColumns || result.rows > DATA.maxRows) {          /* DECIDED 7: the crop window */
+        uvtt = { data: d, result: result, ppg: +(d.resolution.pixels_per_grid || 70) };
+        $("cropHint").textContent = "This map is " + result.columns + " x " + result.rows + " squares; the bot takes at most " + DATA.maxColumns + " x " + DATA.maxRows +
+          ". Pick the top-left square of the part to use (you can come back and take another part as a second map).";
+        $("cropCol").max = Math.max(1, result.columns - DATA.maxColumns + 1); $("cropRow1").max = Math.max(1, result.rows - DATA.maxRows + 1);
+        $("cropRow").hidden = false; return;
+      }
+      applyUvtt(result, imageUrl(d), "");
+      tgEvent("uvtt-opened");
+    }).catch(function (e) { $("uvttNote").textContent = e.message; }).then(function () { input.value = ""; });
+  });
+  $("cropUse").addEventListener("click", function () {
+    if (!uvtt) return;
+    var cols = Math.min(DATA.maxColumns, uvtt.result.columns), rows = Math.min(DATA.maxRows, uvtt.result.rows);
+    var c0 = Math.max(1, Math.min(+$("cropCol").value || 1, uvtt.result.columns - cols + 1)), r0 = Math.max(1, Math.min(+$("cropRow1").value || 1, uvtt.result.rows - rows + 1));
+    var part = W.cropTo(uvtt.result, c0, r0, cols, rows), src = new Image(), ppg = uvtt.ppg;
+    src.onload = function () {
+      var cv = document.createElement("canvas"); cv.width = Math.round(cols * ppg); cv.height = Math.round(rows * ppg);
+      cv.getContext("2d").drawImage(src, (c0 - 1) * ppg, (r0 - 1) * ppg, cols * ppg, rows * ppg, 0, 0, cv.width, cv.height);
+      applyUvtt(part, cv.toDataURL("image/png"), "Columns " + colLetter(c0) + " to " + colLetter(c0 + cols - 1) + ", rows " + r0 + " to " + (r0 + rows - 1) + " of the big map.");
+    };
+    src.src = imageUrl(uvtt.data);
+  });
+  $("uvttDownload").addEventListener("click", function () {
+    if (!state.img) { $("uvttNote").textContent = "Load a map image first; the file carries it."; return; }
+    var l = layout(), cv = document.createElement("canvas"), ppg = Math.round(l.cs);
+    cv.width = state.cols * ppg; cv.height = state.rows * ppg;
+    cv.getContext("2d").drawImage(state.img, -l.ox, -l.oy, l.w, l.h);
+    var segs = Object.keys(state.segs).map(function (id) { return id.split(",").map(Number).concat([state.segs[id].kind]); });
+    var flat = {}; Object.keys(state.cells).forEach(function (id) { flat[id] = state.cells[id].join("+"); });
+    var body = W.uvttWrite(state.cols, state.rows, segs, flat, EDGE, { ambient: state.ambient, pixelsPerGrid: ppg, image: cv.toDataURL("image/png").split(",")[1] });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(body)], { type: "application/json" }));
+    a.download = fileName().replace(/\.json$/, "") + ".dd2vtt"; document.body.appendChild(a); a.click(); a.remove();
+    $("uvttNote").textContent = "Windows are written as doors (the format has no windows); a secret door as a wall.";
+    tgEvent("uvtt-downloaded");
+  });
+
+  buildPalette(); buildAmbients(); setMode("gridless"); counts(); draw();
+}());
+</script>
+<script>
+  // Live server status under the left rail's "Join the Discord" link, from
+  // Discord's own public widget.json (no auth, CORS-enabled). Stays hidden
+  // until a real response lands, and stays hidden on any failure -- the
+  // "Join the Discord" link is the real call to action either way, this
+  // is only a bonus.
+  (function () {
+    var box = document.getElementById('discordWidget');
+    if (!box) return;
+    fetch('https://discord.com/api/guilds/1541832648870076526/widget.json')
+      .then(function (r) { if (!r.ok) throw new Error('widget disabled'); return r.json(); })
+      .then(function (data) {
+        var avatarsEl = document.getElementById('dwAvatars');
+        var textEl = document.getElementById('dwText');
+        var members = Array.isArray(data.members) ? data.members : [];
+        var shown = members.slice(0, 5);
+        shown.forEach(function (m) {
+          if (!m.avatar_url) return;
+          var img = document.createElement('img');
+          img.src = m.avatar_url;
+          img.alt = '';
+          img.title = m.username || '';
+          img.loading = 'lazy';
+          avatarsEl.appendChild(img);
+        });
+        var extra = members.length - shown.length;
+        if (extra > 0) {
+          var more = document.createElement('span');
+          more.className = 'dw-more';
+          more.textContent = '+' + extra;
+          avatarsEl.appendChild(more);
+        }
+        var count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+        textEl.innerHTML = '<b>' + count + '</b> online' + (data.name ? ' in ' + data.name : '');
+        box.hidden = false;
+      })
+      .catch(function () { /* widget stays hidden -- Join the Discord link still works fine alone */ });
+  })();
+</script>
+<script>
+  /* A collapse/expand button in the corner of each section (as on the character builder): fold away the image and light sections once
+     they're set, so the terrain palette sits next to the map. Each section remembers how you left it, in this browser only. */
+  (function () {
+    var KEY = "tg-map-prep-collapsed";
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+    Array.prototype.forEach.call(document.querySelectorAll(".app .panel"), function (panel) {
+      var head = panel.querySelector(":scope > h2"); if (!head) return;
+      var id = head.textContent.replace(/[^A-Za-z]+/g, "").toLowerCase();
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "collapse-btn";
+      var set = function (collapsed, remember) {
+        panel.classList.toggle("collapsed", collapsed); btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        var title = head.textContent.replace(/^[\d\s·]+/, "").trim();
+        btn.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + title); btn.title = collapsed ? "Expand this section" : "Collapse this section";
+        if (remember) { saved[id] = collapsed; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* private window: not remembered */ } }
+      };
+      btn.addEventListener("click", function () { set(!panel.classList.contains("collapsed"), true); });
+      head.addEventListener("click", function () { if (panel.classList.contains("collapsed")) set(false, true); });
+      set(!!saved[id], false); panel.insertBefore(btn, head.nextSibling);
+    });
+  }());
+</script>
+</body>
+</html>
