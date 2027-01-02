@@ -166,9 +166,9 @@
     <a class="tp-jump" href="preview/encounter-builder.html#tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Jump to the tool</a></div>
   <div class="tp-title"><span class="tp-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg></span><div class="tp-name"><span class="tp-kind">GM tool</span><h1>Encounter builder</h1></div></div>
   <div class="tp-intro">
-<p class="lede">Plan a fight before the session: pick creatures from the bestiary (weak, normal or elite) and the custom creatures you made in the <a href="preview/npc-builder.html">NPC builder</a>, and see its XP budget rating for your party, the same rating <code>/tge begin</code> shows you in Discord.</p>
+<p class="lede">Plan a fight before the session: pick creatures from the bestiary (weak, normal or elite) and the custom creatures you made in the <a href="preview/npc-builder.html">NPC builder</a>, and see its XP budget rating for your party, the same rating <code>/tge start_combat</code> shows you in Discord.</p>
 <p class="prem-soon"><span class="prem-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>Premium coming</span><span>When subscriptions start, starting an encounter from this page's file will need a campaign subscription (free while we test).</span></p>
-        <ol class="steps" data-n="4"><li><strong>Choose the game system and set the party's level and size.</strong></li><li><strong>Search the bestiary</strong> and add creatures as weak, normal or elite, or <strong>open</strong> your NPC builder file and add its creatures.</li><li><strong>Read the rating</strong>: the XP total against the rules' Trivial to Extreme budgets for your party.</li><li><strong>Export</strong> the encounter file and start the fight in Discord with <code>/tge start encounter_file:</code> (add a <code>map_slot</code> for its map), or place the creatures on the <a href="preview/map-prep.html">Map prep</a> page first. It is kept in this browser.</li></ol>
+        <ol class="steps" data-n="4"><li><strong>Choose the game system and set the party's level and size.</strong></li><li><strong>Search the bestiary</strong> and add creatures as weak, normal or elite, or <strong>open</strong> your NPC builder file and add its creatures.</li><li><strong>Read the rating</strong>: the XP total against the rules' Trivial to Extreme budgets for your party.</li><li><strong>Export</strong> the encounter file and start the fight in Discord with <code>/tge create encounter_file:</code> (add a <code>map_slot</code> for its map), or place the creatures on the <a href="preview/map-prep.html">Map prep</a> page first. It is kept in this browser.</li></ol>
   </div>
 </div></section>
 <div class="wrap tp-work" id="tool">
@@ -264,7 +264,7 @@
 (function () {
   "use strict";
   // Owner 2026-11-11 -- the encounter builder: bestiary creatures (weak / normal / elite) and NPC builder creatures, rated by GM Core's XP
-  // budget exactly as the bot's /tge begin rates them (encounter-data.js holds the bot's own tables), exported for /tge start encounter_file.
+  // budget exactly as the bot's /tge start_combat rates them (encounter-data.js holds the bot's own tables), exported for /tge create encounter_file.
   var D = window.TG_ENCOUNTER, STORE = "tg-encounter-v1", SHOW = 40, NPC_FORMAT = "tablegoblin-npcs";
   // The older books' alignment traits (pre-remaster) aren't shown or offered as a filter.
   var ALIGN = { lawful: 1, chaotic: 1, good: 1, evil: 1, neutral: 1 };

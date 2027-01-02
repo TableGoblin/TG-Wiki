@@ -861,7 +861,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           Build a fight before the session and start it in Discord with one command. Make the map on <a href="map-prep.html">Map prep</a>
           (grid, walls, water, doors and light), build the fight on the <a href="encounter-builder.html">Encounter builder</a> (creatures as
           weak, normal or elite, with the difficulty rating), and place the creatures back on Map prep. In Discord, save the map to a
-          slot and run <code>/tge start</code> with <code>map_slot:</code> and <code>encounter_file:</code>.
+          slot and run <code>/tge create</code> with <code>map_slot:</code> and <code>encounter_file:</code>.
         </p>
         <p class="guide-link"><a href="guide-plan-an-encounter.html">Read the full Plan an encounter guide &rarr;</a></p>
 
@@ -1266,7 +1266,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgmap list</div><span class="badge b-gm">gm only</span>
             <div class="desc">Your five slots and what is in each — grid size, how much terrain is painted, whether fog is set. Premium.</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap use <b>slot</b></div><span class="badge b-gm">gm only</span>
-            <div class="desc">Drops a saved map onto the encounter that is running now. Or name it when the fight starts: <code>/tge start map_slot:2</code>.</div></div>
+            <div class="desc">Drops a saved map onto the encounter that is running now. Or name it when the fight starts: <code>/tge create map_slot:2</code>.</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap save_current <b>slot</b> <b>name</b></div><span class="badge b-gm">gm only</span>
             <div class="desc">Keeps the map you are looking at — terrain and fog included — for next time.</div></div>
           <div class="cmd-row"><div class="cmd">/tgmap rename <b>slot</b> <b>name</b> · delete <b>slot</b></div><span class="badge b-gm">gm only</span>
@@ -1279,7 +1279,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </p>
         <p>
           Planning the whole fight ahead, creatures included? See <a href="#plan-encounter">Plan a whole encounter on the site</a>: the map and the
-          creatures are made on the site and start together with one <code>/tge start</code>.
+          creatures are made on the site and start together with one <code>/tge create</code>.
         </p>
 
         <h3>What the map works out on its own</h3>
@@ -1330,7 +1330,7 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         </div>
         <p class="hint">Planning a level ahead? The <a href="treasure.html">Treasure planner</a> page rolls a whole level's treasure for your party and splits it across the encounters you plan to run. Its tables roll ORC items; tick <b>Include legacy (OGL) items</b> to roll the items printed only in the older books as well, marked <em>(legacy)</em>. A plan holding one still imports: the bot notes it as outside the campaign's books until the GM turns that book on.</p>
         <p>
-          Start a fight with <code>loot:true</code> and ending it rolls treasure <strong>at the party's
+          Create an encounter with <code>loot:true</code> and ending it rolls treasure <strong>at the party's
           level, not the monsters'</strong> — PF2e's budget is indexed to what a party of that level
           should have accumulated, regardless of what they fought for it. Coin goes straight to the
           shared purse, because coin has no identity and nobody needs to decide who carries the gold.
@@ -1374,10 +1374,10 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
           <div class="cmd-row"><div class="cmd">/tgloot add · reveal · identify_free · remove</div><span class="badge b-gm">gm only</span>
             <div class="desc">Drop something in by hand, see what the unidentified items really are, reveal one without a roll, or take it out entirely.</div></div>
           <div class="cmd-row"><div class="cmd">/tgloot plan_import <b>file</b> · plan_export · plan_view · plan_given <b>number</b></div><span class="badge b-gm">gm only</span>
-            <div class="desc"><b>Treasure plans</b> (free): a level's treasure from the site's <a href="treasure.html">Treasure planner</a> (Download for Table Goblin), one plan per level, also under 💎 Loot &amp; Treasure &rarr; 📋 Treasure plans. Importing over a level's plan asks first, then which lists the party already has. <code>plan_view</code> numbers the lists: give one now, mark it given or not, or use it for a running fight. <code>plan_given</code> marks list <i>number</i> given (again to undo; it pays nothing). <code>plan_export</code> sends the plan back as a file for <b>Load a plan</b>. A fight started with a list (Start a fight&rsquo;s <b>Treasure when it ends</b>, or the private question after <code>/tge start</code>) pays that list instead of the roll by level when it ends. At <code>/tgm levelup</code> the GM is asked whether treasure the finished level still owed carries over.</div></div>
+            <div class="desc"><b>Treasure plans</b> (free): a level's treasure from the site's <a href="treasure.html">Treasure planner</a> (Download for Table Goblin), one plan per level, also under 💎 Loot &amp; Treasure &rarr; 📋 Treasure plans. Importing over a level's plan asks first, then which lists the party already has. <code>plan_view</code> numbers the lists: give one now, mark it given or not, or use it for a running fight. <code>plan_given</code> marks list <i>number</i> given (again to undo; it pays nothing). <code>plan_export</code> sends the plan back as a file for <b>Load a plan</b>. A fight started with a list (Create encounter&rsquo;s <b>Treasure when it ends</b>, or the private question after <code>/tge create</code>) pays that list instead of the roll by level when it ends. At <code>/tgm levelup</code> the GM is asked whether treasure the finished level still owed carries over.</div></div>
         </div>
         <h4>Bring a Treasure planner level into Discord</h4>
-        <p>On the <a href="treasure.html">Treasure planner</a>, press <b>Download for Table Goblin</b>; in Discord, open 💎 Loot &amp; Treasure → <b>📋 Treasure plans</b> → <b>📥 Import a treasure plan</b> (or <code>/tgloot plan_import</code>), free. A campaign keeps one plan per level; importing over one asks first, then which of its lists the party already has. When you start a fight (⚔️ Start a fight's <b>Treasure when it ends</b>, the encounter file form, or the private question after <code>/tge start</code>) pick the list it pays; when the fight ends that list is paid instead of the roll by level. At <code>/tgm levelup</code> you're asked whether anything the finished level still owed carries over.</p>
+        <p>On the <a href="treasure.html">Treasure planner</a>, press <b>Download for Table Goblin</b>; in Discord, open 💎 Loot &amp; Treasure → <b>📋 Treasure plans</b> → <b>📥 Import a treasure plan</b> (or <code>/tgloot plan_import</code>), free. A campaign keeps one plan per level; importing over one asks first, then which of its lists the party already has. When you start a fight (⚔️ Create encounter's <b>Treasure when it ends</b>, the encounter file form, or the private question after <code>/tge create</code>) pick the list it pays; when the fight ends that list is paid instead of the roll by level. At <code>/tgm levelup</code> you're asked whether anything the finished level still owed carries over.</p>
         <div class="shots">
           <figure><a href="treasure_planner_plans.png" target="_blank" rel="noopener"><img src="treasure_planner_plans.png" alt="The Treasure plans list with one level's encounters, a Pick a list menu and import, export and remove buttons" loading="lazy"></a><figcaption>💎 Loot &amp; Treasure → Treasure plans: each level's plan with how many lists are given so far, a list picker, and import, export or remove.</figcaption></figure>
         </div>
@@ -1567,8 +1567,8 @@ npc::<span class="c">&lt;Display Name&gt;</span>::<span class="c">["message"]</s
         <h3 id="duels">Duels</h3>
         <p>
           A fight between two creatures can be made a <b>duel</b> (GM Core's duel rules, Pathfinder campaigns): the <b>⚔️ Make it a duel</b>
-          button on the post <code>/tge start</code> makes, or on the GM dashboard's <b>➕ Add creature</b> panel. Pick the kind and the two
-          duelists. Made before <b>Begin</b>, the duelists' first pick is their initiative roll; made in a running fight, a combat or mixed
+          button on the post <code>/tge create</code> makes, or on the GM dashboard's <b>➕ Add creature</b> panel. Pick the kind and the two
+          duelists. Made before <b>Start combat</b>, the duelists' first pick is their initiative roll; made in a running fight, a combat or mixed
           duel starts with the next round.
         </p>
         <p>
