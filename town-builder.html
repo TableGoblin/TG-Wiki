@@ -44,7 +44,51 @@
   .rar.est { text-transform: none; }
   .controls .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 10px; }
   .controls .checks label { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 13.5px; color: var(--text); }
-  @media print { .rail, .topnav, .controls, .die, .x, .tbtn, .steps, .site-footer { display: none !important; } .panel { box-shadow: none; break-inside: avoid; } }
+  /* the town map (stage 1): the canvas, its zoom buttons, the numbered list beside it */
+  .map-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .map-head b { font: 600 16px var(--display); }
+  .map-head .seg { margin: 0; }
+  .map-head .seg button { padding: 7px 12px; }
+  .map-prem { margin: 0 0 12px; }
+  .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+  @media (max-width: 900px) { .map-grid { grid-template-columns: 1fr; } .map-list { max-height: none; } }
+  .map-wrap { position: relative; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--ground-2); }
+  .map-wrap canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; touch-action: pan-y; cursor: grab; }
+  .map-wrap canvas.zoomed { touch-action: none; }
+  .map-wrap canvas.dragging { cursor: grabbing; }
+  /* the controls sit in bars above the map, never on it: the style, layout and square pickers and the downloads, then zoom, the scale and north */
+  .map-bar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 10px; }
+  .map-bar .seg { margin: 0; }
+  .map-bar .seg button { padding: 7px 12px; }
+  .map-pick { display: inline-flex; gap: 6px; align-items: center; margin: 0; font-size: 13.5px; color: var(--text-2); }
+  .map-pick select { min-height: 36px; max-width: 190px; }
+  .map-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; }
+  .map-zoom { display: flex; gap: 4px; }
+  .map-scale { display: inline-flex; gap: 6px; align-items: flex-end; font-size: 13px; color: var(--text-2); }
+  .map-scale i { display: inline-block; height: 7px; border: 2px solid currentColor; border-top: 0; }
+  .map-north { font: 700 13px var(--body); color: var(--text-2); }
+  .map-zoom button { width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--text);
+                     font: 700 18px/1 var(--body); cursor: pointer; box-shadow: var(--shadow); }
+  .map-zoom button.fit { font-size: 11.5px; }
+  .map-zoom button:hover { border-color: var(--accent); }
+  .map-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 640px; overflow: auto; }
+  .map-list button { display: flex; gap: 9px; align-items: center; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--ground);
+                     border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 14px; color: var(--text); cursor: pointer; min-height: 44px; }
+  .map-list button:hover { border-color: var(--accent); }
+  .map-list button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); font-weight: 600; }
+  .map-list small { display: block; color: var(--text-2); font-size: 12.5px; font-weight: 400; }
+  .map-n { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 13px; padding: 0 6px;
+           color: #fff; font: 700 13px var(--body); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .map-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 1.5px solid currentColor;
+              font: 700 11px var(--body); color: var(--text-2); background: var(--surface); }
+  .map-lm { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0 0; font-size: 13.5px; color: var(--text-2); }
+  .map-lm span { display: inline-flex; gap: 6px; align-items: center; }
+  .shop-n { margin-right: 8px; vertical-align: 1px; }
+  .map-print-img { display: none; }
+  @media print { .rail, .topnav, .controls, .die, .x, .tbtn, .steps, .site-footer { display: none !important; } .panel { box-shadow: none; break-inside: avoid; }
+    .map-wrap, .map-list, .map-bar, .map-tools, .map-lm, .map-prem { display: none !important; } .map-grid { display: block; }
+    .map-print-img { display: block; width: 100%; height: auto; }
+    body.print-map-only #town > :not(#mapPanel), body.print-map-only .tp-hero, body.print-map-only .site-head, body.print-map-only .site-foot { display: none !important; } }
 </style>
 <script data-goatcounter="https://tablegoblin.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -155,7 +199,7 @@
     <a class="tp-jump" href="#tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Jump to the tool</a></div>
   <div class="tp-title"><span class="tp-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg></span><div class="tp-name"><span class="tp-kind">GM tool</span><h1>Town builder</h1></div></div>
   <div class="tp-intro">
-<p class="lede">Roll up a settlement for your table: its name, its shops, the merchant behind each counter, and what is on the shelves. It runs the same generator and tables as <code>/tgtown generate</code>: the same seed, level, theme, biome, people and acceptance give the same town, shops, merchants and hooks here and in Discord. The town's level sets what can legally be sold, a bigger place has more and more specialist shops, and the shelves lean toward the best things the shop is allowed to carry.</p>
+<p class="lede">Roll up a settlement for your table: its name, its shops, the merchant behind each counter, and what is on the shelves. It runs the same generator and tables as <code>/tgtown generate</code>: the same seed, level, theme, biome, people and acceptance give the same town, shops, merchants and hooks here and in Discord. The town's level sets what can legally be sold, a bigger place has more and more specialist shops, and the shelves lean toward the best things the shop is allowed to carry. A map of the town is drawn from the same seed, with every shop numbered on it.</p>
         <ol class="steps" data-n="5"><li><strong>Pick the game system</strong>: fantasy towns, sci-fi stations and colonies, or both.</li><li><strong>Set the level</strong> (and the size, or let the level choose it), pick a <strong>theme</strong>, <strong>biome</strong>, <strong>people</strong> and <strong>acceptance</strong> if you like, type a <strong>seed</strong> or leave it blank, then press <strong>Roll a town</strong>.</li><li><strong>Press 🎲</strong> beside any name, ancestry, manner or hook to roll just that again, or type your own.</li><li><strong>Give a shop a level bonus</strong> to let it stock above the town's level, then <strong>Restock</strong>.</li><li><strong>Copy as text</strong>, <strong>Print</strong>, or <strong>Export town</strong> and import the file in Discord (🏘️ Towns &amp; Shops → 📥 Import a town; free). Your town is kept in this browser.</li></ol>
   </div>
 </div></section>
@@ -181,7 +225,7 @@
         <div class="grid2">
           <label>Seed<span class="rollrow"><input type="text" id="seed" maxlength="40" placeholder="Blank: a new one" spellcheck="false"><button type="button" class="die" id="newSeed" title="A new seed, and roll" aria-label="A new seed, and roll">🎲</button></span>
             <span class="hint">The same seed and picks give the same town as <code>/tgtown generate seed:</code> in Discord. The shelf is not part of the seed: shelves are rolled fresh each time.</span></label>
-          <div><span class="tiny-label">Rolled from</span><p class="hint" id="seedLine" role="status">Nothing rolled yet.</p></div>
+          <div><span class="tiny-label">Rolled from</span><p class="hint" id="seedLine" role="status">Nothing rolled yet.</p><p class="hint" id="mapLine"></p></div>
         </div>
         <div class="btns"><button type="button" class="tbtn primary" id="rollTown">Roll a town</button><button type="button" class="tbtn" id="restockAll">Restock every shop</button>
           <button type="button" class="tbtn" id="copyText">Copy as text</button><button type="button" class="tbtn" id="printTown">Print</button>
@@ -228,6 +272,7 @@
 <script src="town-tables.js"></script>
 <script src="town-gen.js"></script>
 <script src="town-file.js"></script>
+<script src="town-map.js"></script>
 <script>
 (function () {
   "use strict";
@@ -347,7 +392,7 @@
 
   // ---------- state ----------
   var state = { name: "", region: "", notes: "", level: 3, size: "", bonus: 0, uncommon: false, rare: false, shops: [], systems: ["pf2e"],
-                seed: "", theme: "", biome: "", people: "", acceptance: "", seedChanged: false, adds: 0 };
+                seed: "", theme: "", biome: "", people: "", acceptance: "", seedChanged: false, adds: 0, mapLayout: "auto", mapSquare: "auto" };
   function migrate(old) {                    // a town saved by the page before the shared generator: its Discord-only keys become fields
     var town = old.carryTown || {};
     ["theme", "biome", "people", "acceptance", "seed"].forEach(function (k) { if (old[k] === undefined) old[k] = town[k] || ""; });
@@ -380,10 +425,12 @@
     var seed = R.canonicalSeed($("seed").value) || R.freshSeed();
     var rolled = G.rollTown(TABLES, seed, { systems: state.systems, level: state.level, size: state.size, theme: state.theme,
                                             biome: state.biome, people: state.people, acceptance: state.acceptance });
-    var keep = { bonus: state.bonus, uncommon: state.uncommon, rare: state.rare, people: state.people, acceptance: state.acceptance };
+    var keep = { bonus: state.bonus, uncommon: state.uncommon, rare: state.rare, people: state.people, acceptance: state.acceptance,
+                 mapLayout: state.mapLayout, mapSquare: state.mapSquare };
     state = TF.fromRoll(rolled, state.level, state.size);
     state.bonus = keep.bonus; state.uncommon = keep.uncommon; state.rare = keep.rare;
     state.people = keep.people; state.acceptance = keep.acceptance || "";     // "from the theme" stays a pick, not the theme's value
+    state.mapLayout = keep.mapLayout || "auto"; state.mapSquare = keep.mapSquare || "auto";   // the map's layout picks stay with a reroll
     state.acceptanceRolled = rolled.acceptance;
     state.shops.forEach(function (s) { if (s.kind !== "general" && s.kind !== "services") s.bonus += +state.bonus || 0; restock(s); });
   }
@@ -416,6 +463,7 @@
     });
     $("seed").value = state.seed || "";
     $("seedLine").textContent = TF.seedLine(state, label) || "Nothing rolled yet.";
+    $("mapLine").textContent = M ? "Map version " + M.MAP_VERSION + ": the map is drawn from the seed, the size and the shops." : "";
   }
   function dice(attr, lbl) { return '<button type="button" class="die" ' + attr + ' title="Roll a new ' + lbl + '" aria-label="Roll a new ' + lbl + '">🎲</button>'; }
   function field(lbl, value, attr, dieAttr, dieLabel) {
@@ -446,6 +494,7 @@
       (carried ? '<p class="hint">' + carried + " thing" + (carried === 1 ? "" : "s") +
         " from Discord are kept but can't be changed here (more vendors, attitudes, relationships, changed prices).</p>" : "") +
       '<p class="hint">Level ' + state.level + " " + cap1(size()) + " &middot; " + state.shops.length + " shop" + (state.shops.length === 1 ? "" : "s") + ".</p></div>"];
+    h.push(mapPanel());
     state.shops.forEach(function (s, i) {
       var capLevel = state.level + (+s.bonus || 0), value = 0, w = wealthRow(s.wealth), subs = subcats(s.kind);
       if (s.subkind && !subs.some(function (r) { return r.key === s.subkind; })) subs = subs.concat([{ key: s.subkind, label: s.subkind }]);
@@ -456,7 +505,7 @@
           (it[4] !== "common" ? ' <span class="rar ' + it[4] + '">' + it[4] + "</span>" : "") + (isAmmo(it) ? ' <span class="rar">' + unitName(it) + "</span>" : "") +
           "</td><td>" + it[1] + "</td><td>" + gp(unitPrice(it)) + "</td><td>" + st[1] + "</td></tr>";
       }).join("");
-      h.push('<div class="panel shop"><div class="card-head"><b>' + esc(KIND_LABEL[s.kind] || s.kind) + "</b>" +
+      h.push('<div class="panel shop" id="shop-' + (i + 1) + '"><div class="card-head"><b>' + mapBadge(i + 1, s.kind, "shop-n") + esc(KIND_LABEL[s.kind] || s.kind) + "</b>" +
         (w ? '<span class="rar est">' + esc(w.label) + (w.bonus ? " (+" + w.bonus + " level)" : "") + "</span>" : "") +
         '<span class="btns">' + (s.kind === "services" ? "" : '<button type="button" class="tbtn" data-restock="' + i + '">Restock</button>') +
         '<button type="button" class="x" data-remove="' + i + '">Remove</button></span></div>' +
@@ -481,6 +530,7 @@
       '</select><button type="button" class="tbtn" id="addShop">Add a shop</button></div>');
     $("town").innerHTML = h.join("");
     save();
+    mapDraw();
   }
 
   function asText() {
@@ -532,6 +582,219 @@
     reader.readAsText(file);
   }
 
+
+  // ---------- the town map (stage 1): drawn from the seed; the shops stay exactly as they are ----------
+  // TGTownMap.plan lays out a street plan from the seed, the size and each shop's kind and wealth (data, not a picture: see
+  // data/town_map_plan.schema.json); this page draws it, numbers each shop's building in the shops' own order, and offers a picture,
+  // print and the plan itself. The view (zoom, the chosen shop, the style) is this browser's, not part of the town.
+  var M = window.TGTownMap || null, MAP_STYLE = "tg-town-map-style", mapPlan = null, mapKey = "", mapSel = 0;
+  var mapView = { zoom: 1, cx: null, cy: null }, mapStyle = "colorful";
+  try { var ms = localStorage.getItem(MAP_STYLE); if (M && M.THEMES[ms]) mapStyle = ms; } catch (e) { /* storage blocked */ }
+  function mapTheme() { return M.THEMES[mapStyle] || M.THEMES.colorful; }
+  function mapSeed() { return state.seed || (state.name ? "name " + state.name : "town"); }
+  function mapShops() { return state.shops.map(function (s) { return { kind: s.kind, subkind: s.subkind || "", wealth: s.wealth || "" }; }); }
+  function currentPlan() {
+    if (!M || !state.shops.length) return null;
+    var key = JSON.stringify([mapSeed(), size(), state.biome || "", mapShops(), state.mapLayout || "auto", state.mapSquare || "auto"]);
+    if (key !== mapKey) {
+      var keepView = mapPlan && mapPlan.seed === mapSeed() && mapPlan.size === size() && mapPlan.choices &&
+                     mapPlan.choices.layout === (state.mapLayout || "auto") && mapPlan.choices.square === (state.mapSquare || "auto");
+      mapPlan = M.plan(mapSeed(), size(), mapShops(), { biome: state.biome || "", layout: state.mapLayout || "auto", square: state.mapSquare || "auto" });
+      mapKey = key;
+      if (!keepView) { mapView = { zoom: 1, cx: null, cy: null }; mapSel = 0; }
+      if (mapSel > state.shops.length) mapSel = 0;
+    }
+    return mapPlan;
+  }
+  function subLabel(s) { var row = subcats(s.kind).filter(function (r) { return r.key === s.subkind; })[0]; return row ? row.label : s.subkind; }
+  function mapBadge(n, kind, cls) {
+    if (!M) return "";
+    var plan = currentPlan(), th = plan ? M.themeFor(plan, mapTheme()) : mapTheme();
+    return '<span class="map-n ' + (cls || "") + '" style="background:' + esc(th.shop[kind] || th.shop.other) + ";color:" + esc(th.badgeText) +
+      '" aria-hidden="true">' + n + "</span>";
+  }
+  function mapPanel() {
+    var plan = currentPlan();
+    if (!plan) return "";
+    var items = state.shops.map(function (s, i) {
+      return '<li><button type="button" data-mapshop="' + (i + 1) + '" aria-pressed="' + (mapSel === i + 1) + '">' + mapBadge(i + 1, s.kind) +
+        "<span>" + esc(s.name || KIND_LABEL[s.kind] || s.kind) + "<small>" + esc(s.kind === "services" && s.subkind ? subLabel(s) : KIND_LABEL[s.kind] || s.kind) + "</small></span></button></li>";
+    }).join("");
+    var marks = {}, lms = plan.landmarks.filter(function (l) { if (marks[l.kind]) return false; marks[l.kind] = 1; return true; })
+      .map(function (l) { return '<span><span class="map-mark" aria-hidden="true">' + esc(l.mark) + "</span>" + esc(l.label) + "</span>"; }).join("");
+    var styles = Object.keys(M.THEMES).map(function (k) {
+      return '<button type="button" data-mapstyle="' + k + '" aria-pressed="' + (k === mapStyle) + '">' + esc(M.THEMES[k].label) + "</button>";
+    }).join("");
+    function opt(v, text, cur) { return '<option value="' + v + '"' + (v === cur ? " selected" : "") + ">" + esc(text) + "</option>"; }
+    var station = plan.layout === "station", kinds = station ? M.HULLS : M.LAND, curL = plan.choices.layout, curS = plan.choices.square;
+    var layouts = opt("auto", "Auto (from the seed)", curL) + kinds.map(function (k) { return opt(k, M.LAYOUT_LABEL[k], curL); }).join("");
+    var squares = opt("auto", "Auto (from the seed)", curS) + opt("center", "In the middle", curS) + opt("off-center", "Off center", curS);
+    return '<div class="panel" id="mapPanel"><div class="map-head"><div><b>' + (plan.layout === "station" ? "Station map" : "Town map") +
+      '</b> <span class="hint">Seed ' + esc(mapSeed()) + " &middot; map v" + M.MAP_VERSION + " &middot; " + esc(layoutLabel(plan)) + " &middot; " +
+      plan.buildings.length + (plan.layout === "station" ? " modules" : " buildings") + "</span></div></div>" +
+      '<p class="prem-soon map-prem"><span class="prem-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>Premium coming</span>' +
+      "<span>When subscriptions start, town maps in Discord will need a campaign subscription (free while we test). Towns and shops stay free, and this page draws maps for anyone.</span></p>" +
+      '<div class="map-bar"><span class="seg" role="group" aria-label="Map style">' + styles + "</span>" +
+      '<label class="map-pick">' + (station ? "Hull" : "Layout") + '<select id="mapLayout">' + layouts + "</select></label>" +
+      '<label class="map-pick">Square<select id="mapSquare">' + squares + "</select></label>" +
+      '<button type="button" class="tbtn" id="mapPng">Download picture</button><button type="button" class="tbtn" id="mapPrint">Print map</button>' +
+      '<button type="button" class="tbtn" id="mapPlan">Download street plan</button></div>' +
+      '<div class="map-grid"><div><div class="map-tools"><span class="map-zoom"><button type="button" data-mapzoom="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" data-mapzoom="out" aria-label="Zoom out">&minus;</button><button type="button" class="fit" data-mapzoom="fit" aria-label="Frame the town">Fit</button></span>' +
+      '<span class="map-scale" id="mapScale" aria-label="Scale"></span><span class="map-north" aria-label="North is up">N &uarr;</span></div>' +
+      '<div class="map-wrap"><canvas id="mapCanvas" role="img" aria-label="Map of ' + esc(state.name || "the town") +
+      ': the numbered shops match the list"></canvas></div>' +
+      '<div class="map-lm">' + lms + "</div></div>" +
+      '<div><ol class="map-list" aria-label="Shops on the map">' + items + "</ol>" +
+      '<p class="hint">Press a number to find that shop on the map. Drag to move around the map; + and &minus; zoom.</p></div></div>' +
+      '<img class="map-print-img" id="mapPrintImg" alt="Map of ' + esc(state.name || "the town") + '"></div>';
+  }
+  function mapGeom() {                                  // the canvas's CSS size and the view in px per foot
+    var cv = $("mapCanvas"); if (!cv) return null;
+    var w = cv.clientWidth || 600, h = cv.clientHeight || w, plan = mapPlan, fr = M.townFrame(plan), fit = M.fitView(plan, w, h, 0, fr);
+    var scale = fit.scale * mapView.zoom;           // Fit (zoom 1) frames the built-up town, not the countryside round it
+    var cx = mapView.cx == null ? (fr[0] + fr[2]) / 2 : mapView.cx, cy = mapView.cy == null ? (fr[1] + fr[3]) / 2 : mapView.cy;
+    var minZoom = Math.min(1, M.fitView(plan, w, h, 0).scale / fit.scale);   // zooming out stops at the whole map
+    return { cv: cv, w: w, h: h, fit: fit, minZoom: minZoom, view: { scale: scale, x: cx - w / 2 / scale, y: cy - h / 2 / scale } };
+  }
+  function clampView() {
+    var b = mapPlan.bounds;
+    var g = mapGeom(), minZ = g ? g.minZoom : 1;
+    mapView.zoom = Math.max(minZ, Math.min(12, mapView.zoom));
+    if (Math.abs(mapView.zoom - 1) < 0.02) mapView.zoom = 1;
+    if (mapView.zoom === 1) { mapView.cx = null; mapView.cy = null; return; }
+    var fr = M.townFrame(mapPlan);
+    var cx = mapView.cx == null ? (fr[0] + fr[2]) / 2 : mapView.cx, cy = mapView.cy == null ? (fr[1] + fr[3]) / 2 : mapView.cy;
+    mapView.cx = Math.max(b[0], Math.min(b[2], cx)); mapView.cy = Math.max(b[1], Math.min(b[3], cy));
+  }
+  var mapFrame = 0;
+  function mapDraw() {
+    if (!M || !mapPlan || !$("mapCanvas")) return;
+    var g = mapGeom(), dpr = Math.min(3, window.devicePixelRatio || 1);
+    var pw = Math.round(g.w * dpr), ph = Math.round(g.h * dpr);
+    if (g.cv.width !== pw || g.cv.height !== ph) { g.cv.width = pw; g.cv.height = ph; }
+    g.view.dpr = dpr;
+    M.draw(g.cv.getContext("2d"), mapPlan, g.view, mapTheme(), { selected: mapSel, bare: true });   // nothing drawn over the map itself
+    var step = [10, 25, 50, 100, 200, 250, 500, 1000], ft = step[0], sc = $("mapScale");
+    for (var i = 0; i < step.length; i++) if (step[i] * g.view.scale <= Math.min(140, g.w * 0.3)) ft = step[i];
+    if (sc) sc.innerHTML = '<i style="width:' + Math.round(ft * g.view.scale) + 'px"></i>' + ft + " ft";
+    g.cv.classList.toggle("zoomed", mapView.zoom !== 1);
+    if (!g.cv._wired) wireCanvas(g.cv);
+  }
+  function mapRedraw() { if (mapFrame) return; mapFrame = requestAnimationFrame(function () { mapFrame = 0; mapDraw(); }); }
+  function zoomAt(factor, sx, sy) {                     // zoom keeping the foot under the screen point (sx, sy) in place
+    var g = mapGeom(); if (!g) return;
+    var fx = g.view.x + sx / g.view.scale, fy = g.view.y + sy / g.view.scale;
+    mapView.zoom *= factor; clampView();
+    if (mapView.zoom !== 1) {
+      var s2 = g.fit.scale * mapView.zoom;
+      mapView.cx = fx - sx / s2 + g.w / 2 / s2; mapView.cy = fy - sy / s2 + g.h / 2 / s2; clampView();
+    }
+    mapRedraw();
+  }
+  function selectShop(n, jump) {
+    mapSel = mapSel === n && !jump ? 0 : n;
+    var btns = document.querySelectorAll("[data-mapshop]");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(+btns[i].getAttribute("data-mapshop") === mapSel));
+    var sh = mapPlan && mapPlan.shops.filter(function (x) { return x.n === mapSel; })[0];
+    if (sh && jump) {
+      var g1 = mapGeom(), z0 = g1 ? g1.minZoom : 1;         // the same close-up as before the framed first view
+      mapView.zoom = Math.max(mapView.zoom, 1.2, z0 * ({ village: 1.6, town: 2.2, city: 3, metropolis: 4 }[mapPlan.size] || 2.5));
+      mapView.cx = sh.at[0]; mapView.cy = sh.at[1]; clampView();
+      var cv = $("mapCanvas"), r = cv && cv.getBoundingClientRect();
+      if (r && (r.top < 0 || r.bottom > window.innerHeight)) cv.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    mapRedraw();
+  }
+  function wireCanvas(cv) {
+    cv._wired = true;
+    var pts = {}, start = null, moved = false, pinch = null;
+    function local(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    cv.addEventListener("pointerdown", function (e) {
+      pts[e.pointerId] = local(e);
+      var ids = Object.keys(pts);
+      if (ids.length === 2) { var a = pts[ids[0]], b = pts[ids[1]]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: mapView.zoom }; }
+      else { start = { p: local(e), cx: mapView.cx, cy: mapView.cy }; moved = false; }
+      if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (err) { /* already gone */ }
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = local(e);
+      var ids = Object.keys(pts);
+      if (pinch && ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch.d > 10) { var want = pinch.zoom * d / pinch.d; zoomAt(want / mapView.zoom, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+        moved = true; return;
+      }
+      if (!start || mapView.zoom === 1) return;
+      var p = local(e), dx = p[0] - start.p[0], dy = p[1] - start.p[1];
+      if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; cv.classList.add("dragging"); }
+      if (!moved) return;
+      var g = mapGeom(), s = g.view.scale;
+      var cx0 = start.cx == null ? (mapPlan.bounds[0] + mapPlan.bounds[2]) / 2 : start.cx, cy0 = start.cy == null ? (mapPlan.bounds[1] + mapPlan.bounds[3]) / 2 : start.cy;
+      mapView.cx = cx0 - dx / s; mapView.cy = cy0 - dy / s; clampView(); mapRedraw();
+    });
+    function end(e) {
+      var was = pts[e.pointerId]; delete pts[e.pointerId];
+      cv.classList.remove("dragging");
+      if (Object.keys(pts).length < 2) pinch = null;
+      if (e.type === "pointerup" && was && !moved && start) {
+        var g = mapGeom(), n = M.hit(mapPlan, g.view, was[0], was[1], mapTheme());
+        if (n) selectShop(n, false);
+      }
+      if (!Object.keys(pts).length) start = null;
+    }
+    cv.addEventListener("pointerup", end);
+    cv.addEventListener("pointercancel", end);
+    cv.addEventListener("dblclick", function (e) { var p = local(e); zoomAt(2, p[0], p[1]); });
+    cv.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !e.metaKey && mapView.zoom <= 1) return;   // plain scrolling over the whole-town view scrolls the page
+      e.preventDefault(); var p = local(e); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, p[0], p[1]);
+    }, { passive: false });
+  }
+  function mapKeyRows() {
+    var rows = [{ heading: "Shops" }].concat(state.shops.map(function (s, i) {
+      return { n: i + 1, kind: s.kind, text: (s.name || KIND_LABEL[s.kind] || s.kind) + " (" + (s.kind === "services" && s.subkind ? subLabel(s) : KIND_LABEL[s.kind] || s.kind) + ")" };
+    }));
+    var seen = {};
+    rows.push({ heading: "" }, { heading: "Landmarks" });
+    mapPlan.landmarks.forEach(function (l) { if (!seen[l.kind]) { seen[l.kind] = 1; rows.push({ mark: l.mark, text: l.label }); } });
+    return rows;
+  }
+  // the layout family in words: "ring roads", "grid", "station"; "square off center" when the square is not in the middle
+  function layoutLabel(plan) {
+    var name = (M.LAYOUT_LABEL[plan.layout] || "").toLowerCase();
+    if (plan.layout === "station" && plan.hull_shape) name += ", " + M.LAYOUT_LABEL[plan.hull_shape].toLowerCase();
+    return plan.square_placement === "off-center" ? name + ", square off center" : name;
+  }
+  function mapPicture(px) {
+    return M.render(mapPlan, px, mapTheme(), { title: state.name || "Town map", legend: mapKeyRows(), selected: 0,
+      subtitle: "Level " + state.level + " " + cap1(size()) + " \u00b7 " + layoutLabel(mapPlan) + " \u00b7 seed " + mapSeed() + " \u00b7 map v" + M.MAP_VERSION });
+  }
+  var PICTURE_PX = { village: 1400, town: 1800, city: 2200, metropolis: 2600 };
+  function slug() { return TF.fileName(state.name).replace(/\.tgtown\.json$/, ""); }
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+  function mapPng() {
+    if (!currentPlan()) return;
+    mapPicture(PICTURE_PX[mapPlan.size] || 1800).toBlob(function (blob) { if (blob) { download(blob, slug() + "-map.png"); $("copyHint").textContent = "Saved " + slug() + "-map.png."; } }, "image/png");
+  }
+  function mapPlanFile() {
+    if (!currentPlan()) return;
+    download(new Blob([JSON.stringify(M.toJSON(mapPlan))], { type: "application/json" }), slug() + ".tgmap.json");
+    $("copyHint").textContent = "Saved " + slug() + ".tgmap.json (the street plan).";
+  }
+  function preparePrint() {                             // print the map as a sharp picture, not the on-screen canvas
+    var img = $("mapPrintImg"), key = mapKey + "|" + mapStyle + "|" + state.name;
+    if (img && currentPlan() && img.getAttribute("data-key") !== key) { img.src = mapPicture(1600).toDataURL("image/png"); img.setAttribute("data-key", key); }
+  }
+  window.addEventListener("beforeprint", preparePrint);
+  window.addEventListener("afterprint", function () { document.body.classList.remove("print-map-only"); });
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(mapDraw, 120); });
+
   // ---------- events ----------
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
@@ -541,6 +804,19 @@
     else if (t.id === "restockAll") { state.shops.forEach(restock); render(); }
     else if (t.id === "copyText") { navigator.clipboard && navigator.clipboard.writeText(asText()).then(function () { $("copyHint").textContent = "Copied."; }); }
     else if (t.id === "printTown") { window.print(); }
+    else if (t.id === "mapPng") { mapPng(); }
+    else if (t.id === "mapPlan") { mapPlanFile(); }
+    else if (t.id === "mapPrint") { preparePrint(); document.body.classList.add("print-map-only"); window.print(); }
+    else if (d.mapstyle) {
+      mapStyle = d.mapstyle; try { localStorage.setItem(MAP_STYLE, mapStyle); } catch (err) { /* storage blocked */ }
+      render();
+    }
+    else if (d.mapzoom) {
+      var g0 = mapGeom();
+      if (d.mapzoom === "fit") { mapView = { zoom: 1, cx: null, cy: null }; mapRedraw(); }
+      else if (g0) zoomAt(d.mapzoom === "in" ? 1.6 : 1 / 1.6, g0.w / 2, g0.h / 2);
+    }
+    else if (d.mapshop) { selectShop(+d.mapshop, true); }
     else if (t.id === "exportTown") { exportTown(); }
     else if (t.id === "addShop") { state.shops.push(addShop($("addKind").value)); render(); }
     else if (d.restock != null) { restock(state.shops[+d.restock]); render(); }
@@ -568,6 +844,7 @@
     if (t.id === "loadTown") { if (t.files && t.files[0]) loadTown(t.files[0]); t.value = ""; return; }
     if (t.id === "level") { state.level = Math.max(0, Math.min(25, +t.value || 0)); state.shops.forEach(restock); render(); }
     else if (t.id === "size") { state.size = t.value; render(); }
+    else if (t.id === "mapLayout" || t.id === "mapSquare") { state[t.id] = t.value; render(); }
     else if (t.id === "seed") { state.seed = R.canonicalSeed(t.value); state.seedChanged = !!state.shops.length; render(); }
     else if (t.id === "theme" || t.id === "biome" || t.id === "people" || t.id === "acceptance") { state[t.id] = t.value; if (state.shops.length) changed(); render(); }
     else if (t.id === "bonus") {
@@ -604,7 +881,21 @@
       else { s[d.s] = t.value; changed(); save(); $("seedLine").textContent = TF.seedLine(state, label) || "Nothing rolled yet."; }
     }
   });
-  if (state.systems.indexOf("sf2e") >= 0) { applySystems(); $("town").innerHTML = '<p class="hint">Loading…</p>'; setSystems(state.systems, false); }
+  // a link can carry a town to roll: town-builder.html?seed=k7m2x9pq&size=city&level=6 (also theme, biome; map=parchment picks the map style,
+  // layout=grid (or radial, road, oldtown, crossroads, terraced; a station's octagon, capsule, cross) and square=center or off-center the map's layout)
+  var asked = null;
+  try { asked = new URLSearchParams(window.location.search); } catch (e) { /* an old browser */ }
+  if (asked && M && asked.get("map") && M.THEMES[asked.get("map")]) mapStyle = asked.get("map");
+  if (asked && asked.get("seed") && (state.systems.indexOf("sf2e") < 0 || sfReady()) &&
+      (!state.shops.length || state.seed === R.canonicalSeed(asked.get("seed")) || window.confirm("Replace the town you have open with the one in this link?"))) {
+    if (asked.get("level") !== null && !isNaN(+asked.get("level"))) state.level = Math.max(0, Math.min(25, Math.round(+asked.get("level"))));
+    if (asked.get("size") !== null) state.size = T.sizes[asked.get("size")] ? asked.get("size") : "";
+    ["theme", "biome"].forEach(function (k) { if (asked.get(k) !== null) state[k] = asked.get(k); });
+    if (asked.get("layout") !== null) state.mapLayout = asked.get("layout");
+    if (asked.get("square") !== null) state.mapSquare = asked.get("square");
+    applySystems(); $("seed").value = R.canonicalSeed(asked.get("seed")); rollTown(); render();
+  }
+  else if (state.systems.indexOf("sf2e") >= 0) { applySystems(); $("town").innerHTML = '<p class="hint">Loading…</p>'; setSystems(state.systems, false); }
   else { applySystems(); render(); }
   window.TG_TOWN_PAGE = { rollTown: function (seed, picks) {          // for the page's own checks: the town a seed and picks give here
     picks = picks || {};
